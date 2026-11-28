@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 
 const features = [
+  { title: 'Lumen Spectrum', desc: 'Shape a shared title, caption, and accent, then drop one or many local files. Spectral bands refract and cascade with Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.' },
   { title: 'Aurora Capsule', desc: 'Seal a moment. Write a note or attach a local file, optionally set an unlock time. Shape the Discord embed title, caption, and accent with live preview, then publish. Soft size warnings only — no hard limits, no boosting.' },
   { title: 'Velvet Note', desc: 'Write a pure text note or attach a local file. Shape the Discord embed title, caption, and accent with live preview, then publish. It lands in the public_shares table as a permanent Discord-ready link. Soft size warnings only — no hard limits.' },
   { title: 'Quiet Note', desc: 'Write a pure text note or attach a local file. It lands in the public_shares table as a permanent Discord-ready link with professional embeds. Soft size warnings only.' },

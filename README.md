@@ -7,6 +7,7 @@ Drop local files. Soft size warnings only — no hard limits. Every share link s
 Built with Vite, React, Tailwind, Framer Motion. Apple-style springs and frosted glass throughout. Human-crafted UI.
 
 ## New desks
+- **Aurora Capsule**: seal a moment. Write a note or attach a local file, optionally set an unlock time. Shape the Discord embed title, caption, and accent with live preview, then publish. It lands in the public_shares table as a permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Apple-style springs. Prior desks remain untouched.
 - **Velvet Note**: write a pure text note (or attach a local file). Shape the Discord embed title, caption, and accent with live preview, then publish. It lands in the public_shares table as a permanent Discord-ready link with professional embeds. Soft size warnings only — no hard limits, no boosting. Apple-style springs. Prior desks remain untouched.
 - **Lumen Cascade**: files cascade into place. Shape title, caption, and accent with live Discord preview, then drop one or many local files. They settle with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.
 - **Quiet Note**: write a pure text note (or attach a local file). It lands in the public_shares table as a permanent Discord-ready link with professional embeds. Soft size warnings only. Apple-style springs. Prior desks remain untouched.
@@ -21,4 +22,4 @@ Built with Vite, React, Tailwind, Framer Motion. Apple-style springs and frosted
 - **Central Vault**: the quiet center. Drop local files; each uploads to the share database and becomes a permanent Discord-ready link with polished embeds. Soft size warnings only. Apple-style springs on frosted glass.
 - **Aether Echo**: leave a quiet mark. Write a note, optionally attach a local file, choose an accent, and publish a permanent Discord-ready share.
 
-All prior desks and features remain fully intact. No boosting. Soft size warnings only. Open Graph meta tags ensure polished Discord embeds on every link. Duplicate className bugs in spinner elements repaired. HTML escaping fixed for Discord embeds.
+All prior desks and features remain fully intact. No boosting. Soft size warnings only. Open Graph meta tags ensure polished Discord embeds on every link. HTML escaping fixed for Discord embeds. Duplicate className bugs in spinner elements repaired.

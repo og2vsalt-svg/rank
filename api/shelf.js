@@ -4,10 +4,10 @@ const FALLBACK = 'https://og2vsalt-svg.github.io/rank/og.png';
 
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&')
-    .replace(/</g, '<')
-    .replace(/>/g, '>')
-    .replace(/"/g, '"')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 }
 
@@ -53,6 +53,9 @@ export default async function handler(req, res) {
         image = share.file_url;
       }
     }
+  } else if (page === 'auroracapsule') {
+    title = 'Aurora Capsule — rankvault';
+    desc = 'Seal a moment. Write a note or attach a local file, optionally set an unlock time. Shape title, caption, and accent with live Discord preview, then publish. Soft size warnings only — no hard limits, no boosting. Apple-style springs. Prior desks remain untouched.';
   } else if (page === 'lumencascade') {
     title = 'Lumen Cascade — rankvault';
     desc = 'Files cascade into place. Shape title, caption, and accent with live Discord preview, then drop one or many local files. They settle with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.';

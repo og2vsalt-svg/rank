@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 
 const features = [
+  { title: 'Dawn Note', desc: 'A quiet thought at first light. Write a note, optionally attach a local file, shape title, caption, and accent with live Discord preview, then publish. It lands in the public_shares table as a permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.' },
   { title: 'Nova Prism', desc: 'Shape a shared title and caption with live Discord preview. Drop one or many local files. Each settles under its own prism accent with staggered Apple-style springs. Permanent Discord-ready links. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.' },
   { title: 'Spectrum Harbor', desc: 'Shape a shared title, caption, and accent with live Discord preview, then drop one or many local files. Spectral bands settle with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.' },
   { title: 'Quiet Canvas', desc: 'Draw on a living sketch surface with smooth strokes. Shape title, caption, and accent, then publish the canvas as a permanent image share with a polished Discord embed. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.' },

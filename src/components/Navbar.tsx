@@ -9,6 +9,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'silkecho', label: 'silk echo' },
     { to: 'velvetcascade', label: 'velvet cascade' },
     { to: 'silkorbit', label: 'silk orbit' },
     { to: 'silkaurora', label: 'silk aurora' },

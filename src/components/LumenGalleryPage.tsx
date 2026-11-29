@@ -1,71 +1,235 @@
-import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import Navbar from './Navbar';
-import { listPublicShares, type CloudMeta, shareUrls } from '../lib/cloudShare';
+import { useState, useCallback, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useVault } from './VaultContext';
+import { publishLocalFile, shareUrls } from '../lib/cloudShare';
 import { useRouter } from './Router';
 
 export default function LumenGalleryPage() {
+  const { addFiles } = useVault();
   const { navigate } = useRouter();
-  const [shares, setShares] = useState<CloudMeta[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [dragging, setDragging] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [results, setResults] = useState<{ name: string; id: string; warn?: string; url: string; thumb?: string; size: number }[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [title, setTitle] = useState('Lumen Gallery');
+  const [caption, setCaption] = useState('Light gathered into a quiet collection.');
+  const [accent, setAccent] = useState('#0A84FF');
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    listPublicShares(36).then((rows) => {
-      setShares(rows);
-      setLoading(false);
-    });
+  const handleFiles = useCallback(async (files: FileList | File[]) => {
+    const list = Array.from(files).filter(f => f.type.startsWith('image/'));
+    if (!list.length) {
+      setError('please drop images for the gallery');
+      return;
+    }
+    setUploading(true);
+    setError(null);
+    setResults([]);
+    setProgress(0);
+
+    await addFiles(list, 'lumengallery');
+
+    const newResults: typeof results = [];
+    for (let i = 0; i < list.length; i++) {
+      const file = list[i];
+      setProgress(Math.round(((i + 0.4) / list.length) * 100));
+      let thumb: string | undefined;
+      try { thumb = URL.createObjectURL(file); } catch {}
+      try {
+        const pub = await publishLocalFile(file, {
+          caption,
+          cardTitle: title || file.name,
+          color: accent,
+        });
+        if (pub.ok && pub.id) {
+          const urls = shareUrls(pub.id);
+          newResults.push({
+            name: file.name,
+            id: pub.id,
+            warn: pub.warn || undefined,
+            url: urls.embed,
+            thumb,
+            size: file.size,
+          });
+        } else {
+          setError(pub.error || 'upload failed for one image');
+        }
+      } catch (e: any) {
+        setError(e?.message || 'upload error');
+      }
+      setProgress(Math.round(((i + 1) / list.length) * 100));
+    }
+    setResults(newResults);
+    setUploading(false);
+    setProgress(100);
+  }, [addFiles, title, caption, accent]);
+
+  const onDrop = useCallback((e: React.DragEvent) => {
+    e.preventDefault();
+    setDragging(false);
+    if (e.dataTransfer.files) handleFiles(e.dataTransfer.files);
+  }, [handleFiles]);
+
+  const onDragOver = useCallback((e: React.DragEvent) => {
+    e.preventDefault();
+    setDragging(true);
   }, []);
 
+  const onDragLeave = useCallback(() => setDragging(false), []);
+
+  const prettySize = (n: number) => {
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return Math.round(n / 1024) + ' KB';
+    return (n / 1048576).toFixed(1) + ' MB';
+  };
+
   return (
-    <div className="mesh min-h-screen">
-      <Navbar />
-      <div className="pt-28 pb-24 px-5 max-w-6xl mx-auto">
+    <div className="min-h-screen bg-[#050506] text-[#f5f5f7] font-sans antialiased">
+      <div className="max-w-5xl mx-auto px-6 py-16">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 110, damping: 22 }}
-          className="mb-10 text-center"
+          transition={{ type: 'spring', stiffness: 90, damping: 18 }}
+          className="text-center mb-14"
         >
-          <p className="text-[13px] font-medium tracking-wide text-[#0A84FF] mb-2">Lumen Gallery</p>
-          <h1 className="text-4xl font-semibold tracking-tight text-white mb-3">Recent shares</h1>
-          <p className="text-neutral-400 text-[15.5px] max-w-xl mx-auto">
-            A quiet public gallery of recent drops. Soft hover lifts. Click any card for the full share with Discord embed.
-          </p>
+          <p className="text-[#0A84FF] text-sm tracking-wide mb-3">lumen gallery</p>
+          <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-5 leading-[1.02]">gather light.<br />every image finds its place.</h1>
+          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Shape the Discord embed title, caption, and accent with live preview, then drop local images. They settle into a living gallery with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Human-crafted frosted glass.</p>
         </motion.div>
 
-        {loading ? (
-          <div className="text-center text-neutral-500 text-sm">opening…</div>
-        ) : shares.length === 0 ? (
-          <div className="text-center text-neutral-500 text-sm">No public shares yet.</div>
-        ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {shares.map((s, i) => (
-              <motion.button
-                key={s.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.03, type: 'spring', stiffness: 120, damping: 20 }}
-                whileHover={{ y: -6, scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => navigate('share', s.id)}
-                className="glass rounded-3xl overflow-hidden text-left border border-white/5 hover:border-white/15 transition"
-              >
-                {s.type?.startsWith('image/') && s.fileUrl ? (
-                  <img src={s.fileUrl} alt="" className="w-full h-40 object-cover" />
-                ) : (
-                  <div className="w-full h-40 bg-black/30 grid place-items-center text-neutral-500 text-xs">
-                    {s.name?.slice(0, 24) || 'file'}
-                  </div>
-                )}
-                <div className="p-4">
-                  <p className="text-sm font-medium text-white truncate">{s.cardTitle || s.name || 'untitled'}</p>
-                  <p className="text-xs text-neutral-500 mt-1 truncate">{s.caption || 'shared file'}</p>
-                  <p className="text-[11px] text-neutral-600 mt-2">{shareUrls(s.id).app.split('/').pop()}</p>
+        <div className="grid md:grid-cols-2 gap-8 mb-10">
+          <motion.div
+            initial={{ opacity: 0, x: -12 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ type: 'spring', stiffness: 100, damping: 20 }}
+            className="glass rounded-3xl p-6 space-y-4"
+          >
+            <label className="block text-xs text-neutral-500">embed title</label>
+            <input
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#0A84FF]/50"
+              placeholder="Lumen Gallery"
+            />
+            <label className="block text-xs text-neutral-500">caption</label>
+            <textarea
+              value={caption}
+              onChange={(e) => setCaption(e.target.value)}
+              rows={3}
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#0A84FF]/50 resize-none"
+              placeholder="Light gathered into a quiet collection."
+            />
+            <label className="block text-xs text-neutral-500">accent</label>
+            <div className="flex items-center gap-3">
+              <input
+                type="color"
+                value={accent}
+                onChange={(e) => setAccent(e.target.value)}
+                className="w-10 h-10 rounded-lg cursor-pointer border border-white/10"
+              />
+              <span className="text-sm text-neutral-400">{accent}</span>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 12 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ type: 'spring', stiffness: 100, damping: 20, delay: 0.05 }}
+            className="flex items-center justify-center"
+          >
+            <div className="w-full max-w-md rounded-2xl overflow-hidden" style={{ background: '#2b2d31', borderLeft: `4px solid ${accent}` }}>
+              <div className="p-4">
+                <div className="text-white font-semibold text-sm mb-1 truncate">{title || 'Untitled'}</div>
+                <div className="text-[#dcddde] text-xs leading-relaxed line-clamp-3">{caption || 'No caption'}</div>
+                <div className="mt-3 text-[10px] text-[#a3a6aa]">rankvault • Discord-ready</div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        <motion.div
+          onDrop={onDrop}
+          onDragOver={onDragOver}
+          onDragLeave={onDragLeave}
+          animate={{
+            scale: dragging ? 1.015 : 1,
+            borderColor: dragging ? accent : 'rgba(255,255,255,0.08)',
+          }}
+          transition={{ type: 'spring', stiffness: 260, damping: 26 }}
+          className="relative border-2 border-dashed rounded-3xl p-20 text-center bg-white/[0.025] backdrop-blur-2xl cursor-pointer mb-12"
+          onClick={() => inputRef.current?.click()}
+        >
+          <input
+            ref={inputRef}
+            type="file"
+            multiple
+            accept="image/*"
+            className="hidden"
+            onChange={(e) => e.target.files && handleFiles(e.target.files)}
+          />
+          <AnimatePresence mode="wait">
+            {uploading ? (
+              <motion.div key="uploading" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="space-y-6">
+                <div className="w-20 h-20 mx-auto rounded-full border-2 border-white/20 animate-spin" style={{ borderTopColor: accent }} />
+                <p className="text-base text-neutral-300">gathering light… {progress}%</p>
+                <div className="h-1.5 bg-white/10 rounded-full overflow-hidden max-w-sm mx-auto">
+                  <motion.div className="h-full" style={{ background: accent }} initial={{ width: 0 }} animate={{ width: `${progress}%` }} transition={{ type: 'spring', stiffness: 80, damping: 20 }} />
                 </div>
-              </motion.button>
-            ))}
-          </div>
+              </motion.div>
+            ) : (
+              <motion.div key="idle" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+                <div className="w-20 h-20 mx-auto mb-6 rounded-3xl flex items-center justify-center" style={{ background: `${accent}22`, color: accent }}>
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                </div>
+                <p className="text-2xl font-medium mb-2">Drop images into the gallery</p>
+                <p className="text-sm text-neutral-500">or click to browse. Large images may feel slow in the browser — nothing is blocked.</p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.div>
+
+        {error && (
+          <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="text-center text-sm text-red-400 mb-8">{error}</motion.p>
         )}
+
+        <AnimatePresence>
+          {results.length > 0 && (
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 100, damping: 20 }} className="space-y-6">
+              <p className="text-sm text-neutral-400">each link ships with a polished Discord embed</p>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {results.map((r, i) => (
+                  <motion.div
+                    key={r.id}
+                    initial={{ opacity: 0, y: 12, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    transition={{ delay: i * 0.05, type: 'spring', stiffness: 140, damping: 18 }}
+                    className="glass rounded-2xl overflow-hidden flex flex-col"
+                  >
+                    {r.thumb && (
+                      <img src={r.thumb} alt="" className="w-full h-48 object-cover" />
+                    )}
+                    <div className="p-5 flex flex-col gap-3 flex-1">
+                      <div className="min-w-0">
+                        <p className="text-sm font-medium truncate">{r.name}</p>
+                        <p className="text-xs text-neutral-500 mt-0.5">{prettySize(r.size)}</p>
+                        {r.warn && <p className="text-xs text-amber-400 mt-1">{r.warn}</p>}
+                      </div>
+                      <button
+                        onClick={() => navigator.clipboard.writeText(r.url)}
+                        className="mt-auto px-4 py-2.5 rounded-full text-white text-xs font-medium transition self-start"
+                        style={{ background: accent }}
+                      >
+                        copy share link
+                      </button>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+              <button onClick={() => navigate('home')} className="mt-8 text-sm text-neutral-500 hover:text-white transition">← back home</button>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   );

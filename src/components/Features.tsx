@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 
 const features = [
+  { title: 'Lumen Ribbon', desc: 'Weave light into a living ribbon. Shape a shared title, caption, and accent, then drop one or many local files. They settle into a vertical ribbon of light with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.' },
   { title: 'Quiet Ribbon', desc: 'Weave a quiet ribbon. Shape a shared title, caption, and accent. Drop one or many local files. They settle into a living horizontal ribbon with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits. Prior desks remain untouched.' },
   { title: 'Quiet Atlas', desc: 'Map a quiet collection. Shape a shared title, caption, and accent. Drop one or many local files. They settle into a living atlas with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits. Prior desks remain untouched.' },
   { title: 'Dawn Note', desc: 'A quiet thought at first light. Write a note, optionally attach a local file, shape title, caption, and accent with live Discord preview, then publish. It lands in the public_shares table as a permanent Discord-ready link. Soft size warnings only — no hard limits. Prior desks remain untouched.' },

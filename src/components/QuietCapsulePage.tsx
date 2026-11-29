@@ -130,12 +130,12 @@ export default function QuietCapsulePage() {
                 <motion.div key={r.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }} className="glass rounded-2xl p-4 flex items-center justify-between">
                   <div>
                     <p className="text-sm font-medium">{r.name}</p>
-                    <p className="text-xs text-neutral-500">{prettySize(r.size)} {r.warn && • r.warn}</p>
+                    <p className="text-xs text-neutral-500">{prettySize(r.size)} {r.warn && `\u2022 ${r.warn}`}</p>
                   </div>
                   <button onClick={() => navigator.clipboard.writeText(r.url)} className="px-3 py-1.5 rounded-full text-xs text-white" style={{ background: accent }}>copy</button>
                 </motion.div>
               ))}
-              <button onClick={() => navigate('home')} className="block mx-auto mt-4 text-sm text-neutral-500 hover:text-white">← back home</button>
+              <button onClick={() => navigate('home')} className="block mx-auto mt-4 text-sm text-neutral-500 hover:text-white">\u2190 back home</button>
             </motion.div>
           )}
         </AnimatePresence>

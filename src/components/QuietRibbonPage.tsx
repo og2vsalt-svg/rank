@@ -2,172 +2,226 @@ import { useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useVault } from './VaultContext';
 import { publishLocalFile, shareUrls } from '../lib/cloudShare';
-
-type RibbonItem = {
-  id: string;
-  file: File;
-  status: 'queued' | 'uploading' | 'done' | 'error';
-  result?: { embed: string; warn?: string | null };
-  error?: string;
-};
+import { useRouter } from './Router';
 
 export default function QuietRibbonPage() {
   const { addFiles } = useVault();
-  const [items, setItems] = useState<RibbonItem[]>([]);
-  const [caption, setCaption] = useState('');
-  const [color, setColor] = useState('#0A84FF');
-  const ribbonRef = useRef<HTMLDivElement>(null);
+  const { navigate } = useRouter();
+  const [title, setTitle] = useState('Quiet Ribbon');
+  const [caption, setCaption] = useState('A quiet ribbon of moments.');
+  const [accent, setAccent] = useState('#BF5AF2');
+  const [files, setFiles] = useState<File[]>([]);
+  const [uploading, setUploading] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [results, setResults] = useState<{ id: string; url: string; warn?: string; name: string }[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
 
-  const onDrop = useCallback((list: FileList | File[]) => {
-    const arr = Array.from(list).map((file) => ({
-      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-      file,
-      status: 'queued' as const,
-    }));
-    setItems((prev) => [...arr, ...prev]);
-    // gentle scroll into view
-    setTimeout(() => ribbonRef.current?.scrollTo({ left: 0, behavior: 'smooth' }), 80);
-  }, []);
-
-  const shareAll = async () => {
-    const pending = items.filter((d) => d.status === 'queued');
-    if (!pending.length) return;
-
-    await addFiles(pending.map((d) => d.file), 'ribbon');
-
-    for (const d of pending) {
-      setItems((prev) => prev.map((x) => (x.id === d.id ? { ...x, status: 'uploading' } : x)));
-      try {
-        const res = await publishLocalFile(d.file, {
-          caption: caption || undefined,
-          color,
-          cardTitle: d.file.name,
-          author: 'rankvault',
-        });
-        if (!res.ok || !res.id) {
-          setItems((prev) =>
-            prev.map((x) =>
-              x.id === d.id ? { ...x, status: 'error', error: res.error || 'failed' } : x
-            )
-          );
-          continue;
-        }
-        const urls = shareUrls(res.id);
-        setItems((prev) =>
-          prev.map((x) =>
-            x.id === d.id
-              ? { ...x, status: 'done', result: { embed: urls.embed, warn: res.warn || null } }
-              : x
-          )
-        );
-      } catch (e: any) {
-        setItems((prev) =>
-          prev.map((x) => (x.id === d.id ? { ...x, status: 'error', error: e?.message || 'error' } : x))
-        );
-      }
-    }
+  const onFiles = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const list = Array.from(e.target.files || []);
+    if (list.length) setFiles((prev) => [...prev, ...list]);
+    e.target.value = '';
   };
 
+  const removeFile = (idx: number) => setFiles((prev) => prev.filter((_, i) => i !== idx));
+
+  const handlePublish = useCallback(async () => {
+    if (files.length === 0) {
+      setError('drop at least one local file');
+      return;
+    }
+    setUploading(true);
+    setError(null);
+    setResults([]);
+    setProgress(5);
+
+    try {
+      await addFiles(files, 'quietribbon');
+      const out: typeof results = [];
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        setProgress(10 + Math.floor((i / files.length) * 80));
+        const pub = await publishLocalFile(file, {
+          caption: caption || file.name,
+          cardTitle: `${title} — ${file.name}`,
+          color: accent,
+          meta: { kind: 'quiet-ribbon', index: i, total: files.length },
+        });
+        if (pub.ok && pub.id) {
+          const urls = shareUrls(pub.id);
+          out.push({
+            id: pub.id,
+            url: urls.embed,
+            warn: pub.warn || undefined,
+            name: file.name,
+          });
+        } else {
+          setError(pub.error || `could not publish ${file.name}`);
+          break;
+        }
+      }
+      setResults(out);
+      setProgress(100);
+    } catch (e: any) {
+      setError(e?.message || 'something went quiet');
+    }
+    setUploading(false);
+  }, [files, title, caption, accent, addFiles]);
+
   return (
-    <div className="min-h-screen bg-[#0b0b0d] text-white pt-24 px-5 pb-20">
-      <div className="max-w-5xl mx-auto">
-        <motion.h1
-          initial={{ opacity: 0, y: 16 }}
+    <div className="min-h-screen bg-[#050506] text-[#f5f5f7] font-sans antialiased">
+      <div className="max-w-5xl mx-auto px-6 py-16">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 100, damping: 20 }}
-          className="text-4xl font-semibold tracking-tight mb-2"
+          transition={{ type: 'spring', stiffness: 80, damping: 16 }}
+          className="text-center mb-12"
         >
-          quiet ribbon
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.08 }}
-          className="text-neutral-400 mb-8 max-w-2xl"
-        >
-          Drop local files. They settle into a flowing ribbon of frosted glass cards with soft spring motion. Share each or the whole ribbon to the database. Every link opens a polished Discord embed. Soft size warnings only — no hard limits. Prior desks stay intact.
-        </motion.p>
+          <p className="text-[#BF5AF2] text-sm tracking-wide mb-3">quiet ribbon</p>
+          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight mb-4 leading-tight">weave a quiet ribbon.<br />share each strand.</h1>
+          <p className="text-neutral-400 text-base max-w-xl mx-auto leading-relaxed">Shape a shared title, caption, and accent. Drop one or many local files. They settle into a living horizontal ribbon with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits. Prior desks remain untouched.</p>
+        </motion.div>
 
-        <div
-          className="glass rounded-3xl p-12 mb-6 text-center cursor-pointer border border-white/10 hover:border-white/25 transition-all duration-300"
-          onDragOver={(e) => e.preventDefault()}
-          onDrop={(e) => {
-            e.preventDefault();
-            if (e.dataTransfer.files) onDrop(e.dataTransfer.files);
-          }}
-        >
-          <input type="file" onChange={(e) => e.target.files && onDrop(e.target.files)} className="hidden" id="ribbon" multiple />
-          <label htmlFor="ribbon" className="cursor-pointer block">
-            <div className="text-neutral-500 text-sm">drag files onto the ribbon or click</div>
-          </label>
-        </div>
-
-        <input
-          value={caption}
-          onChange={(e) => setCaption(e.target.value)}
-          placeholder="optional shared caption for Discord cards"
-          className="w-full glass rounded-2xl px-4 py-3 text-sm mb-4 outline-none"
-        />
-
-        <div className="flex items-center gap-3 mb-6">
-          <span className="text-xs text-neutral-400">accent</span>
-          <input type="color" value={color} onChange={(e) => setColor(e.target.value)} className="w-9 h-9 rounded-full border-0 cursor-pointer" />
-        </div>
-
-        <motion.button
-          whileTap={{ scale: 0.97 }}
-          onClick={shareAll}
-          disabled={!items.some((d) => d.status === 'queued')}
-          className="w-full max-w-md py-3 rounded-full bg-[#0A84FF] text-white font-medium disabled:opacity-40 mb-10"
-        >
-          share the ribbon
-        </motion.button>
-
-        <div
-          ref={ribbonRef}
-          className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory"
-          style={{ scrollbarWidth: 'thin' }}
-        >
-          <AnimatePresence>
-            {items.map((d, i) => (
-              <motion.div
-                key={d.id}
-                initial={{ opacity: 0, x: 40, scale: 0.94 }}
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ type: 'spring', stiffness: 120, damping: 18, delay: i * 0.04 }}
-                className="glass rounded-3xl p-5 min-w-[260px] max-w-[280px] snap-start border border-white/5 shrink-0"
+        <div className="grid md:grid-cols-5 gap-8">
+          <motion.div
+            initial={{ opacity: 0, x: -16 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ type: 'spring', stiffness: 100, damping: 18 }}
+            className="md:col-span-3 glass rounded-3xl p-6 space-y-5"
+          >
+            <div>
+              <label className="block text-xs text-neutral-500 mb-1.5">shared title</label>
+              <input
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#BF5AF2]/40 transition"
+                placeholder="Quiet Ribbon"
+              />
+            </div>
+            <div>
+              <label className="block text-xs text-neutral-500 mb-1.5">caption</label>
+              <textarea
+                value={caption}
+                onChange={(e) => setCaption(e.target.value)}
+                rows={4}
+                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#BF5AF2]/40 resize-none leading-relaxed"
+                placeholder="A quiet ribbon of moments."
+              />
+            </div>
+            <div className="flex items-center gap-4">
+              <label className="block text-xs text-neutral-500">accent</label>
+              <input
+                type="color"
+                value={accent}
+                onChange={(e) => setAccent(e.target.value)}
+                className="w-9 h-9 rounded-lg cursor-pointer border border-white/10"
+              />
+              <span className="text-xs text-neutral-500">{accent}</span>
+            </div>
+            <div>
+              <button
+                type="button"
+                onClick={() => fileRef.current?.click()}
+                className="text-xs px-4 py-2 rounded-full border border-white/15 hover:border-white/30 transition"
               >
-                <div className="flex items-start justify-between gap-2 mb-3">
-                  <div className="min-w-0">
-                    <p className="text-sm font-medium truncate">{d.file.name}</p>
-                    <p className="text-xs text-neutral-500">{(d.file.size / 1024 / 1024).toFixed(1)} MB</p>
-                  </div>
-                  <span className="text-[10px] uppercase tracking-wider text-neutral-400 shrink-0">{d.status}</span>
-                </div>
-                {d.status === 'done' && d.result && (
-                  <div className="mt-2">
-                    <p className="text-xs text-[#0A84FF] break-all line-clamp-2">{d.result.embed}</p>
-                    {d.result.warn && <p className="text-amber-400 text-xs mt-1">{d.result.warn}</p>}
-                    <button
-                      onClick={() => navigator.clipboard.writeText(d.result!.embed)}
-                      className="text-xs text-neutral-400 mt-2 hover:text-white"
+                drop local files
+              </button>
+              <input ref={fileRef} type="file" multiple className="hidden" onChange={onFiles} />
+            </div>
+
+            <AnimatePresence>
+              {files.length > 0 && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  className="flex gap-2 overflow-x-auto pb-2"
+                >
+                  {files.map((f, i) => (
+                    <motion.div
+                      key={f.name + i}
+                      initial={{ opacity: 0, scale: 0.92, x: 20 }}
+                      animate={{ opacity: 1, scale: 1, x: 0 }}
+                      transition={{ type: 'spring', stiffness: 140, damping: 16, delay: i * 0.05 }}
+                      className="shrink-0 flex items-center gap-2 bg-white/5 rounded-2xl px-3 py-2 text-xs"
+                      style={{ borderLeft: `3px solid ${accent}` }}
                     >
-                      copy link
-                    </button>
-                  </div>
-                )}
-                {d.status === 'error' && <p className="text-red-400 text-xs mt-1">{d.error}</p>}
-                {d.file.size > 40 * 1024 * 1024 && d.status === 'queued' && (
-                  <p className="text-amber-400 text-xs mt-2">large file — may feel slow. no hard limit.</p>
-                )}
-              </motion.div>
-            ))}
-          </AnimatePresence>
-          {!items.length && (
-            <div className="text-neutral-500 text-sm py-8">the ribbon is empty</div>
-          )}
+                      <span className="truncate max-w-[140px]">{f.name}</span>
+                      <button onClick={() => removeFile(i)} className="text-neutral-500 hover:text-white">×</button>
+                    </motion.div>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            <motion.button
+              whileTap={{ scale: 0.98 }}
+              onClick={handlePublish}
+              disabled={uploading || files.length === 0}
+              className="w-full py-3.5 rounded-full text-black text-sm font-medium disabled:opacity-40 transition"
+              style={{ background: accent }}
+            >
+              {uploading ? `weaving… ${progress}%` : 'publish ribbon'}
+            </motion.button>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 16 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ type: 'spring', stiffness: 100, damping: 18, delay: 0.08 }}
+            className="md:col-span-2 flex items-start justify-center pt-2"
+          >
+            <div className="w-full rounded-2xl overflow-hidden" style={{ background: '#2b2d31', borderLeft: `4px solid ${accent}` }}>
+              <div className="p-4">
+                <div className="text-white font-semibold text-sm mb-1 truncate">{title || 'Untitled'}</div>
+                <div className="text-[#dcddde] text-xs leading-relaxed line-clamp-4 whitespace-pre-wrap">{caption || 'Your ribbon caption.'}</div>
+                <div className="mt-2 text-[10px] text-[#a3a6aa]">{files.length} strand{files.length === 1 ? '' : 's'}</div>
+                <div className="mt-3 text-[10px] text-[#a3a6aa]">rankvault • Discord-ready</div>
+              </div>
+            </div>
+          </motion.div>
         </div>
+
+        {error && (
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center text-sm text-red-400 mt-8">{error}</motion.p>
+        )}
+
+        <AnimatePresence>
+          {results.length > 0 && (
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ type: 'spring', stiffness: 120, damping: 18 }}
+              className="mt-10 glass rounded-3xl p-6 space-y-4"
+            >
+              <p className="text-sm text-neutral-400 text-center">ribbon published. each link carries a polished Discord embed.</p>
+              {results.some((r) => r.warn) && (
+                <p className="text-xs text-amber-400 text-center">some larger files may feel slow in the browser. no hard limits.</p>
+              )}
+              <div className="flex gap-2 overflow-x-auto pb-2">
+                {results.map((r, i) => (
+                  <motion.div
+                    key={r.id}
+                    initial={{ opacity: 0, scale: 0.9, x: 16 }}
+                    animate={{ opacity: 1, scale: 1, x: 0 }}
+                    transition={{ type: 'spring', stiffness: 140, damping: 16, delay: i * 0.06 }}
+                    className="shrink-0 flex items-center justify-between bg-white/5 rounded-2xl px-3 py-2 text-xs min-w-[180px]"
+                    style={{ borderLeft: `3px solid ${accent}` }}
+                  >
+                    <span className="truncate max-w-[120px]">{r.name}</span>
+                    <button
+                      onClick={() => navigator.clipboard.writeText(r.url)}
+                      className="text-[#BF5AF2] hover:underline ml-2"
+                    >
+                      copy
+                    </button>
+                  </motion.div>
+                ))}
+              </div>
+              <button onClick={() => navigate('home')} className="block mx-auto text-xs text-neutral-500 hover:text-white">← back home</button>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   );

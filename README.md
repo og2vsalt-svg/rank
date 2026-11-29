@@ -7,6 +7,7 @@ Drop local files. Soft size warnings only — no hard limits. Every share link s
 Built with Vite, React, Tailwind, Framer Motion. Apple-style springs and frosted glass throughout. Human-crafted UI.
 
 ## New desks
+- **Quiet Ribbon**: weave a quiet ribbon. Shape a shared title, caption, and accent. Drop one or many local files. They settle into a living horizontal ribbon with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits. Prior desks remain untouched.
 - **Quiet Atlas**: map a quiet collection. Shape a shared title, caption, and accent. Drop one or many local files. They settle into a living atlas with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits. Prior desks remain untouched.
 - **Dawn Mosaic**: weave light. Drop images. They settle into a living grid with staggered springs. Weave them into a single composite image, shape the Discord embed title, caption, and accent with live preview, then publish a permanent Discord-ready link. Soft size warnings only — no hard limits. Apple-style springs on frosted glass. Prior desks remain untouched.
 - **Dawn Note**: a quiet thought at first light. Write a note, optionally attach a local file, shape title, caption, and accent with live Discord preview, then publish. It lands in the public_shares table as a permanent Discord-ready link. Soft size warnings only — no hard limits. Apple-style springs on frosted glass. Prior desks remain untouched.
@@ -27,7 +28,7 @@ Built with Vite, React, Tailwind, Framer Motion. Apple-style springs and frosted
 - **Horizon Drift**: shape a shared title, caption, and accent, then drop one or many local files. They settle into a living horizon drift with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits. Prior desks remain untouched.
 - **Quiet Studio**: shape a shared title, caption, and accent, then drop one or many local files. They settle with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits. Prior desks remain untouched.
 - **Horizon Focus**: a quiet focus timer with spring-smooth circular progress. Set any duration. When ready, write a short reflection and optionally drop a local file. Publish a permanent Discord-ready link. Soft size warnings only — no hard limits. Prior desks remain untouched.
-- **File Harbor**: shape a Discord embed title, caption, and accent with live preview, then drop local files. They upload to the share database and become permanent Discord-ready links with staggered Apple-style springs. Soft size warnings only — no hard limits. Prior desks remain untouched.
+- **File Harbor**: shape a Discord embed title, caption, and accent with live Discord preview, then drop local files. They upload to the share database and become permanent Discord-ready links with staggered Apple-style springs. Soft size warnings only — no hard limits. Prior desks remain untouched.
 
 ## Core
 - **Central Vault**: the quiet center. Drop local files; each uploads to the share database and becomes a permanent Discord-ready link with polished embeds. Soft size warnings only. Apple-style springs on frosted glass.

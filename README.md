@@ -7,6 +7,8 @@ Drop local files. Soft size warnings only — no hard limits. Every share link s
 Built with Vite, React, Tailwind, Framer Motion. Apple-style springs and frosted glass throughout. Human-crafted UI.
 
 ## New desks
+- **Lumen Prism**: sequential light. Shape title and caption, then drop one or many local files. Each settles with its own prism accent and staggered Apple-style springs. Permanent Discord-ready links. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.
+- **Prism Lumen**: drop several local files. Each settles under a shared title and caption with its own prism accent. Permanent Discord-ready links. Soft size warnings only. No hard limits, no boosting. Apple-style springs on frosted glass.
 - **Spectrum Harbor**: shape a shared title, caption, and accent with live Discord preview, then drop one or many local files. Spectral bands settle with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.
 - **Lumen Studio**: shape a shared title, caption, and accent with live Discord preview, then drop one or many local files. They cascade with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.
 - **Quiet Canvas**: draw on a living sketch surface with smooth strokes. Shape title, caption, and accent, then publish the canvas as a permanent image share with a polished Discord embed. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.

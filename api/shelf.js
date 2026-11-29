@@ -56,6 +56,12 @@ export default async function handler(req, res) {
   } else if (page === 'spectrumharbor') {
     title = 'Spectrum Harbor — rankvault';
     desc = 'Shape a shared title, caption, and accent with live Discord preview, then drop one or many local files. Spectral bands settle with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.';
+  } else if (page === 'lumenprism') {
+    title = 'Lumen Prism — rankvault';
+    desc = 'Sequential light. Shape title and caption, then drop one or many local files. Each settles with its own prism accent and staggered Apple-style springs. Permanent Discord-ready links. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.';
+  } else if (page === 'prismlumen') {
+    title = 'Prism Lumen — rankvault';
+    desc = 'Drop several local files. Each settles under a shared title and caption with its own prism accent. Permanent Discord-ready links. Soft size warnings only. No hard limits, no boosting.';
   } else if (page === 'auroracapsule') {
     title = 'Aurora Capsule — rankvault';
     desc = 'Seal a moment. Write a note or attach a local file, optionally set an unlock time. Shape title, caption, and accent with live Discord preview, then publish. Soft size warnings only — no hard limits, no boosting. Apple-style springs. Prior desks remain untouched.';

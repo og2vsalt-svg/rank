@@ -1,100 +1,144 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import Navbar from './Navbar';
-import { publishLocalFile } from '../lib/cloudShare';
+import { useState, useCallback, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useVault } from './VaultContext';
+import { publishLocalFile, shareUrls } from '../lib/cloudShare';
+import { useRouter } from './Router';
 
 export default function QuietCapsulePage() {
+  const { addFiles } = useVault();
+  const { navigate } = useRouter();
   const [note, setNote] = useState('');
-  const [unlock, setUnlock] = useState('');
-  const [accent, setAccent] = useState('#5AC8FA');
-  const [busy, setBusy] = useState(false);
-  const [link, setLink] = useState<string | null>(null);
-  const [warn, setWarn] = useState<string | null>(null);
+  const [title, setTitle] = useState('Quiet Capsule');
+  const [caption, setCaption] = useState('Sealed with quiet care.');
+  const [accent, setAccent] = useState('#64D2FF');
+  const [files, setFiles] = useState<File[]>([]);
+  const [uploading, setUploading] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [results, setResults] = useState<{ name: string; id: string; warn?: string; url: string; size: number }[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const publish = async () => {
-    if (!note.trim() || busy) return;
-    setBusy(true);
-    setWarn(null);
-    try {
-      const body = `Quiet Capsule\nUnlock after: ${unlock || 'open now'}\n\n${note.trim()}`;
-      const file = new File([body], 'quiet-capsule.txt', { type: 'text/plain' });
-      if (file.size > 40 * 1024 * 1024) setWarn('Large capsule — may feel slow. No hard limits.');
-      const res = await publishLocalFile(file, {
-        caption: note.trim().slice(0, 120),
-        color: accent,
-        cardTitle: 'Quiet Capsule',
-        meta: { desk: 'quiet-capsule', unlockAt: unlock || null },
-      });
-      if (res.ok && res.embed) setLink(res.embed);
-      else setWarn(res.error || 'publish failed');
-    } catch (e: any) {
-      setWarn(e.message || 'failed');
+  const handleFiles = useCallback((list: FileList | File[]) => {
+    setFiles(Array.from(list));
+  }, []);
+
+  const publish = useCallback(async () => {
+    if (!note.trim() && files.length === 0) {
+      setError('write a note or attach a file');
+      return;
     }
-    setBusy(false);
+    setUploading(true);
+    setError(null);
+    setResults([]);
+    setProgress(0);
+
+    const newResults: typeof results = [];
+    const toPublish = files.length ? files : [new File([note], 'capsule.txt', { type: 'text/plain' })];
+
+    for (let i = 0; i < toPublish.length; i++) {
+      const file = toPublish[i];
+      setProgress(Math.round(((i + 0.5) / toPublish.length) * 100));
+      try {
+        const pub = await publishLocalFile(file, {
+          caption: caption || note.slice(0, 280),
+          cardTitle: title || file.name,
+          color: accent,
+          meta: { note: note || null },
+        });
+        if (pub.ok && pub.id) {
+          const urls = shareUrls(pub.id);
+          newResults.push({
+            name: file.name,
+            id: pub.id,
+            warn: pub.warn || undefined,
+            url: urls.embed,
+            size: file.size,
+          });
+        } else {
+          setError(pub.error || 'publish failed');
+        }
+      } catch (e: any) {
+        setError(e?.message || 'error');
+      }
+    }
+    setResults(newResults);
+    setUploading(false);
+    setProgress(100);
+    if (files.length) await addFiles(files, 'quietcapsule');
+  }, [note, files, title, caption, accent, addFiles]);
+
+  const prettySize = (n: number) => {
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return Math.round(n / 1024) + ' KB';
+    return (n / 1048576).toFixed(1) + ' MB';
   };
 
   return (
-    <div className="mesh min-h-screen">
-      <Navbar />
-      <div className="pt-28 pb-24 px-5 max-w-2xl mx-auto">
+    <div className="min-h-screen bg-[#050506] text-[#f5f5f7] font-sans antialiased">
+      <div className="max-w-3xl mx-auto px-6 py-16">
         <motion.div
-          initial={{ opacity: 0, scale: 0.98 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ type: 'spring', stiffness: 90, damping: 24 }}
-          className="glass rounded-[36px] p-8 md:p-12 relative"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: 'spring', stiffness: 90, damping: 18 }}
+          className="text-center mb-12"
         >
-          <motion.div
-            className="absolute -inset-px rounded-[36px] opacity-30 pointer-events-none"
-            style={{ background: `radial-gradient(circle at 50% 0%, ${accent}33, transparent 70%)` }}
-            animate={{ opacity: [0.2, 0.45, 0.2] }}
-            transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-          />
-          <p className="text-[13px] font-medium tracking-wide mb-2 relative" style={{ color: accent }}>Quiet Capsule</p>
-          <h1 className="text-4xl font-semibold tracking-tight mb-3 relative">Leave something for later.</h1>
-          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8 relative">
-            Write a note and optionally set a date. It settles into the database with a polished Discord embed on every link. Soft size warnings only — never hard limits. Apple-style springs on frosted glass.
-          </p>
+          <p className="text-[#64D2FF] text-sm tracking-wide mb-3">quiet capsule</p>
+          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight mb-4 leading-[1.05]">seal a quiet moment.</h1>
+          <p className="text-neutral-400 text-base max-w-xl mx-auto">Write a note, optionally attach local files, shape the Discord embed, then publish. Each lands as a permanent Discord-ready link. Soft size warnings only — no hard limits.</p>
+        </motion.div>
 
-          <textarea
-            value={note}
-            onChange={(e) => setNote(e.target.value)}
-            placeholder="Words for later…"
-            rows={5}
-            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-4 focus:outline-none focus:border-white/30 transition resize-none relative"
-          />
-
-          <input
-            type="datetime-local"
-            value={unlock}
-            onChange={(e) => setUnlock(e.target.value)}
-            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white mb-5 focus:outline-none focus:border-white/30 transition relative"
-          />
-
-          <div className="flex items-center gap-3 mb-6 relative">
-            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-full cursor-pointer border-0" />
-            <span className="text-[13px] text-neutral-500">Accent for the embed</span>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="glass rounded-3xl p-6 space-y-5 mb-8">
+          <div>
+            <label className="block text-xs text-neutral-500 mb-1">embed title</label>
+            <input value={title} onChange={(e) => setTitle(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#64D2FF]/40" />
           </div>
-
-          {warn && <p className="text-[13px] text-amber-300/80 mb-5 relative">{warn}</p>}
-
-          <motion.button
-            whileTap={{ scale: 0.98 }}
-            whileHover={{ scale: 1.005 }}
+          <div>
+            <label className="block text-xs text-neutral-500 mb-1">caption</label>
+            <textarea value={caption} onChange={(e) => setCaption(e.target.value)} rows={2} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#64D2FF]/40 resize-none" />
+          </div>
+          <div>
+            <label className="block text-xs text-neutral-500 mb-1">note</label>
+            <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={5} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#64D2FF]/40 resize-none" placeholder="write freely…" />
+          </div>
+          <div className="flex items-center gap-4">
+            <label className="text-xs text-neutral-500">accent</label>
+            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-lg border border-white/10 cursor-pointer" />
+            <span className="text-sm text-neutral-400">{accent}</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <button onClick={() => inputRef.current?.click()} className="px-4 py-2 rounded-full bg-white/10 text-sm hover:bg-white/15 transition">attach files</button>
+            <input ref={inputRef} type="file" multiple className="hidden" onChange={(e) => e.target.files && handleFiles(e.target.files)} />
+            {files.length > 0 && <span className="text-xs text-neutral-400">{files.length} file{files.length > 1 ? 's' : ''}</span>}
+          </div>
+          <button
             onClick={publish}
-            disabled={busy || !note.trim()}
-            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl relative"
+            disabled={uploading}
+            className="w-full py-3 rounded-full text-black font-medium text-sm transition disabled:opacity-50"
             style={{ background: accent }}
           >
-            {busy ? 'Sealing…' : 'Seal capsule'}
-          </motion.button>
+            {uploading ? `sealing… ${progress}%` : 'publish capsule'}
+          </button>
+        </motion.div>
 
-          {link && (
-            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-6 text-center relative">
-              <a href={link} target="_blank" rel="noreferrer" className="text-sm text-blue-400 break-all">{link}</a>
-              <p className="text-xs text-neutral-500 mt-1">Discord-ready link</p>
+        {error && <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center text-sm text-red-400 mb-6">{error}</motion.p>}
+
+        <AnimatePresence>
+          {results.length > 0 && (
+            <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
+              <p className="text-sm text-neutral-400 text-center">permanent Discord-ready links</p>
+              {results.map((r, i) => (
+                <motion.div key={r.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }} className="glass rounded-2xl p-4 flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-medium">{r.name}</p>
+                    <p className="text-xs text-neutral-500">{prettySize(r.size)} {r.warn && • r.warn}</p>
+                  </div>
+                  <button onClick={() => navigator.clipboard.writeText(r.url)} className="px-3 py-1.5 rounded-full text-xs text-white" style={{ background: accent }}>copy</button>
+                </motion.div>
+              ))}
+              <button onClick={() => navigate('home')} className="block mx-auto mt-4 text-sm text-neutral-500 hover:text-white">← back home</button>
             </motion.div>
           )}
-        </motion.div>
+        </AnimatePresence>
       </div>
     </div>
   );

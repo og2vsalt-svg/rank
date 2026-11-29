@@ -2,197 +2,227 @@ import { useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useVault } from './VaultContext';
 import { publishLocalFile, shareUrls } from '../lib/cloudShare';
+import { useRouter } from './Router';
 
 export default function LumenWeavePage() {
   const { addFiles } = useVault();
-  const [files, setFiles] = useState<File[]>([]);
-  const [caption, setCaption] = useState('');
-  const [color, setColor] = useState('#AF52DE');
-  const [status, setStatus] = useState<'idle' | 'uploading' | 'done' | 'error'>('idle');
-  const [results, setResults] = useState<{ id: string; name: string; embed: string; warn?: string | null }[]>([]);
-  const [error, setError] = useState('');
+  const { navigate } = useRouter();
+  const [dragging, setDragging] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [results, setResults] = useState<{ name: string; id: string; warn?: string; url: string; thumb?: string; size: number }[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [title, setTitle] = useState('Lumen Weave');
+  const [caption, setCaption] = useState('Files weave into a living ribbon of light.');
+  const [accent, setAccent] = useState('#5AC8FA');
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const onDrop = useCallback((list: FileList | File[]) => {
-    const arr = Array.from(list);
-    setFiles((prev) => [...prev, ...arr]);
-    setStatus('idle');
-    setError('');
+  const handleFiles = useCallback(async (files: FileList | File[]) => {
+    const list = Array.from(files);
+    if (!list.length) return;
+    setUploading(true);
+    setError(null);
+    setResults([]);
+    setProgress(0);
+
+    await addFiles(list, 'lumenweave');
+
+    const newResults: typeof results = [];
+    for (let i = 0; i < list.length; i++) {
+      const file = list[i];
+      setProgress(Math.round(((i + 0.4) / list.length) * 100));
+      let thumb: string | undefined;
+      if (file.type.startsWith('image/')) {
+        try { thumb = URL.createObjectURL(file); } catch {}
+      }
+      try {
+        const pub = await publishLocalFile(file, {
+          caption,
+          cardTitle: title || file.name,
+          color: accent,
+        });
+        if (pub.ok && pub.id) {
+          const urls = shareUrls(pub.id);
+          newResults.push({
+            name: file.name,
+            id: pub.id,
+            warn: pub.warn || undefined,
+            url: urls.embed,
+            thumb,
+            size: file.size,
+          });
+        } else {
+          setError(pub.error || 'upload failed for one file');
+        }
+      } catch (e: any) {
+        setError(e?.message || 'upload error');
+      }
+      setProgress(Math.round(((i + 1) / list.length) * 100));
+    }
+    setResults(newResults);
+    setUploading(false);
+    setProgress(100);
+  }, [addFiles, title, caption, accent]);
+
+  const onDrop = useCallback((e: React.DragEvent) => {
+    e.preventDefault();
+    setDragging(false);
+    if (e.dataTransfer.files) handleFiles(e.dataTransfer.files);
+  }, [handleFiles]);
+
+  const onDragOver = useCallback((e: React.DragEvent) => {
+    e.preventDefault();
+    setDragging(true);
   }, []);
 
-  const onFile = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files) onDrop(e.target.files);
-    if (inputRef.current) inputRef.current.value = '';
+  const onDragLeave = useCallback(() => setDragging(false), []);
+
+  const prettySize = (n: number) => {
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return Math.round(n / 1024) + ' KB';
+    return (n / 1048576).toFixed(1) + ' MB';
   };
-
-  const remove = (idx: number) => setFiles((prev) => prev.filter((_, i) => i !== idx));
-
-  const shareAll = async () => {
-    if (!files.length) return;
-    setStatus('uploading');
-    setError('');
-    setResults([]);
-    try {
-      await addFiles(files, 'weaves');
-      const out: typeof results = [];
-      for (const file of files) {
-        const res = await publishLocalFile(file, {
-          caption: caption || undefined,
-          color,
-          cardTitle: file.name,
-          author: 'rankvault',
-        });
-        if (res.ok && res.id) {
-          const urls = shareUrls(res.id);
-          out.push({ id: res.id, name: file.name, embed: urls.embed, warn: res.warn || null });
-        } else {
-          out.push({ id: '', name: file.name, embed: '', warn: res.error || 'failed' });
-        }
-      }
-      setResults(out);
-      setStatus('done');
-    } catch (e: any) {
-      setError(e?.message || 'something went wrong');
-      setStatus('error');
-    }
-  };
-
-  const large = files.some((f) => f.size > 40 * 1024 * 1024);
 
   return (
-    <div className="min-h-screen bg-[#0b0b0d] text-white pt-24 px-5 pb-16">
-      <div className="max-w-2xl mx-auto">
-        <motion.h1
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 100, damping: 20 }}
-          className="text-4xl font-semibold tracking-tight mb-2"
-        >
-          lumen weave
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.08 }}
-          className="text-neutral-400 mb-8"
-        >
-          Weave local files into a flowing share. Each settles into the database with a polished Discord embed. Soft slow warnings only. No hard limits.
-        </motion.p>
-
+    <div className="min-h-screen bg-[#050506] text-[#f5f5f7] font-sans antialiased">
+      <div className="max-w-5xl mx-auto px-6 py-16">
         <motion.div
-          className="glass rounded-3xl p-10 mb-6 text-center cursor-pointer border border-white/10 hover:border-white/25 transition-all relative overflow-hidden"
-          onDragOver={(e) => e.preventDefault()}
-          onDrop={(e) => {
-            e.preventDefault();
-            if (e.dataTransfer.files) onDrop(e.dataTransfer.files);
-          }}
-          whileHover={{ scale: 1.005 }}
-          whileTap={{ scale: 0.995 }}
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: 'spring', stiffness: 90, damping: 18 }}
+          className="text-center mb-14"
         >
-          <motion.div
-            className="absolute inset-0 opacity-20 pointer-events-none"
-            animate={{ backgroundPosition: ['0% 0%', '100% 100%'] }}
-            transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
-            style={{ backgroundImage: 'radial-gradient(circle at 20% 30%, #AF52DE 0%, transparent 40%), radial-gradient(circle at 80% 70%, #0A84FF 0%, transparent 40%)' }}
-          />
-          <input ref={inputRef} type="file" onChange={onFile} className="hidden" id="weave-file" multiple />
-          <label htmlFor="weave-file" className="cursor-pointer block relative z-10">
-            <div className="text-neutral-400 text-sm mb-1">weave files here</div>
-            <div className="text-xs text-neutral-500">or click to browse · multiple ok</div>
-          </label>
+          <p className="text-[#5AC8FA] text-sm tracking-wide mb-3">lumen weave</p>
+          <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-5 leading-[1.02]">weave light.<br />files in a living ribbon.</h1>
+          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Shape the Discord embed title, caption, and accent with live preview. Drop one or many local files. They settle into a flowing ribbon with staggered Apple-style springs and become permanent Discord-ready links. Soft size warnings only — no hard limits, no boosting. Human-crafted frosted glass.</p>
         </motion.div>
 
-        {large && (
-          <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="text-amber-400 text-xs mb-4 px-1">
-            large files detected. encoding and upload may feel slow. no hard limit enforced.
+        <div className="grid md:grid-cols-2 gap-8 mb-10">
+          <motion.div
+            initial={{ opacity: 0, x: -12 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ type: 'spring', stiffness: 100, damping: 20 }}
+            className="glass rounded-3xl p-6 space-y-4"
+          >
+            <label className="block text-xs text-neutral-500">embed title</label>
+            <input
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#5AC8FA]/50"
+              placeholder="Lumen Weave"
+            />
+            <label className="block text-xs text-neutral-500">caption</label>
+            <textarea
+              value={caption}
+              onChange={(e) => setCaption(e.target.value)}
+              rows={3}
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#5AC8FA]/50 resize-none"
+              placeholder="Files weave into a living ribbon of light."
+            />
+            <label className="block text-xs text-neutral-500">accent</label>
+            <div className="flex items-center gap-3">
+              <input
+                type="color"
+                value={accent}
+                onChange={(e) => setAccent(e.target.value)}
+                className="w-10 h-10 rounded-lg cursor-pointer border border-white/10"
+              />
+              <span className="text-sm text-neutral-400">{accent}</span>
+            </div>
           </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 12 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ type: 'spring', stiffness: 100, damping: 20, delay: 0.05 }}
+            className="flex items-center justify-center"
+          >
+            <div className="w-full max-w-md rounded-2xl overflow-hidden" style={{ background: '#2b2d31', borderLeft: `4px solid ${accent}` }}>
+              <div className="p-4">
+                <div className="text-white font-semibold text-sm mb-1 truncate">{title || 'Untitled'}</div>
+                <div className="text-[#dcddde] text-xs leading-relaxed line-clamp-3">{caption || 'No caption'}</div>
+                <div className="mt-3 text-[10px] text-[#a3a6aa]">rankvault • Discord-ready</div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        <motion.div
+          onDrop={onDrop}
+          onDragOver={onDragOver}
+          onDragLeave={onDragLeave}
+          animate={{
+            scale: dragging ? 1.015 : 1,
+            borderColor: dragging ? accent : 'rgba(255,255,255,0.08)',
+          }}
+          transition={{ type: 'spring', stiffness: 260, damping: 26 }}
+          className="relative border-2 border-dashed rounded-3xl p-20 text-center bg-white/[0.025] backdrop-blur-2xl cursor-pointer mb-12"
+          onClick={() => inputRef.current?.click()}
+        >
+          <input
+            ref={inputRef}
+            type="file"
+            multiple
+            className="hidden"
+            onChange={(e) => e.target.files && handleFiles(e.target.files)}
+          />
+          <AnimatePresence mode="wait">
+            {uploading ? (
+              <motion.div key="uploading" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="space-y-6">
+                <div className="w-20 h-20 mx-auto rounded-full border-2 border-white/20 animate-spin" style={{ borderTopColor: accent }} />
+                <p className="text-base text-neutral-300">weaving with care… {progress}%</p>
+                <div className="h-1.5 bg-white/10 rounded-full overflow-hidden max-w-sm mx-auto">
+                  <motion.div className="h-full" style={{ background: accent }} initial={{ width: 0 }} animate={{ width: `${progress}%` }} transition={{ type: 'spring', stiffness: 80, damping: 20 }} />
+                </div>
+              </motion.div>
+            ) : (
+              <motion.div key="idle" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+                <div className="w-20 h-20 mx-auto mb-6 rounded-3xl flex items-center justify-center" style={{ background: `${accent}22`, color: accent }}>
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 16V4m0 0L8 8m4-4l4 4M4 20h16"/></svg>
+                </div>
+                <p className="text-2xl font-medium mb-2">Drop files into the weave</p>
+                <p className="text-sm text-neutral-500">or click to browse. Large files may feel slow in the browser — nothing is blocked.</p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.div>
+
+        {error && (
+          <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="text-center text-sm text-red-400 mb-8">{error}</motion.p>
         )}
 
         <AnimatePresence>
-          {files.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              className="mb-6 space-y-2"
-            >
-              {files.map((f, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, x: -12, scale: 0.96 }}
-                  animate={{ opacity: 1, x: 0, scale: 1 }}
-                  transition={{ type: 'spring', stiffness: 120, damping: 18, delay: i * 0.04 }}
-                  className="glass rounded-2xl px-4 py-3 flex items-center justify-between text-sm"
-                >
-                  <span className="truncate max-w-[70%]">{f.name}</span>
-                  <div className="flex items-center gap-3 text-xs text-neutral-400">
-                    <span>{(f.size / 1024 / 1024).toFixed(1)} MB</span>
-                    <button onClick={() => remove(i)} className="text-neutral-500 hover:text-white">remove</button>
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        <input
-          value={caption}
-          onChange={(e) => setCaption(e.target.value)}
-          placeholder="optional caption for Discord cards"
-          className="w-full glass rounded-2xl px-4 py-3 text-sm mb-4 outline-none focus:border-white/30"
-        />
-
-        <div className="flex items-center gap-3 mb-6">
-          <label className="text-xs text-neutral-400">weave accent</label>
-          <input type="color" value={color} onChange={(e) => setColor(e.target.value)} className="w-10 h-10 rounded-full border-0 cursor-pointer" />
-        </div>
-
-        <motion.button
-          whileTap={{ scale: 0.97 }}
-          onClick={shareAll}
-          disabled={!files.length || status === 'uploading'}
-          className="w-full py-3.5 rounded-full bg-[#AF52DE] text-white font-medium disabled:opacity-50 transition"
-        >
-          {status === 'uploading' ? 'weaving into database…' : `weave ${files.length || ''} file${files.length === 1 ? '' : 's'}`}
-        </motion.button>
-
-        <AnimatePresence>
-          {status === 'done' && results.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mt-8 space-y-3"
-            >
-              {results.map((r, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.06 }}
-                  className="glass rounded-2xl p-4"
-                >
-                  <p className="text-sm font-medium mb-1 truncate">{r.name}</p>
-                  {r.embed ? (
-                    <>
-                      <p className="text-xs text-neutral-400 break-all mb-2">{r.embed}</p>
-                      <button
-                        onClick={() => navigator.clipboard.writeText(r.embed)}
-                        className="text-xs text-[#AF52DE]"
-                      >
-                        copy embed link
-                      </button>
-                    </>
-                  ) : (
-                    <p className="text-xs text-red-400">{r.warn}</p>
-                  )}
-                  {r.warn && r.embed && <p className="text-amber-400 text-xs mt-1">{r.warn}</p>}
-                </motion.div>
-              ))}
-            </motion.div>
-          )}
-          {status === 'error' && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 text-red-400 text-sm">
-              {error}
+          {results.length > 0 && (
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 100, damping: 20 }} className="space-y-6">
+              <p className="text-sm text-neutral-400">each link ships with a polished Discord embed</p>
+              <div className="flex flex-col gap-4">
+                {results.map((r, i) => (
+                  <motion.div
+                    key={r.id}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.06, type: 'spring', stiffness: 120, damping: 16 }}
+                    className="glass rounded-2xl p-5 flex items-center gap-5"
+                  >
+                    {r.thumb && (
+                      <img src={r.thumb} alt="" className="w-20 h-20 object-cover rounded-xl flex-shrink-0" />
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-medium truncate">{r.name}</p>
+                      <p className="text-xs text-neutral-500 mt-0.5">{prettySize(r.size)}</p>
+                      {r.warn && <p className="text-xs text-amber-400 mt-1">{r.warn}</p>}
+                    </div>
+                    <button
+                      onClick={() => navigator.clipboard.writeText(r.url)}
+                      className="px-4 py-2.5 rounded-full text-white text-xs font-medium transition flex-shrink-0"
+                      style={{ background: accent }}
+                    >
+                      copy share link
+                    </button>
+                  </motion.div>
+                ))}
+              </div>
+              <button onClick={() => navigate('home')} className="mt-8 text-sm text-neutral-500 hover:text-white transition">← back home</button>
             </motion.div>
           )}
         </AnimatePresence>

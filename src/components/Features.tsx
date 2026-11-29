@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 
 const features = [
+  { title: 'Lumen Weave', desc: 'Weave light. Shape a shared title, caption, and accent with live Discord preview, then drop one or many local files. They settle into a flowing ribbon with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.' },
   { title: 'Prism Drift', desc: 'Files drift into place. Shape a shared title, caption, and accent with live Discord preview, then drop one or many local files. They settle with staggered Apple-style springs and horizontal drift. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits. Prior desks remain untouched.' },
   { title: 'Quiet Capsule', desc: 'Seal a quiet moment. Write a note, optionally attach local files, shape title, caption, and accent, then publish. Each lands as a permanent Discord-ready link with polished embeds. Soft size warnings only — no hard limits. Prior desks remain untouched.' },
   { title: 'Horizon Bloom', desc: 'Files bloom across the horizon. Shape a shared title, caption, and accent with live Discord preview, then drop one or many local files. They bloom into place with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.' },

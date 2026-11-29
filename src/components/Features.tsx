@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 
 const features = [
+  { title: 'Horizon Bloom', desc: 'Files bloom across the horizon. Shape a shared title, caption, and accent with live Discord preview, then drop one or many local files. They bloom into place with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.' },
   { title: 'Dawn Harbor', desc: 'First light. Shape a shared title, caption, and accent with live Discord preview, then drop one or many local files. They settle into the dawn harbor with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.' },
   { title: 'Lumen Gallery', desc: 'Gather light. Shape a shared title, caption, and accent with live Discord preview, then drop local images. They settle into a living gallery with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.' },
   { title: 'Lumen Ribbon', desc: 'Weave light into a living ribbon. Shape a shared title, caption, and accent, then drop one or many local files. They settle into a vertical ribbon of light with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.' },

@@ -53,6 +53,15 @@ export default async function handler(req, res) {
         image = share.file_url;
       }
     }
+  } else if (page === 'lumenribbon') {
+    title = 'Lumen Ribbon — rankvault';
+    desc = 'Weave light into a living ribbon. Shape a shared title, caption, and accent, then drop one or many local files. They settle into a vertical ribbon of light with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.';
+  } else if (page === 'quietribbon') {
+    title = 'Quiet Ribbon — rankvault';
+    desc = 'Weave a quiet ribbon. Shape a shared title, caption, and accent. Drop one or many local files. They settle into a living horizontal ribbon with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits. Prior desks remain untouched.';
+  } else if (page === 'quietatlas') {
+    title = 'Quiet Atlas — rankvault';
+    desc = 'Map a quiet collection. Shape a shared title, caption, and accent. Drop one or many local files. They settle into a living atlas with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits. Prior desks remain untouched.';
   } else if (page === 'dawnnote') {
     title = 'Dawn Note — rankvault';
     desc = 'A quiet thought at first light. Write a note, optionally attach a local file, shape title, caption, and accent, then publish a permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Apple-style springs on frosted glass. Prior desks remain untouched.';

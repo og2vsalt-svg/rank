@@ -7,6 +7,7 @@ Drop local files. Soft size warnings only — no hard limits. Every share link s
 Built with Vite, React, Tailwind, Framer Motion. Apple-style springs and frosted glass throughout. Human-crafted UI.
 
 ## New desks
+- **Silk Aurora**: files settle into a living silk aurora. Shape a shared title, caption, and accent with live Discord preview, then drop one or many local files. They settle with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.
 - **Prism Drift**: files drift into place. Shape a shared title, caption, and accent with live Discord preview, then drop one or many local files. They settle with staggered Apple-style springs and horizontal drift. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits. Prior desks remain untouched.
 - **Quiet Capsule**: seal a quiet moment. Write a note, optionally attach local files, shape title, caption, and accent, then publish. Each lands as a permanent Discord-ready link with polished embeds. Soft size warnings only — no hard limits. Prior desks remain untouched.
 - **Horizon Bloom**: files bloom across the horizon. Shape a shared title, caption, and accent with live Discord preview, then drop one or many local files. They bloom into place with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.

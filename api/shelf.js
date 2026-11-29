@@ -53,6 +53,9 @@ export default async function handler(req, res) {
         image = share.file_url;
       }
     }
+  } else if (page === 'dawnnote') {
+    title = 'Dawn Note — rankvault';
+    desc = 'A quiet thought at first light. Write a note, optionally attach a local file, shape title, caption, and accent, then publish a permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Apple-style springs on frosted glass. Prior desks remain untouched.';
   } else if (page === 'spectrumharbor') {
     title = 'Spectrum Harbor — rankvault';
     desc = 'Shape a shared title, caption, and accent with live Discord preview, then drop one or many local files. Spectral bands settle with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.';

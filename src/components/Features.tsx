@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 
 const features = [
+  { title: 'Spectrum Harbor', desc: 'Shape a shared title, caption, and accent with live Discord preview, then drop one or many local files. Spectral bands settle with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.' },
   { title: 'Quiet Canvas', desc: 'Draw on a living sketch surface with smooth strokes. Shape title, caption, and accent, then publish the canvas as a permanent image share with a polished Discord embed. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.' },
   { title: 'Lumen Spectrum', desc: 'Shape a shared title, caption, and accent, then drop one or many local files. Spectral bands refract and cascade with Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.' },
   { title: 'Aurora Capsule', desc: 'Seal a moment. Write a note or attach a local file, optionally set an unlock time. Shape the Discord embed title, caption, and accent with live preview, then publish. Soft size warnings only — no hard limits, no boosting.' },

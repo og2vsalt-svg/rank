@@ -9,6 +9,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'spectrumharbor', label: 'spectrum harbor' },
     { to: 'echocascade', label: 'echo cascade' },
     { to: 'auroracapsule', label: 'aurora capsule' },
     { to: 'appleharbor', label: 'apple harbor' },

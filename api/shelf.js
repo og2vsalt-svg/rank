@@ -53,6 +53,9 @@ export default async function handler(req, res) {
         image = share.file_url;
       }
     }
+  } else if (page === 'silkorbit') {
+    title = 'Silk Orbit — rankvault';
+    desc = 'Files settle into a living circular orbit. Shape a shared title, caption, and accent with live Discord preview, then drop one or many local files. They orbit with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.';
   } else if (page === 'lumenribbon') {
     title = 'Lumen Ribbon — rankvault';
     desc = 'Weave light into a living ribbon. Shape a shared title, caption, and accent, then drop one or many local files. They settle into a vertical ribbon of light with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.';

@@ -31,6 +31,7 @@ async function row(table, id) {
 }
 
 const DESK_TITLES = {
+  novaprism: 'Nova Prism',
   quietharbor: 'Quiet Harbor',
   quietsignal: 'Quiet Signal',
   quietinspector: 'Quiet Inspector',
@@ -51,13 +52,15 @@ export default async function handler(req, res) {
     ? 'A seat for one local file and a short note. Large drops are warned, never refused.'
     : page === 'reading'
       ? 'A quiet reading slip. Not a file cabinet.'
-      : page === 'quietharbor'
-        ? 'Calm docks for local files. Soft warnings only. Discord embeds on every link.'
-        : page === 'quietsignal'
-          ? 'Soft pulsing signals. Files and notes with Apple springs. No hard limits.'
-          : page === 'centralprism'
-            ? 'The quiet center. Multi-file hosting with live gallery. Soft warnings only. Discord embeds on every link.'
-            : 'Private file hosting. Discord cards on every link. Soft size warnings only.';
+      : page === 'novaprism'
+        ? 'Light refracts. Files settle quietly under prism accents. Soft warnings only. Discord embeds on every link.'
+        : page === 'quietharbor'
+          ? 'Calm docks for local files. Soft warnings only. Discord embeds on every link.'
+          : page === 'quietsignal'
+            ? 'Soft pulsing signals. Files and notes with Apple springs. No hard limits.'
+            : page === 'centralprism'
+              ? 'The quiet center. Multi-file hosting with live gallery. Soft warnings only. Discord embeds on every link.'
+              : 'Private file hosting. Discord cards on every link. Soft size warnings only.';
   let image = FALLBACK;
 
   if (page === 'impost' && id) {
@@ -75,7 +78,7 @@ export default async function handler(req, res) {
       desc = String(slip.body || '').slice(0, 180);
     }
   }
-  if ((page === 's' || page === 'share' || page === 'quietharbor' || page === 'quietsignal' || page === 'centralprism') && id) {
+  if ((page === 's' || page === 'share' || page === 'novaprism' || page === 'quietharbor' || page === 'quietsignal' || page === 'centralprism') && id) {
     const share = await row('public_shares', id);
     if (share) {
       title = (share.name || 'shared file') + (DESK_TITLES[page] ? ' — ' + DESK_TITLES[page] : '');

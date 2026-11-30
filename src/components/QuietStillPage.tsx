@@ -1,7 +1,7 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from './Navbar';
-import { publishLocalFile } from '../lib/cloudShare';
+import { publishLocalFile, listPublicShares, type CloudMeta } from '../lib/cloudShare';
 
 type Item = {
   file: File;
@@ -14,16 +14,29 @@ type Item = {
 
 export default function QuietStillPage() {
   const [items, setItems] = useState<Item[]>([]);
-  const [caption, setCaption] = useState('');
-  const [accent, setAccent] = useState('#FF9500');
+  const [note, setNote] = useState('');
+  const [accent, setAccent] = useState('#0A84FF');
   const [busy, setBusy] = useState(false);
   const [warn, setWarn] = useState<string | null>(null);
+  const [recent, setRecent] = useState<CloudMeta[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
+  const noteRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    if (noteRef.current) {
+      noteRef.current.style.height = 'auto';
+      noteRef.current.style.height = Math.min(noteRef.current.scrollHeight, 140) + 'px';
+    }
+  }, [note]);
+
+  useEffect(() => {
+    listPublicShares(8).then(setRecent).catch(() => setRecent([]));
+  }, []);
 
   const addFiles = useCallback((list: FileList | File[]) => {
     const arr = Array.from(list);
     const total = arr.reduce((s, f) => s + f.size, 0);
-    setWarn(total > 45_000_000 ? 'Large batch — uploads may feel slower. No hard limits.' : null);
+    setWarn(total > 48_000_000 ? 'Large batch — uploads may feel slower. No hard limits.' : null);
     const next: Item[] = arr.map((file) => ({
       file,
       id: Math.random().toString(36).slice(2, 10),
@@ -41,10 +54,10 @@ export default function QuietStillPage() {
       setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'uploading' } : i));
       try {
         const res = await publishLocalFile(item.file, {
-          caption: caption.trim() || item.file.name,
+          caption: note.trim() || item.file.name,
           color: accent,
           cardTitle: item.file.name,
-          meta: { desk: 'quiet-still' },
+          meta: { desk: 'quietstill', sharedNote: note.trim() || null },
         });
         setItems((p) => p.map((i) =>
           i.id === item.id
@@ -56,6 +69,7 @@ export default function QuietStillPage() {
       }
     }
     setBusy(false);
+    listPublicShares(8).then(setRecent).catch(() => {});
   };
 
   return (
@@ -63,21 +77,15 @@ export default function QuietStillPage() {
       <Navbar />
       <div className="pt-28 pb-24 px-5 max-w-2xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, scale: 0.98 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ type: 'spring', stiffness: 90, damping: 24 }}
-          className="glass rounded-[36px] p-8 md:p-12 relative"
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: 'spring', stiffness: 100, damping: 20 }}
+          className="glass rounded-[36px] p-8 md:p-12 apple-card"
         >
-          <motion.div
-            className="absolute -inset-px rounded-[36px] opacity-40 pointer-events-none"
-            style={{ background: `radial-gradient(circle at 50% 0%, ${accent}44, transparent 70%)` }}
-            animate={{ opacity: [0.3, 0.5, 0.3] }}
-            transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-          />
-          <p className="text-[13px] font-medium tracking-wide mb-2 relative" style={{ color: accent }}>Quiet Still</p>
-          <h1 className="text-4xl font-semibold tracking-tight mb-3 relative">A still center.</h1>
-          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8 relative">
-            Drop local files into a quiet still point. Soft radial glow, spring motion on frosted glass. They settle into the database with a polished Discord embed on every link. Soft size warnings only — never hard limits.
+          <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Still</p>
+          <h1 className="text-4xl font-semibold tracking-tight mb-3">Drop files into stillness.</h1>
+          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
+            A calm surface for local files. Shared note, live previews, soft size warnings only — never hard limits. Every share link ships with a polished Discord embed. Apple-style springs on frosted glass.
           </p>
 
           <div
@@ -89,7 +97,7 @@ export default function QuietStillPage() {
               if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
             }}
             onClick={() => inputRef.current?.click()}
-            className="border-2 border-dashed border-white/12 rounded-3xl p-14 text-center mb-7 cursor-pointer hover:border-white/25 transition bg-black/20 relative"
+            className="border-2 border-dashed border-white/12 rounded-3xl p-14 text-center mb-7 cursor-pointer hover:border-white/25 transition bg-black/20"
           >
             <p className="text-neutral-300 text-[15px]">Drop files here</p>
             <p className="text-neutral-500 text-sm mt-1">or click to choose</p>
@@ -102,30 +110,32 @@ export default function QuietStillPage() {
             />
           </div>
 
-          <input
-            value={caption}
-            onChange={(e) => setCaption(e.target.value)}
-            placeholder="Optional still caption"
-            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-5 focus:outline-none focus:border-white/30 transition relative"
+          <textarea
+            ref={noteRef}
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+            placeholder="Optional shared note"
+            rows={2}
+            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-5 focus:outline-none focus:border-white/30 transition resize-none"
           />
 
-          <div className="flex items-center gap-3 mb-6 relative">
+          <div className="flex items-center gap-3 mb-6">
             <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-full cursor-pointer border-0" />
-            <span className="text-[13px] text-neutral-500">Accent for the embed</span>
+            <span className="text-[13px] text-neutral-500">Accent for embeds</span>
           </div>
 
-          {warn && <p className="text-[13px] text-amber-300/80 mb-5 relative">{warn}</p>}
+          {warn && <p className="text-[13px] text-amber-300/80 mb-5">{warn}</p>}
 
           <AnimatePresence>
             {items.map((item) => (
               <motion.div
                 key={item.id}
                 layout
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ type: 'spring', stiffness: 120, damping: 20 }}
-                className="glass rounded-2xl p-4 flex items-center gap-4 mb-3 relative"
+                transition={{ type: 'spring', stiffness: 120, damping: 18 }}
+                className="glass rounded-2xl p-4 flex items-center gap-4 mb-3"
               >
                 {item.preview ? (
                   <img src={item.preview} alt="" className="w-14 h-14 rounded-xl object-cover" />
@@ -151,16 +161,39 @@ export default function QuietStillPage() {
           </AnimatePresence>
 
           <motion.button
-            whileTap={{ scale: 0.98 }}
-            whileHover={{ scale: 1.005 }}
+            whileTap={{ scale: 0.975 }}
+            whileHover={{ scale: 1.004 }}
             onClick={publish}
             disabled={busy || !items.length}
-            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl mt-2 relative"
+            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl mt-2"
             style={{ background: accent }}
           >
-            {busy ? 'Settling…' : items.length ? `Settle ${items.length} file${items.length === 1 ? '' : 's'}` : 'Drop a file first'}
+            {busy ? 'Publishing…' : items.length ? `Publish ${items.length} file${items.length === 1 ? '' : 's'}` : 'Drop a file first'}
           </motion.button>
         </motion.div>
+
+        {recent.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, type: 'spring', stiffness: 90, damping: 20 }}
+            className="mt-10"
+          >
+            <p className="text-[13px] text-neutral-500 mb-4">Recent public shares</p>
+            <div className="space-y-2">
+              {recent.map((s) => (
+                <a
+                  key={s.id}
+                  href={`/s/${s.id}`}
+                  className="block glass rounded-2xl px-4 py-3 hover:bg-white/5 transition"
+                >
+                  <p className="text-sm font-medium truncate">{s.name || s.id}</p>
+                  <p className="text-xs text-neutral-500 truncate">{s.caption || 'shared quietly'}</p>
+                </a>
+              ))}
+            </div>
+          </motion.div>
+        )}
       </div>
     </div>
   );

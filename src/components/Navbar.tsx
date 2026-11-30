@@ -19,6 +19,7 @@ export default function Navbar() {
     { to: 'lumendesk', label: 'lumen' },
     { to: 'lumenquay', label: 'quay' },
     { to: 'lumenforge', label: 'forge' },
+    { to: 'lumenprism', label: 'prism' },
     { to: 'harbor', label: 'harbor' },
     { to: 'echoquay', label: 'echo' },
     { to: 'quietstill', label: 'stilldesk' },

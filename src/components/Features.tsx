@@ -7,6 +7,7 @@ const features = [
   { title: 'Nexus', desc: 'Central overview of recent public shares plus quick drop. Everything stays.', to: 'nexus', icon: '◆' },
   { title: 'Cascade', desc: 'Elegant multi-file batch drops. Publish a whole cascade with polished Discord embeds.', to: 'cascade', icon: '↓' },
   { title: 'Direct Share', desc: 'Upload a local file straight to the database and get a polished Discord embed link instantly.', to: 'direct', icon: '→' },
+  { title: 'Lumen Prism', desc: 'Craft the accent and caption of a share before you drop. Quiet color studies with live preview.', to: 'lumenprism', icon: '◇' },
   { title: 'Embed Studio', desc: 'Preview and craft rich Discord cards before sharing. Every link looks professional.', to: 'studio', icon: '✦' },
   { title: 'Notes Desk', desc: 'Quick text notes that become shareable file links with embeds.', to: 'notes', icon: '✎' },
   { title: 'Gallery', desc: 'Visual cards and image previews in a quiet grid.', to: 'gallery', icon: '□' },

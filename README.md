@@ -14,13 +14,15 @@ Apple-style springs, frosted glass, and quiet animations. No hard limits. No boo
 - Harbor: quiet centralized overview of arrivals and shares
 - RankStill: centralized quiet file drop with Apple-style springs
 - Quiet Quay: calm multi-file arrivals with harbor notes, live previews, soft size warnings only, Discord embeds on every link
+- Horizon Desk: files rise like quiet suns along a shared horizon line with accent color and optional note. Soft springs, frosted glass, Discord embeds on every link.
+- Lumen Atlas: quiet visual map of recent luminous shares with hover details
+- Share page: enhanced recent public shares grid with Apple-style springs; individual share view with Discord-ready links
 - Embed studio: preview and craft Discord cards before sharing
 - Share links with rich Discord / social embeds on every link (dynamic OG for /s/:id via /api/shelf)
 - Notes desk for text
 - Gallery for visual cards
 - Whisper desk: turn short text into shareable file links
 - Prism: color studies
-- Horizon Desk: files rise like quiet suns along a shared horizon line with accent color and optional note. Soft springs, frosted glass, Discord embeds on every link.
 - Additional desks throughout — continuously adding quiet features while keeping the prior ones. All links ship with professional Discord embeds. Soft size warnings only; never hard limits.
 
 Built with React, Vite, Tailwind, Framer Motion. Backed by Supabase storage + public_shares table. Vercel Blob optional for large files.

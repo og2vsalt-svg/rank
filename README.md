@@ -1,1 +1,28 @@
-PLACEHOLDER
+# rankvault
+
+Private file hosting with soft size warnings only. Drop local files, get polished share links with Discord embeds.
+
+Apple-style springs, frosted glass, and quiet animations. No hard limits. No boosting.
+
+## Features
+- File vault: local + cloud files, soft warnings for large drops that may feel slow
+- Cascade: elegant multi-file batch drops with per-file Discord embeds
+- Quiet Desk: streamlined single-file drop to share link
+- Direct: drop a local file and publish straight to the database in one step, with live Discord embed link
+- Lumen Desk: refined multi-file batch with per-file captions, soft size notes, Discord-ready links
+- Lumen Forge: craft polished Discord cards with live preview, custom titles, captions, and accents before sharing
+- Harbor: quiet centralized overview of arrivals and shares
+- RankStill: centralized quiet file drop with Apple-style springs
+- Quiet Quay: calm multi-file arrivals with harbor notes, live previews, soft size warnings only, Discord embeds on every link
+- Embed studio: preview and craft Discord cards before sharing
+- Share links with rich Discord / social embeds on every link (dynamic OG for /s/:id via /api/shelf)
+- Notes desk for text
+- Gallery for visual cards
+- Whisper desk: turn short text into shareable file links
+- Prism: color studies
+- Horizon Desk: files rise like quiet suns along a shared horizon line with accent color and optional note. Soft springs, frosted glass, Discord embeds on every link.
+- Additional desks throughout — continuously adding quiet features while keeping the prior ones. All links ship with professional Discord embeds. Soft size warnings only; never hard limits.
+
+Built with React, Vite, Tailwind, Framer Motion. Backed by Supabase storage + public_shares table. Vercel Blob optional for large files.
+
+Deployed on Vercel.

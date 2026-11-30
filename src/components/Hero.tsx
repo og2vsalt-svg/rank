@@ -33,6 +33,7 @@ export default function Hero() {
           Quiet desks for multi-file drops, sequenced notes, living galleries, and polished embeds. Soft size warnings only — no hard limits. Apple-style springs on frosted glass.
         </motion.p>
         <div className="flex flex-wrap gap-3 justify-center">
+          <motion.button whileTap={{ scale: 0.97 }} onClick={() => navigate('prismtide')} className="px-7 py-3 rounded-full bg-[#5AC8FA] text-black text-sm font-medium hover:opacity-90 transition shadow-lg">prism tide</motion.button>
           <motion.button whileTap={{ scale: 0.97 }} onClick={() => navigate('recentharbor')} className="px-7 py-3 rounded-full bg-[#0A84FF] text-white text-sm font-medium hover:opacity-90 transition shadow-lg">recent harbor</motion.button>
           <motion.button whileTap={{ scale: 0.97 }} onClick={() => navigate('silkaurora')} className="px-7 py-3 rounded-full bg-[#64D2FF] text-black text-sm font-medium hover:opacity-90 transition shadow-lg">silk aurora</motion.button>
           <motion.button whileTap={{ scale: 0.97 }} onClick={() => navigate('prismdrift')} className="px-7 py-3 rounded-full bg-[#BF5AF2] text-white text-sm font-medium hover:opacity-90 transition shadow-lg">prism drift</motion.button>

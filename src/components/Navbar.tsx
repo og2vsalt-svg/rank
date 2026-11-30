@@ -14,6 +14,7 @@ export default function Navbar() {
     { to: 'quietdesk', label: 'quiet' },
     { to: 'direct', label: 'direct' },
     { to: 'harbor', label: 'harbor' },
+    { to: 'rankstill', label: 'still' },
     { to: 'share', label: 'shares' },
     { to: 'studio', label: 'studio' },
     { to: 'notes', label: 'notes' },

@@ -16,6 +16,7 @@ export default function Navbar() {
     { to: 'direct', label: 'direct' },
     { to: 'lumendesk', label: 'lumen' },
     { to: 'lumenforge', label: 'forge' },
+    { to: 'lumenatlas', label: 'atlas' },
     { to: 'harbor', label: 'harbor' },
     { to: 'rankstill', label: 'still' },
     { to: 'quietquay', label: 'quay' },

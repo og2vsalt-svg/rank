@@ -18,6 +18,7 @@ Apple-style springs, frosted glass, and quiet animations. No hard limits. No boo
 - Quiet Quay: calm multi-file arrivals with harbor notes, live previews, soft size warnings only, Discord embeds on every link
 - Horizon Desk: files rise like quiet suns along a shared horizon line with accent color and optional note. Soft springs, frosted glass, Discord embeds on every link.
 - Lumen Atlas: quiet visual map of recent luminous shares with hover details
+- Echo Quay: calm arrival board for files and short notes. Drop a local file or write a note; both become polished Discord-ready share links. Recent public shares listed with soft springs. Soft size warnings only.
 - Share page: enhanced recent public shares grid with Apple-style springs; individual share view with Discord-ready links
 - Embed studio: preview and craft Discord cards before sharing
 - Share links with rich Discord / social embeds on every link (dynamic OG for /s/:id via /api/shelf)

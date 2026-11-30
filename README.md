@@ -24,6 +24,7 @@ Apple-style springs, frosted glass, and quiet animations. No hard limits. No boo
 - Notes desk for text
 - Gallery for visual cards
 - Whisper desk: turn short text into shareable file links
+- Whisper Forge: craft short text notes into polished .txt file shares with live Discord embeds and soft length warnings
 - Prism: color studies
 - Additional desks throughout — continuously adding quiet features while keeping the prior ones. All links ship with professional Discord embeds. Soft size warnings only; never hard limits.
 

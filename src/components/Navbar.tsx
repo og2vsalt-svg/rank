@@ -17,6 +17,7 @@ export default function Navbar() {
     { to: 'cascade', label: 'cascade' },
     { to: 'direct', label: 'direct' },
     { to: 'lumendesk', label: 'lumen' },
+    { to: 'lumenquay', label: 'quay' },
     { to: 'lumenforge', label: 'forge' },
     { to: 'harbor', label: 'harbor' },
     { to: 'echoquay', label: 'echo' },

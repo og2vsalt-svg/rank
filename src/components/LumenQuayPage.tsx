@@ -1,208 +1,165 @@
-import { useState, useEffect } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from './Navbar';
-import { publishLocalFile, shareUrls, listPublicShares } from '../lib/cloudShare';
-
-type Recent = { id: string; name: string; caption: string | null; createdAt?: string };
+import { publishLocalFile, shareUrls } from '../lib/cloudShare';
+import { useRouter } from './Router';
 
 export default function LumenQuayPage() {
+  const { navigate } = useRouter();
   const [files, setFiles] = useState<File[]>([]);
+  const [previews, setPreviews] = useState<(string | null)[]>([]);
   const [note, setNote] = useState('');
-  const [accent, setAccent] = useState('#64D2FF');
+  const [accent, setAccent] = useState('#0A84FF');
   const [busy, setBusy] = useState(false);
-  const [warn, setWarn] = useState('');
-  const [links, setLinks] = useState<string[]>([]);
-  const [err, setErr] = useState('');
-  const [recent, setRecent] = useState<Recent[]>([]);
+  const [results, setResults] = useState<{ id: string; name: string; link: string; warn?: string }[]>([]);
+  const [error, setError] = useState('');
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    (async () => {
-      try {
-        const shares = await listPublicShares(9);
-        setRecent(shares);
-      } catch {}
-    })();
+  const addFiles = useCallback((list: FileList | File[]) => {
+    const arr = Array.from(list);
+    if (!arr.length) return;
+    setFiles((prev) => [...prev, ...arr]);
+    const newPreviews = arr.map((f) => (f.type.startsWith('image/') ? URL.createObjectURL(f) : null));
+    setPreviews((prev) => [...prev, ...newPreviews]);
+    setResults([]);
+    setError('');
   }, []);
 
-  const onFiles = (list: FileList | null) => {
-    const arr = list ? Array.from(list) : [];
-    setFiles(arr);
-    const big = arr.some((f) => f.size > 40 * 1024 * 1024);
-    setWarn(
-      big
-        ? 'one or more large files. the browser may feel slow while sending. no hard limit — only a gentle warning.'
-        : '',
-    );
+  const removeAt = (i: number) => {
+    setFiles((prev) => prev.filter((_, idx) => idx !== i));
+    setPreviews((prev) => prev.filter((_, idx) => idx !== i));
   };
 
-  const publish = async () => {
-    if (!files.length) {
-      setErr('drop at least one file onto the quay');
-      return;
-    }
+  const publishAll = async () => {
+    if (!files.length || busy) return;
     setBusy(true);
-    setErr('');
-    setLinks([]);
-    const newLinks: string[] = [];
-    try {
-      for (const file of files) {
-        const res = await publishLocalFile(file, {
-          caption: note.trim() || 'lumen quay drop',
-          cardTitle: file.name,
-          color: accent,
-          meta: { desk: 'lumenquay', accent, quayNote: note.trim() || null },
+    setError('');
+    const next: typeof results = [];
+    for (const file of files) {
+      const res = await publishLocalFile(file, {
+        caption: note.trim() || file.name,
+        color: accent,
+        cardTitle: file.name,
+        meta: { desk: 'lumenquay', sharedNote: note.trim() || null },
+      });
+      if (res.ok && res.id) {
+        next.push({
+          id: res.id,
+          name: file.name,
+          link: shareUrls(res.id).embed,
+          warn: res.warn || undefined,
         });
-        if (!res.ok || !res.id) {
-          setErr(res.error || 'publish failed for ' + file.name);
-          return;
-        }
-        if (res.warn) setWarn(res.warn);
-        newLinks.push(shareUrls(res.id).app);
+      } else {
+        setError(res.error || `failed on ${file.name}`);
+        setBusy(false);
+        setResults(next);
+        return;
       }
-      setLinks(newLinks);
+    }
+    setBusy(false);
+    setResults(next);
+    if (next.length) {
       try {
-        await navigator.clipboard.writeText(newLinks.join('\n'));
+        await navigator.clipboard.writeText(next.map((r) => r.link).join('\n'));
       } catch {}
-    } catch (e: any) {
-      setErr(e?.message || 'error');
-    } finally {
-      setBusy(false);
     }
   };
+
+  const totalSize = files.reduce((n, f) => n + f.size, 0);
+  const large = totalSize > 40 * 1024 * 1024;
 
   return (
     <div className="mesh min-h-screen">
       <Navbar />
-      <div className="pt-28 pb-20 px-5 max-w-3xl mx-auto">
+      <div className="pt-28 pb-24 px-5 max-w-2xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, scale: 0.97, y: 12 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 95, damping: 17 }}
-          className="glass rounded-[36px] p-8 relative overflow-hidden"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: 'spring', stiffness: 80, damping: 18 }}
+          className="glass rounded-[36px] p-8 md:p-10"
         >
-          <div
-            className="absolute -bottom-24 left-1/2 -translate-x-1/2 w-full h-40 rounded-full blur-3xl pointer-events-none opacity-25"
-            style={{ background: accent }}
-          />
-          <p className="text-sm mb-2 tracking-wide" style={{ color: accent }}>
-            lumenquay
-          </p>
-          <h1 className="text-3xl font-semibold mb-3 tracking-tight">a still quay of shared light.</h1>
-          <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-            Drop one or more local files onto the quay. Each settles into storage and the public share table with your note and accent color, like vessels tying up in calm light. Links carry polished Discord embeds. Large files are warned, never refused. Soft spring motion, frosted glass. Prior desks stay exactly as they were.
-          </p>
+          <p className="text-[#0A84FF] text-sm tracking-wide mb-2">lumen quay</p>
+          <h1 className="text-3xl font-semibold tracking-tight text-white mb-3">Quiet multi-file arrivals.</h1>
+          <p className="text-neutral-400 text-sm leading-relaxed mb-8">Drop several local files. Add one shared note. Every link ships with a polished Discord embed. Soft size warnings only.</p>
 
-          <div className="flex items-center gap-3 mb-4">
-            <label className="text-xs text-neutral-400">accent</label>
+          <div
+            onClick={() => inputRef.current?.click()}
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault();
+              if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+            }}
+            className="border-2 border-dashed border-white/10 rounded-3xl p-10 text-center mb-6 cursor-pointer hover:border-[#0A84FF]/40 transition bg-black/20"
+          >
             <input
-              type="color"
-              value={accent}
-              onChange={(e) => setAccent(e.target.value)}
-              className="w-10 h-10 rounded-xl border border-white/10 bg-transparent cursor-pointer"
+              ref={inputRef}
+              type="file"
+              multiple
+              className="hidden"
+              onChange={(e) => e.target.files && addFiles(e.target.files)}
             />
-            <span className="text-xs text-neutral-500 font-mono">{accent}</span>
+            <p className="text-neutral-300 text-sm">{files.length ? `${files.length} file${files.length === 1 ? '' : 's'} ready` : 'Drop files or click to choose'}</p>
           </div>
+
+          {files.length > 0 && (
+            <div className="space-y-2 mb-6 max-h-64 overflow-y-auto">
+              {files.map((f, i) => (
+                <div key={i} className="flex items-center gap-3 glass rounded-2xl px-4 py-3">
+                  {previews[i] && <img src={previews[i]!} alt="" className="w-10 h-10 object-cover rounded-xl" />}
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm text-white truncate">{f.name}</p>
+                    <p className="text-xs text-neutral-500">{(f.size / 1024 / 1024).toFixed(1)} MB</p>
+                  </div>
+                  <button onClick={() => removeAt(i)} className="text-xs text-neutral-500 hover:text-white">remove</button>
+                </div>
+              ))}
+            </div>
+          )}
 
           <textarea
             value={note}
             onChange={(e) => setNote(e.target.value)}
-            placeholder="optional quay note that travels with every file"
-            rows={3}
-            className="w-full mb-4 px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-sm placeholder:text-neutral-500 focus:outline-none transition resize-none"
+            placeholder="Shared note for every embed (optional)"
+            rows={2}
+            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3 text-sm text-white placeholder:text-neutral-500 mb-5 focus:outline-none focus:border-[#0A84FF]/40 resize-none"
           />
 
-          <label
-            className="block cursor-pointer rounded-2xl border border-dashed border-white/15 hover:border-white/30 p-8 text-center transition mb-4"
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={(e) => {
-              e.preventDefault();
-              onFiles(e.dataTransfer.files);
-            }}
-          >
-            <input type="file" multiple className="hidden" onChange={(e) => onFiles(e.target.files)} />
-            <p className="text-sm text-neutral-300">
-              {files.length
-                ? `${files.length} file${files.length > 1 ? 's' : ''} ready to moor`
-                : 'drop or click for one or more files'}
-            </p>
-          </label>
+          <div className="flex items-center gap-3 mb-6">
+            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-8 h-8 rounded-full cursor-pointer border-0" />
+            <span className="text-xs text-neutral-500">Accent</span>
+          </div>
 
-          <AnimatePresence>
-            {files.length > 0 && (
-              <motion.ul
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                className="mb-4 space-y-1 text-xs text-neutral-400"
-              >
-                {files.map((f, i) => (
-                  <li key={i} className="truncate">
-                    {f.name} · {(f.size / 1024 / 1024).toFixed(1)} MB
-                  </li>
-                ))}
-              </motion.ul>
-            )}
-          </AnimatePresence>
-
-          {warn && <p className="text-xs text-amber-300/80 mb-3">{warn}</p>}
-          {err && <p className="text-xs text-red-400 mb-3">{err}</p>}
+          {large && (
+            <p className="text-xs text-amber-300/80 mb-4">large batch — uploading may feel slow. nothing is blocked.</p>
+          )}
 
           <motion.button
-            whileTap={{ scale: 0.97 }}
-            whileHover={{ scale: 1.012 }}
-            onClick={publish}
-            disabled={busy || !files.length}
-            className="w-full py-3 rounded-full text-white text-sm font-medium disabled:opacity-50 transition"
+            whileTap={{ scale: 0.98 }}
+            onClick={publishAll}
+            disabled={!files.length || busy}
+            className="w-full rounded-2xl py-3.5 text-sm font-medium text-white disabled:opacity-40"
             style={{ background: accent }}
           >
-            {busy ? 'mooring…' : 'moor on the quay'}
+            {busy ? 'publishing…' : 'publish all & copy links'}
           </motion.button>
 
-          {links.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mt-5 text-xs text-neutral-400 space-y-1"
-            >
-              <p>copied share links:</p>
-              {links.map((l, i) => (
-                <p key={i} className="break-all">
-                  {l}
-                </p>
-              ))}
-            </motion.div>
-          )}
+          <AnimatePresence>
+            {error && <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-xs text-red-400 mt-4 text-center">{error}</motion.p>}
+            {results.length > 0 && (
+              <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-6 space-y-3">
+                <p className="text-xs text-neutral-500">discord embeds ready — links copied</p>
+                {results.map((r) => (
+                  <div key={r.id} className="glass rounded-2xl p-4">
+                    <p className="text-sm text-white truncate mb-1">{r.name}</p>
+                    <p className="text-xs text-[#0A84FF] break-all mb-2">{r.link}</p>
+                    {r.warn && <p className="text-xs text-amber-300/70 mb-2">{r.warn}</p>}
+                    <button onClick={() => navigate('share', r.id)} className="text-xs text-white underline">view</button>
+                  </div>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.div>
-
-        {recent.length > 0 && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15 }}
-            className="mt-10"
-          >
-            <h2 className="text-sm text-neutral-400 mb-4 tracking-wide">recent moorings</h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {recent.map((r) => (
-                <a
-                  key={r.id}
-                  href={`/s/${r.id}`}
-                  className="glass rounded-2xl p-4 block hover:scale-[1.02] transition-transform"
-                >
-                  <p className="text-sm font-medium truncate">{r.name}</p>
-                  {r.caption && (
-                    <p className="text-xs text-neutral-500 mt-1 line-clamp-2">{r.caption}</p>
-                  )}
-                  {r.createdAt && (
-                    <p className="text-[10px] text-neutral-600 mt-2">
-                      {new Date(r.createdAt).toLocaleDateString()}
-                    </p>
-                  )}
-                </a>
-              ))}
-            </div>
-          </motion.div>
-        )}
       </div>
     </div>
   );

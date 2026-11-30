@@ -14,6 +14,7 @@ export default function Navbar() {
     { to: 'cascade', label: 'cascade' },
     { to: 'quietdesk', label: 'quiet' },
     { to: 'direct', label: 'direct' },
+    { to: 'lumendesk', label: 'lumen' },
     { to: 'harbor', label: 'harbor' },
     { to: 'rankstill', label: 'still' },
     { to: 'share', label: 'shares' },

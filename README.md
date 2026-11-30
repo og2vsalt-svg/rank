@@ -9,6 +9,7 @@ Apple-style springs, frosted glass, and quiet animations. No hard limits. No boo
 - Cascade: elegant multi-file batch drops with per-file Discord embeds
 - Quiet Desk: streamlined single-file drop to share link
 - Direct: drop a local file and publish straight to the database in one step, with live Discord embed link
+- Lumen Desk: refined multi-file batch with per-file captions, soft size notes, Discord-ready links
 - Harbor: quiet centralized overview of arrivals and shares
 - RankStill: centralized quiet file drop with Apple-style springs
 - Embed studio: preview and craft Discord cards before sharing

@@ -3,6 +3,7 @@ import { useRouter } from './Router';
 
 const features = [
   { title: 'Central Vault', desc: 'Drop local files. Soft warnings only for large drops. Organize with folders, colors, search.', to: 'vault', icon: '▣' },
+  { title: 'Cascade', desc: 'Elegant multi-file batch drops. Publish a whole cascade with polished Discord embeds.', to: 'cascade', icon: '↓' },
   { title: 'Direct Share', desc: 'Upload a local file straight to the database and get a polished Discord embed link instantly.', to: 'direct', icon: '→' },
   { title: 'Embed Studio', desc: 'Preview and craft rich Discord cards before sharing. Every link looks professional.', to: 'studio', icon: '✦' },
   { title: 'Notes Desk', desc: 'Quick text notes that become shareable file links with embeds.', to: 'notes', icon: '✎' },
@@ -27,7 +28,7 @@ export default function Features() {
         <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-white">Everything quiet. Everything kept.</h2>
         <p className="text-neutral-400 mt-3 max-w-md mx-auto">Centered on file hosting. New desks added while every prior feature stays.</p>
       </motion.div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {features.map((f, i) => (
           <motion.button
             key={f.title}

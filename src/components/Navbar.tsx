@@ -11,6 +11,7 @@ export default function Navbar() {
   const links = [
     { to: 'home', label: 'home' },
     { to: 'vault', label: 'vault' },
+    { to: 'cascade', label: 'cascade' },
     { to: 'quietdesk', label: 'quiet' },
     { to: 'direct', label: 'direct' },
     { to: 'harbor', label: 'harbor' },
@@ -39,12 +40,12 @@ export default function Navbar() {
             rank<span className="text-[#0A84FF]">vault</span>
           </button>
 
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-1">
             {links.map((l) => (
               <button
                 key={l.to}
                 onClick={() => navigate(l.to)}
-                className={`px-3.5 py-1.5 rounded-full text-[13px] transition ${route === l.to || (l.to === 'home' && !route) ? 'bg-white/10 text-white' : 'text-neutral-400 hover:text-white'}`}
+                className={`px-3 py-1.5 rounded-full text-[13px] transition ${route === l.to || (l.to === 'home' && !route) ? 'bg-white/10 text-white' : 'text-neutral-400 hover:text-white'}`}
               >
                 {l.label}
               </button>
@@ -60,13 +61,13 @@ export default function Navbar() {
             ) : (
               <button onClick={() => navigate('login')} className="text-xs text-neutral-400 hover:text-white">in</button>
             )}
-            <button onClick={() => setOpen(!open)} className="md:hidden text-neutral-400">
+            <button onClick={() => setOpen(!open)} className="lg:hidden text-neutral-400">
               {open ? 'close' : 'menu'}
             </button>
           </div>
         </motion.nav>
         {open && (
-          <div className="md:hidden mt-2 glass rounded-3xl p-4 space-y-1">
+          <div className="lg:hidden mt-2 glass rounded-3xl p-4 space-y-1 max-h-[70vh] overflow-y-auto">
             {links.map((l) => (
               <button key={l.to} onClick={() => { navigate(l.to); setOpen(false); }} className="block w-full text-left px-3 py-2 text-sm text-neutral-300 hover:text-white rounded-xl">{l.label}</button>
             ))}

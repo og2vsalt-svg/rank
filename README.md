@@ -6,6 +6,7 @@ Apple-style springs, frosted glass, and quiet animations. No hard limits. No boo
 
 ## Features
 - File vault: local + cloud files, soft warnings for large drops that may feel slow
+- Cascade: elegant multi-file batch drops with per-file Discord embeds
 - Quiet Desk: streamlined single-file drop to share link
 - Direct: drop a local file and publish straight to the database in one step, with live Discord embed link
 - Harbor: quiet centralized overview of arrivals and shares

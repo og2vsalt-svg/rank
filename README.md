@@ -5,7 +5,9 @@ Private file hosting with soft size warnings only. Drop local files, get polishe
 Apple-style springs, frosted glass, and quiet animations. No hard limits. No boosting.
 
 ## Features
-- File vault: local + cloud files, soft warnings for large drops that may feel slow
+- File vault: local + cloud files, soft warnings for large drops that may feel slow. Full search, folders, starring, and one-click publish.
+- Still Drop: focused single-file share with live caption, accent color, and instant Discord embed link.
+- Nexus: central overview of recent public shares plus quick drop zone.
 - Cascade: elegant multi-file batch drops with per-file Discord embeds
 - Quiet Desk: streamlined single-file drop to share link
 - Direct: drop a local file and publish straight to the database in one step, with live Discord embed link

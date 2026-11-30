@@ -1,141 +1,130 @@
 import { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useVault } from './VaultContext';
-import { publishLocalFile, shareUrls } from '../lib/cloudShare';
+import { Upload, Link as LinkIcon, Check, AlertCircle } from 'lucide-react';
+import { publishLocalFile } from '../lib/cloudShare';
+import { useRouter } from './Router';
 
 export default function DirectSharePage() {
-  const { addFiles } = useVault();
-  const [files, setFiles] = useState<File[]>([]);
+  const { navigate } = useRouter();
+  const [dragging, setDragging] = useState(false);
+  const [file, setFile] = useState<File | null>(null);
   const [caption, setCaption] = useState('');
-  const [color, setColor] = useState('#0A84FF');
   const [status, setStatus] = useState<'idle' | 'uploading' | 'done' | 'error'>('idle');
-  const [result, setResult] = useState<{ id: string; embed: string; warn?: string | null } | null>(null);
-  const [error, setError] = useState('');
+  const [result, setResult] = useState<{ id?: string; url?: string; embed?: string; warn?: string | null; error?: string } | null>(null);
 
-  const onDrop = useCallback((list: FileList | File[]) => {
-    const arr = Array.from(list);
-    setFiles(arr);
-    setStatus('idle');
-    setResult(null);
-    setError('');
+  const onDrop = useCallback((e: React.DragEvent) => {
+    e.preventDefault();
+    setDragging(false);
+    const f = e.dataTransfer.files[0];
+    if (f) setFile(f);
   }, []);
 
   const onFile = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files) onDrop(e.target.files);
+    const f = e.target.files?.[0];
+    if (f) setFile(f);
   };
 
   const share = async () => {
-    if (!files.length) return;
+    if (!file) return;
     setStatus('uploading');
-    setError('');
-    try {
-      // also keep in local vault
-      await addFiles(files, 'drops');
-      const file = files[0];
-      const res = await publishLocalFile(file, {
-        caption: caption || undefined,
-        color,
-        cardTitle: file.name,
-        author: 'rankvault',
-      });
-      if (!res.ok || !res.id) {
-        setError(res.error || 'upload failed');
-        setStatus('error');
-        return;
-      }
-      const urls = shareUrls(res.id);
-      setResult({ id: res.id, embed: urls.embed, warn: res.warn || null });
+    const res = await publishLocalFile(file, { caption: caption || undefined });
+    if (res.ok) {
+      setResult(res);
       setStatus('done');
-    } catch (e: any) {
-      setError(e?.message || 'something went wrong');
+    } else {
+      setResult({ error: res.error });
       setStatus('error');
     }
   };
 
+  const copy = (text: string) => {
+    navigator.clipboard.writeText(text);
+  };
+
   return (
-    <div className="min-h-screen bg-[#0b0b0d] text-white pt-24 px-5 pb-16">
+    <div className="min-h-screen mesh pt-28 pb-16 px-6">
       <div className="max-w-xl mx-auto">
-        <motion.h1
-          initial={{ opacity: 0, y: 12 }}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-4xl font-semibold tracking-tight mb-2"
+          transition={{ type: 'spring', stiffness: 120, damping: 20 }}
+          className="text-center mb-10"
         >
-          direct share
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.1 }}
-          className="text-neutral-400 mb-8"
-        >
-          Drop a local file. It uploads to the database and returns a polished Discord embed link. Soft warnings for large files only. No hard limits.
-        </motion.p>
+          <p className="text-xs tracking-widest text-[#0A84FF] uppercase mb-2">direct share</p>
+          <h1 className="text-4xl font-semibold tracking-tight text-white">Drop a file. Get a link.</h1>
+          <p className="text-neutral-400 mt-3 text-sm leading-relaxed">
+            Uploads straight to the cloud. Soft warning only if it’s large. Discord embed ready.
+          </p>
+        </motion.div>
 
-        <div
-          className="glass rounded-3xl p-8 mb-6 text-center cursor-pointer border border-white/10 hover:border-white/20 transition"
-          onDragOver={(e) => e.preventDefault()}
-          onDrop={(e) => {
-            e.preventDefault();
-            if (e.dataTransfer.files) onDrop(e.dataTransfer.files);
-          }}
+        <motion.div
+          onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+          onDragLeave={() => setDragging(false)}
+          onDrop={onDrop}
+          animate={{ scale: dragging ? 1.02 : 1, borderColor: dragging ? '#0A84FF' : 'rgba(255,255,255,0.09)' }}
+          className="glass rounded-3xl p-10 text-center cursor-pointer relative"
         >
-          <input type="file" onChange={onFile} className="hidden" id="file" multiple />
-          <label htmlFor="file" className="cursor-pointer">
-            <div className="text-neutral-500 text-sm mb-2">drag files here or click</div>
-            {files.length > 0 && (
-              <div className="text-sm font-medium">{files.map(f => f.name).join(', ')}</div>
+          <input type="file" onChange={onFile} className="absolute inset-0 opacity-0 cursor-pointer" />
+          <Upload className="mx-auto mb-4 text-neutral-500" size={32} />
+          <p className="text-white font-medium">{file ? file.name : 'Drop a file or click to choose'}</p>
+          <p className="text-xs text-neutral-500 mt-1">{file ? `${(file.size / 1024 / 1024).toFixed(1)} MB` : 'Any type. No hard limits.'}</p>
+        </motion.div>
+
+        {file && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            className="mt-6 space-y-4"
+          >
+            <input
+              value={caption}
+              onChange={(e) => setCaption(e.target.value)}
+              placeholder="Optional caption for the embed"
+              className="w-full glass rounded-2xl px-4 py-3 text-sm text-white placeholder:text-neutral-600 outline-none"
+            />
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={share}
+              disabled={status === 'uploading'}
+              className="w-full py-3.5 bg-[#0A84FF] text-white rounded-full text-sm font-medium disabled:opacity-50"
+            >
+              {status === 'uploading' ? 'Uploading…' : 'Share now'}
+            </motion.button>
+            {file.size > 40 * 1024 * 1024 && (
+              <p className="text-xs text-amber-400/80 text-center">Large file. Upload may feel slow. No hard cap.</p>
             )}
-          </label>
-        </div>
-
-        {files.some(f => f.size > 40 * 1024 * 1024) && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-amber-400 text-xs mb-4">
-            large drop detected. the browser may feel slow while encoding or uploading. no hard limit.
           </motion.div>
         )}
 
-        <input
-          value={caption}
-          onChange={(e) => setCaption(e.target.value)}
-          placeholder="optional caption for the Discord card"
-          className="w-full glass rounded-2xl px-4 py-3 text-sm mb-4 outline-none"
-        />
-
-        <div className="flex items-center gap-3 mb-6">
-          <label className="text-xs text-neutral-400">accent</label>
-          <input type="color" value={color} onChange={(e) => setColor(e.target.value)} className="w-10 h-10 rounded-full border-0" />
-        </div>
-
-        <motion.button
-          whileTap={{ scale: 0.97 }}
-          onClick={share}
-          disabled={!files.length || status === 'uploading'}
-          className="w-full py-3 rounded-full bg-[#0A84FF] text-white font-medium disabled:opacity-50"
-        >
-          {status === 'uploading' ? 'uploading…' : 'share to database'}
-        </motion.button>
-
         <AnimatePresence>
-          {status === 'done' && result && (
+          {status === 'done' && result?.embed && (
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mt-6 glass rounded-2xl p-5"
+              className="mt-8 glass rounded-3xl p-6 space-y-4"
             >
-              <p className="text-sm font-medium mb-2">shared</p>
-              <p className="text-xs text-neutral-400 break-all mb-3">{result.embed}</p>
-              {result.warn && <p className="text-amber-400 text-xs mb-2">{result.warn}</p>}
-              <button
-                onClick={() => navigator.clipboard.writeText(result.embed)}
-                className="text-xs text-[#0A84FF]"
-              >
-                copy link
-              </button>
+              <div className="flex items-center gap-2 text-emerald-400">
+                <Check size={16} />
+                <span className="text-sm font-medium">Shared</span>
+              </div>
+              <div className="flex items-center gap-2 bg-black/30 rounded-2xl px-4 py-3">
+                <LinkIcon size={14} className="text-neutral-500" />
+                <code className="text-xs text-neutral-300 flex-1 truncate">{result.embed}</code>
+                <button onClick={() => copy(result.embed!)} className="text-xs text-[#0A84FF]">copy</button>
+              </div>
+              {result.warn && <p className="text-xs text-amber-400/80">{result.warn}</p>}
+              <button onClick={() => navigate('share', result.id)} className="text-xs text-neutral-400 hover:text-white">open share →</button>
             </motion.div>
           )}
           {status === 'error' && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 text-red-400 text-sm">
-              {error}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="mt-6 flex items-center gap-2 text-red-400 text-sm"
+            >
+              <AlertCircle size={16} />
+              {result?.error || 'Something went wrong'}
             </motion.div>
           )}
         </AnimatePresence>

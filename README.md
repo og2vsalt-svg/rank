@@ -6,7 +6,9 @@ Apple-style springs, frosted glass, and quiet animations. No hard limits. No boo
 
 ## Features
 - File vault: upload any local file to Supabase (soft warnings for large files that may feel slow)
-- Share links with rich Discord / social embeds on every link (via /api/shelf for bots)
+- Direct share: drop a file and publish straight to the cloud in one step
+- Embed studio: preview and craft Discord cards before sharing
+- Share links with rich Discord / social embeds on every link (dynamic OG for /s/:id via /api/shelf)
 - Notes desk for text
 - Gallery for visual cards
 - Whisper desk: turn short text into shareable file links

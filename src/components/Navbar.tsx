@@ -11,7 +11,9 @@ export default function Navbar() {
   const links = [
     { to: 'home', label: 'home' },
     { to: 'vault', label: 'vault' },
+    { to: 'direct', label: 'direct' },
     { to: 'share', label: 'shares' },
+    { to: 'studio', label: 'studio' },
     { to: 'notes', label: 'notes' },
     { to: 'gallery', label: 'gallery' },
     { to: 'whisper', label: 'whisper' },

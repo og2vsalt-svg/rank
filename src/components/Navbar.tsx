@@ -22,6 +22,7 @@ export default function Navbar() {
     { to: 'studio', label: 'studio' },
     { to: 'notes', label: 'notes' },
     { to: 'gallery', label: 'gallery' },
+    { to: 'whisperforge', label: 'whisper' },
   ];
 
   return (

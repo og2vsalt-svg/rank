@@ -18,6 +18,7 @@ export default function Navbar() {
     { to: 'lumendesk', label: 'lumen' },
     { to: 'lumenforge', label: 'forge' },
     { to: 'harbor', label: 'harbor' },
+    { to: 'echoquay', label: 'echo' },
     { to: 'share', label: 'shares' },
     { to: 'studio', label: 'studio' },
     { to: 'notes', label: 'notes' },

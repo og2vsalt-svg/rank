@@ -11,22 +11,17 @@ export default function Navbar() {
   const links = [
     { to: 'home', label: 'home' },
     { to: 'vault', label: 'vault' },
+    { to: 'stilldrop', label: 'still' },
+    { to: 'nexus', label: 'nexus' },
     { to: 'cascade', label: 'cascade' },
-    { to: 'quietdesk', label: 'quiet' },
     { to: 'direct', label: 'direct' },
     { to: 'lumendesk', label: 'lumen' },
     { to: 'lumenforge', label: 'forge' },
-    { to: 'lumenatlas', label: 'atlas' },
     { to: 'harbor', label: 'harbor' },
-    { to: 'rankstill', label: 'still' },
-    { to: 'quietquay', label: 'quay' },
-    { to: 'horizondesk', label: 'horizon' },
     { to: 'share', label: 'shares' },
     { to: 'studio', label: 'studio' },
     { to: 'notes', label: 'notes' },
     { to: 'gallery', label: 'gallery' },
-    { to: 'whisper', label: 'whisper' },
-    { to: 'prism', label: 'prism' },
   ];
 
   return (

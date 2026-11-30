@@ -2,14 +2,14 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
-  { title: 'Central Vault', desc: 'Drop local files. Soft warnings only for large drops. Organize with folders, colors, search.', to: 'vault', icon: '▣' },
+  { title: 'Vault', desc: 'Local file management. Search, folders, star, publish to Discord-ready links. Soft warnings only.', to: 'vault', icon: '▣' },
+  { title: 'Still Drop', desc: 'Focused single-file share with live caption and accent. Instant polished embed link.', to: 'stilldrop', icon: '→' },
+  { title: 'Nexus', desc: 'Central overview of recent public shares plus quick drop. Everything stays.', to: 'nexus', icon: '◆' },
   { title: 'Cascade', desc: 'Elegant multi-file batch drops. Publish a whole cascade with polished Discord embeds.', to: 'cascade', icon: '↓' },
   { title: 'Direct Share', desc: 'Upload a local file straight to the database and get a polished Discord embed link instantly.', to: 'direct', icon: '→' },
   { title: 'Embed Studio', desc: 'Preview and craft rich Discord cards before sharing. Every link looks professional.', to: 'studio', icon: '✦' },
   { title: 'Notes Desk', desc: 'Quick text notes that become shareable file links with embeds.', to: 'notes', icon: '✎' },
   { title: 'Gallery', desc: 'Visual cards and image previews in a quiet grid.', to: 'gallery', icon: '□' },
-  { title: 'Whisper', desc: 'Turn short text into shareable file links quietly.', to: 'whisper', icon: '☁' },
-  { title: 'Prism', desc: 'Color studies and accent palettes for your shares.', to: 'prism', icon: '◆' },
   { title: 'Shares', desc: 'Browse and manage public share links with live embeds.', to: 'share', icon: '★' },
 ];
 

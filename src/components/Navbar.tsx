@@ -14,6 +14,8 @@ export default function Navbar() {
     { to: 'share', label: 'shares' },
     { to: 'notes', label: 'notes' },
     { to: 'gallery', label: 'gallery' },
+    { to: 'whisper', label: 'whisper' },
+    { to: 'prism', label: 'prism' },
   ];
 
   return (

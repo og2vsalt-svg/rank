@@ -12,6 +12,7 @@ export default function Navbar() {
     { to: 'home', label: 'home' },
     { to: 'vault', label: 'vault' },
     { to: 'direct', label: 'direct' },
+    { to: 'harbor', label: 'harbor' },
     { to: 'share', label: 'shares' },
     { to: 'studio', label: 'studio' },
     { to: 'notes', label: 'notes' },

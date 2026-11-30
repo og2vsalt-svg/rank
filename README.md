@@ -20,7 +20,7 @@ Apple-style springs, frosted glass, and quiet animations. No hard limits. No boo
 - Gallery for visual cards
 - Whisper desk: turn short text into shareable file links
 - Prism: color studies
-- Additional desks throughout — continuously adding quiet features while keeping the prior ones
+- Additional desks throughout — continuously adding quiet features while keeping the prior ones. All links ship with professional Discord embeds. Soft size warnings only; never hard limits.
 
 Built with React, Vite, Tailwind, Framer Motion. Backed by Supabase storage + public_shares table. Vercel Blob optional for large files.
 

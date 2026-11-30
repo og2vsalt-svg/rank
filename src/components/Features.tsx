@@ -1,1 +1,51 @@
-PLACEHOLDER_FIX_LATER
+import { motion } from 'framer-motion';
+import { useRouter } from './Router';
+
+const features = [
+  { title: 'Central Vault', desc: 'Drop local files. Soft warnings only for large drops. Organize with folders, colors, search.', to: 'vault', icon: '▣' },
+  { title: 'Direct Share', desc: 'Upload a local file straight to the database and get a polished Discord embed link instantly.', to: 'direct', icon: '→' },
+  { title: 'Embed Studio', desc: 'Preview and craft rich Discord cards before sharing. Every link looks professional.', to: 'studio', icon: '✦' },
+  { title: 'Notes Desk', desc: 'Quick text notes that become shareable file links with embeds.', to: 'notes', icon: '✎' },
+  { title: 'Gallery', desc: 'Visual cards and image previews in a quiet grid.', to: 'gallery', icon: '□' },
+  { title: 'Whisper', desc: 'Turn short text into shareable file links quietly.', to: 'whisper', icon: '☁' },
+  { title: 'Prism', desc: 'Color studies and accent palettes for your shares.', to: 'prism', icon: '◆' },
+  { title: 'Shares', desc: 'Browse and manage public share links with live embeds.', to: 'share', icon: '★' },
+];
+
+export default function Features() {
+  const { navigate } = useRouter();
+
+  return (
+    <section className="py-20 px-6 max-w-5xl mx-auto">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ type: 'spring', stiffness: 100, damping: 20 }}
+        className="text-center mb-12"
+      >
+        <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-white">Everything quiet. Everything kept.</h2>
+        <p className="text-neutral-400 mt-3 max-w-md mx-auto">Centered on file hosting. New desks added while every prior feature stays.</p>
+      </motion.div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {features.map((f, i) => (
+          <motion.button
+            key={f.title}
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.05, type: 'spring', stiffness: 120, damping: 18 }}
+            whileHover={{ scale: 1.02, y: -2 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate(f.to)}
+            className="glass rounded-3xl p-6 text-left group"
+          >
+            <div className="text-2xl text-[#0A84FF] mb-3">{f.icon}</div>
+            <h3 className="text-sm font-semibold text-white mb-1">{f.title}</h3>
+            <p className="text-xs text-neutral-500 leading-relaxed">{f.desc}</p>
+          </motion.button>
+        ))}
+      </div>
+    </section>
+  );
+}

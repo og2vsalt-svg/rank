@@ -19,6 +19,7 @@ export default function Navbar() {
     { to: 'harbor', label: 'harbor' },
     { to: 'rankstill', label: 'still' },
     { to: 'quietquay', label: 'quay' },
+    { to: 'horizondesk', label: 'horizon' },
     { to: 'share', label: 'shares' },
     { to: 'studio', label: 'studio' },
     { to: 'notes', label: 'notes' },

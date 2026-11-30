@@ -7,6 +7,7 @@ Drop local files. Soft size warnings only — no hard limits. Every share link s
 Built with Vite, React, Tailwind, Framer Motion. Apple-style springs and frosted glass throughout. Human-crafted UI.
 
 ## New desks
+- **Prism Tide**: a living tide. Shape a shared title, caption, and accent with live Discord preview, then drop one or many local files. They drift into a flowing horizontal current with staggered Apple-style springs and subtle vertical offset. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.
 - **Recent Harbor**: a living stream of public shares. Browse quiet arrivals from the share database in a frosted grid with staggered Apple-style springs. Each card carries its Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.
 - **Silk Vault**: quiet silk. Shape a shared title, caption, and accent with live Discord preview, then drop one or many local files. They settle into the silk vault with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.
 - **Lumen Weave**: weave light. Shape a shared title, caption, and accent with live Discord preview, then drop one or many local files. They settle into a flowing ribbon with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.

@@ -7,6 +7,7 @@ Apple-style springs, frosted glass, and quiet animations. No hard limits. No boo
 ## Features
 - File vault: local + cloud files, soft warnings for large drops that may feel slow
 - Direct: drop a local file and publish straight to the database in one step, with live Discord embed link
+- Harbor: quiet centralized overview of arrivals and shares
 - Embed studio: preview and craft Discord cards before sharing
 - Share links with rich Discord / social embeds on every link (dynamic OG for /s/:id via /api/shelf)
 - Notes desk for text

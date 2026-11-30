@@ -12,6 +12,7 @@ Apple-style springs, frosted glass, and quiet animations. No hard limits. No boo
 - Lumen Desk: refined multi-file batch with per-file captions, soft size notes, Discord-ready links
 - Harbor: quiet centralized overview of arrivals and shares
 - RankStill: centralized quiet file drop with Apple-style springs
+- Quiet Quay: calm multi-file arrivals with harbor notes, live previews, soft size warnings only, Discord embeds on every link
 - Embed studio: preview and craft Discord cards before sharing
 - Share links with rich Discord / social embeds on every link (dynamic OG for /s/:id via /api/shelf)
 - Notes desk for text

@@ -5,16 +5,16 @@ Private file hosting with soft size warnings only. Drop local files, get polishe
 Apple-style springs, frosted glass, and quiet animations. No hard limits. No boosting.
 
 ## Features
-- File vault: upload any local file to Supabase (soft warnings for large files that may feel slow)
-- Direct share: drop a file and publish straight to the cloud in one step
+- File vault: local + cloud files, soft warnings for large drops that may feel slow
+- Direct: drop a local file and publish straight to the database in one step, with live Discord embed link
 - Embed studio: preview and craft Discord cards before sharing
 - Share links with rich Discord / social embeds on every link (dynamic OG for /s/:id via /api/shelf)
 - Notes desk for text
 - Gallery for visual cards
 - Whisper desk: turn short text into shareable file links
 - Prism: color studies
-- Additional desks throughout
+- Additional desks throughout — continuously adding quiet features while keeping the prior ones
 
 Built with React, Vite, Tailwind, Framer Motion. Backed by Supabase storage + public_shares table. Vercel Blob optional for large files.
 
-Deployed on Vercel. Continuously adding quiet features while keeping the prior ones.
+Deployed on Vercel.

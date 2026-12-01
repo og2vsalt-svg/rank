@@ -12,6 +12,8 @@ Apple-style springs, frosted glass, and quiet animations. No hard limits. No boo
 - Cascade: elegant multi-file batch drops with per-file Discord embeds
 - Quiet Desk: streamlined single-file drop to share link
 - Direct: drop a local file and publish straight to the database in one step, with live Discord embed link
+- Stillwater: a single quiet surface for one file. Soft size warnings only. Polished Discord embeds. Apple-style springs on frosted glass.
+- Wave Drop: files arrive in sequence. Multi-file drops publish one after another with live progress. Soft size warnings only. Discord embeds on every resulting link.
 - Quiet Weave: calm multi-file drop with shared caption and accent color, live file list, soft size warnings only, Discord embeds on every resulting link
 - Lumen Desk: refined multi-file batch with per-file captions, soft size notes, Discord-ready links
 - Lumen Quay: calm multi-file arrivals with a shared note, live previews, soft size warnings only, Discord embeds on every link

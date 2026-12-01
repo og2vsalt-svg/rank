@@ -3,6 +3,8 @@ import { useRouter } from './Router';
 
 const features = [
   { title: 'Vault', desc: 'Local file management. Search, folders, star, publish to Discord-ready links. Soft warnings only.', to: 'vault', icon: '▣' },
+  { title: 'Stillwater', desc: 'A single quiet surface. Drop one file. Soft size warnings only. Polished Discord embeds.', to: 'stillwater', icon: '○' },
+  { title: 'Wave Drop', desc: 'Files arrive in sequence. Multi-file drops with live progress. Discord embeds on every link.', to: 'wavedrop', icon: '≈' },
   { title: 'Still Drop', desc: 'Focused single-file share with live caption and accent. Instant polished embed link.', to: 'stilldrop', icon: '→' },
   { title: 'Nexus', desc: 'Central overview of recent public shares plus quick drop. Everything stays.', to: 'nexus', icon: '◆' },
   { title: 'Cascade', desc: 'Elegant multi-file batch drops. Publish a whole cascade with polished Discord embeds.', to: 'cascade', icon: '↓' },

@@ -7,6 +7,8 @@ Apple-style springs, frosted glass, and quiet animations. No hard limits. No boo
 ## Features
 - Quiet Core: refined central file hosting. Multi-file drops with shared caption and accent color. Soft size warnings only. Polished Discord embeds on every resulting link. Recent arrivals board.
 - File vault: local + cloud files, soft warnings for large drops that may feel slow. Full search, folders, starring, and one-click publish.
+- Markdown Forge: write markdown notes and publish them as clean .md files with live Discord embeds and soft length notes.
+- Palette Forge: shape small color palettes and publish them as JSON files. Soft notes only. Discord-ready links.
 - Quiet Loom: multi-file drop with a shared note and accent. Soft size warnings only. Discord embeds on every resulting link.
 - Still Drop: focused single-file share with live caption, accent color, and instant Discord embed link.
 - Quiet Horizon: calm multi-file arrivals with optional notes, soft size warnings only, Discord embeds on every link, and a quiet recent shares board.

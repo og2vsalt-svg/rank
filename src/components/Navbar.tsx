@@ -44,6 +44,8 @@ export default function Navbar() {
     { to: 'notes', label: 'notes' },
     { to: 'gallery', label: 'gallery' },
     { to: 'whisperforge', label: 'whisper' },
+    { to: 'quietflow', label: 'flow' },
+    { to: 'horizonnote', label: 'horizon+' },
   ];
 
   return (

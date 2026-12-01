@@ -5,6 +5,8 @@ Private file hosting with soft size warnings only. Drop local files, get polishe
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only.
 
 ## Features
+- Pulse Timeline: vertical living timeline of recent public shares. Search, hover springs, Discord embeds on every link. Soft notes only.
+- Note Loom: write a note, see a live Discord embed preview, publish as a polished .txt share. Soft length notes only.
 - Echo Ledger: multi-file quiet ledger with shared note and accent. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Quiet Lock: single-file drop with optional password protection. Soft size warnings only. Polished Discord embeds. Apple-style springs on frosted glass.
 - Note Wall: write short notes that become .txt shares. Recent notes board. Soft length notes only. Discord-ready links.

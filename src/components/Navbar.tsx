@@ -50,6 +50,8 @@ export default function Navbar() {
     { to: 'whisperforge', label: 'whisper' },
     { to: 'quietflow', label: 'flow' },
     { to: 'horizonnote', label: 'horizon+' },
+    { to: 'quietlock', label: 'lock' },
+    { to: 'notewall', label: 'wall' },
   ];
 
   return (

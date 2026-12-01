@@ -5,6 +5,9 @@ Private file hosting with soft size warnings only. Drop local files, get polishe
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only.
 
 ## Features
+- Quiet Lock: single-file drop with optional password protection. Soft size warnings only. Polished Discord embeds. Apple-style springs on frosted glass.
+- Note Wall: write short notes that become .txt shares. Recent notes board. Soft length notes only. Discord-ready links.
+- Improved Share view: full file previews (images), download links, password unlock for locked shares, Discord embeds on every link.
 - Prism Still: refined single-file or short-note share with accent color picker and live preview. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Lumen Still: refined single-file drop with optional lock password, accent color, and live preview. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Pulse Harbor: living visual board of recent public shares with live search. Hover springs. Discord embeds on every link. Soft notes only.
@@ -50,7 +53,7 @@ Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft s
 - Quiet Still: refined multi-file drop surface with shared notes, live image previews, soft size warnings only, Discord embeds on every link, and a quiet recent shares board.
 - Quiet Pulse: a living pulse of recent public shares. Drop a local file to join the gentle rhythm. Shared caption and accent. Discord embeds on every link. Soft size warnings only.
 - Echo Pulse: multi-file quiet arrivals with a shared note and accent color. Soft size warnings only. Polished Discord embeds on every resulting link. Apple-style springs.
-- Share page: enhanced recent public shares grid with Apple-style springs; individual share view with Discord-ready links
+- Share page: enhanced recent public shares grid with Apple-style springs; individual share view with Discord-ready links and file previews
 - Embed studio: preview and craft Discord cards before sharing
 - Share links with rich Discord / social embeds on every link (dynamic OG for /s/:id via /api/shelf)
 - Notes desk for text

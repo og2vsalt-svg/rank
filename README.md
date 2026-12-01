@@ -2,9 +2,11 @@
 
 Private file hosting with soft size warnings only. Drop local files, get polished share links with Discord embeds.
 
-Apple-style springs, frosted glass, and quiet animations. No hard limits. No boosting.
+Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only.
 
 ## Features
+- Still Harbor: calm multi-file drop with shared note, accent color, live image previews, soft size warnings only. Polished Discord embeds on every link. Recent arrivals board. Apple-style springs on frosted glass.
+
 - Quiet Flow: sequential multi-file publishing with live progress. Soft size warnings only. Discord embeds on every link. Apple-style springs.
 - Horizon Note: write a short text note and publish it as a polished .txt share. Soft length notes only. Discord-ready links.
 - Aurora Prism: multi-file drop where each file carries its own accent color, shared caption, live previews, soft size warnings only. Polished Discord embeds on every resulting link. Apple-style springs on frosted glass.

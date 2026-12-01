@@ -6,6 +6,7 @@ Apple-style springs, frosted glass, and quiet animations. No hard limits. No boo
 
 ## Features
 - File vault: local + cloud files, soft warnings for large drops that may feel slow. Full search, folders, starring, and one-click publish.
+- Quiet Loom: multi-file drop with a shared note and accent. Soft size warnings only. Discord embeds on every resulting link.
 - Still Drop: focused single-file share with live caption, accent color, and instant Discord embed link.
 - Quiet Horizon: calm multi-file arrivals with optional notes, soft size warnings only, Discord embeds on every link, and a quiet recent shares board.
 - Nexus: central overview of recent public shares plus quick drop zone.

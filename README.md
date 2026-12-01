@@ -13,6 +13,7 @@ Apple-style springs, frosted glass, and quiet animations. No hard limits. No boo
 - Still Drop: focused single-file share with live caption, accent color, and instant Discord embed link.
 - Quiet Horizon: calm multi-file arrivals with optional notes, soft size warnings only, Discord embeds on every link, and a quiet recent shares board.
 - Nexus: central overview of recent public shares plus quick drop zone.
+- Harbor Nexus: multi-file quiet drop into a shared harbor with accent and note. Soft size warnings only. Discord embeds on every link. Recent arrivals board.
 - Cascade: elegant multi-file batch drops with per-file Discord embeds
 - Quiet Desk: streamlined single-file drop to share link
 - Direct: drop a local file and publish straight to the database in one step, with live Discord embed link

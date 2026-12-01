@@ -10,6 +10,7 @@ export default function Navbar() {
 
   const links = [
     { to: 'home', label: 'home' },
+    { to: 'lumenshare', label: 'lumen share' },
     { to: 'pulsetimeline', label: 'timeline' },
     { to: 'noteloom', label: 'loom+' },
     { to: 'echoledger', label: 'echo ledger' },

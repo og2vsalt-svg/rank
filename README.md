@@ -23,6 +23,7 @@ Apple-style springs, frosted glass, and quiet animations. No hard limits. No boo
 - RankStill: centralized quiet file drop with Apple-style springs
 - Quiet Quay: calm multi-file arrivals with harbor notes, live previews, soft size warnings only, Discord embeds on every link
 - Horizon Desk: files rise like quiet suns along a shared horizon line with accent color and optional note. Soft springs, frosted glass, Discord embeds on every link.
+- Horizon Atlas: quiet visual map of recent public shares with search, hover springs, and Discord embeds on every link.
 - Lumen Atlas: quiet visual map of recent luminous shares with hover details
 - Echo Quay: calm arrival board for files and short notes. Drop a local file or write a note; both become polished Discord-ready share links. Recent public shares listed with soft springs. Soft size warnings only.
 - Quiet Still: refined multi-file drop surface with shared notes, live image previews, soft size warnings only, Discord embeds on every link, and a quiet recent shares board.

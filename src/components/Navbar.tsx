@@ -10,6 +10,7 @@ export default function Navbar() {
 
   const links = [
     { to: 'home', label: 'home' },
+    { to: 'aethercore', label: 'core+' },
     { to: 'ribbondesk', label: 'ribbon' },
     { to: 'vault', label: 'vault' },
     { to: 'quietcore', label: 'core' },

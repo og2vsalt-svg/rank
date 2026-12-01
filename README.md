@@ -5,6 +5,7 @@ Private file hosting with soft size warnings only. Drop local files, get polishe
 Apple-style springs, frosted glass, and quiet animations. No hard limits. No boosting.
 
 ## Features
+- Aether Core: refined multi-file drop with shared caption, accent color picker, live progress, soft size warnings only. Polished Discord embeds on every resulting link. Apple-style springs on frosted glass.
 - Ribbon Desk: flowing multi-file and short-note arrivals into a quiet ribbon. Each becomes a polished share link with Discord embeds. Soft size warnings only. Apple springs.
 - Aurora Vault: calm multi-file drop with shared horizon note and aurora accent glow. Soft size warnings only. Discord embeds on every link. Quiet Apple springs on frosted glass.
 - Lumen Vault: refined multi-file drop with shared caption and accent color, live image previews, progress, soft size warnings only. Polished Discord embeds on every resulting link. Apple-style springs on frosted glass.

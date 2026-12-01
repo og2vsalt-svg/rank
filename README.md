@@ -5,6 +5,7 @@ Private file hosting with soft size warnings only. Drop local files, get polishe
 Apple-style springs, frosted glass, and quiet animations. No hard limits. No boosting.
 
 ## Features
+- Lumen Vault: refined multi-file drop with shared caption and accent color, live image previews, progress, soft size warnings only. Polished Discord embeds on every resulting link. Apple-style springs on frosted glass.
 - Quiet Core: refined central file hosting. Multi-file drops with shared caption and accent color. Soft size warnings only. Polished Discord embeds on every resulting link. Recent arrivals board.
 - File vault: local + cloud files, soft warnings for large drops that may feel slow. Full search, folders, starring, and one-click publish.
 - Markdown Forge: write markdown notes and publish them as clean .md files with live Discord embeds and soft length notes.

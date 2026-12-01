@@ -7,7 +7,7 @@ export default async function handler(req, res) {
   let image = `${proto}://${host}/og.png`;
   let type = 'website';
 
-  const path = req.url || '/';
+  const path = (req.url || '/').split('?')[0];
   const shareMatch = path.match(/\/s\/([a-zA-Z0-9_-]+)/);
   if (shareMatch) {
     const id = shareMatch[1];
@@ -36,6 +36,18 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietdock')) {
+    title = 'Quiet Dock — rankvault';
+    description = 'Sequential multi-file arrivals with optional lock. Soft size warnings only. Polished Discord embeds.';
+  } else if (path.includes('/vault')) {
+    title = 'File Vault — rankvault';
+    description = 'Local + cloud files. Soft warnings for large drops. Full search, folders, starring.';
+  } else if (path.includes('/share')) {
+    title = 'Recent Shares — rankvault';
+    description = 'Public shares with Discord embeds on every link.';
+  } else if (path === '/' || path === '/home') {
+    title = 'rankvault — private file hosting';
+    description = 'Drop anything. Share quietly. Soft size warnings only. Polished Discord embeds on every link.';
   }
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
@@ -44,24 +56,24 @@ export default async function handler(req, res) {
 <html>
 <head>
   <meta charset="utf-8" />
-  <title>${title.replace(/</g, '&lt;')}</title>
-  <meta name="description" content="${description.replace(/"/g, '&quot;')}" />
+  <title>${title.replace(/</g, '<')}</title>
+  <meta name="description" content="${description.replace(/"/g, '"')}" />
   <meta property="og:type" content="${type}" />
   <meta property="og:url" content="${url}" />
-  <meta property="og:title" content="${title.replace(/"/g, '&quot;')}" />
-  <meta property="og:description" content="${description.replace(/"/g, '&quot;')}" />
+  <meta property="og:title" content="${title.replace(/"/g, '"')}" />
+  <meta property="og:description" content="${description.replace(/"/g, '"')}" />
   <meta property="og:image" content="${image}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="${title.replace(/"/g, '&quot;')}" />
-  <meta name="twitter:description" content="${description.replace(/"/g, '&quot;')}" />
+  <meta name="twitter:title" content="${title.replace(/"/g, '"')}" />
+  <meta name="twitter:description" content="${description.replace(/"/g, '"')}" />
   <meta name="twitter:image" content="${image}" />
 </head>
 <body style="margin:0;background:#050506;color:#f5f5f7;font-family:system-ui;display:grid;place-items:center;min-height:100vh;text-align:center">
   <div>
-    <h1 style="font-size:2rem;font-weight:600;letter-spacing:-0.02em">${title.replace(/</g, '&lt;')}</h1>
-    <p style="color:#888">${description.replace(/</g, '&lt;')}</p>
+    <h1 style="font-size:2rem;font-weight:600;letter-spacing:-0.02em">${title.replace(/</g, '<')}</h1>
+    <p style="color:#888">${description.replace(/</g, '<')}</p>
   </div>
 </body>
 </html>`);

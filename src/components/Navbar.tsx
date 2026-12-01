@@ -16,6 +16,7 @@ export default function Navbar() {
     { to: 'nexus', label: 'nexus' },
     { to: 'cascade', label: 'cascade' },
     { to: 'direct', label: 'direct' },
+    { to: 'quietweave', label: 'weave' },
     { to: 'lumendesk', label: 'lumen' },
     { to: 'lumenquay', label: 'quay' },
     { to: 'lumenforge', label: 'forge' },

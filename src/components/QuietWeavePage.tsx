@@ -1,142 +1,175 @@
-import { useState } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import Navbar from './Navbar';
+import { useRouter } from './Router';
 import { publishLocalFile } from '../lib/cloudShare';
 
 export default function QuietWeavePage() {
-  const [notes, setNotes] = useState<string[]>(['']);
+  const { navigate } = useRouter();
+  const [dragging, setDragging] = useState(false);
   const [files, setFiles] = useState<File[]>([]);
-  const [title, setTitle] = useState('');
-  const [accent, setAccent] = useState('#AF52DE');
+  const [caption, setCaption] = useState('');
+  const [accent, setAccent] = useState('#0A84FF');
   const [busy, setBusy] = useState(false);
-  const [link, setLink] = useState<string | null>(null);
-  const [warn, setWarn] = useState<string | null>(null);
-  const [err, setErr] = useState('');
+  const [results, setResults] = useState<{ id: string; name: string; embed: string; warn?: string | null }[]>([]);
+  const [error, setError] = useState('');
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const updateNote = (i: number, v: string) => {
-    const next = [...notes];
-    next[i] = v;
-    setNotes(next);
+  const onDrop = useCallback((e: React.DragEvent) => {
+    e.preventDefault();
+    setDragging(false);
+    const list = Array.from(e.dataTransfer.files);
+    if (list.length) setFiles((prev) => [...prev, ...list]);
+  }, []);
+
+  const addFiles = (list: FileList | null) => {
+    if (!list) return;
+    setFiles((prev) => [...prev, ...Array.from(list)]);
   };
 
+  const remove = (idx: number) => setFiles((prev) => prev.filter((_, i) => i !== idx));
+
   const weave = async () => {
-    const body = notes.map((n) => n.trim()).filter(Boolean).join('\n\n');
-    if (!body && !files.length) return setErr('add a note or a file');
+    if (!files.length) return;
     setBusy(true);
-    setErr('');
-    setLink(null);
-    try {
-      if (files.length) {
-        const f = files[0];
-        const res = await publishLocalFile(f, {
-          caption: body || 'woven note',
-          color: accent,
-          cardTitle: title.trim() || f.name,
-          meta: { desk: 'quietweave', notes: notes.length },
-        });
-        if (res.ok && res.embed) setLink(res.embed);
-        else setErr(res.error || 'file upload failed');
+    setError('');
+    setResults([]);
+    const out: typeof results = [];
+    for (const file of files) {
+      const res = await publishLocalFile(file, {
+        caption: caption.trim() || undefined,
+        color: accent,
+        meta: { weave: true },
+      });
+      if (res.ok && res.id && res.embed) {
+        out.push({ id: res.id, name: file.name, embed: res.embed, warn: res.warn });
       } else {
-        const blob = new Blob([body], { type: 'text/markdown' });
-        const f = new File([blob], `${(title.trim() || 'weave').replace(/\s+/g, '-')}.md`, { type: 'text/markdown' });
-        const res = await publishLocalFile(f, {
-          caption: 'quiet weave',
-          color: accent,
-          cardTitle: title.trim() || 'Quiet Weave',
-          meta: { desk: 'quietweave' },
-        });
-        if (res.ok && res.embed) setLink(res.embed);
-        else setErr(res.error || 'note publish failed');
+        setError(res.error || `failed on ${file.name}`);
+        setBusy(false);
+        return;
       }
-    } catch (e: any) {
-      setErr(e.message || 'something slowed');
     }
+    setResults(out);
     setBusy(false);
   };
 
+  const totalSize = files.reduce((n, f) => n + f.size, 0);
+  const slow = totalSize > 40 * 1024 * 1024;
+
   return (
-    <div className="mesh min-h-screen">
-      <Navbar />
-      <div className="pt-32 pb-24 px-6 max-w-xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.98 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ type: 'spring', stiffness: 115, damping: 20 }}
-          className="glass rounded-[32px] p-8 shadow-2xl"
+    <div className="min-h-screen pt-28 px-5 pb-20 max-w-2xl mx-auto">
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ type: 'spring', stiffness: 110, damping: 22 }}
+        className="space-y-8"
+      >
+        <div className="text-center">
+          <p className="text-xs tracking-widest text-[#0A84FF] uppercase">quiet weave</p>
+          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white mt-1">Weave a few files.</h1>
+          <p className="text-neutral-400 mt-2 text-sm max-w-md mx-auto">Drop several local files. Shared caption and accent. Soft size warnings only. Every resulting link ships with a polished Discord embed.</p>
+        </div>
+
+        <div
+          onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+          onDragLeave={() => setDragging(false)}
+          onDrop={onDrop}
+          onClick={() => inputRef.current?.click()}
+          className={`glass rounded-[2rem] p-12 text-center border-2 border-dashed cursor-pointer transition-colors ${dragging ? 'border-[#0A84FF] bg-white/8' : 'border-white/12'}`}
         >
-          <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Quiet Weave</p>
-          <h1 className="text-[28px] font-semibold tracking-tight mb-3">Notes and a file, together.</h1>
-          <p className="text-neutral-400 text-[14px] leading-relaxed mb-6">
-            Weave short notes. Optionally attach one local file. Publish as a clean share with Discord embed. Soft warnings only. No hard limits. Apple-style springs on frosted glass.
-          </p>
-
           <input
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder="Title"
-            className="w-full bg-black/20 border border-white/10 rounded-[16px] px-4 py-3 text-[15px] text-white placeholder:text-neutral-500 mb-4 focus:outline-none focus:border-white/20"
+            ref={inputRef}
+            type="file"
+            multiple
+            className="hidden"
+            onChange={(e) => addFiles(e.target.files)}
           />
+          <p className="text-neutral-300 text-sm">{files.length ? `${files.length} file${files.length > 1 ? 's' : ''} ready` : 'Drop files or click to choose'}</p>
+          {files.length > 0 && <p className="text-xs text-neutral-500 mt-2">{(totalSize / 1024 / 1024).toFixed(1)} MB total</p>}
+        </div>
 
-          {notes.map((n, i) => (
-            <textarea
-              key={i}
-              value={n}
-              onChange={(e) => updateNote(i, e.target.value)}
-              placeholder={i === 0 ? 'First note…' : 'Another note…'}
-              rows={2}
-              className="w-full bg-black/20 border border-white/10 rounded-[16px] px-4 py-3 text-[15px] text-white placeholder:text-neutral-500 mb-2 resize-none focus:outline-none focus:border-white/20"
+        {slow && (
+          <p className="text-amber-400/90 text-xs text-center">Large batch — may feel slow while uploading. No hard limit.</p>
+        )}
+
+        <AnimatePresence>
+          {files.length > 0 && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="space-y-2"
+            >
+              {files.map((f, i) => (
+                <div key={i} className="glass rounded-2xl px-4 py-3 flex items-center justify-between text-sm">
+                  <span className="truncate text-white">{f.name}</span>
+                  <button onClick={() => remove(i)} className="text-neutral-500 hover:text-white text-xs ml-3">remove</button>
+                </div>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <div className="space-y-3">
+          <input
+            value={caption}
+            onChange={(e) => setCaption(e.target.value)}
+            placeholder="Shared caption for the Discord cards"
+            className="w-full glass rounded-2xl px-4 py-3 text-sm text-white outline-none placeholder:text-neutral-600"
+          />
+          <div className="flex items-center gap-3">
+            <label className="text-xs text-neutral-500">Accent</label>
+            <input
+              type="color"
+              value={accent}
+              onChange={(e) => setAccent(e.target.value)}
+              className="w-10 h-10 rounded-full border border-white/10 bg-transparent cursor-pointer"
             />
-          ))}
-
-          <button
-            type="button"
-            onClick={() => setNotes([...notes, ''])}
-            className="text-[13px] text-neutral-400 hover:text-white mb-4 transition"
-          >
-            + add note
-          </button>
-
-          <div className="flex items-center gap-4 mb-5">
-            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-full cursor-pointer border-0" />
-            <label className="text-[13px] text-neutral-300 cursor-pointer hover:text-white transition">
-              {files[0] ? files[0].name : 'Attach one local file (optional)'}
-              <input type="file" className="hidden" onChange={(e) => {
-                const f = e.target.files?.[0] || null;
-                setFiles(f ? [f] : []);
-                setWarn(f && f.size > 40 * 1024 * 1024 ? 'Large file. May feel slow. No hard limit.' : null);
-              }} />
-            </label>
+            <span className="text-xs text-neutral-400 font-mono">{accent}</span>
           </div>
+        </div>
 
-          {warn && <p className="text-[12px] text-amber-300/90 mb-3">{warn}</p>}
+        <motion.button
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+          disabled={!files.length || busy}
+          onClick={weave}
+          className="w-full py-3.5 bg-[#0A84FF] text-white rounded-full text-sm font-medium disabled:opacity-40"
+        >
+          {busy ? 'Weaving…' : 'Weave share links'}
+        </motion.button>
 
-          <motion.button
-            whileTap={{ scale: 0.96 }}
-            whileHover={{ scale: 1.02 }}
-            onClick={weave}
-            disabled={busy}
-            className="w-full rounded-[18px] py-3.5 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-lg"
-            style={{ background: accent }}
-          >
-            {busy ? 'Weaving…' : 'Publish weave'}
-          </motion.button>
-
-          <AnimatePresence>
-            {link && (
-              <motion.a
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                href={link}
-                className="block mt-5 text-[13px] break-all"
-                style={{ color: accent }}
-              >
-                {link}
-              </motion.a>
-            )}
-            {err && <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 text-[12px] text-red-400">{err}</motion.p>}
-          </AnimatePresence>
-        </motion.div>
-      </div>
+        <AnimatePresence>
+          {error && (
+            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-red-400 text-sm text-center">{error}</motion.p>
+          )}
+          {results.length > 0 && (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="space-y-3"
+            >
+              <p className="text-xs text-neutral-500 text-center">Woven links (Discord embeds ready)</p>
+              {results.map((r) => (
+                <div key={r.id} className="glass rounded-3xl p-4 space-y-2">
+                  <p className="text-sm text-white truncate">{r.name}</p>
+                  <p className="text-xs text-neutral-400 break-all">{r.embed}</p>
+                  {r.warn && <p className="text-xs text-amber-400">{r.warn}</p>}
+                  <div className="flex gap-2 pt-1">
+                    <button
+                      onClick={() => navigator.clipboard.writeText(r.embed)}
+                      className="flex-1 py-2 glass rounded-full text-xs"
+                    >Copy</button>
+                    <button
+                      onClick={() => navigate('share', r.id)}
+                      className="flex-1 py-2 bg-white/10 rounded-full text-xs"
+                    >Open</button>
+                  </div>
+                </div>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
     </div>
   );
 }

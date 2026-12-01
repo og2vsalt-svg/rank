@@ -18,6 +18,8 @@ export default function Navbar() {
     { to: 'cascade', label: 'cascade' },
     { to: 'direct', label: 'direct' },
     { to: 'quietweave', label: 'weave' },
+    { to: 'quietpulse', label: 'pulse' },
+    { to: 'echopulse', label: 'echo+' },
     { to: 'lumendesk', label: 'lumen' },
     { to: 'lumenquay', label: 'quay' },
     { to: 'lumenforge', label: 'forge' },

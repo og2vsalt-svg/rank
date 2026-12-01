@@ -11,6 +11,7 @@ export default function Navbar() {
   const links = [
     { to: 'home', label: 'home' },
     { to: 'vault', label: 'vault' },
+    { to: 'quietcore', label: 'core' },
     { to: 'quietloom', label: 'loom' },
     { to: 'stilldrop', label: 'still' },
     { to: 'quiethorizon', label: 'horizon' },

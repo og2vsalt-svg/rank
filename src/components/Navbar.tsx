@@ -26,6 +26,7 @@ export default function Navbar() {
     { to: 'harbor', label: 'harbor' },
     { to: 'echoquay', label: 'echo' },
     { to: 'quietstill', label: 'stilldesk' },
+    { to: 'horizonatlas', label: 'atlas' },
     { to: 'share', label: 'shares' },
     { to: 'studio', label: 'studio' },
     { to: 'notes', label: 'notes' },

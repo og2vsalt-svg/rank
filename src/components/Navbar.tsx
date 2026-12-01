@@ -12,6 +12,8 @@ export default function Navbar() {
     { to: 'home', label: 'home' },
     { to: 'vault', label: 'vault' },
     { to: 'quietcore', label: 'core' },
+    { to: 'markdownforge', label: 'md' },
+    { to: 'paletteforge', label: 'palette' },
     { to: 'quietloom', label: 'loom' },
     { to: 'stilldrop', label: 'still' },
     { to: 'quiethorizon', label: 'horizon' },

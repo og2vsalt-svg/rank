@@ -5,6 +5,7 @@ Private file hosting with soft size warnings only. Drop local files, get polishe
 Apple-style springs, frosted glass, and quiet animations. No hard limits. No boosting.
 
 ## Features
+- Quiet Core: refined central file hosting. Multi-file drops with shared caption and accent color. Soft size warnings only. Polished Discord embeds on every resulting link. Recent arrivals board.
 - File vault: local + cloud files, soft warnings for large drops that may feel slow. Full search, folders, starring, and one-click publish.
 - Quiet Loom: multi-file drop with a shared note and accent. Soft size warnings only. Discord embeds on every resulting link.
 - Still Drop: focused single-file share with live caption, accent color, and instant Discord embed link.

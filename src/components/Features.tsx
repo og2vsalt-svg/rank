@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Quiet Core', desc: 'Central file hosting. Multi-file drops with shared caption and accent. Soft size warnings only. Polished Discord embeds on every link.', to: 'quietcore', icon: '◆' },
   { title: 'Vault', desc: 'Local file management. Search, folders, star, publish to Discord-ready links. Soft warnings only.', to: 'vault', icon: '▣' },
   { title: 'Quiet Loom', desc: 'Weave several local files under one shared note and accent. Soft size warnings only. Discord embeds on every link.', to: 'quietloom', icon: '◇' },
   { title: 'Stillwater', desc: 'A single quiet surface. Drop one file. Soft size warnings only. Polished Discord embeds.', to: 'stillwater', icon: '○' },

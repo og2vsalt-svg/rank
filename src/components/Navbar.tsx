@@ -10,6 +10,7 @@ export default function Navbar() {
 
   const links = [
     { to: 'home', label: 'home' },
+    { to: 'prismstill', label: 'prism' },
     { to: 'lumenstill', label: 'still+' },
     { to: 'pulseharbor', label: 'pulse+' },
     { to: 'stillharbor', label: 'harbor' },

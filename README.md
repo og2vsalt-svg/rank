@@ -5,6 +5,7 @@ Private file hosting with soft size warnings only. Drop local files, get polishe
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only.
 
 ## Features
+- Prism Still: refined single-file or short-note share with accent color picker and live preview. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Lumen Still: refined single-file drop with optional lock password, accent color, and live preview. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Pulse Harbor: living visual board of recent public shares with live search. Hover springs. Discord embeds on every link. Soft notes only.
 - Still Harbor: calm multi-file drop with shared note, accent color, live image previews, soft size warnings only. Polished Discord embeds on every link. Recent arrivals board. Apple-style springs on frosted glass.

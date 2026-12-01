@@ -12,6 +12,7 @@ export default function Navbar() {
     { to: 'home', label: 'home' },
     { to: 'aethercore', label: 'core+' },
     { to: 'ribbondesk', label: 'ribbon' },
+    { to: 'auroraprism', label: 'prism+' },
     { to: 'vault', label: 'vault' },
     { to: 'quietcore', label: 'core' },
     { to: 'markdownforge', label: 'md' },

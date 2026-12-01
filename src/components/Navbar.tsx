@@ -18,6 +18,7 @@ export default function Navbar() {
     { to: 'stilldrop', label: 'still' },
     { to: 'quiethorizon', label: 'horizon' },
     { to: 'nexus', label: 'nexus' },
+    { to: 'harbornexus', label: 'harbor+' },
     { to: 'cascade', label: 'cascade' },
     { to: 'direct', label: 'direct' },
     { to: 'quietweave', label: 'weave' },

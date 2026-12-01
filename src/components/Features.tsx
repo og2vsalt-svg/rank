@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Lumen Nexus', desc: 'Quiet central drop for files and short notes. Soft size warnings only. Polished Discord embeds on every link. Apple springs.', to: 'lumennexus', icon: '◇' },
   { title: 'Lumen Share', desc: 'One file, live Discord card preview, accent and caption. Soft size warnings only. Polished embeds. Apple springs.', to: 'lumenshare', icon: '◇' },
   { title: 'Echo Ledger', desc: 'Multi-file quiet ledger with shared note and accent. Soft size warnings only. Polished Discord embeds on every link. Apple springs.', to: 'echoledger', icon: '◎' },
   { title: 'Lumen Still', desc: 'Refined single-file drop with optional lock and accent. Soft size warnings only. Polished Discord embeds on every link.', to: 'lumenstill', icon: '○' },

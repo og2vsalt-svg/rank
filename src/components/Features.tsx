@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Lumen Still', desc: 'Refined single-file drop with optional lock and accent. Soft size warnings only. Polished Discord embeds on every link.', to: 'lumenstill', icon: '○' },
+  { title: 'Pulse Harbor', desc: 'Living visual board of recent public shares with search. Apple springs. Discord embeds on every link.', to: 'pulseharbor', icon: '∿' },
   { title: 'Aurora Prism', desc: 'Multi-file drop with per-file accent colors and shared caption. Soft size warnings only. Polished Discord embeds on every link.', to: 'auroraprism', icon: '◇' },
   { title: 'Quiet Core', desc: 'Central file hosting. Multi-file drops with shared caption and accent. Soft size warnings only. Polished Discord embeds on every link.', to: 'quietcore', icon: '◆' },
   { title: 'Vault', desc: 'Local file management. Search, folders, star, publish to Discord-ready links. Soft warnings only.', to: 'vault', icon: '▣' },

@@ -5,6 +5,7 @@ Private file hosting with soft size warnings only. Drop local files, get polishe
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only.
 
 ## Features
+- Echo Ledger: multi-file quiet ledger with shared note and accent. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Quiet Lock: single-file drop with optional password protection. Soft size warnings only. Polished Discord embeds. Apple-style springs on frosted glass.
 - Note Wall: write short notes that become .txt shares. Recent notes board. Soft length notes only. Discord-ready links.
 - Improved Share view: full file previews (images), download links, password unlock for locked shares, Discord embeds on every link.

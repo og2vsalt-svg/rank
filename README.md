@@ -5,6 +5,8 @@ Private file hosting with soft size warnings only. Drop local files, get polishe
 Apple-style springs, frosted glass, and quiet animations. No hard limits. No boosting.
 
 ## Features
+- Quiet Flow: sequential multi-file publishing with live progress. Soft size warnings only. Discord embeds on every link. Apple-style springs.
+- Horizon Note: write a short text note and publish it as a polished .txt share. Soft length notes only. Discord-ready links.
 - Aurora Prism: multi-file drop where each file carries its own accent color, shared caption, live previews, soft size warnings only. Polished Discord embeds on every resulting link. Apple-style springs on frosted glass.
 - Aether Core: refined multi-file drop with shared caption, accent color picker, live progress, soft size warnings only. Polished Discord embeds on every resulting link. Apple-style springs on frosted glass.
 - Ribbon Desk: flowing multi-file and short-note arrivals into a quiet ribbon. Each becomes a polished share link with Discord embeds. Soft size warnings only. Apple springs.

@@ -5,6 +5,7 @@ Private file hosting with soft size warnings only. Drop local files, get polishe
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only.
 
 ## Features
+- Lumen Nexus: quiet central drop for local files and short notes. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Lumen Share: refined single-file drop with live Discord card preview, custom title, caption, and accent. Soft size warnings only. Polished embeds. Apple-style springs on frosted glass.
 - Pulse Timeline: vertical living timeline of recent public shares. Search, hover springs, Discord embeds on every link. Soft notes only.
 - Note Loom: write a note, see a live Discord embed preview, publish as a polished .txt share. Soft length notes only.

@@ -10,6 +10,8 @@ export default function Navbar() {
 
   const links = [
     { to: 'home', label: 'home' },
+    { to: 'lumenplayer', label: 'player' },
+    { to: 'qratlas', label: 'qr' },
     { to: 'quietgarden', label: 'garden' },
     { to: 'horizonsequence', label: 'sequence' },
     { to: 'quietthread', label: 'thread+' },

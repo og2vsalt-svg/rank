@@ -5,6 +5,8 @@ Private file hosting with soft size warnings only. Drop local files, get polishe
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only.
 
 ## Features
+- Lumen Player: quiet media haven for public audio and video shares. Native playback, progress springs, soft size notes. Discord embeds on every link.
+- QR Atlas: generate stylized QR codes for any share link. Download as image. Soft notes only. Polished Discord embeds ready.
 - Still Haven: refined multi-file drop into a still haven. Shared note and accent. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Quiet Garden: plant local files into a living garden. Shared note and accent. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Horizon Sequence: numbered sequence of local files and short notes under a shared title. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.

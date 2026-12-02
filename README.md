@@ -5,6 +5,7 @@ Private file hosting with soft size warnings only. Drop local files, get polishe
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only.
 
 ## Features
+- Horizon Drop: refined single-file share with live accent color picker. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Media Haven: quiet drops for audio, video, and images with native players. Soft size notes only. Polished Discord embeds on every link. Apple springs.
 - Annotation Desk: drop one file and attach quiet annotations. Soft size warnings only. Polished Discord embeds. Apple-style springs on frosted glass.
 - Quiet Board: living public board for notes and files. Soft size warnings only. Every post ships with polished Discord embeds.

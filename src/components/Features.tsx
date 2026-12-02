@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Still Haven', desc: 'Refined multi-file drop into a still haven. Shared note and accent. Soft size warnings only. Polished Discord embeds on every link. Apple springs.', to: 'stillhaven', icon: '⌂' },
   { title: 'Quiet Garden', desc: 'Plant local files into a living garden. Shared note and accent. Soft size warnings only. Polished Discord embeds on every link. Apple springs.', to: 'quietgarden', icon: '⚘' },
   { title: 'Horizon Sequence', desc: 'Numbered sequence of local files and short notes under a shared title. Soft size warnings only. Polished Discord embeds on every link. Apple springs.', to: 'horizonsequence', icon: '∴' },
   { title: 'Mosaic', desc: 'Compose a living grid of images or files. Per-tile notes, shared title and accent. Soft size warnings only. Polished Discord embeds on every link. Apple springs.', to: 'mosaic', icon: '▦' },

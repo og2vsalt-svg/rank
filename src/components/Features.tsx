@@ -2,6 +2,9 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Media Haven', desc: 'Quiet drops for audio, video, and images with native players. Soft size notes only. Polished Discord embeds on every link. Apple springs.', to: 'mediahaven', icon: '▶' },
+  { title: 'Annotation Desk', desc: 'Drop one file and attach quiet annotations. Soft size warnings only. Polished Discord embeds. Apple-style springs.', to: 'annotationdesk', icon: '✎' },
+  { title: 'Quiet Board', desc: 'Living public board for notes and files. Soft size warnings only. Every post ships with polished Discord embeds.', to: 'quietboard', icon: '▢' },
   { title: 'Lumen Sketch', desc: 'Quiet canvas for drawing moments. Publish as polished image shares. Soft size notes only. Discord embeds ready. Apple springs.', to: 'lumensketch', icon: '✎' },
   { title: 'Still Haven', desc: 'Refined multi-file drop into a still haven. Shared note and accent. Soft size warnings only. Polished Discord embeds on every link. Apple springs.', to: 'stillhaven', icon: '⌂' },
   { title: 'Quiet Garden', desc: 'Plant local files into a living garden. Shared note and accent. Soft size warnings only. Polished Discord embeds on every link. Apple springs.', to: 'quietgarden', icon: '⚘' },

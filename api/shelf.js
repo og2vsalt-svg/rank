@@ -1,3 +1,11 @@
+function esc(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 export default async function handler(req, res) {
   const host = req.headers.host || 'rank.vercel.app';
   const proto = req.headers['x-forwarded-proto'] || 'https';
@@ -36,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietannotatebatch')) {
+    title = 'Quiet Annotate Batch — rankvault';
+    description = 'Drop local files, attach a quiet note and accent to each. Soft size warnings only. Polished Discord embeds on every link.';
   } else if (path.includes('/voicedesk')) {
     title = 'Voice Desk — rankvault';
     description = 'Record a quiet voice note and publish it as a polished share. Soft size notes only. Discord embeds on every link.';
@@ -71,30 +82,35 @@ export default async function handler(req, res) {
     description = 'Drop anything. Share quietly. Soft size warnings only. Polished Discord embeds on every link.';
   }
 
+  const safeTitle = esc(title);
+  const safeDesc = esc(description);
+  const safeImage = esc(image);
+  const safeUrl = esc(url);
+
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 's-maxage=60');
   res.status(200).send(`<!doctype html>
 <html>
 <head>
   <meta charset="utf-8" />
-  <title>${title.replace(/</g, '<')}</title>
-  <meta name="description" content="${description.replace(/"/g, '"')}" />
+  <title>${safeTitle}</title>
+  <meta name="description" content="${safeDesc}" />
   <meta property="og:type" content="${type}" />
-  <meta property="og:url" content="${url}" />
-  <meta property="og:title" content="${title.replace(/"/g, '"')}" />
-  <meta property="og:description" content="${description.replace(/"/g, '"')}" />
-  <meta property="og:image" content="${image}" />
+  <meta property="og:url" content="${safeUrl}" />
+  <meta property="og:title" content="${safeTitle}" />
+  <meta property="og:description" content="${safeDesc}" />
+  <meta property="og:image" content="${safeImage}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="${title.replace(/"/g, '"')}" />
-  <meta name="twitter:description" content="${description.replace(/"/g, '"')}" />
-  <meta name="twitter:image" content="${image}" />
+  <meta name="twitter:title" content="${safeTitle}" />
+  <meta name="twitter:description" content="${safeDesc}" />
+  <meta name="twitter:image" content="${safeImage}" />
 </head>
 <body style="margin:0;background:#050506;color:#f5f5f7;font-family:system-ui;display:grid;place-items:center;min-height:100vh;text-align:center">
   <div>
-    <h1 style="font-size:2rem;font-weight:600;letter-spacing:-0.02em">${title.replace(/</g, '<')}</h1>
-    <p style="color:#888">${description.replace(/</g, '<')}</p>
+    <h1 style="font-size:2rem;font-weight:600;letter-spacing:-0.02em">${safeTitle}</h1>
+    <p style="color:#888">${safeDesc}</p>
   </div>
 </body>
 </html>`);

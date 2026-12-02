@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Quiet Compare', desc: 'Two local files side by side. Inspect sizes, then publish both as polished shares. Soft size warnings only. Discord embeds on every link. Apple springs.', to: 'quietcompare', icon: '↔' },
   { title: 'Media Haven', desc: 'Quiet drops for audio, video, and images with native players. Soft size notes only. Polished Discord embeds on every link. Apple springs.', to: 'mediahaven', icon: '▶' },
   { title: 'Annotation Desk', desc: 'Drop one file and attach quiet annotations. Soft size warnings only. Polished Discord embeds. Apple-style springs.', to: 'annotationdesk', icon: '✎' },
   { title: 'Quiet Board', desc: 'Living public board for notes and files. Soft size warnings only. Every post ships with polished Discord embeds.', to: 'quietboard', icon: '▢' },

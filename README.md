@@ -5,6 +5,8 @@ Private file hosting with soft size warnings only. Drop local files, get polishe
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only.
 
 ## Features
+- Voice Desk: record a quiet voice note from your microphone and publish it as a polished share. Soft size notes only. Discord embeds on every link. Apple-style springs on frosted glass.
+- Polaroid Still: turn any local image into a quiet polaroid with caption. Publish as a polished image share. Soft size warnings only. Discord embeds ready. Apple springs.
 - Spectrum Desk: multi-file drop with per-file accents and quiet notes. Shared caption optional. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Aether Mosaic: luminous mosaic of local images. Publish pieces or a single composite canvas. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Album Haven: quiet multi-image album. Drop several local files, publish them under a shared title and note as polished shares. Every link ships with a Discord embed. Soft size warnings only. Apple-style springs on frosted glass.

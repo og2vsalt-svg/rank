@@ -5,6 +5,7 @@ Private file hosting with soft size warnings only. Drop local files, get polishe
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only.
 
 ## Features
+- Vault Drop: focused multi-file drop surface for local files. Shared caption, soft size notes for large batches, one-click publish to the database. Every resulting link ships with polished Discord embeds. Apple-style springs on frosted glass.
 - Mosaic: compose a living grid of images or files. Per-tile notes, shared title and accent. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Journal: sequential quiet notes under one title. Each becomes a polished .txt share. Soft length notes only. Discord embeds ready. Apple springs.
 - Quiet Dock: sequential multi-file harbor with optional lock password, shared caption, accent glow, live progress, and recent docks board. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.

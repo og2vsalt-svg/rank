@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Horizon Sequence', desc: 'Numbered sequence of local files and short notes under a shared title. Soft size warnings only. Polished Discord embeds on every link. Apple springs.', to: 'horizonsequence', icon: '∴' },
   { title: 'Mosaic', desc: 'Compose a living grid of images or files. Per-tile notes, shared title and accent. Soft size warnings only. Polished Discord embeds on every link. Apple springs.', to: 'mosaic', icon: '▦' },
   { title: 'Journal', desc: 'Sequential quiet notes under one title. Each becomes a polished .txt share. Soft length notes only. Discord embeds ready.', to: 'journal', icon: '✎' },
   { title: 'Lumen Nexus', desc: 'Quiet central drop for files and short notes. Soft size warnings only. Polished Discord embeds on every link. Apple springs.', to: 'lumennexus', icon: '◇' },

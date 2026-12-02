@@ -5,6 +5,7 @@ Private file hosting with soft size warnings only. Drop local files, get polishe
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only.
 
 ## Features
+- Horizon Sequence: numbered sequence of local files and short notes under a shared title. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Quiet Thread: compose a living sequence of local files and short notes under a shared title. Per-step accents, soft size warnings only. Every resulting link ships with polished Discord embeds. Apple-style springs on frosted glass.
 - Vault Drop: focused multi-file drop surface for local files. Shared caption, soft size notes for large batches, one-click publish to the database. Every resulting link ships with polished Discord embeds. Apple-style springs on frosted glass.
 - Mosaic: compose a living grid of images or files. Per-tile notes, shared title and accent. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.

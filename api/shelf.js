@@ -36,6 +36,12 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/voicedesk')) {
+    title = 'Voice Desk — rankvault';
+    description = 'Record a quiet voice note and publish it as a polished share. Soft size notes only. Discord embeds on every link.';
+  } else if (path.includes('/polaroidstill')) {
+    title = 'Polaroid Still — rankvault';
+    description = 'Turn any image into a quiet polaroid with caption. Soft size warnings only. Polished Discord embeds.';
   } else if (path.includes('/mediahaven')) {
     title = 'Media Haven — rankvault';
     description = 'Quiet drops for audio, video, and images with native players. Soft size notes only. Polished Discord embeds on every link.';

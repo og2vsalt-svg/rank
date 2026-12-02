@@ -10,6 +10,7 @@ export default function Navbar() {
 
   const links = [
     { to: 'home', label: 'home' },
+    { to: 'horizonpair', label: 'pair' },
     { to: 'mediahaven', label: 'media' },
     { to: 'annotationdesk', label: 'annotate' },
     { to: 'quietboard', label: 'board' },

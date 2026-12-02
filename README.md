@@ -5,6 +5,7 @@ Private file hosting with soft size warnings only. Drop local files, get polishe
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only.
 
 ## Features
+- Lumen Sketch: quiet canvas for drawing moments. Publish as polished image shares with Discord embeds. Soft size notes only. Apple springs.
 - Lumen Player: quiet media haven for public audio and video shares. Native playback, progress springs, soft size notes. Discord embeds on every link.
 - QR Atlas: generate stylized QR codes for any share link. Download as image. Soft notes only. Polished Discord embeds ready.
 - Still Haven: refined multi-file drop into a still haven. Shared note and accent. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.

@@ -5,6 +5,7 @@ Private file hosting with soft size warnings only. Drop local files, get polishe
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only.
 
 ## Features
+- Still Haven: refined multi-file drop into a still haven. Shared note and accent. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Quiet Garden: plant local files into a living garden. Shared note and accent. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Horizon Sequence: numbered sequence of local files and short notes under a shared title. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Quiet Thread: compose a living sequence of local files and short notes under a shared title. Per-step accents, soft size warnings only. Every resulting link ships with polished Discord embeds. Apple-style springs on frosted glass.

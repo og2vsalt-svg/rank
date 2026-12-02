@@ -1,75 +1,124 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { useState, useCallback, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from './Navbar';
-import { publishLocalFile } from '../lib/cloudShare';
+import { publishLocalFile, shareUrls } from '../lib/cloudShare';
 import { useRouter } from './Router';
-
-function pretty(n: number) {
-  if (n < 1024) return n + ' b';
-  if (n < 1024 * 1024) return Math.round(n / 1024) + ' kb';
-  return (n / (1024 * 1024)).toFixed(1) + ' mb';
-}
 
 export default function BeaconPage() {
   const { navigate } = useRouter();
-  const [signal, setSignal] = useState('');
-  const [fadeAt, setFadeAt] = useState('');
   const [file, setFile] = useState<File | null>(null);
+  const [preview, setPreview] = useState<string | null>(null);
+  const [note, setNote] = useState('');
+  const [accent, setAccent] = useState('#0A84FF');
   const [busy, setBusy] = useState(false);
-  const [warn, setWarn] = useState('');
-  const [err, setErr] = useState('');
-  const [link, setLink] = useState('');
+  const [result, setResult] = useState<{ id: string; link: string; warn?: string } | null>(null);
+  const [error, setError] = useState('');
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const light = async () => {
-    if (!signal.trim()) return;
-    setBusy(true);
-    setErr('');
-    try {
-      let shareId: string | null = null;
-      if (file) {
-        const shared = await publishLocalFile(file, { author: 'beacon', caption: signal, cardTitle: signal.slice(0, 80) });
-        if (!shared.ok || !shared.id) throw new Error(shared.error || 'the file did not land');
-        shareId = shared.id;
-        if (shared.warn) setWarn(shared.warn);
-      }
-      const res = await fetch('/api/beacon', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ signal, fadeAt: fadeAt ? new Date(fadeAt).toISOString() : null, shareId, author: 'beacon' }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'beacon table did not light');
-      const card = `${location.origin}/beacon/${data.beacon.id}`;
-      setLink(card);
-      try { await navigator.clipboard.writeText(card); } catch {}
-      navigate('beacon', data.beacon.id);
-    } catch (e: any) {
-      setErr(e?.message || 'failed');
+  const choose = useCallback((f: File) => {
+    setFile(f);
+    setResult(null);
+    setError('');
+    if (f.type.startsWith('image/')) {
+      setPreview(URL.createObjectURL(f));
+    } else {
+      setPreview(null);
     }
+  }, []);
+
+  const publish = async () => {
+    if (!file || busy) return;
+    setBusy(true);
+    setError('');
+    const res = await publishLocalFile(file, {
+      caption: note.trim() || file.name,
+      color: accent,
+      cardTitle: file.name,
+      meta: { desk: 'beacon', note: note.trim() },
+    });
     setBusy(false);
+    if (res.ok && res.id) {
+      const link = shareUrls(res.id).embed;
+      setResult({ id: res.id, link, warn: res.warn || undefined });
+      try { await navigator.clipboard.writeText(link); } catch {}
+    } else {
+      setError(res.error || 'could not publish');
+    }
   };
 
   return (
     <div className="mesh min-h-screen">
       <Navbar />
-      <div className="pt-28 pb-20 px-5 max-w-xl mx-auto">
-        <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} className="glass rounded-[28px] p-7">
-          <p className="text-[#ffd60a] text-sm mb-2">beacon</p>
-          <h1 className="text-3xl font-semibold tracking-tight mb-3">light a signal. the fade is a note, not a lock.</h1>
-          <p className="text-neutral-400 text-sm mb-6">the line lives in the beacon table. an optional local file still lands in the share database. discord unfurls /beacon and /s. no size gate.</p>
-          <textarea value={signal} onChange={(e) => setSignal(e.target.value)} rows={3} placeholder="the door is on the latch" className="w-full mb-3 rounded-2xl bg-white/5 border border-white/10 px-4 py-3 text-sm outline-none focus:border-[#ffd60a]/50 transition-colors" />
-          <label className="block text-xs text-neutral-500 mb-1">fade after (optional)</label>
-          <input type="datetime-local" value={fadeAt} onChange={(e) => setFadeAt(e.target.value)} className="w-full mb-4 rounded-2xl bg-white/5 border border-white/10 px-4 py-3 text-sm outline-none" />
-          <label className="block cursor-pointer rounded-[24px] border border-dashed border-white/15 hover:border-[#ffd60a]/40 p-8 text-center mb-4 transition-colors duration-300">
-            <input type="file" className="hidden" onChange={(e) => { const f = e.target.files?.[0] || null; setFile(f); setWarn(f && f.size > 24 * 1024 * 1024 ? 'a heavy lantern. the send may feel slow. nothing is refused for size.' : ''); }} />
-            <span className="text-sm text-neutral-300">{file ? `${file.name} · ${pretty(file.size)}` : 'optional local file'}</span>
-          </label>
-          {warn && <p className="text-xs text-amber-300/80 mb-3">{warn}</p>}
-          {err && <p className="text-xs text-red-400 mb-3">{err}</p>}
-          <button onClick={light} disabled={busy || !signal.trim()} className="px-5 py-2.5 rounded-full bg-white text-black text-sm font-medium disabled:opacity-40 active:scale-[0.98] transition-transform">
-            {busy ? 'lighting…' : 'light it'}
-          </button>
-          {link && <p className="text-xs text-neutral-500 mt-4 break-all">discord card copied: {link}</p>}
+      <div className="pt-28 pb-24 px-5 max-w-xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: 'spring', stiffness: 80, damping: 18 }}
+          className="glass rounded-[36px] p-8 md:p-10"
+        >
+          <p className="text-[#0A84FF] text-sm tracking-wide mb-2">quiet beacon</p>
+          <h1 className="text-3xl font-semibold tracking-tight text-white mb-3">One quiet signal.</h1>
+          <p className="text-neutral-400 text-sm leading-relaxed mb-8">Drop a local file. Attach a short note. Publish a polished share with Discord embed. Soft size warnings only. No hard limits.</p>
+
+          <div
+            onClick={() => inputRef.current?.click()}
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault();
+              if (e.dataTransfer.files[0]) choose(e.dataTransfer.files[0]);
+            }}
+            className="border-2 border-dashed border-white/10 rounded-3xl p-12 text-center mb-6 cursor-pointer hover:border-[#0A84FF]/40 transition bg-black/20"
+          >
+            <input ref={inputRef} type="file" className="hidden" onChange={(e) => e.target.files?.[0] && choose(e.target.files[0])} />
+            {file ? (
+              <div>
+                {preview && <img src={preview} alt="" className="mx-auto mb-3 w-32 h-32 object-cover rounded-2xl" />}
+                <p className="text-white text-sm font-medium">{file.name}</p>
+                <p className="text-xs text-neutral-500 mt-1">{(file.size / 1024 / 1024).toFixed(1)} MB</p>
+              </div>
+            ) : (
+              <p className="text-neutral-300 text-sm">Drop a file or click to choose</p>
+            )}
+          </div>
+
+          <textarea
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+            placeholder="Optional short note for the embed"
+            rows={2}
+            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3 text-sm text-white placeholder:text-neutral-500 mb-5 focus:outline-none focus:border-[#0A84FF]/40 resize-none"
+          />
+
+          <div className="flex items-center gap-3 mb-6">
+            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-8 h-8 rounded-full cursor-pointer border-0" />
+            <span className="text-xs text-neutral-500">Accent glow</span>
+          </div>
+
+          {file && file.size > 40 * 1024 * 1024 && (
+            <p className="text-xs text-amber-300/80 mb-4">large file — may feel slow while uploading. nothing is blocked.</p>
+          )}
+
+          <motion.button
+            whileTap={{ scale: 0.98 }}
+            onClick={publish}
+            disabled={!file || busy}
+            className="w-full rounded-2xl py-3.5 text-sm font-medium text-white disabled:opacity-40"
+            style={{ background: accent }}
+          >
+            {busy ? 'publishing…' : 'publish & copy link'}
+          </motion.button>
+
+          <AnimatePresence>
+            {error && <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-xs text-red-400 mt-4 text-center">{error}</motion.p>}
+            {result && (
+              <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-6 glass rounded-2xl p-5">
+                <p className="text-xs text-neutral-500 mb-2">discord embed ready — link copied</p>
+                <p className="text-sm text-[#0A84FF] break-all mb-3">{result.link}</p>
+                {result.warn && <p className="text-xs text-amber-300/70 mb-3">{result.warn}</p>}
+                <button onClick={() => navigate('share', result.id)} className="text-xs text-white underline">view share</button>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.div>
       </div>
     </div>

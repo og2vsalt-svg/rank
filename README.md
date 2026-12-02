@@ -5,6 +5,7 @@ Private file hosting with soft size warnings only. Drop local files, get polishe
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only.
 
 ## Features
+- Lumen Stack: drop local images into a physical photo stack with soft offsets and rotations. Publish the whole stack under a shared title and caption. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Quiet Capsule: write a note or drop local files, shape a custom Discord embed title and caption, then seal into polished shares. Soft size warnings only. Apple-style springs on frosted glass.
 - Quiet Annotate Batch: drop several local files, attach a quiet note and accent color to each. Optional shared caption. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Lumen Drift: sequential multi-file publish. Files drift one after another with live progress, shared caption, accent color, soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.

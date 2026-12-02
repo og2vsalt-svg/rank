@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Lumen Stack', desc: 'Drop local images into a physical photo stack with soft offsets and rotations. Publish the whole stack. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.', to: 'lumenstack', icon: '▣' },
   { title: 'Quiet Annotate Batch', desc: 'Drop several local files, attach a quiet note and accent to each one. Shared caption optional. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.', to: 'quietannotatebatch', icon: '✎' },
   { title: 'Voice Desk', desc: 'Record a quiet voice note from your microphone and publish it as a polished share. Soft size notes only. Discord embeds on every link. Apple springs.', to: 'voicedesk', icon: '●' },
   { title: 'Polaroid Still', desc: 'Turn any local image into a quiet polaroid with caption. Publish as a polished image share. Soft size warnings only. Discord embeds ready.', to: 'polaroidstill', icon: '□' },

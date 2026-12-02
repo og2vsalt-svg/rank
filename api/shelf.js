@@ -36,6 +36,15 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/mediahaven')) {
+    title = 'Media Haven — rankvault';
+    description = 'Quiet drops for audio, video, and images with native players. Soft size notes only. Polished Discord embeds on every link.';
+  } else if (path.includes('/annotationdesk')) {
+    title = 'Annotation Desk — rankvault';
+    description = 'Drop one file and attach quiet annotations. Soft size warnings only. Polished Discord embeds.';
+  } else if (path.includes('/quietboard')) {
+    title = 'Quiet Board — rankvault';
+    description = 'Living public board for notes and files. Soft size warnings only. Every post ships with polished Discord embeds.';
   } else if (path.includes('/lumenplayer')) {
     title = 'Lumen Player — rankvault';
     description = 'Quiet media haven for public audio and video. Soft size notes only. Polished Discord embeds on every link.';

@@ -10,6 +10,9 @@ export default function Navbar() {
 
   const links = [
     { to: 'home', label: 'home' },
+    { to: 'mediahaven', label: 'media' },
+    { to: 'annotationdesk', label: 'annotate' },
+    { to: 'quietboard', label: 'board' },
     { to: 'lumenplayer', label: 'player' },
     { to: 'qratlas', label: 'qr' },
     { to: 'quietgarden', label: 'garden' },
@@ -51,7 +54,7 @@ export default function Navbar() {
     { to: 'lumenprism', label: 'prism' },
     { to: 'lumencascade', label: 'cascade+' },
     { to: 'noteforge', label: 'noteforge' },
-    { to: 'harborboard', label: 'board' },
+    { to: 'harborboard', label: 'board+' },
     { to: 'harbor', label: 'harbor' },
     { to: 'echoquay', label: 'echo' },
     { to: 'quietstill', label: 'stilldesk' },

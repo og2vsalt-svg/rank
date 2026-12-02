@@ -10,6 +10,7 @@ export default function Navbar() {
 
   const links = [
     { to: 'home', label: 'home' },
+    { to: 'quietannotatebatch', label: 'annotate batch' },
     { to: 'voicedesk', label: 'voice' },
     { to: 'polaroidstill', label: 'polaroid' },
     { to: 'spectrumdesk', label: 'spectrum' },

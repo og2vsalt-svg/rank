@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/&/g, '&')
+    .replace(/</g, '<')
+    .replace(/>/g, '>')
+    .replace(/"/g, '"');
 }
 
 export default async function handler(req, res) {
@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/lumenspectrum')) {
+    title = 'Lumen Spectrum — rankvault';
+    description = 'Multi-file drop with per-file spectrum accents. Living color board. Soft size warnings only. Polished Discord embeds on every link.';
   } else if (path.includes('/quietannotatebatch')) {
     title = 'Quiet Annotate Batch — rankvault';
     description = 'Drop local files, attach a quiet note and accent to each. Soft size warnings only. Polished Discord embeds on every link.';

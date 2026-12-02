@@ -5,6 +5,7 @@ Private file hosting with soft size warnings only. Drop local files, get polishe
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only.
 
 ## Features
+- Album Haven: quiet multi-image album. Drop several local files, publish them under a shared title and note as polished shares. Every link ships with a Discord embed. Soft size warnings only. Apple-style springs on frosted glass.
 - Quiet Compare: two local files side by side. Inspect their sizes, then publish both as polished shares. Soft size warnings only. Discord embeds on every link. Apple-style springs on frosted glass.
 - Quiet Beacon: one quiet signal. Drop a local file, attach a short note, publish a polished share with Discord embed. Soft size warnings only. Apple-style springs on frosted glass.
 - Sequence Desk: numbered quiet steps. Drop local files into a living sequence. Each step gets its own note and polished Discord embed. Soft size warnings only. No hard limits.

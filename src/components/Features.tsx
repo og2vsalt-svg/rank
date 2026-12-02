@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Mosaic', desc: 'Compose a living grid of images or files. Per-tile notes, shared title and accent. Soft size warnings only. Polished Discord embeds on every link. Apple springs.', to: 'mosaic', icon: '▦' },
+  { title: 'Journal', desc: 'Sequential quiet notes under one title. Each becomes a polished .txt share. Soft length notes only. Discord embeds ready.', to: 'journal', icon: '✎' },
   { title: 'Lumen Nexus', desc: 'Quiet central drop for files and short notes. Soft size warnings only. Polished Discord embeds on every link. Apple springs.', to: 'lumennexus', icon: '◇' },
   { title: 'Lumen Share', desc: 'One file, live Discord card preview, accent and caption. Soft size warnings only. Polished embeds. Apple springs.', to: 'lumenshare', icon: '◇' },
   { title: 'Echo Ledger', desc: 'Multi-file quiet ledger with shared note and accent. Soft size warnings only. Polished Discord embeds on every link. Apple springs.', to: 'echoledger', icon: '◎' },
@@ -38,7 +40,7 @@ export default function Features() {
         className="text-center mb-12"
       >
         <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-white">Everything quiet. Everything kept.</h2>
-        <p className="text-neutral-400 mt-3 max-w-md mx-auto">Centered on file hosting. New desks added while every prior feature stays.</p>
+        <p className="text-neutral-400 mt-3 max-w-md mx-auto">Centered on file hosting. New desks added while every prior feature stays. Soft size warnings only. Polished Discord embeds on every link.</p>
       </motion.div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {features.map((f, i) => (
@@ -47,7 +49,7 @@ export default function Features() {
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: i * 0.05, type: 'spring', stiffness: 120, damping: 18 }}
+            transition={{ delay: i * 0.03, type: 'spring', stiffness: 120, damping: 18 }}
             whileHover={{ scale: 1.02, y: -2 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate(f.to)}

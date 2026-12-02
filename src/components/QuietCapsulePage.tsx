@@ -1,5 +1,6 @@
 import { useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Navbar from './Navbar';
 import { useVault } from './VaultContext';
 import { publishLocalFile, shareUrls } from '../lib/cloudShare';
 import { useRouter } from './Router';
@@ -10,7 +11,7 @@ export default function QuietCapsulePage() {
   const [note, setNote] = useState('');
   const [title, setTitle] = useState('Quiet Capsule');
   const [caption, setCaption] = useState('Sealed with quiet care.');
-  const [accent, setAccent] = useState('#64D2FF');
+  const [accent, setAccent] = useState('#0A84FF');
   const [files, setFiles] = useState<File[]>([]);
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -19,7 +20,8 @@ export default function QuietCapsulePage() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleFiles = useCallback((list: FileList | File[]) => {
-    setFiles(Array.from(list));
+    const next = Array.from(list);
+    setFiles((prev) => [...prev, ...next].slice(0, 10));
   }, []);
 
   const publish = useCallback(async () => {
@@ -43,7 +45,7 @@ export default function QuietCapsulePage() {
           caption: caption || note.slice(0, 280),
           cardTitle: title || file.name,
           color: accent,
-          meta: { note: note || null },
+          meta: { note: note || null, desk: 'quietcapsule' },
         });
         if (pub.ok && pub.id) {
           const urls = shareUrls(pub.id);
@@ -51,7 +53,7 @@ export default function QuietCapsulePage() {
             name: file.name,
             id: pub.id,
             warn: pub.warn || undefined,
-            url: urls.embed,
+            url: urls.app || urls.embed,
             size: file.size,
           });
         } else {
@@ -74,71 +76,106 @@ export default function QuietCapsulePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050506] text-[#f5f5f7] font-sans antialiased">
-      <div className="max-w-3xl mx-auto px-6 py-16">
+    <div className="mesh min-h-screen">
+      <Navbar />
+      <div className="pt-28 pb-24 px-5 max-w-2xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 36 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 90, damping: 18 }}
-          className="text-center mb-12"
+          transition={{ type: 'spring', stiffness: 68, damping: 16 }}
+          className="glass rounded-[42px] p-8 md:p-12 border border-white/5"
         >
-          <p className="text-[#64D2FF] text-sm tracking-wide mb-3">quiet capsule</p>
-          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight mb-4 leading-[1.05]">seal a quiet moment.</h1>
-          <p className="text-neutral-400 text-base max-w-xl mx-auto">Write a note, optionally attach local files, shape the Discord embed, then publish. Each lands as a permanent Discord-ready link. Soft size warnings only — no hard limits.</p>
-        </motion.div>
+          <p className="text-[13px] font-medium tracking-wide text-[#0A84FF] mb-2">Quiet Capsule</p>
+          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-3 text-white">Seal a moment.</h1>
+          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
+            Write a note or drop local files. Shape the Discord card, then seal. Soft size warnings only. Every link ships with polished Discord embeds. Apple-style springs on frosted glass.
+          </p>
 
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="glass rounded-3xl p-6 space-y-5 mb-8">
-          <div>
-            <label className="block text-xs text-neutral-500 mb-1">embed title</label>
-            <input value={title} onChange={(e) => setTitle(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#64D2FF]/40" />
+          <div className="space-y-4 mb-6">
+            <input
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="Embed title"
+              className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#0A84FF]/40 transition"
+            />
+            <textarea
+              value={caption}
+              onChange={(e) => setCaption(e.target.value)}
+              rows={2}
+              placeholder="Caption for the embed"
+              className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#0A84FF]/40 transition resize-none"
+            />
+            <textarea
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              rows={4}
+              placeholder="Quiet note (becomes a .txt if no files)"
+              className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#0A84FF]/40 transition resize-none"
+            />
           </div>
-          <div>
-            <label className="block text-xs text-neutral-500 mb-1">caption</label>
-            <textarea value={caption} onChange={(e) => setCaption(e.target.value)} rows={2} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#64D2FF]/40 resize-none" />
-          </div>
-          <div>
-            <label className="block text-xs text-neutral-500 mb-1">note</label>
-            <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={5} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#64D2FF]/40 resize-none" placeholder="write freely…" />
-          </div>
-          <div className="flex items-center gap-4">
-            <label className="text-xs text-neutral-500">accent</label>
-            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-lg border border-white/10 cursor-pointer" />
-            <span className="text-sm text-neutral-400">{accent}</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <button onClick={() => inputRef.current?.click()} className="px-4 py-2 rounded-full bg-white/10 text-sm hover:bg-white/15 transition">attach files</button>
+
+          <div className="flex items-center gap-3 mb-5">
+            <input
+              type="color"
+              value={accent}
+              onChange={(e) => setAccent(e.target.value)}
+              className="w-12 h-12 rounded-2xl border border-white/10 bg-transparent cursor-pointer"
+            />
+            <button
+              onClick={() => inputRef.current?.click()}
+              className="flex-1 border-2 border-dashed border-white/10 rounded-2xl py-3 text-sm text-neutral-300 hover:border-[#0A84FF]/40 transition"
+            >
+              {files.length ? `${files.length} file${files.length > 1 ? 's' : ''} attached` : 'Attach local files'}
+            </button>
             <input ref={inputRef} type="file" multiple className="hidden" onChange={(e) => e.target.files && handleFiles(e.target.files)} />
-            {files.length > 0 && <span className="text-xs text-neutral-400">{files.length} file{files.length > 1 ? 's' : ''}</span>}
           </div>
-          <button
+
+          {uploading && (
+            <div className="mb-5 h-1.5 bg-white/10 rounded-full overflow-hidden">
+              <motion.div
+                className="h-full bg-[#0A84FF]"
+                initial={{ width: 0 }}
+                animate={{ width: `${progress}%` }}
+                transition={{ type: 'spring', stiffness: 100, damping: 20 }}
+              />
+            </div>
+          )}
+
+          <motion.button
+            whileTap={{ scale: 0.985 }}
+            whileHover={{ scale: 1.005 }}
             onClick={publish}
             disabled={uploading}
-            className="w-full py-3 rounded-full text-black font-medium text-sm transition disabled:opacity-50"
+            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl"
             style={{ background: accent }}
           >
-            {uploading ? `sealing… ${progress}%` : 'publish capsule'}
-          </button>
+            {uploading ? `Sealing… ${progress}%` : 'Seal the capsule'}
+          </motion.button>
+
+          <AnimatePresence>
+            {error && (
+              <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 text-sm text-red-400 text-center">{error}</motion.p>
+            )}
+            {results.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mt-6 space-y-2"
+              >
+                {results.map((r) => (
+                  <button
+                    key={r.id}
+                    onClick={() => navigate('share', r.id)}
+                    className="block w-full text-left text-sm text-[#0A84FF] hover:underline truncate"
+                  >
+                    {r.name} → {r.url} {r.warn && `(• ${r.warn})`}
+                  </button>
+                ))}
+                <p className="text-xs text-neutral-500 text-center mt-2">Discord embeds ready on every sealed link</p>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.div>
-
-        {error && <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center text-sm text-red-400 mb-6">{error}</motion.p>}
-
-        <AnimatePresence>
-          {results.length > 0 && (
-            <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
-              <p className="text-sm text-neutral-400 text-center">permanent Discord-ready links</p>
-              {results.map((r, i) => (
-                <motion.div key={r.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }} className="glass rounded-2xl p-4 flex items-center justify-between">
-                  <div>
-                    <p className="text-sm font-medium">{r.name}</p>
-                    <p className="text-xs text-neutral-500">{prettySize(r.size)} {r.warn && `\u2022 ${r.warn}`}</p>
-                  </div>
-                  <button onClick={() => navigator.clipboard.writeText(r.url)} className="px-3 py-1.5 rounded-full text-xs text-white" style={{ background: accent }}>copy</button>
-                </motion.div>
-              ))}
-              <button onClick={() => navigate('home')} className="block mx-auto mt-4 text-sm text-neutral-500 hover:text-white">\u2190 back home</button>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
     </div>
   );

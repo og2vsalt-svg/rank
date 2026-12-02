@@ -5,6 +5,8 @@ Private file hosting with soft size warnings only. Drop local files, get polishe
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only.
 
 ## Features
+- Quiet Canvas: draw on a simple canvas, export as image, and publish as a polished share. Soft size warnings only. Discord embeds on every link. Apple-style springs on frosted glass.
+- Horizon Stats: calm overview of recent public shares with totals, image counts, and latest arrivals. Soft notes only. Polished Discord embeds on every link.
 - Horizon Pair: quiet side-by-side drop of two local files. Publish both as polished shares with shared note and accent. Soft size warnings only. Discord embeds on every link. Apple-style springs on frosted glass.
 - Horizon Drop: refined single-file share with live accent color picker. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Media Haven: quiet drops for audio, video, and images with native players. Soft size notes only. Polished Discord embeds on every link. Apple springs.

@@ -10,6 +10,8 @@ export default function Navbar() {
 
   const links = [
     { to: 'home', label: 'home' },
+    { to: 'mosaic', label: 'mosaic' },
+    { to: 'journal', label: 'journal' },
     { to: 'quietdock', label: 'dock' },
     { to: 'lumennexus', label: 'nexus+' },
     { to: 'lumenshare', label: 'lumen share' },
@@ -71,24 +73,24 @@ export default function Navbar() {
         >
           <button
             onClick={() => navigate('home')}
-            className="text-sm font-semibold tracking-tight text-white"
+            className="text-sm font-semibold tracking-tight text-white shrink-0"
           >
             rank<span className="text-[#0A84FF]">vault</span>
           </button>
 
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-1 overflow-x-auto max-w-[70%] no-scrollbar">
             {links.map((l) => (
               <button
                 key={l.to}
                 onClick={() => navigate(l.to)}
-                className={`px-3 py-1.5 rounded-full text-[13px] transition ${route === l.to || (l.to === 'home' && !route) ? 'bg-white/10 text-white' : 'text-neutral-400 hover:text-white'}`}
+                className={`px-3 py-1.5 rounded-full text-[13px] transition shrink-0 ${route === l.to || (l.to === 'home' && !route) ? 'bg-white/10 text-white' : 'text-neutral-400 hover:text-white'}`}
               >
                 {l.label}
               </button>
             ))}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             {isLoggedIn ? (
               <>
                 <span className="hidden sm:inline text-xs text-neutral-500">{user?.username}</span>

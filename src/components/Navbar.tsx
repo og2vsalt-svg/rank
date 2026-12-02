@@ -10,6 +10,7 @@ export default function Navbar() {
 
   const links = [
     { to: 'home', label: 'home' },
+    { to: 'quietmosaic', label: 'mosaic+' },
     { to: 'albumhaven', label: 'album' },
     { to: 'beacon', label: 'beacon' },
     { to: 'sequencedesk', label: 'sequence desk' },

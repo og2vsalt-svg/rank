@@ -10,6 +10,8 @@ export default function Navbar() {
 
   const links = [
     { to: 'home', label: 'home' },
+    { to: 'beacon', label: 'beacon' },
+    { to: 'sequencedesk', label: 'sequence desk' },
     { to: 'quietcanvas', label: 'canvas' },
     { to: 'horizonstats', label: 'stats' },
     { to: 'horizonpair', label: 'pair' },

@@ -5,6 +5,8 @@ Private file hosting with soft size warnings only. Drop local files, get polishe
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only.
 
 ## Features
+- Quiet Beacon: one quiet signal. Drop a local file, attach a short note, publish a polished share with Discord embed. Soft size warnings only. Apple-style springs on frosted glass.
+- Sequence Desk: numbered quiet steps. Drop local files into a living sequence. Each step gets its own note and polished Discord embed. Soft size warnings only. No hard limits.
 - Quiet Canvas: draw on a simple canvas, export as image, and publish as a polished share. Soft size warnings only. Discord embeds on every link. Apple-style springs on frosted glass.
 - Horizon Stats: calm overview of recent public shares with totals, image counts, and latest arrivals. Soft notes only. Polished Discord embeds on every link.
 - Horizon Pair: quiet side-by-side drop of two local files. Publish both as polished shares with shared note and accent. Soft size warnings only. Discord embeds on every link. Apple-style springs on frosted glass.

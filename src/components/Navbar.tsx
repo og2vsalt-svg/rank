@@ -35,6 +35,7 @@ export default function Navbar() {
     { to: 'quietdock', label: 'dock' },
     { to: 'lumennexus', label: 'nexus+' },
     { to: 'lumenshare', label: 'lumen share' },
+    { to: 'lumendrift', label: 'drift' },
     { to: 'pulsetimeline', label: 'timeline' },
     { to: 'noteloom', label: 'loom+' },
     { to: 'echoledger', label: 'echo ledger' },

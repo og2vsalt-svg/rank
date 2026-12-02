@@ -36,6 +36,12 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/lumenplayer')) {
+    title = 'Lumen Player — rankvault';
+    description = 'Quiet media haven for public audio and video. Soft size notes only. Polished Discord embeds on every link.';
+  } else if (path.includes('/qratlas')) {
+    title = 'QR Atlas — rankvault';
+    description = 'Generate stylized QR codes for any share. Soft notes only. Links ship with polished Discord embeds.';
   } else if (path.includes('/quietdock')) {
     title = 'Quiet Dock — rankvault';
     description = 'Sequential multi-file arrivals with optional lock. Soft size warnings only. Polished Discord embeds.';

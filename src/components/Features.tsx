@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Quiet Prism', desc: 'Drop one local file into a living prism. Shape the accent color live. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.', to: 'quietprism', icon: '◇' },
   { title: 'Lumen Constellation', desc: 'Drop local files into a living star field. Each settles as its own polished share with a Discord embed on every link. Soft size warnings only. Apple-style springs on frosted glass.', to: 'lumenconstellation', icon: '★' },
   { title: 'Prism Collage', desc: 'Drop local images into a living collage with soft rotations. Publish each as a polished share. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.', to: 'prismcollage', icon: '▦' },
   { title: 'Lumen Stack', desc: 'Drop local images into a physical photo stack with soft offsets and rotations. Publish the whole stack. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.', to: 'lumenstack', icon: '▣' },

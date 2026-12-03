@@ -10,6 +10,7 @@ export default function Navbar() {
 
   const links = [
     { to: 'home', label: 'home' },
+    { to: 'quietprism', label: 'prism' },
     { to: 'lumenconstellation', label: 'constellation' },
     { to: 'lumenorbit', label: 'orbit' },
     { to: 'prismcollage', label: 'collage' },
@@ -45,7 +46,7 @@ export default function Navbar() {
     { to: 'pulsetimeline', label: 'timeline' },
     { to: 'noteloom', label: 'loom+' },
     { to: 'echoledger', label: 'echo ledger' },
-    { to: 'prismstill', label: 'prism' },
+    { to: 'prismstill', label: 'prism still' },
     { to: 'lumenstill', label: 'still+' },
     { to: 'pulseharbor', label: 'pulse+' },
     { to: 'stillharbor', label: 'harbor' },
@@ -69,7 +70,7 @@ export default function Navbar() {
     { to: 'lumendesk', label: 'lumen' },
     { to: 'lumenquay', label: 'quay' },
     { to: 'lumenforge', label: 'forge' },
-    { to: 'lumenprism', label: 'prism' },
+    { to: 'lumenprism', label: 'prism desk' },
     { to: 'lumencascade', label: 'cascade+' },
     { to: 'noteforge', label: 'noteforge' },
     { to: 'harborboard', label: 'board+' },

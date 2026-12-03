@@ -5,6 +5,7 @@ Private file hosting with soft size warnings only. Drop local files, get polishe
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only.
 
 ## Features
+- Quiet Prism: drop one local file into a living prism. Shape the accent color live. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Lumen Constellation: drop local files into a living star field. Each settles into the database as its own polished share with a Discord embed on every link. Soft size warnings only. Apple-style springs on frosted glass.
 - Lumen Orbit: recent public shares arranged in a living constellation. Drop local files into the center to publish. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Prism Collage: drop local images into a living collage with soft rotations and offsets. Publish each piece as a polished share. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.

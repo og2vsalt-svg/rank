@@ -1,10 +1,11 @@
 # rankvault
 
-Private file hosting with soft size warnings only. Drop local files, get polished share links with Discord embeds.
+Private file hosting with soft size warnings only. Drop local files or external links, get polished share links with Discord embeds.
 
-Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only.
+Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only. No traces of boosting.
 
 ## Features
+- Link Haven: paste any external URL, shape a custom title, caption, and accent, then publish a polished share. Live Discord embed preview. Soft notes only. Every link ships with a professional Discord embed. Apple-style springs on frosted glass.
 - Aether Weave: drop local files into a living woven ribbon. Staggered spring animations, shared caption, accent glow. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass.
 - Aether Horizon: living horizon drop surface. Files rise with spring animations along a quiet line. Shared caption and accent glow. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass.
 - Prism Horizon: drop local files into a living prism horizon. Each carries its own spectrum accent. Shared note. Soft size warnings only. Every arrival becomes a polished share with a professional Discord embed on the link. Apple-style springs on frosted glass.
@@ -109,7 +110,7 @@ Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft s
 - Whisper desk: turn short text into shareable file links
 - Whisper Forge: craft short text notes into polished .txt file shares with live Discord embeds and soft length warnings
 - Prism: color studies
-- Additional desks throughout — continuously adding quiet features while keeping the prior ones. All links ship with professional Discord embeds. Soft size warnings only; never hard limits.
+- Additional desks throughout — continuously adding quiet features while keeping the prior ones. All links ship with professional Discord embeds. Soft size warnings only; never hard limits. No traces of boosting.
 
 Built with React, Vite, Tailwind, Framer Motion. Backed by Supabase storage + public_shares table. Vercel Blob optional for large files.
 

@@ -10,6 +10,7 @@ export default function Navbar() {
 
   const links = [
     { to: 'home', label: 'home' },
+    { to: 'lumenfolio', label: 'folio' },
     { to: 'quietprism', label: 'prism' },
     { to: 'lumenconstellation', label: 'constellation' },
     { to: 'lumenorbit', label: 'orbit' },

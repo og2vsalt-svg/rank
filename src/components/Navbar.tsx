@@ -10,6 +10,7 @@ export default function Navbar() {
 
   const links = [
     { to: 'home', label: 'home' },
+    { to: 'prismhorizon', label: 'prism horizon' },
     { to: 'applehorizon', label: 'apple horizon' },
     { to: 'lumenfilter', label: 'lumen filter' },
     { to: 'sleekdrop', label: 'sleek drop' },

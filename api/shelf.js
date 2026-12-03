@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/lumendrop')) {
+    title = 'Lumen Drop — rankvault';
+    description = 'Refined multi-file drop with live previews. Shared caption. Soft size warnings only. Polished Discord embeds on every link.';
   } else if (path.includes('/silkloom')) {
     title = 'Silk Loom — rankvault';
     description = 'Drop local files into flowing silk threads. Shared note and living accent. Soft size warnings only. Polished Discord embeds on every link.';

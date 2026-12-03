@@ -5,6 +5,8 @@ Private file hosting with soft size warnings only. Drop local files or external 
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only. No traces of boosting.
 
 ## Features
+- Quiet Typewriter: write a long-form note on a quiet typewriter desk. Soft length warnings only. Seals as a polished .txt share with Discord embeds. Apple-style springs on frosted glass. Different from the file vault.
+- Lumen Palette: shape a small living color palette and seal it as a polished JSON share. Soft notes only. Discord embeds on every link. Apple springs. A different desk.
 - Quiet Prism Cascade: drop several local files that cascade with staggered spring falls and living prism accents. Shared quiet caption. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass.
 - Aether Drift: drop several local files that drift into place with staggered spring animations. Shared caption and living accent. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Quiet Seal: drop one local file. Attach a seal note and optional password. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
@@ -75,50 +77,4 @@ Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft s
 - Pulse Harbor: living visual board of recent public shares with live search. Hover springs. Discord embeds on every link. Soft notes only.
 - Still Harbor: calm multi-file drop with shared note, accent color, live image previews, soft size warnings only. Polished Discord embeds on every link. Recent arrivals board. Apple-style springs on frosted glass.
 
-- Quiet Flow: sequential multi-file publishing with live progress. Soft size warnings only. Discord embeds on every link. Apple-style springs.
-- Horizon Note: write a short text note and publish it as a polished .txt share. Soft length notes only. Discord-ready links.
-- Aurora Prism: multi-file drop where each file carries its own accent color, shared caption, live previews, soft size warnings only. Polished Discord embeds on every resulting link. Apple-style springs on frosted glass.
-- Aether Core: refined multi-file drop with shared caption, accent color picker, live progress, soft size warnings only. Polished Discord embeds on every resulting link. Apple-style springs on frosted glass.
-- Ribbon Desk: flowing multi-file and short-note arrivals into a quiet ribbon. Each becomes a polished share link with Discord embeds. Soft size warnings only. Apple springs.
-- Aurora Vault: calm multi-file drop with shared horizon note and aurora accent glow. Soft size warnings only. Discord embeds on every link. Quiet Apple springs on frosted glass.
-- Lumen Vault: refined multi-file drop with shared caption and accent color, live image previews, progress, soft size warnings only. Polished Discord embeds on every resulting link. Apple-style springs on frosted glass.
-- Quiet Core: refined central file hosting. Multi-file drops with shared caption and accent color. Soft size warnings only. Polished Discord embeds on every resulting link. Recent arrivals board.
-- File vault: local + cloud files, soft warnings for large drops that may feel slow. Full search, folders, starring, and one-click publish.
-- Markdown Forge: write markdown notes and publish them as clean .md files with live Discord embeds and soft length notes.
-- Palette Forge: shape small color palettes and publish them as JSON files. Soft notes only. Discord-ready links.
-- Quiet Loom: multi-file drop with a shared note and accent. Soft size warnings only. Discord embeds on every resulting link.
-- Still Drop: focused single-file share with live caption, accent color, and instant Discord embed link.
-- Quiet Horizon: calm multi-file arrivals with optional notes, soft size warnings only, Discord embeds on every link, and a quiet recent shares board.
-- Nexus: central overview of recent public shares plus quick drop zone.
-- Harbor Nexus: multi-file quiet drop into a shared harbor with accent and note. Soft size warnings only. Discord embeds on every link. Recent arrivals board.
-- Cascade: elegant multi-file batch drops with per-file Discord embeds
-- Quiet Desk: streamlined single-file drop to share link
-- Direct: drop a local file and publish straight to the database in one step, with live Discord embed link
-- Stillwater: a single quiet surface for one file. Soft size warnings only. Polished Discord embeds. Apple-style springs on frosted glass.
-- Wave Drop: files arrive in sequence. Multi-file drops publish one after another with live progress. Soft size warnings only. Discord embeds on every resulting link.
-- Quiet Weave: calm multi-file drop with shared caption and accent color, live file list, soft size warnings only, Discord embeds on every resulting link
-- Lumen Desk: refined multi-file batch with per-file captions, soft size notes, Discord-ready links
-- Lumen Quay: calm multi-file arrivals with a shared note, live previews, soft size warnings only, Discord embeds on every link
-- Lumen Forge: craft polished Discord cards with live preview, custom titles, captions, and accents before sharing
-- Lumen Prism: quiet color desk for choosing accent, title, and caption before a drop. Live gradient preview, Apple springs, Discord embeds on the resulting links.
-- Lumen Cascade: multi-file batch with individual captions, shared accent color, soft size warnings only, and Discord embeds on every resulting link.
-- Note Forge: write a short text note and forge it into a polished .txt file share with live Discord embeds and soft length warnings.
-- Harbor Board: quiet visual board of recent public shares with search, hover springs, and direct links that already carry Discord embeds.
-- Harbor: quiet centralized overview of arrivals and shares
-- RankStill: centralized quiet file drop with Apple-style springs
-- Quiet Quay: calm multi-file arrivals with harbor notes, live previews, soft size warnings only, Discord embeds on every link
-- Horizon Desk: files rise like quiet suns along a shared horizon line with accent color and optional note. Soft springs, frosted glass, Discord embeds on every link.
-- Horizon Atlas: quiet visual map of recent public shares with search, hover springs, and Discord embeds on every link.
-- Horizon Thread: spin a numbered sequence of local files with a shared title and optional note. Soft size warnings only. Discord embeds on every resulting link. Apple-style springs.
-- Lumen Atlas: quiet visual map of recent luminous shares with hover details
-- Echo Quay: calm arrival board for files and short notes. Drop a local file or write a note; both become polished Discord-ready share links. Recent public shares listed with soft springs. Soft size warnings only.
-- Quiet Still: refined multi-file drop surface with shared notes, live image previews, soft size warnings only, Discord embeds on every link, and a quiet recent shares board.
-- Quiet Pulse: a living pulse of recent public shares. Drop a local file to join the gentle rhythm. Shared caption and accent. Discord embeds on every link. Soft size warnings only.
-- Echo Pulse: multi-file quiet arrivals with a shared note and accent color. Soft size warnings only. Polished Discord embeds on every resulting link. Apple-style springs.
-- Share page: enhanced recent public shares grid with Apple-style springs; individual share view with Discord-ready links and file previews
-- Embed studio: preview and craft Discord cards before sharing
-- Share links with rich Discord / social embeds on every link (dynamic OG for /s/:id via /api/shelf)
-- Notes desk for text
-- Gallery for visual cards
-- Whisper desk: turn short text into shareable file links
-- Whisper Forge: craft short text notes into polished .txt file shares with live Discord embeds and soft length warnings.
+(And many more prior desks remain fully intact.)

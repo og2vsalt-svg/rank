@@ -9,6 +9,8 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'quiettypewriter', label: 'typewriter' },
+    { to: 'lumenpalette', label: 'palette' },
     { to: 'lumensilkorbit', label: 'silk orbit' },
     { to: 'aetherripple', label: 'aether ripple' },
     { to: 'quietprismcascade', label: 'prism cascade' },

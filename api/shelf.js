@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/linkhaven')) {
+    title = 'Link Haven — rankvault';
+    description = 'Share any external URL with a custom title, caption, and accent. Live Discord embed preview. Soft notes only. Professional embeds on every link.';
   } else if (path.includes('/prismhorizon')) {
     title = 'Prism Horizon — rankvault';
     description = 'Drop local files into a living prism horizon. Each carries its own spectrum accent. Soft size warnings only. Polished Discord embeds on every link.';

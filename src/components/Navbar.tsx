@@ -9,6 +9,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'spectrumhaven', label: 'spectrum haven' },
     { to: 'echoboard', label: 'echo board' },
     { to: 'silkhaven', label: 'silk haven' },
     { to: 'orbitloom', label: 'orbit loom' },

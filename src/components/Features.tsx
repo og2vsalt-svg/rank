@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Quiet Typewriter', desc: 'Write a long-form note on a quiet typewriter desk. Soft length warnings only. Seals as a polished .txt share with Discord embeds. Apple-style springs on frosted glass. Different from the file vault.', to: 'quiettypewriter', icon: '✎' },
+  { title: 'Lumen Palette', desc: 'Shape a small living color palette and seal it as a polished JSON share. Soft notes only. Discord embeds on every link. Apple springs. A different desk.', to: 'lumenpalette', icon: '◇' },
   { title: 'Lumen Silk Orbit', desc: 'Drop several local files into a living silk orbit. Staggered spring arrivals, shared caption, living accent. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.', to: 'lumensilkorbit', icon: '≈' },
   { title: 'Aether Drift', desc: 'Drop several local files that drift into place with staggered spring animations. Shared caption and living accent. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.', to: 'aetherdrift', icon: '≈' },
   { title: 'Quiet Seal', desc: 'Drop one local file. Attach a seal note and optional password. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.', to: 'quietseal', icon: '◇' },

@@ -5,6 +5,7 @@ Private file hosting with soft size warnings only. Drop local files or external 
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only. No traces of boosting.
 
 ## Features
+- Aether Drift: drop several local files that drift into place with staggered spring animations. Shared caption and living accent. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Quiet Seal: drop one local file. Attach a seal note and optional password. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Lumen Ribbon: drop several local files into a living flowing ribbon. Shared note and accent. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Lumen Harbor: drop several local files into one quiet harbor. Shared note and living accent. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass.
@@ -121,8 +122,4 @@ Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft s
 - Whisper desk: turn short text into shareable file links
 - Whisper Forge: craft short text notes into polished .txt file shares with live Discord embeds and soft length warnings
 - Prism: color studies
-- Additional desks throughout — continuously adding quiet features while keeping the prior ones. All links ship with professional Discord embeds. Soft size warnings only; never hard limits. No traces of boosting.
-
-Built with React, Vite, Tailwind, Framer Motion. Backed by Supabase storage + public_shares table. Vercel Blob optional for large files.
-
-Deployed on Vercel.
+- Additional desks throughout — continuously adding quiet features while keeping the prior ones. All links ship with professional Discord embeds. Soft size warnings only; never hard limits.

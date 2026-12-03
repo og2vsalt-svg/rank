@@ -5,6 +5,7 @@ Private file hosting with soft size warnings only. Drop local files, get polishe
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only.
 
 ## Features
+- Aether Horizon: living horizon drop surface. Files rise with spring animations along a quiet line. Shared caption and accent glow. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass.
 - Prism Horizon: drop local files into a living prism horizon. Each carries its own spectrum accent. Shared note. Soft size warnings only. Every arrival becomes a polished share with a professional Discord embed on the link. Apple-style springs on frosted glass.
 - Apple Horizon: drop local files into a quiet horizon. Shared note and living accent. Soft size warnings only. Each becomes a polished share with Discord embeds on every link. Apple-style springs on frosted glass.
 - Horizon Capsule: drop local files into a quiet capsule. Shared seal note and accent. Soft size warnings only. Each becomes a polished share with Discord embeds on every link. Apple-style springs on frosted glass.

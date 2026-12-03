@@ -5,6 +5,8 @@ Private file hosting with soft size warnings only. Drop local files or external 
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only. No traces of boosting.
 
 ## Features
+- Silk Haven: drop several local files as soft silk threads. Shared note and accent. Soft size warnings only. Each becomes a polished share with Discord embeds. Apple-style springs on frosted glass.
+- Orbit Loom: sequential multi-file orbit under a shared title. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs. Prior features intact.
 - Link Haven: paste any external URL, shape a custom title, caption, and accent, then publish a polished share. Live Discord embed preview. Soft notes only. Every link ships with a professional Discord embed. Apple-style springs on frosted glass.
 - Aether Weave: drop local files into a living woven ribbon. Staggered spring animations, shared caption, accent glow. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass.
 - Aether Horizon: living horizon drop surface. Files rise with spring animations along a quiet line. Shared caption and accent glow. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass.

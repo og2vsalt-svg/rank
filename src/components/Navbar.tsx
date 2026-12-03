@@ -9,6 +9,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'lumendrop', label: 'lumen drop' },
     { to: 'silkloom', label: 'silk loom' },
     { to: 'orbitdesk', label: 'orbit desk' },
     { to: 'lumenjournal', label: 'journal+' },

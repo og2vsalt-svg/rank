@@ -5,6 +5,7 @@ Private file hosting with soft size warnings only. Drop local files or external 
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only. No traces of boosting.
 
 ## Features
+- Spectrum Haven: drop several local files into a living spectrum. Each carries its own accent color. Shared quiet note. Soft size warnings only. Every resulting link ships with polished Discord embeds. Apple-style springs on frosted glass.
 - Echo Board: living public board. Post quiet notes or drop local files that join the board as polished shares. Soft size warnings only. Every link ships with Discord embeds. Apple-style springs on frosted glass.
 - Silk Haven: drop several local files as soft silk threads. Shared note and accent. Soft size warnings only. Each becomes a polished share with Discord embeds. Apple-style springs on frosted glass.
 - Orbit Loom: sequential multi-file orbit under a shared title. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs. Prior features intact.

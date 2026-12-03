@@ -5,6 +5,7 @@ Private file hosting with soft size warnings only. Drop local files, get polishe
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only.
 
 ## Features
+- Apple Horizon: drop local files into a quiet horizon. Shared note and living accent. Soft size warnings only. Each becomes a polished share with Discord embeds on every link. Apple-style springs on frosted glass.
 - Horizon Capsule: drop local files into a quiet capsule. Shared seal note and accent. Soft size warnings only. Each becomes a polished share with Discord embeds on every link. Apple-style springs on frosted glass.
 - Lumen Filter: drop a local image, apply live quiet filters with spring animations, export and publish the shaped result as a polished share. Soft size notes only. Discord embeds on every link. Apple-style springs on frosted glass.
 - Sleek Drop: refined multi-file drop surface with live file list, shared caption, accent color, soft size warnings only, polished Discord embeds on every link, and recent arrivals board. Apple-style springs on frosted glass.

@@ -1,229 +1,148 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useVault } from './VaultContext';
+import Navbar from './Navbar';
 import { publishLocalFile, shareUrls } from '../lib/cloudShare';
 import { useRouter } from './Router';
-import Navbar from './Navbar';
 
-function extractPalette(file: File): Promise<string[]> {
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.onload = () => {
-      const canvas = document.createElement('canvas');
-      const ctx = canvas.getContext('2d');
-      if (!ctx) { resolve([]); return; }
-      const size = 48;
-      canvas.width = size;
-      canvas.height = size;
-      ctx.drawImage(img, 0, 0, size, size);
-      const data = ctx.getImageData(0, 0, size, size).data;
-      const counts: Record<string, number> = {};
-      for (let i = 0; i < data.length; i += 4) {
-        if (data[i + 3] < 128) continue;
-        const r = Math.round(data[i] / 24) * 24;
-        const g = Math.round(data[i + 1] / 24) * 24;
-        const b = Math.round(data[i + 2] / 24) * 24;
-        const key = `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`;
-        counts[key] = (counts[key] || 0) + 1;
-      }
-      const sorted = Object.entries(counts)
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 7)
-        .map(([c]) => c);
-      URL.revokeObjectURL(img.src);
-      resolve(sorted);
-    };
-    img.onerror = () => resolve([]);
-    img.src = URL.createObjectURL(file);
-  });
-}
+const PRESETS = [
+  ['#0A84FF', '#5AC8FA', '#BF5AF2', '#FF375F', '#FFD60A'],
+  ['#30D158', '#64D2FF', '#FF9F0A', '#BF5AF2', '#FF375F'],
+  ['#1C1C1E', '#2C2C2E', '#3A3A3C', '#636366', '#8E8E93'],
+];
 
 export default function LumenPalettePage() {
-  const { addFiles } = useVault();
   const { navigate } = useRouter();
-  const [dragging, setDragging] = useState(false);
-  const [processing, setProcessing] = useState(false);
-  const [results, setResults] = useState<{ name: string; id?: string; url?: string; warn?: string; thumb?: string; palette: string[]; size: number }[]>([]);
+  const [colors, setColors] = useState<string[]>(PRESETS[0]);
+  const [name, setName] = useState('quiet palette');
+  const [status, setStatus] = useState<'idle' | 'uploading' | 'done' | 'error'>('idle');
+  const [link, setLink] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [title, setTitle] = useState('lumen palette');
-  const [caption, setCaption] = useState('quiet colors drawn from light');
-  const [accent, setAccent] = useState('#0A84FF');
-  const inputRef = useRef<HTMLInputElement>(null);
 
-  const handleFiles = useCallback(async (files: FileList | File[]) => {
-    const list = Array.from(files).filter((f) => f.type.startsWith('image/'));
-    if (!list.length) {
-      setError('drop an image to read its light');
-      return;
-    }
-    setProcessing(true);
+  const setColor = useCallback((i: number, v: string) => {
+    setColors((prev) => {
+      const next = [...prev];
+      next[i] = v;
+      return next;
+    });
+  }, []);
+
+  const publish = async () => {
+    if (status === 'uploading') return;
+    setStatus('uploading');
     setError(null);
-    setResults([]);
-    await addFiles(list, 'lumenpalette');
-
-    const newResults: typeof results = [];
-    for (const file of list) {
-      let thumb: string | undefined;
-      try { thumb = URL.createObjectURL(file); } catch {}
-      const palette = await extractPalette(file);
-      const paletteText = palette.length ? ` · ${palette.join(' ')}` : '';
-      try {
-        const pub = await publishLocalFile(file, {
-          caption: (caption || 'colors from Lumen Palette') + paletteText,
-          cardTitle: title || file.name,
-          color: accent,
-          meta: { palette },
-        });
-        if (pub.ok && pub.id) {
-          const urls = shareUrls(pub.id);
-          newResults.push({
-            name: file.name,
-            id: pub.id,
-            warn: pub.warn || undefined,
-            url: urls.embed,
-            thumb,
-            palette,
-            size: file.size,
-          });
-        } else {
-          setError(pub.error || 'could not publish one image');
-        }
-      } catch (e: any) {
-        setError(e?.message || 'publish error');
+    try {
+      const payload = {
+        name: name.trim() || 'quiet palette',
+        colors,
+        created: new Date().toISOString(),
+        desk: 'lumenpalette',
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const file = new File([blob], `${name.trim() || 'palette'}.json`, { type: 'application/json' });
+      const res = await publishLocalFile(file, {
+        caption: name.trim() || 'Lumen palette',
+        color: colors[0] || '#0A84FF',
+        cardTitle: name.trim() || 'palette.json',
+        meta: { desk: 'lumenpalette', swatches: colors.length },
+      });
+      if (res.ok && res.id) {
+        setLink(shareUrls(res.id).app);
+        setStatus('done');
+      } else {
+        setError(res.error || 'publish failed');
+        setStatus('error');
       }
+    } catch (e: any) {
+      setError(e.message || 'failed');
+      setStatus('error');
     }
-    setResults(newResults);
-    setProcessing(false);
-  }, [addFiles, title, caption, accent]);
-
-  const onDrop = useCallback((e: React.DragEvent) => {
-    e.preventDefault();
-    setDragging(false);
-    if (e.dataTransfer.files) handleFiles(e.dataTransfer.files);
-  }, [handleFiles]);
-
-  const prettySize = (n: number) => {
-    if (n < 1024) return n + ' B';
-    if (n < 1048576) return Math.round(n / 1024) + ' KB';
-    return (n / 1048576).toFixed(1) + ' MB';
   };
 
   return (
-    <div className="min-h-screen bg-[#050506] text-[#f5f5f7] font-sans antialiased">
+    <div className="mesh min-h-screen">
       <Navbar />
-      <div className="max-w-5xl mx-auto px-6 pt-28 pb-20">
+      <div className="pt-28 pb-24 px-5 max-w-lg mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 90, damping: 18 }}
-          className="text-center mb-12"
+          initial={{ opacity: 0, y: 32, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ type: 'spring', stiffness: 80, damping: 24 }}
+          className="glass rounded-[40px] p-10 border border-white/5 backdrop-blur-2xl"
         >
-          <p className="text-[#0A84FF] text-sm tracking-wide mb-3">lumen palette</p>
-          <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-5 leading-[1.02]">colors from light.<br />quiet shares.</h1>
-          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Drop local images. A living palette settles with Apple-style springs. Publish each as its own permanent Discord-ready link, with the colors carried in the caption. Soft size warnings only — no hard limits. Prior desks remain untouched.</p>
-        </motion.div>
+          <p className="text-[13px] font-medium tracking-[0.2em] text-[#0A84FF] mb-3 uppercase">Lumen Palette</p>
+          <h1 className="text-4xl font-semibold tracking-tight mb-4 text-white leading-tight">Shape quiet color.</h1>
+          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
+            A different desk. Craft a small palette, then seal it as a polished JSON share. Soft notes only. Discord embeds on every link. Apple-style springs.
+          </p>
 
-        <div className="glass rounded-3xl p-6 mb-10 grid sm:grid-cols-3 gap-4">
-          <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="shared title" className="bg-black/30 border border-white/10 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-white/25" />
-          <input value={caption} onChange={(e) => setCaption(e.target.value)} placeholder="caption" className="bg-black/30 border border-white/10 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-white/25" />
-          <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="h-12 w-full rounded-2xl bg-black/30 border border-white/10 cursor-pointer" />
-        </div>
-
-        <motion.div
-          onDrop={onDrop}
-          onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
-          onDragLeave={() => setDragging(false)}
-          animate={{
-            scale: dragging ? 1.015 : 1,
-            borderColor: dragging ? accent : 'rgba(255,255,255,0.08)',
-          }}
-          transition={{ type: 'spring', stiffness: 260, damping: 26 }}
-          className="relative border-2 border-dashed rounded-3xl p-16 text-center bg-white/[0.025] backdrop-blur-2xl cursor-pointer mb-12"
-          onClick={() => inputRef.current?.click()}
-        >
           <input
-            ref={inputRef}
-            type="file"
-            multiple
-            accept="image/*"
-            className="hidden"
-            onChange={(e) => e.target.files && handleFiles(e.target.files)}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Palette name"
+            className="w-full bg-black/20 border border-white/10 rounded-2xl px-5 py-3 text-[15px] text-white placeholder:text-neutral-500 mb-6 focus:outline-none focus:border-[#0A84FF]/40 transition"
           />
-          <AnimatePresence mode="wait">
-            {processing ? (
-              <motion.div key="processing" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="space-y-6">
-                <div className="w-20 h-20 mx-auto rounded-full border-2 border-current/30 border-t-current animate-spin" style={{ color: accent }} />
-                <p className="text-base text-neutral-300">reading light…</p>
+
+          <div className="grid grid-cols-5 gap-3 mb-8">
+            {colors.map((c, i) => (
+              <motion.label
+                key={i}
+                whileHover={{ scale: 1.08 }}
+                className="relative aspect-square rounded-2xl overflow-hidden border border-white/10 cursor-pointer"
+                style={{ background: c }}
+              >
+                <input
+                  type="color"
+                  value={c}
+                  onChange={(e) => setColor(i, e.target.value)}
+                  className="absolute inset-0 opacity-0 cursor-pointer"
+                />
+              </motion.label>
+            ))}
+          </div>
+
+          <div className="flex gap-2 mb-8">
+            {PRESETS.map((p, i) => (
+              <button
+                key={i}
+                onClick={() => setColors(p)}
+                className="text-xs text-neutral-400 hover:text-white px-3 py-1 rounded-full border border-white/10"
+              >
+                preset {i + 1}
+              </button>
+            ))}
+          </div>
+
+          <motion.button
+            whileTap={{ scale: 0.97 }}
+            whileHover={{ scale: 1.01 }}
+            onClick={publish}
+            disabled={status === 'uploading'}
+            className="w-full rounded-2xl py-4.5 text-[15.5px] font-medium text-white disabled:opacity-40 transition shadow-2xl bg-gradient-to-b from-[#0A84FF] to-[#5AC8FA]"
+          >
+            {status === 'uploading' ? 'Sealing…' : status === 'done' ? 'Sealed' : 'Seal palette'}
+          </motion.button>
+
+          <AnimatePresence>
+            {link && (
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ type: 'spring', stiffness: 100 }}
+                className="mt-7 text-center"
+              >
+                <button
+                  onClick={() => navigate('share', link.split('/').pop() || '')}
+                  className="text-sm text-[#0A84FF] underline-offset-4 hover:underline"
+                >
+                  {link}
+                </button>
+                <p className="text-xs text-neutral-500 mt-2">Discord embeds ready</p>
               </motion.div>
-            ) : (
-              <motion.div key="idle" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                <div className="w-20 h-20 mx-auto mb-6 rounded-3xl flex items-center justify-center" style={{ background: `${accent}22`, color: accent }}>
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-                </div>
-                <p className="text-2xl font-medium mb-2">Drop images for a palette</p>
-                <p className="text-sm text-neutral-500">or click to browse. Large files may feel slow in the browser — nothing is blocked.</p>
-              </motion.div>
+            )}
+            {error && (
+              <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-5 text-sm text-red-400 text-center">{error}</motion.p>
             )}
           </AnimatePresence>
         </motion.div>
-
-        {error && (
-          <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="text-center text-sm text-red-400 mb-8">{error}</motion.p>
-        )}
-
-        <AnimatePresence>
-          {results.length > 0 && (
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 100, damping: 20 }} className="space-y-8 mb-12">
-              <p className="text-sm text-neutral-400">each link ships with a polished Discord embed</p>
-              {results.map((r, i) => (
-                <motion.div
-                  key={r.id || i}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.06, type: 'spring', stiffness: 140, damping: 18 }}
-                  className="glass rounded-3xl p-6 flex flex-col md:flex-row gap-6"
-                >
-                  {r.thumb && (
-                    <img src={r.thumb} alt="" className="w-full md:w-48 h-40 object-cover rounded-2xl" />
-                  )}
-                  <div className="flex-1 min-w-0">
-                    <p className="text-base font-medium truncate mb-1">{r.name}</p>
-                    <p className="text-xs text-neutral-500 mb-4">{prettySize(r.size)}{r.warn && <span className="text-amber-400 ml-2">{r.warn}</span>}</p>
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {r.palette.map((c, j) => (
-                        <motion.button
-                          key={c}
-                          initial={{ scale: 0.8, opacity: 0 }}
-                          animate={{ scale: 1, opacity: 1 }}
-                          transition={{ delay: i * 0.06 + j * 0.04, type: 'spring', stiffness: 200, damping: 16 }}
-                          onClick={() => navigator.clipboard.writeText(c)}
-                          className="group relative w-12 h-12 rounded-2xl shadow-lg"
-                          style={{ background: c }}
-                          title={c}
-                        >
-                          <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] text-neutral-400 opacity-0 group-hover:opacity-100 transition whitespace-nowrap">{c}</span>
-                        </motion.button>
-                      ))}
-                    </div>
-                    {r.url && (
-                      <button
-                        onClick={() => navigator.clipboard.writeText(r.url!)}
-                        className="px-5 py-2.5 rounded-full text-white text-xs font-medium transition"
-                        style={{ background: accent }}
-                      >
-                        copy share link
-                      </button>
-                    )}
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        <div className="text-center mt-12">
-          <button onClick={() => navigate('home')} className="text-sm text-neutral-500 hover:text-white transition">← back home</button>
-        </div>
       </div>
     </div>
   );

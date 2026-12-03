@@ -1,183 +1,194 @@
 import { useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useVault } from './VaultContext';
-import { publishLocalFile, shareUrls } from '../lib/cloudShare';
+import Navbar from './Navbar';
+import { publishLocalFile } from '../lib/cloudShare';
 import { useRouter } from './Router';
 
+function pretty(n: number) {
+  if (n < 1024) return n + ' B';
+  if (n < 1024 * 1024) return Math.round(n / 1024) + ' KB';
+  return (n / (1024 * 1024)).toFixed(1) + ' MB';
+}
+
 export default function LumenHarborPage() {
-  const { addFiles } = useVault();
   const { navigate } = useRouter();
-  const [dragging, setDragging] = useState(false);
-  const [uploading, setUploading] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [title, setTitle] = useState('Lumen Harbor');
-  const [caption, setCaption] = useState('shared from the quiet harbor');
+  const [files, setFiles] = useState<File[]>([]);
+  const [note, setNote] = useState('');
   const [accent, setAccent] = useState('#0A84FF');
-  const [results, setResults] = useState<{ name: string; id: string; warn?: string; url: string; thumb?: string; size: number }[]>([]);
-  const [error, setError] = useState<string | null>(null);
+  const [dragging, setDragging] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [results, setResults] = useState<{ id: string; name: string; embed: string; warn?: string | null }[]>([]);
+  const [error, setError] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const handleFiles = useCallback(async (files: FileList | File[]) => {
-    const list = Array.from(files);
-    if (!list.length) return;
-    setUploading(true);
-    setError(null);
-    setResults([]);
-    setProgress(0);
-
-    await addFiles(list, 'lumenharbor');
-
-    const newResults: typeof results = [];
-    for (let i = 0; i < list.length; i++) {
-      const file = list[i];
-      setProgress(Math.round(((i + 0.4) / list.length) * 100));
-      let thumb: string | undefined;
-      if (file.type.startsWith('image/')) {
-        try { thumb = URL.createObjectURL(file); } catch {}
-      }
-      try {
-        const pub = await publishLocalFile(file, {
-          caption: caption || 'Shared from Lumen Harbor',
-          cardTitle: title || file.name,
-          color: accent,
-        });
-        if (pub.ok && pub.id) {
-          const urls = shareUrls(pub.id);
-          newResults.push({
-            name: file.name,
-            id: pub.id,
-            warn: pub.warn || undefined,
-            url: urls.embed,
-            thumb,
-            size: file.size,
-          });
-        } else {
-          setError(pub.error || 'upload failed for one file');
-        }
-      } catch (e: any) {
-        setError(e?.message || 'upload error');
-      }
-      setProgress(Math.round(((i + 1) / list.length) * 100));
-    }
-    setResults(newResults);
-    setUploading(false);
-    setProgress(100);
-  }, [addFiles, title, caption, accent]);
+  const add = useCallback((list: FileList | File[]) => {
+    const next = Array.from(list);
+    if (!next.length) return;
+    const big = next.some((f) => f.size > 40 * 1024 * 1024);
+    if (big) setError('Large files detected — may feel slow while uploading. No hard limit.');
+    else setError('');
+    setFiles((prev) => [...prev, ...next].slice(0, 24));
+  }, []);
 
   const onDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault();
     setDragging(false);
-    if (e.dataTransfer.files) handleFiles(e.dataTransfer.files);
-  }, [handleFiles]);
+    add(e.dataTransfer.files);
+  }, [add]);
 
-  const prettySize = (n: number) => {
-    if (n < 1024) return n + ' B';
-    if (n < 1048576) return Math.round(n / 1024) + ' KB';
-    return (n / 1048576).toFixed(1) + ' MB';
+  const publish = async () => {
+    if (!files.length) return;
+    setBusy(true);
+    setResults([]);
+    setError('');
+    const out: typeof results = [];
+    for (let i = 0; i < files.length; i++) {
+      const f = files[i];
+      setProgress(Math.round(((i + 0.3) / files.length) * 100));
+      const res = await publishLocalFile(f, {
+        caption: note.trim() || undefined,
+        color: accent,
+        cardTitle: f.name,
+      });
+      setProgress(Math.round(((i + 1) / files.length) * 100));
+      if (res.ok && res.id && res.embed) {
+        out.push({ id: res.id, name: f.name, embed: res.embed, warn: res.warn });
+      } else {
+        setError(res.error || `Could not publish ${f.name}`);
+      }
+    }
+    setResults(out);
+    setBusy(false);
+    setProgress(100);
   };
 
   return (
-    <div className="min-h-screen bg-[#050506] text-[#f5f5f7] font-sans antialiased">
-      <div className="max-w-5xl mx-auto px-6 py-16">
+    <div
+      className="mesh min-h-screen"
+      onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+      onDragLeave={() => setDragging(false)}
+      onDrop={onDrop}
+    >
+      <Navbar />
+      <div className="pt-28 pb-24 px-5 max-w-2xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 90, damping: 18 }}
-          className="text-center mb-14"
+          transition={{ type: 'spring', stiffness: 100, damping: 20 }}
+          className="space-y-8"
         >
-          <p className="text-[#0A84FF] text-sm tracking-wide mb-3">lumen harbor</p>
-          <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-5 leading-[1.02]">quiet docks<br />for every file.</h1>
-          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Shape a shared title, caption, and accent. Drop one or many local files. They settle into the harbor with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting.</p>
-        </motion.div>
-
-        <div className="glass rounded-3xl p-6 mb-10 grid sm:grid-cols-3 gap-4">
-          <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="shared title" className="px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-sm outline-none" />
-          <input value={caption} onChange={(e) => setCaption(e.target.value)} placeholder="caption" className="px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-sm outline-none" />
-          <div className="flex items-center gap-3">
-            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-12 h-12 rounded-xl border-0 bg-transparent cursor-pointer" />
-            <span className="text-xs text-neutral-500">accent</span>
+          <div className="text-center">
+            <p className="text-xs tracking-widest text-[#0A84FF] uppercase">lumen harbor</p>
+            <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white mt-1">Quiet arrivals.</h1>
+            <p className="text-neutral-400 mt-2 text-sm max-w-md mx-auto">Drop several local files into one harbor. Shared note and living accent. Soft size warnings only. Every link ships with a polished Discord embed.</p>
           </div>
-        </div>
 
-        <motion.div
-          onDrop={onDrop}
-          onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
-          onDragLeave={() => setDragging(false)}
-          animate={{
-            scale: dragging ? 1.015 : 1,
-            borderColor: dragging ? accent : 'rgba(255,255,255,0.08)',
-          }}
-          transition={{ type: 'spring', stiffness: 260, damping: 26 }}
-          className="relative border-2 border-dashed rounded-3xl p-20 text-center bg-white/[0.025] backdrop-blur-2xl cursor-pointer mb-12"
-          onClick={() => inputRef.current?.click()}
-        >
+          <div
+            onClick={() => inputRef.current?.click()}
+            className={`glass rounded-[2rem] p-12 text-center border-2 border-dashed cursor-pointer transition-colors ${dragging ? 'border-[#0A84FF] bg-white/8' : 'border-white/12'}`}
+          >
+            <input
+              ref={inputRef}
+              type="file"
+              multiple
+              className="hidden"
+              onChange={(e) => e.target.files && add(e.target.files)}
+            />
+            <p className="text-neutral-300 text-sm">{files.length ? `${files.length} file${files.length > 1 ? 's' : ''} ready` : 'Drop files or click to choose'}</p>
+            <p className="text-xs text-neutral-500 mt-2">Apple-style springs · frosted glass · no hard limits</p>
+          </div>
+
+          {files.length > 0 && (
+            <div className="space-y-2">
+              {files.map((f, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, x: -8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  className="glass rounded-2xl px-4 py-3 flex items-center justify-between text-sm"
+                >
+                  <span className="truncate text-white">{f.name}</span>
+                  <span className="text-neutral-500 text-xs shrink-0 ml-3">{pretty(f.size)}</span>
+                </motion.div>
+              ))}
+              <button onClick={() => setFiles([])} className="text-xs text-neutral-500 hover:text-white">clear</button>
+            </div>
+          )}
+
           <input
-            ref={inputRef}
-            type="file"
-            multiple
-            className="hidden"
-            onChange={(e) => e.target.files && handleFiles(e.target.files)}
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+            placeholder="Shared quiet note for the Discord cards"
+            className="w-full glass rounded-2xl px-4 py-3 text-sm text-white outline-none placeholder:text-neutral-600"
           />
-          <AnimatePresence mode="wait">
-            {uploading ? (
-              <motion.div key="uploading" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="space-y-6">
-                <div className="w-20 h-20 mx-auto rounded-full border-2 border-[#0A84FF]/30 border-t-[#0A84FF] animate-spin" />
-                <p className="text-base text-neutral-300">docking files… {progress}%</p>
-                <div className="h-1.5 bg-white/10 rounded-full overflow-hidden max-w-sm mx-auto">
-                  <motion.div className="h-full" style={{ background: accent }} initial={{ width: 0 }} animate={{ width: `${progress}%` }} transition={{ type: 'spring', stiffness: 80, damping: 20 }} />
-                </div>
-              </motion.div>
-            ) : (
-              <motion.div key="idle" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                <div className="w-20 h-20 mx-auto mb-6 rounded-3xl flex items-center justify-center" style={{ background: `${accent}22`, color: accent }}>
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 16V4m0 0L8 8m4-4l4 4M4 20h16"/></svg>
-                </div>
-                <p className="text-2xl font-medium mb-2">Drop files here</p>
-                <p className="text-sm text-neutral-500">or click to browse. Large files may feel slow in the browser — nothing is blocked.</p>
+
+          <div className="flex items-center gap-3">
+            <label className="text-xs text-neutral-500">Accent</label>
+            <input
+              type="color"
+              value={accent}
+              onChange={(e) => setAccent(e.target.value)}
+              className="w-10 h-10 rounded-full border border-white/10 bg-transparent cursor-pointer"
+            />
+            <span className="text-xs text-neutral-400">{accent}</span>
+          </div>
+
+          {error && <p className="text-amber-300/90 text-xs text-center">{error}</p>}
+
+          {busy && (
+            <div className="space-y-2">
+              <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
+                <motion.div
+                  className="h-full bg-[#0A84FF]"
+                  initial={{ width: 0 }}
+                  animate={{ width: `${progress}%` }}
+                  transition={{ type: 'spring', stiffness: 120, damping: 20 }}
+                />
+              </div>
+              <p className="text-xs text-neutral-500 text-center">{progress}%</p>
+            </div>
+          )}
+
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            disabled={!files.length || busy}
+            onClick={publish}
+            className="w-full py-3.5 bg-[#0A84FF] text-white rounded-full text-sm font-medium disabled:opacity-40"
+          >
+            {busy ? 'Publishing…' : 'Publish to harbor'}
+          </motion.button>
+
+          <AnimatePresence>
+            {results.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="space-y-3"
+              >
+                <p className="text-xs text-neutral-500 text-center">Links ready — Discord embeds on every one</p>
+                {results.map((r) => (
+                  <div key={r.id} className="glass rounded-2xl p-4 space-y-2">
+                    <p className="text-sm text-white truncate">{r.name}</p>
+                    <p className="text-xs text-[#0A84FF] break-all">{r.embed}</p>
+                    {r.warn && <p className="text-xs text-amber-400">{r.warn}</p>}
+                    <div className="flex gap-2">
+                      <button
+                        onClick={() => navigator.clipboard.writeText(r.embed)}
+                        className="text-xs px-3 py-1.5 glass rounded-full"
+                      >Copy</button>
+                      <button
+                        onClick={() => navigate('share', r.id)}
+                        className="text-xs px-3 py-1.5 bg-white/10 rounded-full"
+                      >Open</button>
+                    </div>
+                  </div>
+                ))}
               </motion.div>
             )}
           </AnimatePresence>
         </motion.div>
-
-        {error && (
-          <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="text-center text-sm text-red-400 mb-8">{error}</motion.p>
-        )}
-
-        <AnimatePresence>
-          {results.length > 0 && (
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 100, damping: 20 }} className="space-y-6">
-              <p className="text-sm text-neutral-400">each link ships with a polished Discord embed</p>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {results.map((r, i) => (
-                  <motion.div
-                    key={r.id}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.05, type: 'spring', stiffness: 140, damping: 18 }}
-                    className="glass rounded-2xl p-5 flex flex-col gap-4"
-                  >
-                    {r.thumb && (
-                      <img src={r.thumb} alt="" className="w-full h-36 object-cover rounded-xl" />
-                    )}
-                    <div className="min-w-0">
-                      <p className="text-sm font-medium truncate">{r.name}</p>
-                      <p className="text-xs text-neutral-500 mt-0.5">{prettySize(r.size)}</p>
-                      {r.warn && <p className="text-xs text-amber-400 mt-1">{r.warn}</p>}
-                    </div>
-                    <button
-                      onClick={() => navigator.clipboard.writeText(r.url)}
-                      className="mt-auto px-4 py-2.5 rounded-full text-white text-xs font-medium hover:opacity-90 transition self-start"
-                      style={{ background: accent }}
-                    >
-                      copy share link
-                    </button>
-                  </motion.div>
-                ))}
-              </div>
-              <button onClick={() => navigate('home')} className="mt-8 text-sm text-neutral-500 hover:text-white transition">← back home</button>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
     </div>
   );

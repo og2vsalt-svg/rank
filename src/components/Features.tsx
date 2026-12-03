@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Lumen Harbor', desc: 'Drop several local files into one quiet harbor. Shared note and living accent. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.', to: 'lumenharbor', icon: '⌂' },
   { title: 'Aether Weave', desc: 'Drop local files into a living woven ribbon. Staggered springs, shared caption, accent glow. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.', to: 'aetherweave', icon: '≈' },
   { title: 'Quiet Prism', desc: 'Drop one local file into a living prism. Shape the accent color live. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.', to: 'quietprism', icon: '◇' },
   { title: 'Lumen Constellation', desc: 'Drop local files into a living star field. Each settles as its own polished share with a Discord embed on every link. Soft size warnings only. Apple-style springs on frosted glass.', to: 'lumenconstellation', icon: '★' },
@@ -56,7 +57,7 @@ export default function Features() {
         className="text-center mb-12"
       >
         <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-white">Everything quiet. Everything kept.</h2>
-        <p className="text-neutral-400 mt-3 max-w-md mx-auto">Centered on file hosting. New desks added while every prior feature stays. Soft size warnings only. Polished Discord embeds on every link.</p>
+        <p className="text-neutral-400 mt-3 max-w-md mx-auto">Centered on file hosting. New desks added while every prior feature stays. Soft size warnings only. Polished Discord embeds on every link. No traces of boosting.</p>
       </motion.div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {features.map((f, i) => (

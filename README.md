@@ -5,6 +5,7 @@ Private file hosting with soft size warnings only. Drop local files, get polishe
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only.
 
 ## Features
+- Sleek Drop: refined multi-file drop surface with live file list, shared caption, accent color, soft size warnings only, polished Discord embeds on every link, and recent arrivals board. Apple-style springs on frosted glass.
 - Lumen Folio: drop local files as pages of a quiet bound collection. Shared title, page-turn springs, soft size warnings only. Each page becomes a polished share with Discord embeds. Apple-style springs on frosted glass.
 - Quiet Prism: drop one local file into a living prism. Shape the accent color live. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Lumen Constellation: drop local files into a living star field. Each settles into the database as its own polished share with a Discord embed on every link. Soft size warnings only. Apple-style springs on frosted glass.

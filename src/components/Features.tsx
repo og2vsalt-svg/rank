@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Aether Drift', desc: 'Drop several local files that drift into place with staggered spring animations. Shared caption and living accent. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.', to: 'aetherdrift', icon: '≈' },
   { title: 'Quiet Seal', desc: 'Drop one local file. Attach a seal note and optional password. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.', to: 'quietseal', icon: '◇' },
   { title: 'Lumen Ribbon', desc: 'Drop several local files into a living flowing ribbon. Shared note and accent. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.', to: 'lumenribbon', icon: '≈' },
   { title: 'Lumen Harbor', desc: 'Drop several local files into one quiet harbor. Shared note and living accent. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.', to: 'lumenharbor', icon: '⌂' },

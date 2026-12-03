@@ -10,6 +10,7 @@ export default function Navbar() {
 
   const links = [
     { to: 'home', label: 'home' },
+    { to: 'linkhaven', label: 'link haven' },
     { to: 'aetherweave', label: 'aether weave' },
     { to: 'aetherhorizon', label: 'aether horizon' },
     { to: 'prismhorizon', label: 'prism horizon' },

@@ -5,6 +5,7 @@ Private file hosting with soft size warnings only. Drop local files or external 
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only. No traces of boosting.
 
 ## Features
+- Lumen Harbor: drop several local files into one quiet harbor. Shared note and living accent. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass.
 - Lumen Drop: refined multi-file drop with live previews, shared caption, soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass.
 - Silk Loom: drop local files into flowing silk threads. Shared note and living accent. Soft size warnings only. Every resulting link ships with polished Discord embeds. Apple-style springs on frosted glass.
 - Orbit Desk: drop local files into a living orbit. Shared note and accent glow. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.

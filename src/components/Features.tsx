@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Quiet Seal', desc: 'Drop one local file. Attach a seal note and optional password. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.', to: 'quietseal', icon: '◇' },
+  { title: 'Lumen Ribbon', desc: 'Drop several local files into a living flowing ribbon. Shared note and accent. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.', to: 'lumenribbon', icon: '≈' },
   { title: 'Lumen Harbor', desc: 'Drop several local files into one quiet harbor. Shared note and living accent. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.', to: 'lumenharbor', icon: '⌂' },
   { title: 'Aether Weave', desc: 'Drop local files into a living woven ribbon. Staggered springs, shared caption, accent glow. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.', to: 'aetherweave', icon: '≈' },
   { title: 'Quiet Prism', desc: 'Drop one local file into a living prism. Shape the accent color live. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.', to: 'quietprism', icon: '◇' },

@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/&/g, '&')
+    .replace(/</g, '<')
+    .replace(/>/g, '>')
+    .replace(/"/g, '"');
 }
 
 export default async function handler(req, res) {
@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/horizonstudio')) {
+    title = 'Horizon Studio — rankvault';
+    description = 'Drop local files into a living studio. Annotate each with a quiet note and accent. Soft size warnings only. Every link ships with polished Discord embeds.';
   } else if (path.includes('/whispercascade')) {
     title = 'Whisper Cascade — rankvault';
     description = 'Drop local files into a living cascade. Attach a quiet note to each step. Shared caption and accent. Soft size warnings only. Every step becomes a polished Discord embed link.';

@@ -5,6 +5,7 @@ Private file hosting with soft size warnings only. Drop local files or external 
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only. No traces of boosting.
 
 ## Features
+- Quiet Thread: drop local files into a living vertical sequence. Attach a quiet note to each step, reorder freely, set a shared title and accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
 - Lumen Nest: drop several local files into a living nest. They settle in soft concentric rings with Apple-style springs. Shared caption. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
 - Prism Board: drop several local files into a living pinboard. Each settles as a quiet card with its own note. Shared caption optional. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
 - Lumen Veil: drop several local files. Each reveals itself with a gentle spring veil. Shared caption optional. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
@@ -97,3 +98,5 @@ Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft s
 - Still Harbor: calm multi-file drop with shared note, accent color, live image previews, soft size warnings only. Polished Discord embeds on every link. Recent arrivals board. Apple-style springs on frosted glass.
 
 (And many more prior desks remain fully intact.)
+
+Visit /quietthread for the new sequential living thread.

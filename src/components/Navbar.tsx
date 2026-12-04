@@ -9,6 +9,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'lumenstory', label: 'lumen story' },
     { to: 'horizonstudio', label: 'horizon studio' },
     { to: 'whispercascade', label: 'whisper cascade' },
     { to: 'prismboard', label: 'prism board' },

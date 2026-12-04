@@ -5,6 +5,7 @@ Private file hosting with soft size warnings only. Drop local files or external 
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only. No traces of boosting.
 
 ## Features
+- Pulse Drop: drop several local files into a living grid. Live image previews, quiet note on each. Publish the batch as polished shares. Soft size warnings only. Every link ships with a Discord embed. Apple-style springs on frosted glass. Different from the pure file vault.
 - Lumen Story: write a living multi-chapter story. Each chapter seals as its own polished .txt share with Discord embeds. Shared title and accent. Soft size warnings only — never hard limits. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
 - Horizon Studio: drop local files into a living studio. Annotate each with a quiet note and living accent. Soft size warnings only — never hard limits. Every link ships with a polished Discord embed. Apple-style springs on frosted glass.
 - Whisper Cascade: drop local files into a living cascade. Attach a quiet note to each step. Shared caption and accent. Soft size warnings only — never hard limits. Every step becomes a polished Discord embed link. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.

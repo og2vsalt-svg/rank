@@ -20,8 +20,8 @@ export default async function handler(req, res) {
   if (shareMatch) {
     const id = shareMatch[1];
     try {
-      const SB_URL = 'https://tqfocdktvjuwoiyfgesb.supabase.co';
-      const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRxZm9jZGt0dmp1d29peWZnZXNiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk5MDg0NTIsImV4cCI6MjEwNTQ4NDQ1Mn0.8TW4fQCQHc4c_xTNBEwOK3lSC9HYCbkTbfXuYQB-S8g';
+      const SB_URL = process.env.SUPABASE_URL || 'https://tqfocdktvjuwoiyfgesb.supabase.co';
+      const SB_KEY = process.env.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRxZm9jZGt0dmp1d29peWZnZXNiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk5MDg0NTIsImV4cCI6MjEwNTQ4NDQ1Mn0.8TW4fQCQHc4c_xTNBEwOK3lSC9HYCbkTbfXuYQB-S8g';
       const sbRes = await fetch(`${SB_URL}/rest/v1/public_shares?id=eq.${encodeURIComponent(id)}&select=name,mime,size,file_url,caption,author,meta&limit=1`, {
         headers: {
           apikey: SB_KEY,
@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietforge')) {
+    title = 'Quiet Forge — rankvault';
+    description = 'Drop one local file into a quiet forge. Shape a note and accent. Soft size warnings only. Polished Discord embeds on every link.';
   } else if (path.includes('/lumenworkshop')) {
     title = 'Lumen Workshop — rankvault';
     description = 'Interactive multi-file workshop. Drop local files, add notes, reorder, publish a collection. Soft size warnings only. Polished Discord embeds on every link.';

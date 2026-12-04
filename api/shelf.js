@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/lumenecho')) {
+    title = 'Lumen Echo — rankvault';
+    description = 'Drop a local file or write a note. It settles into a living echo with Apple-style springs. Soft size warnings only. Polished Discord embeds on every link.';
   } else if (path.includes('/lumendrop')) {
     title = 'Lumen Drop — rankvault';
     description = 'Refined multi-file drop with live previews. Shared caption. Soft size warnings only. Polished Discord embeds on every link.';

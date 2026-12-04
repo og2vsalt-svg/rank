@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Aether Quiet Ledger', desc: 'Drop local files into a living ledger. Numbered entries, per-file notes, shared caption. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault.', to: 'aetherquietledger', icon: '◎' },
   { title: 'Lumen Workshop', desc: 'Interactive multi-file workshop. Drop several local files, attach a quiet note to each, reorder freely, set a shared title and accent, then publish the collection. Every piece becomes its own polished share with a professional Discord embed. Soft size warnings only. Apple-style springs on frosted glass. Different from the pure file vault.', to: 'lumenworkshop', icon: '⚒' },
   { title: 'Lumen Sanctum', desc: 'Drop several local files into a living sanctum. They float with soft spring orbits. Shared title and quiet vow. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault.', to: 'lumensanctum', icon: '✧' },
   { title: 'Lumen Codex', desc: 'Living sequential pages of files and notes with page-turn springs. Shared title. Soft size warnings only. Every page becomes a polished Discord embed link. Apple-style springs on frosted glass. Different from the file vault.', to: 'lumencodex', icon: '📖' },

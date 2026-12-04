@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Aether Frame', desc: 'Drop local files into a living frame with soft spring borders. Shared caption and accent. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault.', to: 'aetherframe', icon: '▢' },
+  { title: 'Quiet Sequence', desc: 'Drop local files into a living numbered sequence. Attach a quiet note to each step. Soft size warnings only. Every step becomes a polished Discord embed link. Apple-style springs on frosted glass. Different from the pure file vault.', to: 'quietsequence', icon: '∴' },
   { title: 'Lumen Nest', desc: 'Drop several local files into a living nest. They settle in soft concentric rings with Apple-style springs. Shared caption. Soft size warnings only. Every resulting link ships with a polished Discord embed. Different from the pure file vault.', to: 'lumennest', icon: '◎' },
   { title: 'Lumen Veil', desc: 'Drop several local files. Each reveals itself with a gentle spring veil. Shared caption optional. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault.', to: 'lumenveil', icon: '✧' },
   { title: 'Aether Quiet Ledger', desc: 'Drop local files into a living ledger. Numbered entries, per-file notes, shared caption. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault.', to: 'aetherquietledger', icon: '◎' },

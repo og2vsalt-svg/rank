@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Pulse Drop', desc: 'Drop several local files into a living grid. Live image previews, quiet note on each. Publish the batch as polished shares. Soft size warnings only. Every link ships with a Discord embed. Apple-style springs on frosted glass. Different from the pure file vault.', to: 'pulsedrop', icon: '↓' },
   { title: 'Lumen Story', desc: 'Write a living multi-chapter story. Each chapter seals as its own polished .txt share with Discord embeds. Shared title and accent. Soft size warnings only — never hard limits. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.', to: 'lumenstory', icon: '✎' },
   { title: 'Whisper Cascade', desc: 'Drop several local files into a living cascade. Attach a quiet note to each step. Shared caption and accent. Soft size warnings only — never hard limits. Every step becomes a polished Discord embed link. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.', to: 'whispercascade', icon: '↓' },
   { title: 'Quiet Path', desc: 'Drop local files into a living sequential path. Attach a quiet note to each step. Shared title and accent. Soft size warnings only — never hard limits. Every step becomes a polished Discord embed link. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.', to: 'quietpath', icon: '→' },

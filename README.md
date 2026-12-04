@@ -5,6 +5,7 @@ Private file hosting with soft size warnings only. Drop local files or external 
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only. No traces of boosting.
 
 ## Features
+- Lumen Echo: drop a local file or write a note. It settles into a living echo with Apple-style springs and becomes a permanent Discord-ready link. Soft size warnings only. Prior desks remain untouched.
 - Quiet Typewriter: write a long-form note on a quiet typewriter desk. Soft length warnings only. Seals as a polished .txt share with Discord embeds. Apple-style springs on frosted glass. Different from the file vault.
 - Lumen Palette: shape a small living color palette and seal it as a polished JSON share. Soft notes only. Discord embeds on every link. Apple springs. A different desk.
 - Quiet Prism Cascade: drop several local files that cascade with staggered spring falls and living prism accents. Shared quiet caption. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass.

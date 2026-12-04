@@ -5,6 +5,8 @@ Private file hosting with soft size warnings only. Drop local files or external 
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only. No traces of boosting.
 
 ## Features
+- Aether Frame: drop local files into a living frame with soft spring borders. Shared caption and accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
+- Quiet Sequence: drop local files into a living numbered sequence. Attach a quiet note to each step. Soft size warnings only — never hard limits. Every step becomes a polished Discord embed link. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
 - Quiet Thread: drop local files into a living vertical sequence. Attach a quiet note to each step, reorder freely, set a shared title and accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
 - Lumen Nest: drop several local files into a living nest. They settle in soft concentric rings with Apple-style springs. Shared caption. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
 - Prism Board: drop several local files into a living pinboard. Each settles as a quiet card with its own note. Shared caption optional. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
@@ -94,9 +96,20 @@ Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft s
 - Improved Share view: full file previews (images), download links, password unlock for locked shares, Discord embeds on every link.
 - Prism Still: refined single-file or short-note share with accent color picker and live preview. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Lumen Still: refined single-file drop with optional lock password, accent color, and live preview. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
-- Pulse Harbor: living visual board of recent public shares with live search. Hover springs. Discord embeds on every link. Soft notes only.
-- Still Harbor: calm multi-file drop with shared note, accent color, live image previews, soft size warnings only. Polished Discord embeds on every link. Recent arrivals board. Apple-style springs on frosted glass.
-
-(And many more prior desks remain fully intact.)
-
-Visit /quietthread for the new sequential living thread.
+- Pulse Harbor: living visual board of recent public shares with search. Apple springs. Discord embeds on every link.
+- Aurora Prism: multi-file drop with per-file accent colors and shared caption. Soft size warnings only. Polished Discord embeds on every link.
+- Quiet Core: central file hosting. Multi-file drops with shared caption and accent. Soft size warnings only. Polished Discord embeds on every link.
+- Vault: local file management. Search, folders, star, publish to Discord-ready links. Soft warnings only.
+- Quiet Loom: weave several local files under one shared note and accent. Soft size warnings only. Discord embeds on every link.
+- Stillwater: a single quiet surface. Drop one file. Soft size warnings only. Polished Discord embeds.
+- Wave Drop: files arrive in sequence. Multi-file drops with live progress. Discord embeds on every link.
+- Still Drop: focused single-file share with live caption and accent. Instant polished embed link.
+- Nexus: central overview of recent public shares plus quick drop. Everything stays.
+- Cascade: elegant multi-file batch drops. Publish a whole cascade with polished Discord embeds.
+- Direct Share: upload a local file straight to the database and get a polished Discord embed link instantly.
+- Horizon Thread: spin a numbered sequence of local files with a shared title. Soft size warnings only. Discord embeds on every link.
+- Lumen Prism: craft the accent and caption of a share before you drop. Quiet color studies with live preview.
+- Embed Studio: preview and craft rich Discord cards before sharing. Every link looks professional.
+- Notes Desk: quick text notes that become shareable file links with embeds.
+- Gallery: visual cards and image previews in a quiet grid.
+- Shares: browse and manage public share links with live embeds.

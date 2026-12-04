@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Orbit Still', desc: 'One quiet file in a living orbit with soft spring motion. Optional caption. Soft size warnings only. Polished Discord embeds on the link. Apple-style springs on frosted glass.', to: 'orbitstill', icon: '◎' },
+  { title: 'Prism Whisper', desc: 'Drop one local file. Shape its prism accent and attach a soft whisper. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.', to: 'prismwhisper', icon: '◇' },
   { title: 'Aurora Horizon', desc: 'Drop local files that settle on a living horizon with aurora glows and Apple-style springs. Shared caption. Soft size warnings only. Polished Discord embeds on every link. A different desk.', to: 'aurorahorizon', icon: '≈' },
   { title: 'Quiet Fold', desc: 'Drop local files that fold into a quiet volume with page-turn springs. Shared note. Soft size warnings only. Polished Discord embeds on every link. Different from the file vault.', to: 'quietfold', icon: '✎' },
   { title: 'Lumen Echo', desc: 'Drop several local files that echo into place with staggered spring arrivals. Shared caption and living accent. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the file vault.', to: 'lumenecho', icon: '≈' },

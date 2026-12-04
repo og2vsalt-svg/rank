@@ -9,6 +9,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'lumenveil', label: 'lumen veil' },
     { to: 'aetherquietledger', label: 'quiet ledger' },
     { to: 'quietlumendrop', label: 'quiet lumen' },
     { to: 'lumenworkshop', label: 'workshop' },

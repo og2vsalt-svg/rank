@@ -1,1 +1,11 @@
-PLACEHOLDER_README
+# rankvault
+
+Private file hosting with soft size warnings only. Drop local files or external links, get polished share links with Discord embeds.
+
+Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only. No traces of boosting.
+
+## Features
+- Quiet Path: drop local files into a living sequential path. Attach a quiet note to each step. Shared title and accent. Soft size warnings only — never hard limits. Every step becomes a polished Discord embed link. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
+- Aether Frame: drop local files into a living frame with soft spring borders. Shared caption and accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
+
+And many more desks. All prior features remain fully intact. Soft size warnings only. Polished Discord embeds on every link.

@@ -44,6 +44,12 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/lumencodex')) {
+    title = 'Lumen Codex — rankvault';
+    description = 'Living sequential pages of files and notes with page-turn springs. Shared title. Soft size warnings only. Every page becomes a polished Discord embed link.';
+  } else if (path.includes('/aetheratlas')) {
+    title = 'Aether Atlas — rankvault';
+    description = 'Spatial floating constellation of recent shares. Drop new files into the center. Soft size warnings only. Polished Discord embeds on every link.';
   } else if (path.includes('/aurorahorizon')) {
     title = 'Aurora Horizon — rankvault';
     description = 'Drop local files that settle on a living horizon with aurora glows and Apple-style springs. Shared caption. Soft size warnings only. Polished Discord embeds on every link.';

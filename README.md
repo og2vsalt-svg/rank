@@ -5,6 +5,7 @@ Private file hosting with soft size warnings only. Drop local files or external 
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only. No traces of boosting.
 
 ## Features
+- Lumen Veil: drop several local files. Each reveals itself with a gentle spring veil. Shared caption optional. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
 - Aether Quiet Ledger: drop local files into a living ledger. Numbered entries, per-file notes, shared caption. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
 - Quiet Lumen Drop: drop several local files into a quiet lumen. Attach a private note to each. Shared caption and living accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
 - Quiet Forge: drop one local file into a quiet forge. Shape a note and accent. Soft size warnings only. Publishes to the database as a polished share with professional Discord embeds on every link. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.

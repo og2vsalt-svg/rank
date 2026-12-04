@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/prismboard')) {
+    title = 'Prism Board — rankvault';
+    description = 'Drop local files into a living pinboard. Each gets its own quiet note. Shared caption optional. Soft size warnings only. Polished Discord embeds on every link.';
   } else if (path.includes('/lumenveil')) {
     title = 'Lumen Veil — rankvault';
     description = 'Drop local files that reveal themselves with gentle spring veils. Shared caption optional. Soft size warnings only. Polished Discord embeds on every link.';

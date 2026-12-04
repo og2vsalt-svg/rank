@@ -44,6 +44,12 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/aetherframe')) {
+    title = 'Aether Frame — rankvault';
+    description = 'Drop local files into a living frame with soft spring borders. Shared caption and accent. Soft size warnings only. Polished Discord embeds on every link.';
+  } else if (path.includes('/quietsequence')) {
+    title = 'Quiet Sequence — rankvault';
+    description = 'Drop local files into a living numbered sequence. Attach a quiet note to each step. Soft size warnings only. Every step becomes a polished Discord embed link.';
   } else if (path.includes('/lumennest')) {
     title = 'Lumen Nest — rankvault';
     description = 'Drop local files into a living nest. Soft concentric rings with Apple-style springs. Shared caption. Soft size warnings only. Polished Discord embeds on every link.';

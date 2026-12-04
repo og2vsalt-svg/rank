@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/lumenstory')) {
+    title = 'Lumen Story — rankvault';
+    description = 'Write a living multi-chapter story. Each chapter seals as its own polished .txt share with Discord embeds. Shared title and accent. Soft size warnings only. Apple-style springs on frosted glass.';
   } else if (path.includes('/horizonstudio')) {
     title = 'Horizon Studio — rankvault';
     description = 'Drop local files into a living studio. Annotate each with a quiet note and accent. Soft size warnings only. Every link ships with polished Discord embeds.';

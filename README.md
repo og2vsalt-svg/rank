@@ -5,6 +5,7 @@ Private file hosting with soft size warnings only. Drop local files or external 
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only. No traces of boosting.
 
 ## Features
+- Lumen Sanctum: drop several local files into a living sanctum. They float with soft spring orbits. Shared title and quiet vow. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. Prior desks remain fully intact.
 - Prism Atlas: living spatial atlas of recent public shares. Drop local files that settle with staggered spectrum accents. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. Prior desks remain fully intact.
 - Aether Gallery: living spatial gallery of recent public shares. Drop any local files to settle them into the constellation. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. Prior desks remain fully intact.
 - Prism Loom: drop several local files into a living prism loom. Each thread settles with its own accent color and staggered spring motion. Shared quiet caption. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the file vault. Prior desks remain fully intact.

@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&')
-    .replace(/</g, '<')
-    .replace(/>/g, '>')
-    .replace(/"/g, '"');
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
 export default async function handler(req, res) {
@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/lumenworkshop')) {
+    title = 'Lumen Workshop — rankvault';
+    description = 'Interactive multi-file workshop. Drop local files, add notes, reorder, publish a collection. Soft size warnings only. Polished Discord embeds on every link.';
   } else if (path.includes('/lumensanctum')) {
     title = 'Lumen Sanctum — rankvault';
     description = 'Drop local files into a living sanctum. Soft spring orbits, shared title and quiet vow. Soft size warnings only. Polished Discord embeds on every link.';

@@ -9,6 +9,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'lumenworkshop', label: 'workshop' },
     { to: 'lumensanctum', label: 'sanctum' },
     { to: 'prismatlas', label: 'prism atlas' },
     { to: 'aethergallery', label: 'aether gallery' },

@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/&/g, '&')
+    .replace(/</g, '<')
+    .replace(/>/g, '>')
+    .replace(/"/g, '"');
 }
 
 export default async function handler(req, res) {
@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/aetherquietledger')) {
+    title = 'Aether Quiet Ledger — rankvault';
+    description = 'Drop local files into a living ledger. Numbered entries, per-file notes, shared caption. Soft size warnings only. Polished Discord embeds on every link.';
   } else if (path.includes('/quietforge')) {
     title = 'Quiet Forge — rankvault';
     description = 'Drop one local file into a quiet forge. Shape a note and accent. Soft size warnings only. Polished Discord embeds on every link.';

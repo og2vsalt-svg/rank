@@ -9,6 +9,8 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'aurorahorizon', label: 'aurora horizon' },
+    { to: 'quietfold', label: 'quiet fold' },
     { to: 'quiettypewriter', label: 'typewriter' },
     { to: 'lumenpalette', label: 'palette' },
     { to: 'lumensilkorbit', label: 'silk orbit' },

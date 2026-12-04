@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Lumen Codex', desc: 'Living sequential pages of files and notes with page-turn springs. Shared title. Soft size warnings only. Every page becomes a polished Discord embed link. Apple-style springs on frosted glass. Different from the file vault.', to: 'lumencodex', icon: '📖' },
+  { title: 'Aether Atlas', desc: 'Spatial floating constellation of recent shares. Drop new files into the center. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.', to: 'aetheratlas', icon: '✧' },
   { title: 'Orbit Still', desc: 'One quiet file in a living orbit with soft spring motion. Optional caption. Soft size warnings only. Polished Discord embeds on the link. Apple-style springs on frosted glass.', to: 'orbitstill', icon: '◎' },
   { title: 'Prism Whisper', desc: 'Drop one local file. Shape its prism accent and attach a soft whisper. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.', to: 'prismwhisper', icon: '◇' },
   { title: 'Aurora Horizon', desc: 'Drop local files that settle on a living horizon with aurora glows and Apple-style springs. Shared caption. Soft size warnings only. Polished Discord embeds on every link. A different desk.', to: 'aurorahorizon', icon: '≈' },

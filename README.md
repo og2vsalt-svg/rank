@@ -5,6 +5,8 @@ Private file hosting with soft size warnings only. Drop local files or external 
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only. No traces of boosting.
 
 ## Features
+- Orbit Still: one quiet file in a living orbit with soft spring motion. Optional caption. Soft size warnings only. Polished Discord embeds on the link. Apple-style springs on frosted glass.
+- Prism Whisper: drop one local file. Shape its prism accent and attach a soft whisper. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Aurora Horizon: drop local files that settle on a living horizon with aurora glows and Apple-style springs. Shared caption. Soft size warnings only. Polished Discord embeds on every link. A different desk.
 - Quiet Fold: drop local files that fold into a quiet volume with page-turn springs. Shared note. Soft size warnings only. Polished Discord embeds on every link. Different from the file vault.
 - Lumen Echo: drop a local file or write a note. It settles into a living echo with Apple-style springs and becomes a permanent Discord-ready link. Soft size warnings only. Prior desks remain untouched.

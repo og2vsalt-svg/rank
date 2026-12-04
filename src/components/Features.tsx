@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Aurora Horizon', desc: 'Drop local files that settle on a living horizon with aurora glows and Apple-style springs. Shared caption. Soft size warnings only. Polished Discord embeds on every link. A different desk.', to: 'aurorahorizon', icon: '≈' },
+  { title: 'Quiet Fold', desc: 'Drop local files that fold into a quiet volume with page-turn springs. Shared note. Soft size warnings only. Polished Discord embeds on every link. Different from the file vault.', to: 'quietfold', icon: '✎' },
   { title: 'Lumen Echo', desc: 'Drop several local files that echo into place with staggered spring arrivals. Shared caption and living accent. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the file vault.', to: 'lumenecho', icon: '≈' },
   { title: 'Quiet Typewriter', desc: 'Write a long-form note on a quiet typewriter desk. Soft length warnings only. Seals as a polished .txt share with Discord embeds. Apple-style springs on frosted glass. Different from the file vault.', to: 'quiettypewriter', icon: '✎' },
   { title: 'Lumen Palette', desc: 'Shape a small living color palette and seal it as a polished JSON share. Soft notes only. Discord embeds on every link. Apple springs. A different desk.', to: 'lumenpalette', icon: '◇' },

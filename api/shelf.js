@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/lumensanctum')) {
+    title = 'Lumen Sanctum — rankvault';
+    description = 'Drop local files into a living sanctum. Soft spring orbits, shared title and quiet vow. Soft size warnings only. Polished Discord embeds on every link.';
   } else if (path.includes('/prismloom')) {
     title = 'Prism Loom — rankvault';
     description = 'Drop local files into a living prism loom. Each thread carries its own accent. Soft size warnings only. Polished Discord embeds on every link.';

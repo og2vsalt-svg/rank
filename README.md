@@ -5,6 +5,7 @@ Private file hosting with soft size warnings only. Drop local files or external 
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only. No traces of boosting.
 
 ## Features
+- Lumen Nest: drop several local files into a living nest. They settle in soft concentric rings with Apple-style springs. Shared caption. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
 - Prism Board: drop several local files into a living pinboard. Each settles as a quiet card with its own note. Shared caption optional. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
 - Lumen Veil: drop several local files. Each reveals itself with a gentle spring veil. Shared caption optional. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
 - Aether Quiet Ledger: drop local files into a living ledger. Numbered entries, per-file notes, shared caption. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.

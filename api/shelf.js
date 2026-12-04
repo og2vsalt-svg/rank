@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&')
-    .replace(/</g, '<')
-    .replace(/>/g, '>')
-    .replace(/"/g, '"');
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
 export default async function handler(req, res) {
@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/whispercascade')) {
+    title = 'Whisper Cascade — rankvault';
+    description = 'Drop local files into a living cascade. Attach a quiet note to each step. Shared caption and accent. Soft size warnings only. Every step becomes a polished Discord embed link.';
   } else if (path.includes('/aetherframe')) {
     title = 'Aether Frame — rankvault';
     description = 'Drop local files into a living frame with soft spring borders. Shared caption and accent. Soft size warnings only. Polished Discord embeds on every link.';

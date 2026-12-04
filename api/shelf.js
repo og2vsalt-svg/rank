@@ -44,6 +44,12 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/aurorahorizon')) {
+    title = 'Aurora Horizon — rankvault';
+    description = 'Drop local files that settle on a living horizon with aurora glows and Apple-style springs. Shared caption. Soft size warnings only. Polished Discord embeds on every link.';
+  } else if (path.includes('/quietfold')) {
+    title = 'Quiet Fold — rankvault';
+    description = 'Drop local files that fold into a quiet volume with page-turn springs. Shared note. Soft size warnings only. Polished Discord embeds on every link.';
   } else if (path.includes('/lumenecho')) {
     title = 'Lumen Echo — rankvault';
     description = 'Drop a local file or write a note. It settles into a living echo with Apple-style springs. Soft size warnings only. Polished Discord embeds on every link.';

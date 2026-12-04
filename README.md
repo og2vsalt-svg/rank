@@ -5,6 +5,8 @@ Private file hosting with soft size warnings only. Drop local files or external 
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only. No traces of boosting.
 
 ## Features
+- Lumen Codex: living sequential pages of files and notes with page-turn springs. Shared title. Soft size warnings only. Every page becomes a polished Discord embed link. Apple-style springs on frosted glass. Different from the file vault.
+- Aether Atlas: spatial floating constellation of recent shares. Drop new files into the center. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.
 - Quiet Prism Vault: drop local files into a living prism vault. Each settles with its own accent color and staggered spring motion on frosted glass. Shared note optional. Publish to the database. Every link ships with a polished Discord embed. Soft size warnings only. No hard limits. Apple-style springs. All prior desks remain fully intact.
 - Orbit Still: one quiet file in a living orbit with soft spring motion. Optional caption. Soft size warnings only. Polished Discord embeds on the link. Apple-style springs on frosted glass.
 - Prism Whisper: drop one local file. Shape its prism accent and attach a soft whisper. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass.

@@ -1,174 +1,165 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from './Navbar';
-import { publishLocalFile } from '../lib/cloudShare';
+import { publishLocalFile, shareUrls } from '../lib/cloudShare';
+import { useRouter } from './Router';
 
-type SeqItem = {
-  file: File;
-  preview?: string;
-  id: string;
-  caption: string;
-  status: 'queued' | 'uploading' | 'done' | 'error';
-  link?: string;
-  error?: string;
-};
+function pretty(n: number) {
+  if (n < 1024) return n + ' B';
+  if (n < 1024 * 1024) return Math.round(n / 1024) + ' KB';
+  return (n / (1024 * 1024)).toFixed(1) + ' MB';
+}
+
+type Step = { file: File; note: string };
 
 export default function QuietSequencePage() {
-  const [items, setItems] = useState<SeqItem[]>([]);
-  const [accent, setAccent] = useState('#0A84FF');
+  const { navigate } = useRouter();
+  const [steps, setSteps] = useState<Step[]>([]);
+  const [title, setTitle] = useState('');
   const [busy, setBusy] = useState(false);
-  const [warn, setWarn] = useState<string | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const [warn, setWarn] = useState('');
+  const [links, setLinks] = useState<{ id: string; name: string; embed: string; n: number }[]>([]);
+  const [dragging, setDragging] = useState(false);
 
-  const addFiles = useCallback((list: FileList | File[]) => {
-    const arr = Array.from(list);
-    const total = arr.reduce((s, f) => s + f.size, 0);
-    setWarn(total > 45_000_000 ? 'Large sequence — uploads may feel slower. No hard limits.' : null);
-    const next: SeqItem[] = arr.map((file) => ({
-      file,
-      id: Math.random().toString(36).slice(2, 10),
-      caption: '',
-      status: 'queued',
-      preview: file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined,
-    }));
-    setItems((p) => [...p, ...next]);
+  const onDrop = useCallback((e: React.DragEvent) => {
+    e.preventDefault();
+    setDragging(false);
+    const list = Array.from(e.dataTransfer.files || []);
+    if (!list.length) return;
+    const big = list.some((f) => f.size > 40 * 1024 * 1024);
+    setWarn(big ? 'chunky drop — may feel slow. no hard limit.' : '');
+    setSteps((prev) => [...prev, ...list.map((file) => ({ file, note: '' }))].slice(0, 16));
   }, []);
 
-  const move = (id: string, dir: -1 | 1) => {
-    setItems((p) => {
-      const i = p.findIndex((x) => x.id === id);
-      if (i < 0) return p;
-      const j = i + dir;
-      if (j < 0 || j >= p.length) return p;
-      const next = [...p];
-      [next[i], next[j]] = [next[j], next[i]];
-      return next;
-    });
-  };
-
   const publish = async () => {
-    if (!items.length || busy) return;
+    if (!steps.length || busy) return;
     setBusy(true);
-    for (let idx = 0; idx < items.length; idx++) {
-      const item = items[idx];
-      if (item.status === 'done') continue;
-      setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'uploading' } : i));
-      try {
-        const res = await publishLocalFile(item.file, {
-          caption: item.caption.trim() || item.file.name,
-          color: accent,
-          cardTitle: `${idx + 1}. ${item.file.name}`,
-          meta: { desk: 'sequence', order: idx + 1, total: items.length },
-        });
-        setItems((p) => p.map((i) =>
-          i.id === item.id
-            ? { ...i, status: res.ok ? 'done' : 'error', link: res.embed, error: res.error }
-            : i
-        ));
-      } catch (e: any) {
-        setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'error', error: e.message } : i));
+    const out: { id: string; name: string; embed: string; n: number }[] = [];
+    for (let i = 0; i < steps.length; i++) {
+      const s = steps[i];
+      const res = await publishLocalFile(s.file, {
+        caption: s.note || title || undefined,
+        cardTitle: `${i + 1}. ${s.file.name}`,
+        meta: { desk: 'quietsequence', step: i + 1, title },
+      });
+      if (res.ok && res.id) {
+        out.push({ id: res.id, name: s.file.name, embed: res.embed || shareUrls(res.id).embed, n: i + 1 });
       }
     }
+    setLinks(out);
     setBusy(false);
+    if (out.length) setSteps([]);
   };
 
   return (
-    <div className="mesh min-h-screen">
+    <div
+      className="mesh min-h-screen"
+      onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+      onDragLeave={() => setDragging(false)}
+      onDrop={onDrop}
+    >
       <Navbar />
-      <div className="pt-28 pb-24 px-5 max-w-4xl mx-auto">
+      <div className="pt-28 pb-24 px-5 max-w-2xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 110, damping: 22 }}
-          className="glass rounded-[36px] p-8 md:p-12"
+          transition={{ type: 'spring', stiffness: 90, damping: 20 }}
+          className="text-center mb-10"
         >
-          <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Sequence</p>
-          <h1 className="text-4xl font-semibold tracking-tight mb-3">Filmstrip in order.</h1>
-          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files in sequence. Reorder them, give each a quiet caption. They settle into the database as an ordered filmstrip. Every share link carries a polished Discord embed. Soft size warnings only — never hard limits. Apple-style spring motion on frosted glass.
-          </p>
-
-          <div
-            onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('ring-2', 'ring-white/20'); }}
-            onDragLeave={(e) => e.currentTarget.classList.remove('ring-2', 'ring-white/20')}
-            onDrop={(e) => {
-              e.preventDefault();
-              e.currentTarget.classList.remove('ring-2', 'ring-white/20');
-              if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
-            }}
-            onClick={() => inputRef.current?.click()}
-            className="border-2 border-dashed border-white/12 rounded-3xl p-12 text-center mb-7 cursor-pointer hover:border-white/25 transition bg-black/20"
-          >
-            <p className="text-neutral-300 text-[15px]">Drop files to sequence</p>
-            <p className="text-neutral-500 text-sm mt-1">or click to choose</p>
-            <input
-              ref={inputRef}
-              type="file"
-              multiple
-              className="hidden"
-              onChange={(e) => e.target.files && addFiles(e.target.files)}
-            />
-          </div>
-
-          <div className="flex items-center gap-3 mb-6">
-            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-full cursor-pointer border-0" />
-            <span className="text-[13px] text-neutral-500">Accent for the embeds</span>
-          </div>
-
-          {warn && <p className="text-[13px] text-amber-300/80 mb-5">{warn}</p>}
-
-          {items.length > 0 && (
-            <div className="mb-6 overflow-x-auto pb-4">
-              <div className="flex gap-4 min-w-max">
-                <AnimatePresence>
-                  {items.map((item, idx) => (
-                    <motion.div
-                      key={item.id}
-                      layout
-                      initial={{ opacity: 0, scale: 0.92 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.9 }}
-                      transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-                      className="glass rounded-2xl p-3 w-48 flex-shrink-0"
-                    >
-                      <div className="text-[11px] text-neutral-500 mb-1">{idx + 1}</div>
-                      {item.preview ? (
-                        <img src={item.preview} alt="" className="w-full h-28 object-cover rounded-xl mb-2" />
-                      ) : (
-                        <div className="w-full h-28 rounded-xl bg-white/5 grid place-items-center text-[11px] text-neutral-500 mb-2">file</div>
-                      )}
-                      <input
-                        value={item.caption}
-                        onChange={(e) => setItems((p) => p.map((i) => i.id === item.id ? { ...i, caption: e.target.value } : i))}
-                        placeholder="caption"
-                        className="w-full bg-black/30 border border-white/10 rounded-xl px-2 py-1.5 text-xs text-white placeholder:text-neutral-500 mb-2"
-                      />
-                      <div className="flex justify-between text-xs">
-                        <button onClick={() => move(item.id, -1)} className="text-neutral-400 hover:text-white">←</button>
-                        <button onClick={() => setItems((p) => p.filter((i) => i.id !== item.id))} className="text-neutral-500 hover:text-white">×</button>
-                        <button onClick={() => move(item.id, 1)} className="text-neutral-400 hover:text-white">→</button>
-                      </div>
-                      {item.link && <a href={item.link} target="_blank" rel="noreferrer" className="text-[10px] text-blue-400 truncate block mt-1">{item.link}</a>}
-                      {item.error && <p className="text-[10px] text-red-400">{item.error}</p>}
-                      <p className="text-[10px] text-neutral-500 mt-0.5">{item.status}</p>
-                    </motion.div>
-                  ))}
-                </AnimatePresence>
-              </div>
-            </div>
-          )}
-
-          <motion.button
-            whileTap={{ scale: 0.98 }}
-            whileHover={{ scale: 1.005 }}
-            onClick={publish}
-            disabled={busy || !items.length}
-            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl"
-            style={{ background: accent }}
-          >
-            {busy ? 'Publishing sequence…' : items.length ? `Publish sequence of ${items.length}` : 'Drop files first'}
-          </motion.button>
+          <p className="text-[13px] text-[#0A84FF] tracking-wide mb-2">quiet sequence</p>
+          <h1 className="text-4xl font-semibold tracking-tight text-white">Numbered quiet steps.</h1>
+          <p className="text-neutral-400 text-sm mt-2 max-w-md mx-auto">Drop local files into a living sequence. Attach a short note to each. Soft size warnings only. Every step becomes a polished Discord embed link. Apple-style springs on frosted glass. Different from the pure file vault.</p>
         </motion.div>
+
+        <input
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          placeholder="sequence title (optional)"
+          className="w-full glass rounded-2xl px-4 py-3 text-sm text-white placeholder:text-neutral-500 mb-6 focus:outline-none"
+        />
+
+        <motion.div
+          animate={{ borderColor: dragging ? '#0A84FF' : 'rgba(255,255,255,0.08)' }}
+          className="glass rounded-[42px] p-8 border-2 border-dashed mb-6 text-center"
+        >
+          <p className="text-sm text-neutral-300">Drop files to add steps</p>
+          <input
+            type="file"
+            multiple
+            className="hidden"
+            id="seq-input"
+            onChange={(e) => {
+              const list = Array.from(e.target.files || []);
+              if (list.length) {
+                const big = list.some((f) => f.size > 40 * 1024 * 1024);
+                setWarn(big ? 'chunky drop — may feel slow. no hard limit.' : '');
+                setSteps((prev) => [...prev, ...list.map((file) => ({ file, note: '' }))].slice(0, 16));
+              }
+            }}
+          />
+          <label htmlFor="seq-input" className="inline-block mt-4 text-xs px-4 py-2 rounded-full glass cursor-pointer">choose files</label>
+        </motion.div>
+
+        {warn && <p className="text-xs text-amber-300/80 text-center mb-4">{warn}</p>}
+
+        <div className="space-y-3 mb-6">
+          <AnimatePresence>
+            {steps.map((s, i) => (
+              <motion.div
+                key={s.file.name + s.file.size + i}
+                layout
+                initial={{ opacity: 0, x: -12 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 12 }}
+                transition={{ type: 'spring', stiffness: 180, damping: 22 }}
+                className="glass rounded-2xl p-4"
+              >
+                <div className="flex items-center gap-3 mb-2">
+                  <span className="text-xs text-[#0A84FF] w-6">{i + 1}</span>
+                  <p className="text-sm text-white truncate flex-1">{s.file.name}</p>
+                  <span className="text-xs text-neutral-500">{pretty(s.file.size)}</span>
+                  <button onClick={() => setSteps(steps.filter((_, j) => j !== i))} className="text-xs text-neutral-500">remove</button>
+                </div>
+                <input
+                  value={s.note}
+                  onChange={(e) => {
+                    const next = [...steps];
+                    next[i] = { ...next[i], note: e.target.value };
+                    setSteps(next);
+                  }}
+                  placeholder="quiet note for this step"
+                  className="w-full bg-black/30 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder:text-neutral-500 focus:outline-none"
+                />
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </div>
+
+        <motion.button
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+          disabled={!steps.length || busy}
+          onClick={publish}
+          className="w-full py-3.5 bg-[#0A84FF] text-white rounded-full text-sm font-medium disabled:opacity-50"
+        >
+          {busy ? 'publishing…' : `publish sequence (${steps.length})`}
+        </motion.button>
+
+        {links.length > 0 && (
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mt-8 space-y-3">
+            <p className="text-xs text-neutral-500 text-center">sequence published · discord embeds on every step</p>
+            {links.map((l) => (
+              <div key={l.id} className="glass rounded-2xl p-4 flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-white">{l.n}. {l.name}</p>
+                  <p className="text-xs text-neutral-500 truncate max-w-[220px]">{l.embed}</p>
+                </div>
+                <button onClick={() => navigator.clipboard.writeText(l.embed)} className="text-xs px-3 py-1.5 rounded-full glass">copy</button>
+              </div>
+            ))}
+            <button onClick={() => navigate('share')} className="block mx-auto text-xs text-[#0A84FF]">view in shares</button>
+          </motion.div>
+        )}
       </div>
     </div>
   );

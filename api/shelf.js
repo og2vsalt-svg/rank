@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/&/g, '&')
+    .replace(/</g, '<')
+    .replace(/>/g, '>')
+    .replace(/\"/g, '"');
 }
 
 export default async function handler(req, res) {
@@ -44,6 +44,12 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/lumentimeline')) {
+    title = 'Lumen Timeline — rankvault';
+    description = 'Drop local files into a living vertical timeline. Attach a quiet note to each step. Shared title and accent. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass.';
+  } else if (path.includes('/quietmosaicstudio')) {
+    title = 'Quiet Mosaic Studio — rankvault';
+    description = 'Drop local files into a living mosaic. Give each tile its own note and accent. Soft size warnings only. Every tile becomes a polished Discord embed link. Apple-style springs on frosted glass.';
   } else if (path.includes('/lumenprismpath')) {
     title = 'Lumen Prism Path — rankvault';
     description = 'Drop local files into a living sequential prism path. Each step refracts with its own accent and soft spring arrival. Attach a quiet note. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass.';

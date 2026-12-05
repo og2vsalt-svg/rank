@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietcrystalribbon')) {
+    title = 'Quiet Crystal Ribbon — rankvault';
+    description = 'Drop local files into a living crystal ribbon. They settle in a flowing sequence with staggered Apple-style springs and soft refraction glows. Attach a quiet note to each. Shared title and accent. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault.';
   } else if (path.includes('/lumenauroraweave')) {
     title = 'Lumen Aurora Weave — rankvault';
     description = 'Drop local files. They settle in a living cascade with staggered Apple springs and shifting aurora glows. Attach a quiet note to each. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault.';
@@ -142,7 +145,7 @@ export default async function handler(req, res) {
     description = 'Drop local files into a living orbit. Shared note and accent glow. Soft size warnings only. Polished Discord embeds on every link.';
   } else if (path.includes('/lumenjournal')) {
     title = 'Lumen Journal — rankvault';
-    description = 'Write quiet pages that become polished .txt shares in sequence. Soft length notes only. Discord embeds on every link.';
+    description = 'Write quiet pages that become polished .txt share in sequence. Soft length notes only. Discord embeds on every link.';
   } else if (path.includes('/spectrumhaven')) {
     title = 'Spectrum Haven — rankvault';
     description = 'Drop local files into a living spectrum. Each carries its own accent. Soft size warnings only. Polished Discord embeds on every link.';
@@ -218,7 +221,7 @@ export default async function handler(req, res) {
   <meta name="twitter:description" content="${safeDesc}" />
   <meta name="twitter:image" content="${safeImage}" />
 </head>
-<body style="margin:0;background:#050506;color:#f5f5f7;font-family:system-ui;display:grid;place-items:center;min-height:100vh;text-align:center">
+<body style="margin:0;background:#050506;color:#f5f5f7;font-family:system-ui;display:grid;place-items-center;min-height:100vh;text-align:center">
   <div>
     <h1 style="font-size:2rem;font-weight:600;letter-spacing:-0.02em">${safeTitle}</h1>
     <p style="color:#888">${safeDesc}</p>

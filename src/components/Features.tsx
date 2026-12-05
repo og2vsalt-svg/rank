@@ -1,1 +1,46 @@
-PLACEHOLDER_AGAIN
+import { motion } from 'framer-motion';
+import { useRouter } from './Router';
+
+const features = [
+  { title: 'Quiet Crystal Ribbon', desc: 'Living crystal ribbon with per-file notes and soft refraction glows.', to: 'quietcrystalribbon' },
+  { title: 'File Vault', desc: 'Local + cloud files. Soft warnings only. Folders, search, starring.', to: 'vault' },
+  { title: 'Recent Shares', desc: 'Public shares with polished Discord embeds on every link.', to: 'share' },
+  { title: 'Lumen Timeline', desc: 'Vertical timeline of files with quiet notes and Apple springs.', to: 'lumentimeline' },
+  { title: 'Aether Orchard', desc: 'Plant files that grow with soft spring motion.', to: 'aetherorchard' },
+  { title: 'Horizon Studio', desc: 'Living studio with annotations and accents.', to: 'horizonstudio' },
+];
+
+export default function Features() {
+  const { navigate } = useRouter();
+
+  return (
+    <section className="py-20 px-6 max-w-5xl mx-auto">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ type: 'spring', stiffness: 100, damping: 20 }}
+        className="text-center mb-12"
+      >
+        <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-white">Desks</h2>
+        <p className="text-neutral-400 text-sm mt-2">Different ways to drop and share. All prior features remain fully intact. Soft size warnings only.</p>
+      </motion.div>
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {features.map((f, i) => (
+          <motion.button
+            key={f.to}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.05, type: 'spring', stiffness: 120, damping: 20 }}
+            onClick={() => navigate(f.to)}
+            className="glass rounded-3xl p-6 text-left hover:border-white/20"
+          >
+            <h3 className="text-white font-medium mb-1">{f.title}</h3>
+            <p className="text-xs text-neutral-400 leading-relaxed">{f.desc}</p>
+          </motion.button>
+        ))}
+      </div>
+    </section>
+  );
+}

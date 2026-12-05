@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&')
-    .replace(/</g, '<')
-    .replace(/>/g, '>')
-    .replace(/\"/g, '"');
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
 export default async function handler(req, res) {
@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietsequencehorizon')) {
+    title = 'Quiet Sequence Horizon — rankvault';
+    description = 'Drop local files into a living numbered sequence. Each step settles with staggered Apple-style springs and carries its own quiet note. Shared title and accent. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.';
   } else if (path.includes('/quietcrystalribbon')) {
     title = 'Quiet Crystal Ribbon — rankvault';
     description = 'Drop local files into a living crystal ribbon. They settle in a flowing sequence with staggered Apple-style springs and soft refraction glows. Attach a quiet note to each. Shared title and accent. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault.';

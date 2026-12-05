@@ -5,6 +5,7 @@ Private file hosting with soft size warnings only. Drop local files or external 
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only. No traces of boosting.
 
 ## Features
+- Lumen Core: drop local files into a living central core. They settle in soft orbiting springs under one shared title, caption, and blue accent. Attach a quiet note to each. Every resulting link ships with a polished Discord embed. Soft size warnings only. All prior desks remain fully intact.
 - Lumen Ripple: drop local files. They expand outward in soft concentric ripples under one shared title, caption, and cyan accent. Attach a quiet note to each. Every resulting link ships with a polished Discord embed. Soft size warnings only. All prior desks remain fully intact.
 - Lumen Tide: drop local files. They wash in with staggered wave springs under one shared title, caption, and soft blue accent. Attach a quiet note to each. Every resulting link ships with a polished Discord embed. Soft size warnings only. All prior desks remain fully intact.
 - Aether Orchard: plant local files into a living orchard. They grow with soft spring motion under one shared title, caption, and green accent. Attach a quiet note to each tree. Every resulting link ships with a polished Discord embed. Soft size warnings only. All prior desks remain fully intact.

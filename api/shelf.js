@@ -3,7 +3,7 @@ function esc(s) {
     .replace(/&/g, '&')
     .replace(/</g, '<')
     .replace(/>/g, '>')
-    .replace(/"/g, '"');
+    .replace(/\"/g, '\"');
 }
 
 export default async function handler(req, res) {
@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/lumencore')) {
+    title = 'Lumen Core — rankvault';
+    description = 'Drop local files into a living central core. They settle in soft orbiting springs under one shared title, caption, and blue accent. Attach a quiet note to each. Every resulting link ships with a polished Discord embed. Soft size warnings only.';
   } else if (path.includes('/lumenripple')) {
     title = 'Lumen Ripple — rankvault';
     description = 'Drop local files. They expand outward in soft concentric ripples under one shared title, caption, and cyan accent. Attach a quiet note to each. Every resulting link ships with a polished Discord embed. Soft size warnings only.';

@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Lumen Spiral', desc: 'Drop local files into a living spiral path. They settle with staggered Apple-style springs along the curve. Attach a quiet note to each. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.', to: 'lumenspiral', icon: '◎' },
   { title: 'Lumen Harbor Fold', desc: 'Drop local files into a living sequential fold. Each step settles with a soft page-turn spring. Attach a quiet note. Shared title and cyan accent. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.', to: 'lumenharborfold', icon: '→' },
   { title: 'Soft Apple Orbit', desc: 'Drop local files into a living orbital ring. They settle with staggered Apple-style springs around a shared title and accent. Attach a quiet note to each. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.', to: 'softappleorbit', icon: '◎' },
   { title: 'Lumen Timeline', desc: 'Drop local files into a living vertical timeline. Attach a quiet note to each step. Shared title and accent. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault.', to: 'lumentimeline', icon: '↓' },
@@ -100,15 +101,15 @@ export default function Features() {
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: i * 0.02, type: 'spring', stiffness: 120, damping: 18 }}
-            whileHover={{ scale: 1.02, y: -2 }}
+            transition={{ type: 'spring', stiffness: 120, damping: 20, delay: Math.min(i * 0.03, 0.4) }}
+            whileHover={{ y: -2 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate(f.to)}
-            className="glass rounded-3xl p-6 text-left group"
+            className="glass text-left rounded-3xl p-5 border border-white/5 hover:border-white/10 transition"
           >
-            <div className="text-2xl text-[#0A84FF] mb-3">{f.icon}</div>
-            <h3 className="text-sm font-semibold text-white mb-1">{f.title}</h3>
-            <p className="text-xs text-neutral-500 leading-relaxed">{f.desc}</p>
+            <div className="text-lg mb-2">{f.icon}</div>
+            <h3 className="text-[15px] font-medium text-white mb-1.5">{f.title}</h3>
+            <p className="text-[13px] text-neutral-400 leading-relaxed line-clamp-4">{f.desc}</p>
           </motion.button>
         ))}
       </div>

@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Silk Drift', desc: 'Drop local files into a living sequential silk path. Each drifts in with a soft delayed spring and carries its own quiet note. Shared title and accent. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.', to: 'silkdrift', icon: '≈' },
   { title: 'Quiet Echo Path', desc: 'Drop local files into a living sequential echo path. Each arrives with a soft delayed spring, carrying its quiet note. Shared title and accent. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.', to: 'quietechopath', icon: '≈' },
   { title: 'Lumen Spiral', desc: 'Drop local files into a living spiral path. They settle with staggered Apple-style springs along the curve. Attach a quiet note to each. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.', to: 'lumenspiral', icon: '◎' },
   { title: 'Lumen Harbor Fold', desc: 'Drop local files into a living sequential fold. Each step settles with a soft page-turn spring. Attach a quiet note. Shared title and cyan accent. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.', to: 'lumenharborfold', icon: '→' },
@@ -89,24 +90,28 @@ export default function Features() {
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ type: 'spring', stiffness: 100, damping: 20 }}
-        className="text-center mb-12"
+        transition={{ type: 'spring', stiffness: 80, damping: 20 }}
+        className="text-center mb-14"
       >
-        <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-white">Everything quiet. Everything kept.</h2>
-        <p className="text-neutral-400 mt-3 max-w-md mx-auto">Centered on file hosting. New desks added while every prior feature stays. Soft size warnings only. Polished Discord embeds on every link.</p>
+        <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">Desks</h2>
+        <p className="text-neutral-400 max-w-lg mx-auto">Every prior feature remains. Soft size warnings only. Polished Discord embeds on every link.</p>
       </motion.div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {features.map(f => (
+        {features.map((f, i) => (
           <motion.button
             key={f.to}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ type: 'spring', stiffness: 90, damping: 18, delay: i * 0.015 }}
+            whileHover={{ y: -4 }}
+            whileTap={{ scale: 0.985 }}
             onClick={() => navigate(f.to)}
-            className="glass text-left rounded-3xl p-5 border border-white/5 hover:border-white/10 transition"
+            className="glass rounded-3xl p-6 text-left border border-white/5 hover:border-white/15 transition group"
           >
-            <div className="text-lg mb-2">{f.icon}</div>
-            <h3 className="text-[15px] font-medium text-white mb-1.5">{f.title}</h3>
-            <p className="text-[13px] text-neutral-400 leading-relaxed line-clamp-4">{f.desc}</p>
+            <div className="text-2xl mb-3 opacity-80">{f.icon}</div>
+            <h3 className="text-[17px] font-medium text-white mb-1.5 group-hover:text-[#0A84FF] transition">{f.title}</h3>
+            <p className="text-[13.5px] text-neutral-400 leading-relaxed line-clamp-4">{f.desc}</p>
           </motion.button>
         ))}
       </div>

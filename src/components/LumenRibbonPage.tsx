@@ -1,246 +1,208 @@
 import { useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useVault } from './VaultContext';
+import Navbar from './Navbar';
 import { publishLocalFile, shareUrls } from '../lib/cloudShare';
 import { useRouter } from './Router';
 
 export default function LumenRibbonPage() {
-  const { addFiles } = useVault();
   const { navigate } = useRouter();
-  const [title, setTitle] = useState('Lumen Ribbon');
-  const [caption, setCaption] = useState('Light woven into a quiet ribbon.');
-  const [accent, setAccent] = useState('#FF9F0A');
   const [files, setFiles] = useState<File[]>([]);
-  const [uploading, setUploading] = useState(false);
+  const [notes, setNotes] = useState<string[]>([]);
+  const [title, setTitle] = useState('');
+  const [accent, setAccent] = useState('#5AC8FA');
+  const [status, setStatus] = useState<'idle' | 'uploading' | 'done'>('idle');
   const [progress, setProgress] = useState(0);
-  const [results, setResults] = useState<{ id: string; url: string; warn?: string; name: string; size: number }[]>([]);
+  const [links, setLinks] = useState<{ id: string; name: string; url: string; note: string }[]>([]);
+  const [warns, setWarns] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
-  const fileRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const onFiles = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const list = Array.from(e.target.files || []);
-    if (list.length) setFiles((prev) => [...prev, ...list]);
-    e.target.value = '';
-  };
-
-  const removeFile = (idx: number) => setFiles((prev) => prev.filter((_, i) => i !== idx));
-
-  const prettySize = (n: number) => {
-    if (n < 1024) return n + ' B';
-    if (n < 1048576) return Math.round(n / 1024) + ' KB';
-    return (n / 1048576).toFixed(1) + ' MB';
-  };
-
-  const handlePublish = useCallback(async () => {
-    if (files.length === 0) {
-      setError('drop at least one local file');
-      return;
+  const addFiles = useCallback((list: FileList | File[]) => {
+    const next = Array.from(list);
+    setFiles((prev) => {
+      const combined = [...prev, ...next].slice(0, 16);
+      setNotes((n) => {
+        const extended = [...n];
+        while (extended.length < combined.length) extended.push('');
+        return extended.slice(0, combined.length);
+      });
+      return combined;
+    });
+    const big = next.filter((f) => f.size > 40 * 1024 * 1024);
+    if (big.length) {
+      setWarns((w) => [...w, `${big.length} large file${big.length > 1 ? 's' : ''} — may feel slow while uploading. No hard limits.`]);
     }
-    setUploading(true);
+  }, []);
+
+  const updateNote = (i: number, val: string) => {
+    setNotes((n) => {
+      const next = [...n];
+      next[i] = val;
+      return next;
+    });
+  };
+
+  const publish = async () => {
+    if (!files.length || status === 'uploading') return;
+    setStatus('uploading');
     setError(null);
-    setResults([]);
-    setProgress(8);
-
-    try {
-      await addFiles(files, 'lumenribbon');
-      const out: typeof results = [];
-      for (let i = 0; i < files.length; i++) {
-        const file = files[i];
-        setProgress(15 + Math.floor((i / files.length) * 75));
-        const pub = await publishLocalFile(file, {
-          caption: caption || file.name,
-          cardTitle: `${title} — ${file.name}`,
+    setLinks([]);
+    setProgress(0);
+    const results: { id: string; name: string; url: string; note: string }[] = [];
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      const note = notes[i]?.trim() || '';
+      try {
+        const res = await publishLocalFile(file, {
+          caption: note || title.trim() || file.name,
           color: accent,
-          meta: { kind: 'lumen-ribbon', index: i, total: files.length },
+          cardTitle: title.trim() || file.name,
+          meta: { desk: 'lumenribbon', accent, note, sequence: i },
         });
-        if (pub.ok && pub.id) {
-          const urls = shareUrls(pub.id);
-          out.push({
-            id: pub.id,
-            url: urls.embed,
-            warn: pub.warn || undefined,
-            name: file.name,
-            size: file.size,
-          });
-        } else {
-          setError(pub.error || `could not publish ${file.name}`);
-          break;
+        if (res.ok && res.id) {
+          results.push({ id: res.id, name: file.name, url: shareUrls(res.id).app, note });
         }
+      } catch (e: any) {
+        setError(e.message || 'one file failed');
       }
-      setResults(out);
-      setProgress(100);
-    } catch (e: any) {
-      setError(e?.message || 'the light dimmed for a moment');
+      setProgress(Math.round(((i + 1) / files.length) * 100));
     }
-    setUploading(false);
-  }, [files, title, caption, accent, addFiles]);
-
-  const large = files.some((f) => f.size > 40 * 1024 * 1024);
+    setLinks(results);
+    setStatus(results.length ? 'done' : 'idle');
+    setFiles([]);
+    setNotes([]);
+  };
 
   return (
-    <div className="min-h-screen bg-[#050506] text-[#f5f5f7] font-sans antialiased">
-      <div className="max-w-5xl mx-auto px-6 py-16">
+    <div className="mesh min-h-screen">
+      <Navbar />
+      <div className="pt-28 pb-24 px-5 max-w-2xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 22 }}
+          initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 85, damping: 17 }}
-          className="text-center mb-14"
+          transition={{ type: 'spring', stiffness: 70, damping: 22 }}
+          className="glass rounded-[40px] p-8 md:p-12 border border-white/5"
         >
-          <p className="text-[#FF9F0A] text-sm tracking-wide mb-3">lumen ribbon</p>
-          <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-5 leading-[1.02]">weave light<br />into a living ribbon.</h1>
-          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Shape a shared title, caption, and accent. Drop one or many local files. They settle into a vertical ribbon of light with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.</p>
-        </motion.div>
+          <p className="text-[13px] font-medium tracking-wide text-[#5AC8FA] mb-2">Lumen Ribbon</p>
+          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-3 text-white">Unfurling sequence.</h1>
+          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
+            Drop local files into a living ribbon. Each step carries a quiet note and arrives with staggered springs. Shared title and soft accent. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass.
+          </p>
 
-        <div className="grid md:grid-cols-5 gap-8">
-          <motion.div
-            initial={{ opacity: 0, x: -18 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ type: 'spring', stiffness: 100, damping: 18 }}
-            className="md:col-span-3 glass rounded-3xl p-7 space-y-6"
+          <div
+            onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('ring-2', 'ring-[#5AC8FA]/40'); }}
+            onDragLeave={(e) => e.currentTarget.classList.remove('ring-2', 'ring-[#5AC8FA]/40')}
+            onDrop={(e) => {
+              e.preventDefault();
+              e.currentTarget.classList.remove('ring-2', 'ring-[#5AC8FA]/40');
+              if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+            }}
+            onClick={() => inputRef.current?.click()}
+            className="border-2 border-dashed border-white/10 rounded-3xl p-12 text-center mb-6 cursor-pointer hover:border-[#5AC8FA]/40 transition bg-black/20"
           >
-            <div>
-              <label className="block text-xs text-neutral-500 mb-1.5">shared title</label>
-              <input
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#FF9F0A]/40 transition"
-                placeholder="Lumen Ribbon"
-              />
-            </div>
-            <div>
-              <label className="block text-xs text-neutral-500 mb-1.5">caption</label>
-              <textarea
-                value={caption}
-                onChange={(e) => setCaption(e.target.value)}
-                rows={4}
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#FF9F0A]/40 resize-none leading-relaxed"
-                placeholder="Light woven into a quiet ribbon."
-              />
-            </div>
-            <div className="flex items-center gap-4">
-              <label className="block text-xs text-neutral-500">accent</label>
-              <input
-                type="color"
-                value={accent}
-                onChange={(e) => setAccent(e.target.value)}
-                className="w-9 h-9 rounded-lg cursor-pointer border border-white/10"
-              />
-              <span className="text-xs text-neutral-500">{accent}</span>
-            </div>
-            <div>
-              <button
-                type="button"
-                onClick={() => fileRef.current?.click()}
-                className="text-xs px-4 py-2 rounded-full border border-white/15 hover:border-white/30 transition"
-              >
-                drop local files
-              </button>
-              <input ref={fileRef} type="file" multiple className="hidden" onChange={onFiles} />
-            </div>
+            <p className="text-neutral-300 text-[15px]">{files.length ? `${files.length} file${files.length > 1 ? 's' : ''} in the ribbon` : 'Drop files or click'}</p>
+            <p className="text-neutral-500 text-sm mt-1">up to sixteen steps</p>
+            <input
+              ref={inputRef}
+              type="file"
+              multiple
+              className="hidden"
+              onChange={(e) => e.target.files && addFiles(e.target.files)}
+            />
+          </div>
 
-            {large && (
-              <p className="text-xs text-amber-400">large files detected. the browser may feel slow while sending. nothing is blocked.</p>
-            )}
-
-            <AnimatePresence>
-              {files.length > 0 && (
+          {files.length > 0 && (
+            <div className="mb-6 space-y-3 max-h-64 overflow-y-auto">
+              {files.map((f, i) => (
                 <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  className="space-y-2 max-h-48 overflow-y-auto pr-1"
+                  key={i}
+                  initial={{ opacity: 0, x: -12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ type: 'spring', stiffness: 120, damping: 18, delay: i * 0.04 }}
+                  className="flex flex-col gap-1.5 bg-black/30 rounded-2xl p-3 border border-white/5"
                 >
-                  {files.map((f, i) => (
-                    <motion.div
-                      key={f.name + i}
-                      initial={{ opacity: 0, y: 8, scale: 0.96 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      transition={{ type: 'spring', stiffness: 140, damping: 16, delay: i * 0.045 }}
-                      className="flex items-center justify-between bg-white/5 rounded-2xl px-3 py-2.5 text-xs"
-                      style={{ borderLeft: `3px solid ${accent}` }}
-                    >
-                      <span className="truncate max-w-[220px]">{f.name}</span>
-                      <div className="flex items-center gap-2">
-                        <span className="text-neutral-500">{prettySize(f.size)}</span>
-                        <button onClick={() => removeFile(i)} className="text-neutral-500 hover:text-white">×</button>
-                      </div>
-                    </motion.div>
-                  ))}
+                  <div className="flex justify-between text-sm text-neutral-300">
+                    <span className="truncate flex-1">{f.name}</span>
+                    <span className="text-xs text-neutral-500 ml-2">{(f.size / 1024 / 1024).toFixed(1)} MB</span>
+                  </div>
+                  <input
+                    value={notes[i] || ''}
+                    onChange={(e) => updateNote(i, e.target.value)}
+                    placeholder="Quiet note for this step"
+                    className="bg-transparent border-0 text-[13px] text-neutral-400 placeholder:text-neutral-600 focus:outline-none w-full"
+                  />
                 </motion.div>
-              )}
-            </AnimatePresence>
-
-            <motion.button
-              whileTap={{ scale: 0.98 }}
-              onClick={handlePublish}
-              disabled={uploading || files.length === 0}
-              className="w-full py-3.5 rounded-full text-black text-sm font-medium disabled:opacity-40 transition"
-              style={{ background: accent }}
-            >
-              {uploading ? `weaving light… ${progress}%` : 'publish ribbon'}
-            </motion.button>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 18 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ type: 'spring', stiffness: 100, damping: 18, delay: 0.06 }}
-            className="md:col-span-2 flex items-start justify-center pt-2"
-          >
-            <div className="w-full rounded-2xl overflow-hidden" style={{ background: '#2b2d31', borderLeft: `4px solid ${accent}` }}>
-              <div className="p-4">
-                <div className="text-white font-semibold text-sm mb-1 truncate">{title || 'Untitled'}</div>
-                <div className="text-[#dcddde] text-xs leading-relaxed line-clamp-5 whitespace-pre-wrap">{caption || 'Your ribbon of light.'}</div>
-                <div className="mt-2 text-[10px] text-[#a3a6aa]">{files.length} strand{files.length === 1 ? '' : 's'}</div>
-                <div className="mt-3 text-[10px] text-[#a3a6aa]">rankvault • Discord-ready</div>
-              </div>
+              ))}
             </div>
-          </motion.div>
-        </div>
-
-        {error && (
-          <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="text-center text-sm text-red-400 mt-8">{error}</motion.p>
-        )}
-
-        <AnimatePresence>
-          {results.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ type: 'spring', stiffness: 110, damping: 18 }}
-              className="mt-12 glass rounded-3xl p-7 space-y-5"
-            >
-              <p className="text-sm text-neutral-400 text-center">ribbon published. each link carries a polished Discord embed.</p>
-              {results.some((r) => r.warn) && (
-                <p className="text-xs text-amber-400 text-center">some larger files may feel slow in the browser. no hard limits.</p>
-              )}
-              <div className="space-y-2">
-                {results.map((r, i) => (
-                  <motion.div
-                    key={r.id}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.05, type: 'spring', stiffness: 130, damping: 17 }}
-                    className="flex items-center justify-between bg-white/5 rounded-2xl px-4 py-3 text-sm"
-                    style={{ borderLeft: `3px solid ${accent}` }}
-                  >
-                    <div className="min-w-0">
-                      <p className="truncate">{r.name}</p>
-                      <p className="text-xs text-neutral-500">{prettySize(r.size)}</p>
-                    </div>
-                    <button
-                      onClick={() => navigator.clipboard.writeText(r.url)}
-                      className="text-xs text-[#FF9F0A] hover:underline shrink-0 ml-3"
-                    >
-                      copy link
-                    </button>
-                  </motion.div>
-                ))}
-              </div>
-              <button onClick={() => navigate('home')} className="block mx-auto text-xs text-neutral-500 hover:text-white mt-2">← back home</button>
-            </motion.div>
           )}
-        </AnimatePresence>
+
+          <div className="flex gap-3 mb-5">
+            <input
+              type="color"
+              value={accent}
+              onChange={(e) => setAccent(e.target.value)}
+              className="w-12 h-12 rounded-2xl border border-white/10 bg-transparent cursor-pointer"
+            />
+            <input
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="Shared ribbon title"
+              className="flex-1 bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#5AC8FA]/40 transition"
+            />
+          </div>
+
+          {warns.map((w, i) => (
+            <p key={i} className="text-[13px] text-amber-300/80 mb-2 text-center">{w}</p>
+          ))}
+
+          {status === 'uploading' && (
+            <div className="mb-5 h-1.5 bg-white/10 rounded-full overflow-hidden">
+              <motion.div
+                className="h-full"
+                style={{ background: accent }}
+                initial={{ width: 0 }}
+                animate={{ width: `${progress}%` }}
+                transition={{ type: 'spring', stiffness: 100, damping: 20 }}
+              />
+            </div>
+          )}
+
+          <motion.button
+            whileTap={{ scale: 0.985 }}
+            whileHover={{ scale: 1.005 }}
+            onClick={publish}
+            disabled={!files.length || status === 'uploading'}
+            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl"
+            style={{ background: accent }}
+          >
+            {status === 'uploading' ? `Unfurling… ${progress}%` : status === 'done' ? 'Ribbon sealed' : 'Seal the ribbon'}
+          </motion.button>
+
+          <AnimatePresence>
+            {links.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mt-6 space-y-2"
+              >
+                {links.map((l) => (
+                  <button
+                    key={l.id}
+                    onClick={() => navigate('share', l.id)}
+                    className="block w-full text-left text-sm hover:underline truncate"
+                    style={{ color: accent }}
+                  >
+                    {l.name}{l.note ? ` — ${l.note}` : ''} → {l.url}
+                  </button>
+                ))}
+                <p className="text-xs text-neutral-500 text-center mt-2">Discord embeds ready on every link</p>
+              </motion.div>
+            )}
+            {error && (
+              <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 text-sm text-red-400 text-center">{error}</motion.p>
+            )}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </div>
   );

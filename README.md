@@ -5,6 +5,7 @@ Private file hosting with soft size warnings only. Drop local files or external 
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only. No traces of boosting.
 
 ## Features
+- Lumen Ribbon: drop local files into a living sequential ribbon. Each step carries a quiet note and arrives with staggered springs. Shared title and soft accent. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
 - Lumen Prism Path: drop local files into a living sequential prism path. Each step refracts with its own accent and soft spring arrival. Attach a quiet note. Shared title and caption. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
 - Lumen Core: drop local files into a living central core. They settle in soft orbiting springs under one shared title, caption, and blue accent. Attach a quiet note to each. Every resulting link ships with a polished Discord embed. Soft size warnings only. All prior desks remain fully intact.
 - Lumen Ripple: drop local files. They expand outward in soft concentric ripples under one shared title, caption, and cyan accent. Attach a quiet note to each. Every resulting link ships with a polished Discord embed. Soft size warnings only. All prior desks remain fully intact.

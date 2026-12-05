@@ -44,6 +44,12 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/lumentide')) {
+    title = 'Lumen Tide — rankvault';
+    description = 'Drop local files. They wash in with staggered wave springs under one shared title, caption, and soft blue accent. Attach a quiet note to each. Every resulting link ships with a polished Discord embed. Soft size warnings only.';
+  } else if (path.includes('/aetherorchard')) {
+    title = 'Aether Orchard — rankvault';
+    description = 'Plant local files into a living orchard. They grow with soft spring motion under one shared title, caption, and green accent. Attach a quiet note to each tree. Every resulting link ships with a polished Discord embed. Soft size warnings only.';
   } else if (path.includes('/quietsilkpath')) {
     title = 'Quiet Silk Path — rankvault';
     description = 'Drop local files into a living sequential silk path. Attach a quiet note to each step. Shared title and soft accent. Soft size warnings only. Every step becomes a polished Discord embed link. Apple-style springs on frosted glass.';

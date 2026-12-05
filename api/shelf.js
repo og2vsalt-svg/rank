@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietsilkpath')) {
+    title = 'Quiet Silk Path — rankvault';
+    description = 'Drop local files into a living sequential silk path. Attach a quiet note to each step. Shared title and soft accent. Soft size warnings only. Every step becomes a polished Discord embed link. Apple-style springs on frosted glass.';
   } else if (path.includes('/aetherhalo')) {
     title = 'Aether Halo — rankvault';
     description = 'Drop several local files into an orbital aether halo with staggered Apple-style springs. Shared caption. Soft size warnings only. Every resulting link ships with a polished Discord embed.';

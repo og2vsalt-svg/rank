@@ -2,12 +2,12 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Lumen Prism Fold', desc: 'Living sequential prism fold with refracting color shifts and per-file notes.', to: 'lumenprismfold' },
   { title: 'Quiet Crystal Ribbon', desc: 'Living crystal ribbon with per-file notes and soft refraction glows.', to: 'quietcrystalribbon' },
   { title: 'File Vault', desc: 'Local + cloud files. Soft warnings only. Folders, search, starring.', to: 'vault' },
   { title: 'Recent Shares', desc: 'Public shares with polished Discord embeds on every link.', to: 'share' },
   { title: 'Lumen Timeline', desc: 'Vertical timeline of files with quiet notes and Apple springs.', to: 'lumentimeline' },
   { title: 'Aether Orchard', desc: 'Plant files that grow with soft spring motion.', to: 'aetherorchard' },
-  { title: 'Horizon Studio', desc: 'Living studio with annotations and accents.', to: 'horizonstudio' },
 ];
 
 export default function Features() {

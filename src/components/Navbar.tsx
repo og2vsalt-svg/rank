@@ -9,6 +9,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'softappleorbit', label: 'apple orbit' },
     { to: 'lumentimeline', label: 'timeline' },
     { to: 'quietmosaicstudio', label: 'mosaic studio' },
     { to: 'lumenprismpath', label: 'prism path' },

@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/lumenauroraweave')) {
+    title = 'Lumen Aurora Weave — rankvault';
+    description = 'Drop local files. They settle in a living cascade with staggered Apple springs and shifting aurora glows. Attach a quiet note to each. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault.';
   } else if (path.includes('/lumentimeline')) {
     title = 'Lumen Timeline — rankvault';
     description = 'Drop local files into a living vertical timeline. Attach a quiet note to each step. Shared title and accent. Soft size warnings only. Every resulting link ships with a polished Discord embed. Apple-style springs on frosted glass.';

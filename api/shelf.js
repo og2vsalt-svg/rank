@@ -44,6 +44,12 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/aetherhalo')) {
+    title = 'Aether Halo — rankvault';
+    description = 'Drop several local files into an orbital aether halo with staggered Apple-style springs. Shared caption. Soft size warnings only. Every resulting link ships with a polished Discord embed.';
+  } else if (path.includes('/quiethalo')) {
+    title = 'Quiet Halo — rankvault';
+    description = 'Drop local files. They settle into a soft orbiting halo of glass. Give each a quiet note. Soft size warnings only. Every link unfurls a polished Discord card. Apple-style spring motion.';
   } else if (path.includes('/lumenstory')) {
     title = 'Lumen Story — rankvault';
     description = 'Write a living multi-chapter story. Each chapter seals as its own polished .txt share with Discord embeds. Shared title and accent. Soft size warnings only. Apple-style springs on frosted glass.';

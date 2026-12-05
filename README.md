@@ -5,6 +5,8 @@ Private file hosting with soft size warnings only. Drop local files or external 
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only. No traces of boosting.
 
 ## Features
+- Lumen Tide: drop local files. They wash in with staggered wave springs under one shared title, caption, and soft blue accent. Attach a quiet note to each. Every resulting link ships with a polished Discord embed. Soft size warnings only. All prior desks remain fully intact.
+- Aether Orchard: plant local files into a living orchard. They grow with soft spring motion under one shared title, caption, and green accent. Attach a quiet note to each tree. Every resulting link ships with a polished Discord embed. Soft size warnings only. All prior desks remain fully intact.
 - Quiet Silk Path: drop local files into a living sequential silk path. Attach a quiet note to each step. Shared title and soft accent. Soft size warnings only. Every step becomes a polished Discord embed link. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
 - Aether Halo: drop several local files into an orbital aether halo with staggered Apple-style springs. Shared caption. Soft size warnings only. Every resulting link ships with a polished Discord embed. Different from the pure file vault.
 - Quiet Halo: drop local files. They settle into a soft orbiting halo of glass. Give each a quiet note. Soft size warnings only. Every link unfurls a polished Discord card. Apple-style spring motion. All prior desks remain fully intact.

@@ -9,6 +9,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'appledroph', label: 'apple drop' },
     { to: 'lumenspiral', label: 'lumen spiral' },
     { to: 'softappleorbit', label: 'apple orbit' },
     { to: 'lumentimeline', label: 'timeline' },

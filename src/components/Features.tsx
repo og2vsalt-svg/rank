@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Aether Halo', desc: 'Drop several local files into an orbital aether halo with staggered Apple-style springs. Shared caption. Soft size warnings only. Every resulting link ships with a polished Discord embed. Different from the pure file vault.', to: 'aetherhalo', icon: '◎' },
+  { title: 'Quiet Halo', desc: 'Drop local files. They settle into a soft orbiting halo of glass. Give each a quiet note. Soft size warnings only. Every link unfurls a polished Discord card. Apple-style spring motion.', to: 'quiethalo', icon: '◎' },
   { title: 'Pulse Drop', desc: 'Drop several local files into a living grid. Live image previews, quiet note on each. Publish the batch as polished shares. Soft size warnings only. Every link ships with a Discord embed. Apple-style springs on frosted glass. Different from the pure file vault.', to: 'pulsedrop', icon: '↓' },
   { title: 'Lumen Story', desc: 'Write a living multi-chapter story. Each chapter seals as its own polished .txt share with Discord embeds. Shared title and accent. Soft size warnings only — never hard limits. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.', to: 'lumenstory', icon: '✎' },
   { title: 'Whisper Cascade', desc: 'Drop several local files into a living cascade. Attach a quiet note to each step. Shared caption and accent. Soft size warnings only — never hard limits. Every step becomes a polished Discord embed link. Apple-style springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.', to: 'whispercascade', icon: '↓' },
@@ -90,7 +92,7 @@ export default function Features() {
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: i * 0.03, type: 'spring', stiffness: 120, damping: 18 }}
+            transition={{ delay: i * 0.02, type: 'spring', stiffness: 120, damping: 18 }}
             whileHover={{ scale: 1.02, y: -2 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate(f.to)}

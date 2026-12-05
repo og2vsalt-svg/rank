@@ -9,6 +9,8 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'lumentimeline', label: 'timeline' },
+    { to: 'quietmosaicstudio', label: 'mosaic studio' },
     { to: 'lumenprismpath', label: 'prism path' },
     { to: 'lumenripple', label: 'lumen ripple' },
     { to: 'lumentide', label: 'lumen tide' },

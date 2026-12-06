@@ -4,6 +4,9 @@ Private file hosting with soft size warnings only. Drop local files or external 
 
 Apple-style springs, frosted glass, and quiet animations. No hard limits. Soft size warnings only. No traces of boosting.
 
+## Lumen Frost Cascade
+Drop local files into a living frost cascade. They settle with staggered Apple-style springs and cool glows on frosted glass. Attach a quiet note to each. Shared title and accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Human-crafted springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
+
 ## Lumen Frost Orbit
 Drop local files into a quiet orbit. They settle with staggered Apple-style springs on frosted glass. Attach a quiet note to each. Shared title and accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Human-crafted springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
 
@@ -11,6 +14,7 @@ Drop local files into a quiet orbit. They settle with staggered Apple-style spri
 A unified quiet dashboard that brings the vault overview and quick multi-file sharing together. Soft size warnings only. Every resulting link ships with a polished Discord embed. Human-crafted springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
 
 ## Features
+- Lumen Frost Cascade: drop local files into a living frost cascade. They settle with staggered Apple-style springs and cool glows. Quiet notes per file. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Human-crafted springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
 - Lumen Frost Orbit: drop local files into a quiet orbit. They settle with staggered Apple-style springs. Quiet notes per file. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Human-crafted springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
 - Quiet Frost Desk: drop local files onto a refined frosted desk. They settle with staggered Apple-style springs. Attach a quiet note to each. Shared title and accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Human-crafted springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
 - Lumen Grove: plant local files into a living grove. They sprout with staggered Apple-style springs. Quiet notes per file. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Human-crafted springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.

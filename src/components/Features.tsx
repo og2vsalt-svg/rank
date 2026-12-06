@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Lumen Lattice', desc: 'Drop local files into a refined lattice. Soft grid, staggered Apple springs, per-file notes. Soft size warnings only. Polished Discord embeds.', to: 'lumenlattice' },
+  { title: 'Lumen Compass', desc: 'Files settle around a living compass with directions and notes. Apple springs. Soft warnings only. Discord embeds.', to: 'lumencompass' },
   { title: 'Quiet Lumen Share', desc: 'Drop local files into a quiet desk. Staggered Apple springs, per-file notes, soft size warnings only. Polished Discord embeds.', to: 'quietlumenshare' },
   { title: 'Lumen Echo Horizon', desc: 'Living horizontal horizon with staggered Apple springs and per-file notes.', to: 'lumenechohorizon' },
   { title: 'Lumen Prism Fold', desc: 'Living sequential prism fold with refracting color shifts and per-file notes.', to: 'lumenprismfold' },

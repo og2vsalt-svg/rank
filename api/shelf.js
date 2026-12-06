@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&')
-    .replace(/</g, '<')
-    .replace(/>/g, '>')
-    .replace(/"/g, '"');
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
 export default async function handler(req, res) {
@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/lumensilkconstellation')) {
+    title = 'Lumen Silk Constellation — rankvault';
+    description = 'Drop local files into a living silk constellation. Stars settle with staggered Apple-style springs and soft silk threads. Attach a quiet note to each. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Human-crafted springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.';
   } else if (path.includes('/lumenquietorbit')) {
     title = 'Lumen Quiet Orbit — rankvault';
     description = 'Drop local files into a living circular orbit. Each settles with a staggered Apple-style spring and soft glow around a shared title. Attach a quiet note to each. Soft size warnings only. Every resulting link ships with a polished Discord embed. Human-crafted springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.';

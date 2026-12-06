@@ -17,14 +17,22 @@ export default function Hero() {
           Drop anything.<br />Share quietly.
         </h1>
         <p className="text-lg md:text-xl text-neutral-400 max-w-xl mx-auto leading-relaxed">
-          Private file hosting centered on the vault. Soft size warnings only. Every link ships with polished Discord embeds.
+          Private file hosting. Soft size warnings only. Every link ships with polished Discord embeds.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center pt-4">
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('vault')}
+            onClick={() => navigate('quickdrop')}
             className="px-8 py-3.5 bg-[#0A84FF] text-white rounded-full text-sm font-medium"
+          >
+            Quick drop
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('vault')}
+            className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
           >
             Open vault
           </motion.button>

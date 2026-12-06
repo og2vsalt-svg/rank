@@ -9,6 +9,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'pulsedesk', label: 'pulse desk' },
     { to: 'lumensilkconstellation', label: 'silk constellation' },
     { to: 'lumenfrostsilk', label: 'frost silk' },
     { to: 'lumenauroraorbit', label: 'aurora orbit' },

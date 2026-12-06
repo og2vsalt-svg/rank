@@ -7,7 +7,8 @@ export default function QuietCorePage() {
   const { navigate } = useRouter();
   const [dragging, setDragging] = useState(false);
   const [files, setFiles] = useState<File[]>([]);
-  const [caption, setCaption] = useState('');
+  const [notes, setNotes] = useState<string[]>([]);
+  const [sharedCaption, setSharedCaption] = useState('');
   const [accent, setAccent] = useState('#0A84FF');
   const [busy, setBusy] = useState(false);
   const [results, setResults] = useState<{ id: string; embed: string; name: string; warn?: string | null }[]>([]);
@@ -23,13 +24,22 @@ export default function QuietCorePage() {
     e.preventDefault();
     setDragging(false);
     const dropped = Array.from(e.dataTransfer.files);
-    if (dropped.length) setFiles((prev) => [...prev, ...dropped].slice(0, 12));
+    if (dropped.length) {
+      setFiles(prev => [...prev, ...dropped]);
+      setNotes(prev => [...prev, ...dropped.map(() => '')]);
+    }
   }, []);
 
   const addFiles = (list: FileList | null) => {
     if (!list) return;
     const next = Array.from(list);
-    setFiles((prev) => [...prev, ...next].slice(0, 12));
+    setFiles(prev => [...prev, ...next]);
+    setNotes(prev => [...prev, ...next.map(() => '')]);
+  };
+
+  const remove = (i: number) => {
+    setFiles(prev => prev.filter((_, idx) => idx !== i));
+    setNotes(prev => prev.filter((_, idx) => idx !== i));
   };
 
   const publish = async () => {
@@ -38,9 +48,11 @@ export default function QuietCorePage() {
     setError('');
     setResults([]);
     const outs: typeof results = [];
-    for (const file of files) {
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      const note = notes[i]?.trim() || sharedCaption.trim() || undefined;
       const res = await publishLocalFile(file, {
-        caption: caption.trim() || undefined,
+        caption: note,
         color: accent,
         cardTitle: file.name,
       });
@@ -61,25 +73,29 @@ export default function QuietCorePage() {
   const hasLarge = files.some((f) => f.size > 40 * 1024 * 1024);
 
   return (
-    <div className="min-h-screen pt-28 px-5 pb-20 max-w-2xl mx-auto">
+    <div className="min-h-screen pt-28 px-5 pb-20 max-w-2xl mx-auto bg-[#050506]">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ type: 'spring', stiffness: 110, damping: 22 }}
+        transition={{ type: 'spring', stiffness: 100, damping: 22 }}
         className="space-y-10"
       >
         <div className="text-center">
-          <p className="text-xs tracking-widest text-[#0A84FF] uppercase">quiet core</p>
-          <h1 className="text-5xl font-semibold tracking-tight text-white mt-1 leading-none">Central file hosting.</h1>
-          <p className="text-neutral-400 mt-3 text-sm max-w-md mx-auto">Drop local files into a quiet shared space. Soft size warnings only. Every resulting link ships with polished Discord embeds.</p>
+          <p className="text-xs tracking-[0.2em] text-[#0A84FF] uppercase">quiet core</p>
+          <h1 className="text-5xl font-semibold tracking-tight text-white mt-2 leading-none">Drop quietly.</h1>
+          <p className="text-neutral-400 mt-3 text-sm max-w-md mx-auto leading-relaxed">
+            Local files settle with staggered Apple-style springs. Attach a quiet note to each. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed.
+          </p>
         </div>
 
-        <div
+        <motion.div
           onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
           onDragLeave={() => setDragging(false)}
           onDrop={onDrop}
           onClick={() => inputRef.current?.click()}
-          className={`glass rounded-[2.5rem] p-16 text-center border-2 border-dashed cursor-pointer transition-all duration-300 ${dragging ? 'border-[#0A84FF] bg-white/10 scale-[1.01]' : 'border-white/15 hover:border-white/30'}`}
+          whileHover={{ scale: 1.005 }}
+          transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+          className={`relative glass rounded-[2.5rem] p-16 text-center border-2 border-dashed cursor-pointer overflow-hidden ${dragging ? 'border-[#0A84FF] bg-white/10' : 'border-white/15 hover:border-white/25'}`}
         >
           <input
             ref={inputRef}
@@ -88,16 +104,10 @@ export default function QuietCorePage() {
             className="hidden"
             onChange={(e) => addFiles(e.target.files)}
           />
-          <p className="text-neutral-200 text-base">{files.length ? `${files.length} file${files.length > 1 ? 's' : ''} ready` : 'Drop files or click to choose'}</p>
-          {files.length > 0 && (
-            <ul className="mt-4 space-y-1 text-xs text-neutral-500">
-              {files.slice(0, 5).map((f, i) => (
-                <li key={i}>{f.name} · {(f.size / 1024 / 1024).toFixed(1)} MB</li>
-              ))}
-              {files.length > 5 && <li>and {files.length - 5} more…</li>}
-            </ul>
-          )}
-        </div>
+          <div className="absolute inset-0 opacity-20" style={{ background: `radial-gradient(circle at center, ${accent}33, transparent 70%)` }} />
+          <p className="relative text-neutral-200 text-base">{files.length ? `${files.length} file${files.length > 1 ? 's' : ''} ready` : 'Drop files or click to choose'}</p>
+          <p className="relative text-xs text-neutral-500 mt-2">no hard limits</p>
+        </motion.div>
 
         {hasLarge && (
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-amber-400/90 text-xs text-center">
@@ -105,11 +115,42 @@ export default function QuietCorePage() {
           </motion.p>
         )}
 
+        <div className="space-y-3">
+          <AnimatePresence mode="popLayout">
+            {files.map((f, i) => (
+              <motion.div
+                key={f.name + f.size + i}
+                layout
+                initial={{ opacity: 0, y: 24, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.94 }}
+                transition={{ type: 'spring', stiffness: 170, damping: 22, delay: i * 0.03 }}
+                className="glass rounded-2xl p-4 flex gap-4 items-start"
+              >
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="font-medium truncate text-sm">{f.name}</p>
+                    <button onClick={() => remove(i)} className="text-neutral-500 hover:text-white text-xs shrink-0">remove</button>
+                  </div>
+                  <p className="text-xs text-neutral-500 mt-0.5">{(f.size / 1024 / 1024).toFixed(1)} MB</p>
+                  <input
+                    value={notes[i] || ''}
+                    onChange={e => setNotes(prev => { const n = [...prev]; n[i] = e.target.value; return n; })}
+                    placeholder="quiet note for this file's embed"
+                    className="mt-2 w-full bg-white/5 rounded-xl px-3 py-2 text-sm outline-none border border-transparent focus:border-[#0A84FF]/40"
+                  />
+                </div>
+                <div className="w-2.5 h-2.5 rounded-full mt-1.5 shrink-0" style={{ background: accent }} />
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <input
-            value={caption}
-            onChange={(e) => setCaption(e.target.value)}
-            placeholder="Shared caption for Discord cards"
+            value={sharedCaption}
+            onChange={(e) => setSharedCaption(e.target.value)}
+            placeholder="Optional shared caption (fallback)"
             className="glass rounded-2xl px-4 py-3 text-sm text-white outline-none placeholder:text-neutral-600"
           />
           <div className="flex items-center gap-3 glass rounded-2xl px-4 py-3">
@@ -125,13 +166,13 @@ export default function QuietCorePage() {
         </div>
 
         <motion.button
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
+          whileHover={{ scale: 1.015 }}
+          whileTap={{ scale: 0.985 }}
           disabled={!files.length || busy}
           onClick={publish}
           className="w-full py-4 bg-[#0A84FF] text-white rounded-full text-sm font-medium disabled:opacity-40 transition-opacity"
         >
-          {busy ? 'Publishing quietly…' : 'Publish share links'}
+          {busy ? 'settling shares…' : 'publish all with embeds'}
         </motion.button>
 
         <AnimatePresence>

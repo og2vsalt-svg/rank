@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Lumen Nebula', desc: 'Drop local files into a soft nebula. They drift with staggered Apple springs and gentle glows. Per-file notes. Soft size warnings only. Polished Discord embeds.', to: 'lumenebula' },
   { title: 'Lumen Lattice', desc: 'Drop local files into a refined lattice. Soft grid, staggered Apple springs, per-file notes. Soft size warnings only. Polished Discord embeds.', to: 'lumenlattice' },
   { title: 'Lumen Compass', desc: 'Files settle around a living compass with directions and notes. Apple springs. Soft warnings only. Discord embeds.', to: 'lumencompass' },
   { title: 'Quiet Lumen Share', desc: 'Drop local files into a quiet desk. Staggered Apple springs, per-file notes, soft size warnings only. Polished Discord embeds.', to: 'quietlumenshare' },

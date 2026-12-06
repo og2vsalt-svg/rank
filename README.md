@@ -1,3 +1,6 @@
+## Pulse Orbit
+Drop local files into a living pulsing orbit. They settle with staggered Apple-style springs. Per-file quiet notes and accent color. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Human-crafted springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact. No traces of boosting.
+
 # rankvault
 ## Lumen Resonance
 Drop local files into a soft resonance field. They settle with staggered Apple-style springs and gentle pulses on frosted glass. Shared note and accent glow shape every polished Discord embed. Soft size warnings only — never hard limits. Human-crafted springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact. No traces of boosting.

@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Pulse Orbit', desc: 'Drop local files into a living pulsing orbit. They settle with staggered Apple-style springs. Per-file quiet notes and accent color. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Human-crafted springs on frosted glass. Different from the pure file vault.', to: 'pulseorbit' },
   { title: 'Lumen Forge', desc: 'Drop local files. Shape shared title, caption, and accent. Staggered Apple-style springs. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Different from the pure file vault.', to: 'lumenforge' },
   { title: 'Lumen Frost Cascade', desc: 'Drop local files into a living frost cascade. They settle with staggered Apple-style springs and cool glows. Per-file notes. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault.', to: 'lumenfrostcascade' },
   { title: 'Lumen Grove', desc: 'Plant local files into a living grove. They sprout with staggered Apple-style springs. Quiet notes per file. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault.', to: 'lumengrove' },

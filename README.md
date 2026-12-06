@@ -1,4 +1,6 @@
 # rankvault
+## Lumen Forge
+Drop local files into a refined forge. Shape a shared title, caption, and accent color. They settle with staggered Apple-style springs on frosted glass. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Human-crafted springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact. No traces of boosting.
 
 Private file hosting with soft size warnings only. Drop local files or external links, get polished share links with Discord embeds.
 
@@ -14,6 +16,7 @@ Drop local files into a quiet orbit. They settle with staggered Apple-style spri
 A unified quiet dashboard that brings the vault overview and quick multi-file sharing together. Soft size warnings only. Every resulting link ships with a polished Discord embed. Human-crafted springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
 
 ## Features
+- Lumen Forge: drop local files, shape shared title/caption/accent. Staggered Apple springs. Soft size warnings only — never hard limits. Polished Discord embeds. Different from the pure file vault. All prior desks remain fully intact. No traces of boosting.
 - Lumen Frost Cascade: drop local files into a living frost cascade. They settle with staggered Apple-style springs and cool glows. Quiet notes per file. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Human-crafted springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
 - Lumen Frost Orbit: drop local files into a quiet orbit. They settle with staggered Apple-style springs. Quiet notes per file. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Human-crafted springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.
 - Quiet Frost Desk: drop local files onto a refined frosted desk. They settle with staggered Apple-style springs. Attach a quiet note to each. Shared title and accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Human-crafted springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.

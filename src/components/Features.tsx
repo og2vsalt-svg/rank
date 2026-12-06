@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Lumen Forge', desc: 'Drop local files. Shape shared title, caption, and accent. Staggered Apple-style springs. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Different from the pure file vault.', to: 'lumenforge' },
   { title: 'Lumen Frost Cascade', desc: 'Drop local files into a living frost cascade. They settle with staggered Apple-style springs and cool glows. Per-file notes. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault.', to: 'lumenfrostcascade' },
   { title: 'Lumen Grove', desc: 'Plant local files into a living grove. They sprout with staggered Apple-style springs. Quiet notes per file. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault.', to: 'lumengrove' },
   { title: 'Lumen Studio', desc: 'Shape Discord embed title, caption and accent with live preview, then drop local files. Soft size warnings only. Polished embeds. Different from the pure file vault.', to: 'lumenstudio' },
@@ -32,22 +33,24 @@ export default function Features() {
         transition={{ type: 'spring', stiffness: 100, damping: 20 }}
         className="text-center mb-12"
       >
-        <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-white">Desks</h2>
-        <p className="text-neutral-400 text-sm mt-2">Different ways to drop and share. All prior features remain fully intact. Soft size warnings only.</p>
+        <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-white">quiet tools</h2>
+        <p className="text-neutral-500 mt-3">All prior features remain. Soft warnings only. No boosting.</p>
       </motion.div>
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {features.map((f, i) => (
           <motion.button
             key={f.to}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: i * 0.05, type: 'spring', stiffness: 120, damping: 20 }}
+            transition={{ delay: i * 0.04, type: 'spring', stiffness: 120, damping: 20 }}
+            whileHover={{ scale: 1.02, y: -2 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate(f.to)}
-            className="glass rounded-3xl p-6 text-left hover:border-white/20"
+            className="glass rounded-2xl p-5 text-left"
           >
-            <h3 className="text-white font-medium mb-1">{f.title}</h3>
-            <p className="text-xs text-neutral-400 leading-relaxed">{f.desc}</p>
+            <h3 className="text-white font-medium mb-1.5">{f.title}</h3>
+            <p className="text-neutral-400 text-sm leading-relaxed">{f.desc}</p>
           </motion.button>
         ))}
       </div>

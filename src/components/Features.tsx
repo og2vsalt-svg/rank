@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Lumen Studio', desc: 'Shape Discord embed title, caption and accent with live preview, then drop local files. Soft size warnings only. Polished embeds. Different from the pure file vault.', to: 'lumenstudio' },
+  { title: 'Lumen Canvas', desc: 'Drop images and files onto a living canvas. They settle with staggered Apple springs. Attach quiet notes. Soft size warnings only. Every link ships with a polished Discord embed.', to: 'lumencanvas' },
   { title: 'Lumen Quill', desc: 'Write a quiet note. It seals as a polished .txt file with Discord embeds. Soft size warnings only. Different from the pure file vault.', to: 'lumenquill' },
   { title: 'Lumen Nebula', desc: 'Drop local files into a soft nebula. They drift with staggered Apple springs and gentle glows. Per-file notes. Soft size warnings only. Polished Discord embeds.', to: 'lumenebula' },
   { title: 'Lumen Lattice', desc: 'Drop local files into a refined lattice. Soft grid, staggered Apple springs, per-file notes. Soft size warnings only. Polished Discord embeds.', to: 'lumenlattice' },

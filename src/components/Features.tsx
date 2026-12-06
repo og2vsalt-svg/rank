@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Lumen Echo Horizon', desc: 'Living horizontal horizon with staggered Apple springs and per-file notes.', to: 'lumenechohorizon' },
   { title: 'Lumen Prism Fold', desc: 'Living sequential prism fold with refracting color shifts and per-file notes.', to: 'lumenprismfold' },
   { title: 'Quiet Crystal Ribbon', desc: 'Living crystal ribbon with per-file notes and soft refraction glows.', to: 'quietcrystalribbon' },
   { title: 'File Vault', desc: 'Local + cloud files. Soft warnings only. Folders, search, starring.', to: 'vault' },

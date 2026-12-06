@@ -9,6 +9,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'lumenfrosthorizon', label: 'frost horizon' },
     { to: 'lumenechohorizon', label: 'echo horizon' },
     { to: 'quietsequencehorizon', label: 'sequence horizon' },
     { to: 'quietcrystalribbon', label: 'crystal ribbon' },

@@ -60,6 +60,14 @@ export default function Hero() {
           >
             Quill letter
           </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('auroradrop')}
+            className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
+          >
+            Aurora drop
+          </motion.button>
         </div>
       </motion.div>
     </section>

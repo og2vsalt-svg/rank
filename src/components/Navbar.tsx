@@ -9,6 +9,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'aetherobservatory', label: 'aether observatory' },
     { to: 'echoharbor', label: 'echo harbor' },
     { to: 'quietstorybook', label: 'quiet storybook' },
     { to: 'velvetribbon', label: 'velvet ribbon' },

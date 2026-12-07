@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Quiet Ember', desc: 'Kindle local files into a warm sequential ember. Soft springs, per-file notes, shared title and caption, amber accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Different from the pure file vault.', to: 'quietember' },
   { title: 'Quiet Storybook', desc: 'Arrange local files into sequential pages of a quiet storybook. Soft springs, gentle notes per page, warm accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Different from the pure file vault.', to: 'quietstorybook' },
   { title: 'Pulse Orbit', desc: 'Drop local files into a living pulsing orbit. They settle with staggered Apple-style springs. Per-file quiet notes and accent color. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Human-crafted springs on frosted glass. Different from the pure file vault.', to: 'pulseorbit' },
   { title: 'Lumen Forge', desc: 'Drop local files. Shape shared title, caption, and accent. Staggered Apple-style springs. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Different from the pure file vault.', to: 'lumenforge' },

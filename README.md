@@ -10,6 +10,7 @@ Drop local files into a refined vault. They stay local-first, then publish to a 
 - **Direct drops**: multiple themed desks for uploading local files with captions, accents, and notes. All prior features remain fully intact.
 - **Zen Drop**: calm single-file publish with optional note and accent color.
 - **Quill Letter**: compose a short letter with optional file attachment. Soft springs, polished embeds.
+- **Aurora Drop**: multi-file gallery share with soft aurora glows, shared note, and polished embeds.
 
 ## Features
 - Local-first storage (IndexedDB) with optional cloud publish via Supabase.

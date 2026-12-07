@@ -13,6 +13,7 @@ Drop local files into a refined vault. They stay local-first, then publish to a 
 - **Quill Letter**: compose a short letter with optional file attachment. Soft springs, polished embeds.
 - **Aurora Drop**: multi-file gallery share with soft aurora glows, shared note, and polished embeds.
 - **Frost Echo**: cool multi-file drop with frosted glass, shared note, ice-blue accent, soft springs, and Discord-ready links.
+- **Lumen Horizon Canvas**: drop local files onto a living horizon canvas. Staggered Apple-style springs, per-file notes, shared title/caption/accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault.
 
 ## Features
 - Local-first storage (IndexedDB) with optional cloud publish via Supabase.

@@ -9,6 +9,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'velvetribbon', label: 'velvet ribbon' },
     { to: 'silkprism', label: 'silk prism' },
     { to: 'aetherthread', label: 'aether thread' },
     { to: 'lumenhorizoncanvas', label: 'horizon canvas' },

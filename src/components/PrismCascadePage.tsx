@@ -1,205 +1,189 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useVault } from './VaultContext';
+import Navbar from './Navbar';
 import { publishLocalFile, shareUrls } from '../lib/cloudShare';
-import { useRouter } from './Router';
+
+function pretty(n: number) {
+  if (n < 1024) return n + ' B';
+  if (n < 1024 * 1024) return Math.round(n / 1024) + ' KB';
+  return (n / (1024 * 1024)).toFixed(1) + ' MB';
+}
+
+const prismColors = ['#0A84FF', '#AF52DE', '#FF2D55', '#FF9500', '#30D158', '#5AC8FA'];
 
 export default function PrismCascadePage() {
-  const { addFiles } = useVault();
-  const { navigate } = useRouter();
-  const [dragging, setDragging] = useState(false);
-  const [uploading, setUploading] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [results, setResults] = useState<{ name: string; id: string; warn?: string; url: string; thumb?: string; size: number }[]>([]);
-  const [error, setError] = useState<string | null>(null);
+  const [files, setFiles] = useState<{ file: File; note: string; id: string; accent: string; preview?: string }[]>([]);
   const [title, setTitle] = useState('Prism Cascade');
-  const [caption, setCaption] = useState('Shared from the cascade');
-  const [accent, setAccent] = useState('#0A84FF');
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  const handleFiles = useCallback(async (files: FileList | File[]) => {
-    const list = Array.from(files);
-    if (!list.length) return;
-    setUploading(true);
-    setError(null);
-    setResults([]);
-    setProgress(0);
-
-    await addFiles(list, 'prismcascade');
-
-    const newResults: typeof results = [];
-    for (let i = 0; i < list.length; i++) {
-      const file = list[i];
-      setProgress(Math.round(((i + 0.4) / list.length) * 100));
-      let thumb: string | undefined;
-      if (file.type.startsWith('image/')) {
-        try { thumb = URL.createObjectURL(file); } catch {}
-      }
-      try {
-        const pub = await publishLocalFile(file, {
-          caption,
-          cardTitle: title || file.name,
-          color: accent,
-        });
-        if (pub.ok && pub.id) {
-          const urls = shareUrls(pub.id);
-          newResults.push({
-            name: file.name,
-            id: pub.id,
-            warn: pub.warn || undefined,
-            url: urls.embed,
-            thumb,
-            size: file.size,
-          });
-        } else {
-          setError(pub.error || 'upload failed for one file');
-        }
-      } catch (e: any) {
-        setError(e?.message || 'upload error');
-      }
-      setProgress(Math.round(((i + 1) / list.length) * 100));
-    }
-    setResults(newResults);
-    setUploading(false);
-    setProgress(100);
-  }, [addFiles, title, caption, accent]);
+  const [caption, setCaption] = useState('');
+  const [dragging, setDragging] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [results, setResults] = useState<{ name: string; embed: string }[]>([]);
+  const [warn, setWarn] = useState('');
 
   const onDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault();
     setDragging(false);
-    if (e.dataTransfer.files) handleFiles(e.dataTransfer.files);
-  }, [handleFiles]);
-
-  const onDragOver = useCallback((e: React.DragEvent) => {
-    e.preventDefault();
-    setDragging(true);
+    const list = Array.from(e.dataTransfer.files || []);
+    if (!list.length) return;
+    const big = list.some((f) => f.size > 40 * 1024 * 1024);
+    setWarn(big ? 'chunky cascade — encoding may feel slow. no hard limit, just a quiet note.' : '');
+    const next = list.map((file, idx) => {
+      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      let preview: string | undefined;
+      if (file.type.startsWith('image/')) {
+        preview = URL.createObjectURL(file);
+      }
+      return { file, note: '', id, accent: prismColors[idx % prismColors.length], preview };
+    });
+    setFiles((prev) => [...prev, ...next]);
   }, []);
 
-  const onDragLeave = useCallback(() => setDragging(false), []);
-
-  const prettySize = (n: number) => {
-    if (n < 1024) return n + ' B';
-    if (n < 1048576) return Math.round(n / 1024) + ' KB';
-    return (n / 1048576).toFixed(1) + ' MB';
+  const publishAll = async () => {
+    if (!files.length) return;
+    setBusy(true);
+    const done: { name: string; embed: string }[] = [];
+    for (let i = 0; i < files.length; i++) {
+      const item = files[i];
+      const res = await publishLocalFile(item.file, {
+        caption: item.note || caption || title,
+        cardTitle: title,
+        color: item.accent,
+        meta: { desk: 'prismcascade', cascade: i + 1, total: files.length },
+      });
+      if (res.ok && res.id) {
+        const urls = shareUrls(res.id);
+        done.push({ name: item.file.name, embed: urls.embed });
+      }
+    }
+    setResults(done);
+    setBusy(false);
+    if (done.length) {
+      try { await navigator.clipboard.writeText(done[0].embed); } catch {}
+    }
   };
 
   return (
-    <div className="min-h-screen bg-[#050506] text-[#f5f5f7] font-sans antialiased">
-      <div className="max-w-5xl mx-auto px-6 py-16">
+    <div
+      className="mesh min-h-screen"
+      onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+      onDragLeave={() => setDragging(false)}
+      onDrop={onDrop}
+    >
+      <Navbar />
+      <div className="pt-28 pb-24 px-5 max-w-3xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 90, damping: 18 }}
-          className="text-center mb-14"
+          transition={{ type: 'spring', stiffness: 80, damping: 18 }}
+          className="space-y-8"
         >
-          <p className="text-[#0A84FF] text-sm tracking-wide mb-3">prism cascade</p>
-          <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-5 leading-[1.02]">files that fall<br />in quiet sequence.</h1>
-          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Shape a shared title, caption, and accent, then drop local files. Each settles with staggered Apple-style springs and becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.</p>
-        </motion.div>
+          <div>
+            <p className="text-[#AF52DE] text-sm tracking-wide mb-2">prism cascade</p>
+            <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white leading-tight">Prism cascade.</h1>
+            <p className="text-neutral-400 text-sm mt-3 max-w-xl leading-relaxed">
+              Drop local files into a living cascade. Each prism gets its own accent and quiet note. Staggered Apple-style springs. Shared title and caption. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. A different sharing experience from the pure file vault. All prior features remain fully intact.
+            </p>
+          </div>
 
-        <div className="grid sm:grid-cols-3 gap-4 mb-10 max-w-3xl mx-auto">
-          <input
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder="shared title"
-            className="glass rounded-2xl px-4 py-3 text-sm bg-white/[0.03] border border-white/10 focus:border-[#0A84FF]/50 outline-none"
-          />
+          <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
+            <input
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="Shared title"
+              className="bg-black/30 border border-white/10 rounded-2xl px-4 py-3 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#AF52DE]/40"
+            />
+          </div>
           <input
             value={caption}
             onChange={(e) => setCaption(e.target.value)}
-            placeholder="shared caption"
-            className="glass rounded-2xl px-4 py-3 text-sm bg-white/[0.03] border border-white/10 focus:border-[#0A84FF]/50 outline-none"
+            placeholder="Optional shared caption"
+            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#AF52DE]/40"
           />
-          <div className="flex items-center gap-3 glass rounded-2xl px-4 py-3 bg-white/[0.03] border border-white/10">
-            <input
-              type="color"
-              value={accent}
-              onChange={(e) => setAccent(e.target.value)}
-              className="w-8 h-8 rounded-lg cursor-pointer border-0 bg-transparent"
-            />
-            <span className="text-sm text-neutral-400">accent</span>
+
+          <div
+            className={`rounded-3xl border-2 border-dashed p-12 text-center transition ${dragging ? 'border-[#AF52DE] bg-white/5' : 'border-white/10'}`}
+          >
+            <p className="text-sm text-neutral-300">Drop files here — they cascade into prisms</p>
+            <p className="text-xs text-neutral-500 mt-2">Soft warnings for large files only. No hard limits.</p>
           </div>
-        </div>
 
-        <motion.div
-          onDrop={onDrop}
-          onDragOver={onDragOver}
-          onDragLeave={onDragLeave}
-          animate={{
-            scale: dragging ? 1.015 : 1,
-            borderColor: dragging ? accent : 'rgba(255,255,255,0.08)',
-          }}
-          transition={{ type: 'spring', stiffness: 260, damping: 26 }}
-          className="relative border-2 border-dashed rounded-3xl p-20 text-center bg-white/[0.025] backdrop-blur-2xl cursor-pointer mb-12"
-          onClick={() => inputRef.current?.click()}
-        >
-          <input
-            ref={inputRef}
-            type="file"
-            multiple
-            className="hidden"
-            onChange={(e) => e.target.files && handleFiles(e.target.files)}
-          />
-          <AnimatePresence mode="wait">
-            {uploading ? (
-              <motion.div key="uploading" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="space-y-6">
-                <div className="w-20 h-20 mx-auto rounded-full border-2 border-white/20 animate-spin" style={{ borderTopColor: accent }} />
-                <p className="text-base text-neutral-300">cascading files… {progress}%</p>
-                <div className="h-1.5 bg-white/10 rounded-full overflow-hidden max-w-sm mx-auto">
-                  <motion.div className="h-full" style={{ backgroundColor: accent }} initial={{ width: 0 }} animate={{ width: `${progress}%` }} transition={{ type: 'spring', stiffness: 80, damping: 20 }} />
-                </div>
-              </motion.div>
-            ) : (
-              <motion.div key="idle" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                <div className="w-20 h-20 mx-auto mb-6 rounded-3xl flex items-center justify-center" style={{ backgroundColor: `${accent}22`, color: accent }}>
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 16V4m0 0L8 8m4-4l4 4M4 20h16"/></svg>
-                </div>
-                <p className="text-2xl font-medium mb-2">Drop files here</p>
-                <p className="text-sm text-neutral-500">or click to browse. Large files may feel slow in the browser — nothing is blocked.</p>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.div>
+          {warn && <p className="text-xs text-amber-300/80">{warn}</p>}
 
-        {error && (
-          <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="text-center text-sm text-red-400 mb-8">{error}</motion.p>
-        )}
-
-        <AnimatePresence>
-          {results.length > 0 && (
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 100, damping: 20 }} className="space-y-6">
-              <p className="text-sm text-neutral-400">each link ships with a polished Discord embed</p>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {results.map((r, i) => (
-                  <motion.div
-                    key={r.id}
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.06, type: 'spring', stiffness: 140, damping: 18 }}
-                    className="glass rounded-2xl p-5 flex flex-col gap-4"
-                  >
-                    {r.thumb && (
-                      <img src={r.thumb} alt="" className="w-full h-36 object-cover rounded-xl" />
-                    )}
-                    <div className="min-w-0">
-                      <p className="text-sm font-medium truncate">{r.name}</p>
-                      <p className="text-xs text-neutral-500 mt-0.5">{prettySize(r.size)}</p>
-                      {r.warn && <p className="text-xs text-amber-400 mt-1">{r.warn}</p>}
+          <div className="space-y-4">
+            <AnimatePresence>
+              {files.map((item, i) => (
+                <motion.div
+                  key={item.id}
+                  layout
+                  initial={{ opacity: 0, y: 40, scale: 0.92 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ type: 'spring', stiffness: 140, damping: 18, delay: i * 0.05 }}
+                  className="glass rounded-2xl p-4 flex items-start gap-4 relative overflow-hidden"
+                  style={{ borderColor: item.accent + '40' }}
+                >
+                  <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ background: `linear-gradient(135deg, ${item.accent}, transparent)` }} />
+                  <div className="text-xs text-neutral-500 font-medium pt-2 shrink-0 w-6">{i + 1}</div>
+                  {item.preview ? (
+                    <img src={item.preview} alt="" className="w-16 h-16 rounded-xl object-cover shrink-0" />
+                  ) : (
+                    <div className="w-16 h-16 rounded-xl bg-white/5 grid place-items-center text-[10px] text-neutral-500 shrink-0">
+                      {item.file.type.split('/')[0] || 'file'}
                     </div>
-                    <button
-                      onClick={() => navigator.clipboard.writeText(r.url)}
-                      className="mt-auto px-4 py-2.5 rounded-full text-white text-xs font-medium transition self-start"
-                      style={{ backgroundColor: accent }}
-                    >
-                      copy share link
-                    </button>
-                  </motion.div>
-                ))}
-              </div>
-              <button onClick={() => navigate('home')} className="mt-8 text-sm text-neutral-500 hover:text-white transition">← back home</button>
-            </motion.div>
+                  )}
+                  <div className="flex-1 min-w-0 space-y-2 relative z-10">
+                    <p className="text-sm font-medium text-white truncate">{item.file.name}</p>
+                    <p className="text-xs text-neutral-500">{pretty(item.file.size)}</p>
+                    <textarea
+                      value={item.note}
+                      onChange={(e) => setFiles((prev) => prev.map((f) => f.id === item.id ? { ...f, note: e.target.value } : f))}
+                      placeholder="Quiet note for this prism…"
+                      rows={2}
+                      className="w-full bg-black/20 border border-white/5 rounded-xl px-3 py-2 text-xs text-white placeholder:text-neutral-600 focus:outline-none focus:border-white/20 resize-none"
+                    />
+                    <input
+                      type="color"
+                      value={item.accent}
+                      onChange={(e) => setFiles((prev) => prev.map((f) => f.id === item.id ? { ...f, accent: e.target.value } : f))}
+                      className="w-10 h-8 rounded-lg border border-white/10 bg-transparent cursor-pointer"
+                    />
+                  </div>
+                  <button
+                    onClick={() => setFiles((prev) => prev.filter((f) => f.id !== item.id))}
+                    className="text-xs text-neutral-500 hover:text-red-400 shrink-0 relative z-10"
+                  >
+                    ×
+                  </button>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </div>
+
+          {files.length > 0 && (
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              disabled={busy}
+              onClick={publishAll}
+              className="px-8 py-3.5 bg-[#AF52DE] text-white rounded-full text-sm font-medium disabled:opacity-50"
+            >
+              {busy ? 'cascading…' : `Cascade ${files.length} link${files.length === 1 ? '' : 's'}`}
+            </motion.button>
           )}
-        </AnimatePresence>
+
+          {results.length > 0 && (
+            <div className="space-y-2">
+              <p className="text-sm text-neutral-300">Polished embeds ready. First link copied to clipboard.</p>
+              {results.map((r) => (
+                <div key={r.embed} className="glass rounded-xl px-4 py-2 text-xs text-neutral-400 break-all">
+                  {r.name} → {r.embed}
+                </div>
+              ))}
+            </div>
+          )}
+
+          <p className="text-center text-xs text-neutral-600 pt-8">Soft size warnings only. Discord embeds on every link. Human-crafted springs on frosted glass. Different from the pure file vault.</p>
+        </motion.div>
       </div>
     </div>
   );

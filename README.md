@@ -12,6 +12,7 @@ Drop local files into a refined vault. They stay local-first, then publish to a 
 - **Zen Drop**: calm single-file publish with optional note and accent color.
 - **Quill Letter**: compose a short letter with optional file attachment. Soft springs, polished embeds.
 - **Aurora Drop**: multi-file gallery share with soft aurora glows, shared note, and polished embeds.
+- **Frost Echo**: cool multi-file drop with frosted glass, shared note, ice-blue accent, soft springs, and Discord-ready links.
 
 ## Features
 - Local-first storage (IndexedDB) with optional cloud publish via Supabase.

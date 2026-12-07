@@ -22,13 +22,14 @@ Drop local files into a refined vault. They stay local-first, then publish to a 
 - **Echo Harbor**: sequential multi-file harbor drop with soft springs, per-step notes, shared title and caption. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault.
 - **Aether Observatory**: scatter local files as quiet stars across a living constellation canvas. Per-star notes, soft spring positions, shared title/caption/accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault.
 - **Quiet Solstice**: arrange local files as quiet rays around a living sun. Per-ray notes, soft radial springs, shared title/caption/accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault.
+- **Quiet Tidepool**: drop local files as quiet stones into a living tide pool. They settle in soft concentric ripples. Per-stone notes, ripple springs, shared title/caption/accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault.
 
 ## Features
 - Local-first storage (IndexedDB) with optional cloud publish via Supabase.
 - Soft warnings for large files (may feel slow) — no hard caps.
 - Professional Discord embeds on every share link (dynamic title, description, image when applicable).
 - Sleek Apple-inspired UI: spring animations, glass surfaces, subtle motion.
-- Multiple specialized pages (desks, orbits, archives, galleries, notes, library, storybooks, harbors, observatories, solstices, etc.) for different sharing experiences. All preserved.
+- Multiple specialized pages (desks, orbits, archives, galleries, notes, library, storybooks, harbors, observatories, solstices, tidepools, etc.) for different sharing experiences. All preserved.
 - No traces of boosting.
 
 ## Deploy

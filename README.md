@@ -29,13 +29,14 @@ Drop local files into a refined vault. They stay local-first, then publish to a 
 - **Quiet Lumen Studio**: drop several local files at once. Each gets its own quiet note. Shared title and accent weave them. Staggered Apple-style springs, frosted glass, soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault.
 - **Quiet Ember**: kindle local files into a warm sequential ember. Soft springs, per-file notes, shared title and caption, amber accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault.
 - **Quiet Lantern Trail**: arrange local files as quiet lanterns along a living trail. Reorder with soft springs, gentle notes per lantern, shared title/caption/warm accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault.
+- **Quiet Aurora Veil**: drop local files as soft layers of a living aurora veil. Adjust opacity and depth per layer. Quiet notes, shared title and cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault.
 
 ## Features
 - Local-first storage (IndexedDB) with optional cloud publish via Supabase.
 - Soft warnings for large files (may feel slow) — no hard caps.
 - Professional Discord embeds on every share link (dynamic title, description, image when applicable).
 - Sleek Apple-inspired UI: spring animations, glass surfaces, subtle motion.
-- Multiple specialized pages (desks, orbits, archives, galleries, notes, library, storybooks, harbors, observatories, solstices, tidepools, lunars, bundles, mosaics, lumen studio, embers, lantern trails, etc.) for different sharing experiences. All preserved.
+- Multiple specialized pages (desks, orbits, archives, galleries, notes, library, storybooks, harbors, observatories, solstices, tidepools, lunars, bundles, mosaics, lumen studio, embers, lantern trails, aurora veils, etc.) for different sharing experiences. All preserved.
 - No traces of boosting.
 
 ## Deploy

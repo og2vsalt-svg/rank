@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Quiet Aurora Veil', desc: 'Drop local files as soft layers of a living aurora veil. Adjust opacity and depth per layer. Quiet notes, shared title and cool accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Different from the pure file vault.', to: 'quietauroraveil' },
   { title: 'Quiet Ember', desc: 'Kindle local files into a warm sequential ember. Soft springs, per-file notes, shared title and caption, amber accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Different from the pure file vault.', to: 'quietember' },
   { title: 'Quiet Storybook', desc: 'Arrange local files into sequential pages of a quiet storybook. Soft springs, gentle notes per page, warm accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Different from the pure file vault.', to: 'quietstorybook' },
   { title: 'Pulse Orbit', desc: 'Drop local files into a living pulsing orbit. They settle with staggered Apple-style springs. Per-file quiet notes and accent color. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Human-crafted springs on frosted glass. Different from the pure file vault.', to: 'pulseorbit' },

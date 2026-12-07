@@ -25,13 +25,14 @@ Drop local files into a refined vault. They stay local-first, then publish to a 
 - **Quiet Tidepool**: drop local files as quiet stones into a living tide pool. They settle in soft concentric ripples. Per-stone notes, ripple springs, shared title/caption/accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault.
 - **Quiet Lunar**: drop local files as quiet moons orbiting a soft central glow. Each settles into its own orbit and phase. Per-moon notes, soft spring orbits, shared title/caption/accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault.
 - **Quiet Bundle**: drop several local files at once. Each uploads independently to the share database with a shared title and quiet note. Soft size warnings only. Every link ships with a polished Discord embed. Different from the pure file vault.
+- **Quiet Mosaic**: arrange local files into a living grid mosaic. Per-tile quiet notes, shared title and caption. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault.
 
 ## Features
 - Local-first storage (IndexedDB) with optional cloud publish via Supabase.
 - Soft warnings for large files (may feel slow) — no hard caps.
 - Professional Discord embeds on every share link (dynamic title, description, image when applicable).
 - Sleek Apple-inspired UI: spring animations, glass surfaces, subtle motion.
-- Multiple specialized pages (desks, orbits, archives, galleries, notes, library, storybooks, harbors, observatories, solstices, tidepools, lunars, bundles, etc.) for different sharing experiences. All preserved.
+- Multiple specialized pages (desks, orbits, archives, galleries, notes, library, storybooks, harbors, observatories, solstices, tidepools, lunars, bundles, mosaics, etc.) for different sharing experiences. All preserved.
 - No traces of boosting.
 
 ## Deploy

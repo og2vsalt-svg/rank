@@ -1,98 +1,162 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Navbar from './Navbar';
 import { publishLocalFile, shareUrls } from '../lib/cloudShare';
-import { useRouter } from './Router';
 
 export default function QuietMosaicPage() {
-  const { navigate } = useRouter();
-  const [title, setTitle] = useState('');
-  const [caption, setCaption] = useState('');
-  const [accent, setAccent] = useState('#30D158');
   const [files, setFiles] = useState<File[]>([]);
-  const [uploading, setUploading] = useState(false);
-  const [results, setResults] = useState<{ url: string; name: string; warn?: string }[]>([]);
-  const [error, setError] = useState<string | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const [notes, setNotes] = useState<string[]>([]);
+  const [sharedTitle, setSharedTitle] = useState('');
+  const [sharedCaption, setSharedCaption] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [results, setResults] = useState<{ name: string; url: string; warn?: string }[]>([]);
+  const [dragging, setDragging] = useState(false);
 
-  const onFiles = (list: FileList | null) => {
-    if (!list) return;
-    setFiles(Array.from(list));
+  const onDrop = useCallback((e: React.DragEvent) => {
+    e.preventDefault();
+    setDragging(false);
+    const list = Array.from(e.dataTransfer.files || []);
+    if (list.length) {
+      setFiles((prev) => [...prev, ...list]);
+      setNotes((prev) => [...prev, ...list.map(() => '')]);
+    }
+  }, []);
+
+  const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const list = Array.from(e.target.files || []);
+    if (list.length) {
+      setFiles((prev) => [...prev, ...list]);
+      setNotes((prev) => [...prev, ...list.map(() => '')]);
+    }
   };
 
-  const publish = useCallback(async () => {
-    if (!files.length) {
-      setError('drop a few images first');
-      return;
-    }
-    setUploading(true);
-    setError(null);
-    setResults([]);
-    const out: { url: string; name: string; warn?: string }[] = [];
+  const remove = (idx: number) => {
+    setFiles((prev) => prev.filter((_, i) => i !== idx));
+    setNotes((prev) => prev.filter((_, i) => i !== idx));
+  };
 
-    for (const file of files) {
-      const pub = await publishLocalFile(file, {
-        caption: caption || title || 'from a quiet mosaic',
-        cardTitle: title || file.name,
-        color: accent,
+  const setNote = (idx: number, val: string) => {
+    setNotes((prev) => prev.map((n, i) => (i === idx ? val : n)));
+  };
+
+  const publish = async () => {
+    if (!files.length) return;
+    setBusy(true);
+    setResults([]);
+    const outs: { name: string; url: string; warn?: string }[] = [];
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      const note = notes[i] || sharedCaption;
+      const res = await publishLocalFile(file, {
+        caption: note || undefined,
+        cardTitle: sharedTitle || file.name,
+        color: '#A8C0FF',
+        meta: { mosaic: true, index: i },
       });
-      if (pub.ok && pub.id) {
-        out.push({ url: shareUrls(pub.id).embed, name: file.name, warn: pub.warn || undefined });
+      if (res.ok && res.id) {
+        const urls = shareUrls(res.id);
+        outs.push({ name: file.name, url: urls.embed, warn: res.warn || undefined });
       }
     }
-    setResults(out);
-    setUploading(false);
-  }, [files, title, caption, accent]);
+    setResults(outs);
+    setBusy(false);
+    if (outs.length) {
+      try { await navigator.clipboard.writeText(outs.map(o => o.url).join('\n')); } catch {}
+    }
+  };
 
   return (
-    <div className="min-h-screen bg-[#050506] text-[#f5f5f7] font-sans antialiased">
-      <div className="max-w-3xl mx-auto px-6 py-16">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 90, damping: 18 }} className="text-center mb-12">
-          <p className="text-[#30D158] text-sm tracking-wide mb-3">quiet mosaic</p>
-          <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-4 leading-[1.02]">weave a quiet mosaic.</h1>
-          <p className="text-neutral-400 text-lg leading-relaxed">Drop local images. Each settles into its own permanent Discord-ready share under a shared title and caption. Soft size warnings only. Apple-style springs on frosted glass.</p>
-        </motion.div>
+    <div
+      className="mesh min-h-screen"
+      onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+      onDragLeave={() => setDragging(false)}
+      onDrop={onDrop}
+    >
+      <Navbar />
+      <div className="pt-28 pb-24 px-5 max-w-3xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: 'spring', stiffness: 100, damping: 20 }}
+          className="text-center"
+        >
+          <p className="text-[#A8C0FF] text-sm tracking-wide mb-2">quiet mosaic</p>
+          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white mb-3">Arrange a quiet mosaic.</h1>
+          <p className="text-neutral-400 text-sm mb-8 max-w-md mx-auto leading-relaxed">
+            Drop local files into a living grid. Each gets its own quiet note. Shared title and caption. Soft size warnings only. Every link ships with a polished Discord embed.
+          </p>
 
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.06, type: 'spring', stiffness: 100, damping: 20 }} className="glass rounded-3xl p-8 space-y-6">
-          <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="mosaic title" className="w-full bg-white/[0.03] border border-white/10 rounded-2xl px-5 py-3.5 text-lg focus:outline-none focus:border-[#30D158]/50 transition" />
-          <textarea value={caption} onChange={(e) => setCaption(e.target.value)} placeholder="shared caption" rows={3} className="w-full bg-white/[0.03] border border-white/10 rounded-2xl px-5 py-4 text-base leading-relaxed focus:outline-none focus:border-[#30D158]/50 transition resize-none" />
-
-          <div className="flex items-center gap-4">
-            <label className="flex items-center gap-3 cursor-pointer">
-              <span className="text-sm text-neutral-400">accent</span>
-              <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-10 h-10 rounded-full border border-white/10 cursor-pointer bg-transparent" />
+          <div
+            className={`mb-6 rounded-3xl border-2 border-dashed p-12 text-center transition ${dragging ? 'border-[#A8C0FF] bg-white/5' : 'border-white/10'}`}
+          >
+            <p className="text-sm text-neutral-300 mb-4">Drag files here or</p>
+            <label className="inline-block px-6 py-2.5 bg-[#A8C0FF] text-black rounded-full text-sm font-medium cursor-pointer">
+              choose files
+              <input type="file" multiple className="hidden" onChange={onChange} />
             </label>
-            <button onClick={() => inputRef.current?.click()} className="text-sm text-neutral-400 hover:text-white transition">{files.length ? `${files.length} files` : 'drop images'}</button>
-            <input ref={inputRef} type="file" multiple accept="image/*" className="hidden" onChange={(e) => onFiles(e.target.files)} />
-            {files.length > 0 && <button onClick={() => setFiles([])} className="text-xs text-neutral-500 hover:text-white">clear</button>}
           </div>
 
-          {files.some(f => f.size > 40 * 1024 * 1024) && (
-            <p className="text-xs text-amber-400">one or more large drops. the browser may feel slow. nothing is blocked.</p>
-          )}
-
-          <motion.button whileTap={{ scale: 0.97 }} onClick={publish} disabled={uploading || !files.length} className="w-full py-3.5 rounded-full bg-[#30D158] text-black text-sm font-medium hover:bg-[#40E168] transition disabled:opacity-50">
-            {uploading ? 'weaving…' : 'publish mosaic'}
-          </motion.button>
-        </motion.div>
-
-        <AnimatePresence>
-          {error && <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center text-sm text-red-400 mt-6">{error}</motion.p>}
-          {results.length > 0 && (
-            <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="mt-8 space-y-4">
-              {results.map((r, i) => (
-                <motion.div key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }} className="glass rounded-2xl p-5 flex items-center justify-between">
-                  <div>
-                    <p className="text-sm font-medium">{r.name}</p>
-                    {r.warn && <p className="text-xs text-amber-400">{r.warn}</p>}
-                  </div>
-                  <button onClick={() => navigator.clipboard.writeText(r.url)} className="px-4 py-2 rounded-full bg-white/10 text-xs hover:bg-white/15 transition">copy</button>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-6">
+            <AnimatePresence>
+              {files.map((f, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, scale: 0.92 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.92 }}
+                  transition={{ type: 'spring', stiffness: 140, damping: 18 }}
+                  className="glass rounded-2xl p-4 text-left relative"
+                >
+                  <button onClick={() => remove(i)} className="absolute top-2 right-2 text-xs text-neutral-500 hover:text-white">×</button>
+                  <p className="text-sm text-white truncate pr-4">{f.name}</p>
+                  <p className="text-xs text-neutral-500 mb-2">{(f.size / 1024 / 1024).toFixed(1)} MB</p>
+                  <input
+                    value={notes[i] || ''}
+                    onChange={(e) => setNote(i, e.target.value)}
+                    placeholder="quiet note for this tile"
+                    className="w-full bg-black/20 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder:text-neutral-600 focus:outline-none focus:border-[#A8C0FF]/40"
+                  />
                 </motion.div>
+              ))}
+            </AnimatePresence>
+          </div>
+
+          <input
+            value={sharedTitle}
+            onChange={(e) => setSharedTitle(e.target.value)}
+            placeholder="Optional shared title"
+            className="w-full mb-3 bg-black/30 border border-white/10 rounded-2xl px-4 py-3 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#A8C0FF]/40"
+          />
+          <input
+            value={sharedCaption}
+            onChange={(e) => setSharedCaption(e.target.value)}
+            placeholder="Optional shared caption (fallback note)"
+            className="w-full mb-6 bg-black/30 border border-white/10 rounded-2xl px-4 py-3 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#A8C0FF]/40"
+          />
+
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            disabled={busy || !files.length}
+            onClick={publish}
+            className="px-8 py-3.5 bg-[#A8C0FF] text-black rounded-full text-sm font-medium disabled:opacity-50"
+          >
+            {busy ? 'publishing mosaic…' : 'publish mosaic'}
+          </motion.button>
+
+          {results.length > 0 && (
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-8 space-y-3 text-left">
+              <p className="text-xs text-neutral-400">share links (copied)</p>
+              {results.map((r, i) => (
+                <div key={i} className="glass rounded-2xl p-4">
+                  <p className="text-xs text-neutral-400 mb-1">{r.name}</p>
+                  <p className="text-sm text-white break-all">{r.url}</p>
+                  {r.warn && <p className="text-xs text-amber-300/80 mt-1">{r.warn}</p>}
+                </div>
               ))}
             </motion.div>
           )}
-        </AnimatePresence>
-
-        <button onClick={() => navigate('home')} className="mt-12 text-sm text-neutral-500 hover:text-white transition block mx-auto">← back home</button>
+        </motion.div>
       </div>
     </div>
   );

@@ -9,6 +9,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'lumenhorizoncanvas', label: 'horizon canvas' },
     { to: 'frostecho', label: 'frost echo' },
     { to: 'lumenlibrary', label: 'library' },
     { to: 'applenotedesk', label: 'note desk' },

@@ -18,13 +18,14 @@ Drop local files into a refined vault. They stay local-first, then publish to a 
 - **Silk Prism**: reorderable multi-file weave with per-file prism accents, shared title and note. Quiet springs, frosted glass, polished Discord embeds on every link. Soft size warnings only.
 - **Velvet Ribbon**: sequential multi-file ribbon with soft velvet gradients, per-step notes, shared title and caption. Quiet springs, frosted glass, polished Discord embeds on every link. Soft size warnings only. Different from the pure file vault.
 - **Prism Cascade**: drop local files into a living cascade of prisms. Each gets its own accent and quiet note. Staggered springs, shared title/caption. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault.
+- **Quiet Storybook**: arrange local files into sequential pages of a quiet storybook. Reorder with soft springs, gentle notes per page, shared title/caption/warm accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault.
 
 ## Features
 - Local-first storage (IndexedDB) with optional cloud publish via Supabase.
 - Soft warnings for large files (may feel slow) — no hard caps.
 - Professional Discord embeds on every share link (dynamic title, description, image when applicable).
 - Sleek Apple-inspired UI: spring animations, glass surfaces, subtle motion.
-- Multiple specialized pages (desks, orbits, archives, galleries, notes, library, etc.) for different sharing experiences. All preserved.
+- Multiple specialized pages (desks, orbits, archives, galleries, notes, library, storybooks, etc.) for different sharing experiences. All preserved.
 - No traces of boosting.
 
 ## Deploy

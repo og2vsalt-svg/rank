@@ -19,7 +19,7 @@ export default function Hero() {
         <p className="text-lg md:text-xl text-neutral-400 max-w-xl mx-auto leading-relaxed">
           Private file hosting. Soft size warnings only. Every link ships with polished Discord embeds.
         </p>
-        <div className="flex flex-col sm:flex-row gap-3 justify-center pt-4">
+        <div className="flex flex-col sm:flex-row gap-3 justify-center pt-4 flex-wrap">
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
@@ -43,6 +43,14 @@ export default function Hero() {
             className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
           >
             Recent shares
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('zendrop')}
+            className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
+          >
+            Zen drop
           </motion.button>
         </div>
       </motion.div>

@@ -1,186 +1,165 @@
-import { useState, useCallback, useMemo } from 'react';
+import { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from './Navbar';
-import { publishLocalFile } from '../lib/cloudShare';
-
-type Dropped = { id: string; file: File; preview?: string; warn?: string; x: number; y: number; heat: number };
+import { publishLocalFile, shareUrls } from '../lib/cloudShare';
 
 export default function QuietEmberPage() {
-  const [files, setFiles] = useState<Dropped[]>([]);
-  const [caption, setCaption] = useState('');
-  const [accent, setAccent] = useState('#FF6B35');
+  const [files, setFiles] = useState<File[]>([]);
+  const [notes, setNotes] = useState<string[]>([]);
+  const [sharedTitle, setSharedTitle] = useState('');
+  const [sharedCaption, setSharedCaption] = useState('');
   const [busy, setBusy] = useState(false);
-  const [links, setLinks] = useState<string[]>([]);
-  const [err, setErr] = useState('');
+  const [results, setResults] = useState<{ name: string; url: string; warn?: string }[]>([]);
+  const [dragging, setDragging] = useState(false);
 
-  const embers = useMemo(() => files.map((f, i) => ({
-    ...f,
-    delay: i * 0.06,
-    float: 8 + (i % 4) * 3,
-  })), [files]);
-
-  const onDrop = useCallback((list: FileList | null) => {
-    if (!list) return;
-    const next: Dropped[] = Array.from(list).map((file, i) => {
-      const warn = file.size > 40 * 1024 * 1024 ? 'Large file. Upload may feel slow. No hard limit.' : undefined;
-      const preview = file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined;
-      return {
-        id: Math.random().toString(36).slice(2),
-        file,
-        preview,
-        warn,
-        x: 12 + (i % 6) * 14 + Math.random() * 5,
-        y: 30 + Math.floor(i / 6) * 12 + Math.random() * 4,
-        heat: 0.6 + Math.random() * 0.4,
-      };
-    });
-    setFiles((f) => [...f, ...next]);
+  const onDrop = useCallback((e: React.DragEvent) => {
+    e.preventDefault();
+    setDragging(false);
+    const list = Array.from(e.dataTransfer.files || []);
+    if (list.length) {
+      setFiles((prev) => [...prev, ...list]);
+      setNotes((prev) => [...prev, ...list.map(() => '')]);
+    }
   }, []);
 
-  const remove = (id: string) => setFiles((f) => f.filter((x) => x.id !== id));
+  const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const list = Array.from(e.target.files || []);
+    if (list.length) {
+      setFiles((prev) => [...prev, ...list]);
+      setNotes((prev) => [...prev, ...list.map(() => '')]);
+    }
+  };
+
+  const remove = (idx: number) => {
+    setFiles((prev) => prev.filter((_, i) => i !== idx));
+    setNotes((prev) => prev.filter((_, i) => i !== idx));
+  };
+
+  const setNote = (idx: number, val: string) => {
+    setNotes((prev) => prev.map((n, i) => (i === idx ? val : n)));
+  };
 
   const publish = async () => {
-    if (!files.length) return setErr('drop at least one local file');
+    if (!files.length) return;
     setBusy(true);
-    setErr('');
-    setLinks([]);
-    const made: string[] = [];
-    for (const d of files) {
-      const res = await publishLocalFile(d.file, {
-        caption: caption.trim() || 'from the quiet ember',
-        color: accent,
-        cardTitle: d.file.name,
-        meta: { desk: 'quietember' },
+    setResults([]);
+    const outs: { name: string; url: string; warn?: string }[] = [];
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      const note = notes[i] || sharedCaption;
+      const res = await publishLocalFile(file, {
+        caption: note || undefined,
+        cardTitle: sharedTitle || file.name,
+        color: '#FF9F0A',
+        meta: { ember: true, index: i },
       });
-      if (res.ok && res.embed) made.push(res.embed);
-      else if (!res.ok) setErr(res.error || 'one file slowed');
+      if (res.ok && res.id) {
+        const urls = shareUrls(res.id);
+        outs.push({ name: file.name, url: urls.embed, warn: res.warn || undefined });
+      }
     }
-    setLinks(made);
-    setFiles([]);
+    setResults(outs);
     setBusy(false);
+    if (outs.length) {
+      try { await navigator.clipboard.writeText(outs.map(o => o.url).join('\n')); } catch {}
+    }
   };
 
   return (
-    <div className="mesh min-h-screen bg-[#050506]">
+    <div
+      className="mesh min-h-screen"
+      onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+      onDragLeave={() => setDragging(false)}
+      onDrop={onDrop}
+    >
       <Navbar />
-      <div className="pt-28 pb-20 px-6 max-w-4xl mx-auto">
+      <div className="pt-28 pb-24 px-5 max-w-3xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 100, damping: 22 }}
-          className="text-center mb-10"
+          transition={{ type: 'spring', stiffness: 100, damping: 20 }}
+          className="text-center"
         >
-          <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Ember</p>
-          <h1 className="text-[34px] font-semibold tracking-tight text-white mb-3">Files settle as glowing embers.</h1>
-          <p className="text-neutral-400 text-[15px] max-w-lg mx-auto leading-relaxed">
-            Drop local files. They rest in a quiet hearth of frosted glass, pulsing with soft heat, rising with gentle shimmer, and sparking lightly. Shared caption, warm accent color. Batch-publish to the database. Every share link carries a polished Discord embed. Soft size warnings only. No hard limits. Human-crafted Apple-style spring pacing. All prior desks remain fully intact.
+          <p className="text-[#FF9F0A] text-sm tracking-wide mb-2">quiet ember</p>
+          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white mb-3">Kindle a quiet ember.</h1>
+          <p className="text-neutral-400 text-sm mb-8 max-w-md mx-auto leading-relaxed">
+            Drop local files into a warm sequential ember. Each settles with soft springs and a quiet note. Shared title and caption. Soft size warnings only. Every link ships with a polished Discord embed.
           </p>
-        </motion.div>
 
-        <div
-          onDragOver={(e) => e.preventDefault()}
-          onDrop={(e) => { e.preventDefault(); onDrop(e.dataTransfer.files); }}
-          className="glass rounded-[32px] p-10 text-center border-dashed border-2 border-white/10 hover:border-white/20 transition-all mb-8 relative overflow-hidden min-h-[300px]"
-        >
-          <div className="absolute inset-0 pointer-events-none opacity-50">
-            {embers.map((s) => (
-              <motion.div
-                key={s.id}
-                className="absolute rounded-full"
-                style={{
-                  left: `${s.x}%`,
-                  top: `${s.y}%`,
-                  width: 6 + s.heat * 8,
-                  height: 6 + s.heat * 8,
-                  background: accent,
-                  boxShadow: `0 0 ${12 + s.heat * 20}px ${accent}`,
-                }}
-                initial={{ opacity: 0, scale: 0, y: 20 }}
-                animate={{
-                  opacity: [0.7, 1, 0.7],
-                  scale: [1, 1.15, 1],
-                  y: [0, -s.float, 0],
-                }}
-                transition={{
-                  type: 'spring',
-                  stiffness: 80,
-                  damping: 14,
-                  delay: s.delay,
-                  opacity: { duration: 2.4, repeat: Infinity, ease: 'easeInOut' },
-                  scale: { duration: 2.4, repeat: Infinity, ease: 'easeInOut' },
-                  y: { duration: 4 + s.heat * 2, repeat: Infinity, ease: 'easeInOut' },
-                }}
-              />
-            ))}
+          <div
+            className={`mb-6 rounded-3xl border-2 border-dashed p-12 text-center transition ${dragging ? 'border-[#FF9F0A] bg-white/5' : 'border-white/10'}`}
+          >
+            <p className="text-sm text-neutral-300 mb-4">Drag files here or</p>
+            <label className="inline-block px-6 py-2.5 bg-[#FF9F0A] text-black rounded-full text-sm font-medium cursor-pointer">
+              choose files
+              <input type="file" multiple className="hidden" onChange={onChange} />
+            </label>
           </div>
-          <p className="text-neutral-300 mb-4 relative z-10">Drag files here or click to choose</p>
-          <label className="inline-block px-6 py-3 rounded-full text-sm font-medium text-white cursor-pointer relative z-10" style={{ background: accent }}>
-            Choose local files
-            <input type="file" multiple className="hidden" onChange={(e) => onDrop(e.target.files)} />
-          </label>
-        </div>
 
-        <div className="flex flex-col sm:flex-row gap-4 mb-8">
-          <input
-            value={caption}
-            onChange={(e) => setCaption(e.target.value)}
-            placeholder="Shared caption (optional)"
-            className="flex-1 bg-black/20 border border-white/10 rounded-2xl px-4 py-3 text-white placeholder:text-neutral-500 focus:outline-none focus:border-white/20"
-          />
-          <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-12 h-12 rounded-full cursor-pointer border-0 self-center" />
-        </div>
-
-        <AnimatePresence>
-          {files.length > 0 && (
-            <motion.div layout className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
-              {files.map((d, i) => (
+          <div className="space-y-3 mb-6">
+            <AnimatePresence>
+              {files.map((f, i) => (
                 <motion.div
-                  key={d.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.92, y: 20 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ type: 'spring', stiffness: 140, damping: 18, delay: i * 0.04 }}
-                  className="glass rounded-[24px] p-4 relative overflow-hidden group"
+                  key={i}
+                  initial={{ opacity: 0, y: 12, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -8, scale: 0.96 }}
+                  transition={{ type: 'spring', stiffness: 140, damping: 18, delay: i * 0.03 }}
+                  className="glass rounded-2xl p-4 text-left relative flex items-start gap-3"
                 >
-                  {d.preview ? (
-                    <img src={d.preview} alt="" className="w-full h-32 object-cover rounded-2xl mb-3" />
-                  ) : (
-                    <div className="h-32 rounded-2xl mb-3 grid place-items-center text-neutral-500 text-xs" style={{ background: `linear-gradient(135deg, ${accent}22, transparent)` }}>
-                      {d.file.name.split('.').pop()?.toUpperCase()}
-                    </div>
-                  )}
-                  <p className="text-sm text-white truncate">{d.file.name}</p>
-                  <p className="text-[11px] text-neutral-500">{(d.file.size / 1024 / 1024).toFixed(1)} MB</p>
-                  {d.warn && <p className="text-[10px] text-amber-300/80 mt-1">{d.warn}</p>}
-                  <button onClick={() => remove(d.id)} className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 text-neutral-400 hover:text-white text-xs">×</button>
+                  <div className="w-2 h-2 mt-2 rounded-full bg-[#FF9F0A] shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm text-white truncate">{f.name}</p>
+                    <p className="text-xs text-neutral-500 mb-2">{(f.size / 1024 / 1024).toFixed(1)} MB</p>
+                    <input
+                      value={notes[i] || ''}
+                      onChange={(e) => setNote(i, e.target.value)}
+                      placeholder="quiet note for this ember"
+                      className="w-full bg-black/20 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder:text-neutral-600 focus:outline-none focus:border-[#FF9F0A]/40"
+                    />
+                  </div>
+                  <button onClick={() => remove(i)} className="text-xs text-neutral-500 hover:text-white shrink-0">×</button>
                 </motion.div>
               ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
+            </AnimatePresence>
+          </div>
 
-        <motion.button
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.97 }}
-          onClick={publish}
-          disabled={busy || !files.length}
-          className="w-full max-w-md mx-auto block rounded-[20px] py-4 text-[15px] font-medium text-white disabled:opacity-40 shadow-xl"
-          style={{ background: accent }}
-        >
-          {busy ? 'Settling into the hearth…' : `Publish ${files.length || ''} to the vault`}
-        </motion.button>
+          <input
+            value={sharedTitle}
+            onChange={(e) => setSharedTitle(e.target.value)}
+            placeholder="Optional shared title"
+            className="w-full mb-3 bg-black/30 border border-white/10 rounded-2xl px-4 py-3 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#FF9F0A]/40"
+          />
+          <input
+            value={sharedCaption}
+            onChange={(e) => setSharedCaption(e.target.value)}
+            placeholder="Optional shared caption (fallback note)"
+            className="w-full mb-6 bg-black/30 border border-white/10 rounded-2xl px-4 py-3 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#FF9F0A]/40"
+          />
 
-        <AnimatePresence>
-          {links.length > 0 && (
-            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-8 space-y-2 max-w-md mx-auto">
-              {links.map((l) => (
-                <a key={l} href={l} className="block text-sm break-all" style={{ color: accent }}>{l}</a>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            disabled={busy || !files.length}
+            onClick={publish}
+            className="px-8 py-3.5 bg-[#FF9F0A] text-black rounded-full text-sm font-medium disabled:opacity-50"
+          >
+            {busy ? 'kindling ember…' : 'publish ember'}
+          </motion.button>
+
+          {results.length > 0 && (
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-8 space-y-3 text-left">
+              <p className="text-xs text-neutral-400">share links (copied)</p>
+              {results.map((r, i) => (
+                <div key={i} className="glass rounded-2xl p-4">
+                  <p className="text-xs text-neutral-400 mb-1">{r.name}</p>
+                  <p className="text-sm text-white break-all">{r.url}</p>
+                  {r.warn && <p className="text-xs text-amber-300/80 mt-1">{r.warn}</p>}
+                </div>
               ))}
             </motion.div>
           )}
-          {err && <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center mt-4 text-sm text-red-400">{err}</motion.p>}
-        </AnimatePresence>
+        </motion.div>
       </div>
     </div>
   );

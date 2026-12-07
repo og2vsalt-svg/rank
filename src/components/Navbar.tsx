@@ -9,6 +9,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'applenotedesk', label: 'note desk' },
     { to: 'lumenorbitdesk', label: 'orbit desk' },
     { to: 'quietarchive', label: 'quiet archive' },
     { to: 'pulseorbit', label: 'pulse orbit' },

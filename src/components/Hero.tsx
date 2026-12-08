@@ -23,8 +23,16 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietappleripple')}
+            onClick={() => navigate('quietappleorbit')}
             className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
+          >
+            Quiet Apple Orbit
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietappleripple')}
+            className="px-8 py-3.5 bg-[#0A84FF] text-white rounded-full text-sm font-medium"
           >
             Quiet Apple Ripple
           </motion.button>
@@ -32,7 +40,7 @@ export default function Hero() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quietapplefolio')}
-            className="px-8 py-3.5 bg-[#0A84FF] text-white rounded-full text-sm font-medium"
+            className="px-8 py-3.5 bg-[#BF5AF2] text-white rounded-full text-sm font-medium"
           >
             Quiet Apple Folio
           </motion.button>
@@ -40,7 +48,7 @@ export default function Hero() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quiethorizonsilk')}
-            className="px-8 py-3.5 bg-[#BF5AF2] text-white rounded-full text-sm font-medium"
+            className="px-8 py-3.5 bg-[#64D2FF] text-black rounded-full text-sm font-medium"
           >
             Quiet horizon silk
           </motion.button>
@@ -56,7 +64,7 @@ export default function Hero() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quietgalaxydesk')}
-            className="px-8 py-3.5 bg-[#64D2FF] text-black rounded-full text-sm font-medium"
+            className="px-8 py-3.5 bg-[#BF5AF2] text-white rounded-full text-sm font-medium"
           >
             Quiet galaxy desk
           </motion.button>
@@ -64,7 +72,7 @@ export default function Hero() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quietwhisperdesk')}
-            className="px-8 py-3.5 bg-[#BF5AF2] text-white rounded-full text-sm font-medium"
+            className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
           >
             Quiet whisper desk
           </motion.button>
@@ -80,7 +88,7 @@ export default function Hero() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quietlumenhorizon')}
-            className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
+            className="px-8 py-3.5 bg-[#FF9F0A] text-black rounded-full text-sm font-medium"
           >
             Quiet lumen horizon
           </motion.button>
@@ -88,7 +96,7 @@ export default function Hero() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quietdawnpath')}
-            className="px-8 py-3.5 bg-[#FF9F0A] text-black rounded-full text-sm font-medium"
+            className="px-8 py-3.5 bg-[#BF5AF2] text-white rounded-full text-sm font-medium"
           >
             Quiet dawn path
           </motion.button>
@@ -96,7 +104,7 @@ export default function Hero() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quietnebula')}
-            className="px-8 py-3.5 bg-[#BF5AF2] text-white rounded-full text-sm font-medium"
+            className="px-8 py-3.5 bg-[#64D2FF] text-black rounded-full text-sm font-medium"
           >
             Quiet nebula
           </motion.button>
@@ -104,7 +112,7 @@ export default function Hero() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quietconstellation')}
-            className="px-8 py-3.5 bg-[#64D2FF] text-black rounded-full text-sm font-medium"
+            className="px-8 py-3.5 bg-[#FF9F0A] text-black rounded-full text-sm font-medium"
           >
             Quiet constellation
           </motion.button>
@@ -112,7 +120,7 @@ export default function Hero() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quietember')}
-            className="px-8 py-3.5 bg-[#FF9F0A] text-black rounded-full text-sm font-medium"
+            className="px-8 py-3.5 bg-[#A8C0FF] text-black rounded-full text-sm font-medium"
           >
             Quiet ember
           </motion.button>
@@ -120,7 +128,7 @@ export default function Hero() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quietmosaic')}
-            className="px-8 py-3.5 bg-[#A8C0FF] text-black rounded-full text-sm font-medium"
+            className="px-8 py-3.5 bg-[#0A84FF] text-white rounded-full text-sm font-medium"
           >
             Quiet mosaic
           </motion.button>
@@ -128,7 +136,7 @@ export default function Hero() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quietbundle')}
-            className="px-8 py-3.5 bg-[#0A84FF] text-white rounded-full text-sm font-medium"
+            className="px-8 py-3.5 bg-[#FFD60A] text-black rounded-full text-sm font-medium"
           >
             Quiet bundle
           </motion.button>
@@ -136,7 +144,7 @@ export default function Hero() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quietsolstice')}
-            className="px-8 py-3.5 bg-[#FFD60A] text-black rounded-full text-sm font-medium"
+            className="px-8 py-3.5 bg-white/10 text-white rounded-full text-sm font-medium"
           >
             Quiet solstice
           </motion.button>
@@ -144,7 +152,7 @@ export default function Hero() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quickdrop')}
-            className="px-8 py-3.5 bg-white/10 text-white rounded-full text-sm font-medium"
+            className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
           >
             Quick drop
           </motion.button>

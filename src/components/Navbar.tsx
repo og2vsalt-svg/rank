@@ -9,6 +9,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'quietlumenecho', label: 'quiet lumen echo' },
     { to: 'quietdawnpath', label: 'quiet dawn path' },
     { to: 'quietnebula', label: 'quiet nebula' },
     { to: 'quietprismspiral', label: 'prism spiral' },

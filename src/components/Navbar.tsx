@@ -9,6 +9,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'quietsilkecho', label: 'silk echo' },
     { to: 'quietfrostpulse', label: 'frost pulse' },
     { to: 'quietwhisperdesk', label: 'whisper desk' },
     { to: 'quietlumenforge', label: 'lumen forge' },
@@ -55,7 +56,7 @@ export default function Navbar() {
     { to: 'quietsequencehorizon', label: 'sequence horizon' },
     { to: 'quietcrystalribbon', label: 'crystal ribbon' },
     { to: 'quietprismfold', label: 'prism fold' },
-    { to: 'silkechoweave', label: 'silk echo' },
+    { to: 'silkechoweave', label: 'silk echo weave' },
     { to: 'lumenauroraweave', label: 'aurora weave' },
     { to: 'lumenauroracascade', label: 'aurora cascade' },
     { to: 'appledroph', label: 'apple drop' },

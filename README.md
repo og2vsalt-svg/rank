@@ -5,6 +5,7 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## Core
+- **Quiet Apple Ripple**: drop several local files into a dual-ring living ripple. They expand outward with staggered Apple-style springs on frosted glass, then settle into quiet cards. Shared title, caption, and cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact.
 - **Quiet Glass Shelf**: drop several local files onto a living reorderable frosted glass shelf. They settle with staggered Apple-style springs. Shared title, caption, cool accent, and per-file quiet notes. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact.
 - **Quiet Apple Folio**: drop several local files into a living Apple-style folio of floating glass cards. They settle with staggered springs on frosted glass. Shared title, caption, and cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact.
 - **Quiet Lumen Cascade**: drop several local files into a living cascade. They settle with staggered Apple-style springs on frosted glass. Shared caption and cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact.
@@ -59,7 +60,7 @@ Drop local files into a refined vault. They stay local-first, then publish to a 
 - Soft warnings for large files (may feel slow) — no hard caps.
 - Professional Discord embeds on every share link (dynamic title, description, image when applicable) via bot detection and dedicated embed routes.
 - Sleek Apple-inspired UI: spring animations, glass surfaces, subtle motion.
-- Multiple specialized pages (desks, orbits, archives, galleries, notes, library, storybooks, harbors, observatories, solstices, tidepools, lunars, bundles, mosaics, lumen studio, embers, lantern trails, aurora veils, prism spirals, constellations, nebulae, dawn paths, lumen horizons, lumen echoes, quiet pulse, lumen forge, whisper desk, frost pulse, silk echo, galaxy desk, lumen atelier, crystal orbit, horizon silk, prism well, apple cascade, lumen index, echo note, apple well, lumen cascade, apple folio, glass shelf, etc.) for different sharing experiences. All preserved.
+- Multiple specialized pages (desks, orbits, archives, galleries, notes, library, storybooks, harbors, observatories, solstices, tidepools, lunars, bundles, mosaics, lumen studio, embers, lantern trails, aurora veils, prism spirals, constellations, nebulae, dawn paths, lumen horizons, lumen echoes, quiet pulse, lumen forge, whisper desk, frost pulse, silk echo, galaxy desk, lumen atelier, crystal orbit, horizon silk, prism well, apple cascade, lumen index, echo note, apple well, lumen cascade, apple folio, glass shelf, apple ripple, etc.) for different sharing experiences. All preserved.
 - No traces of boosting.
 
 ## Deploy

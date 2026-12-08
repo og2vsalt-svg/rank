@@ -1,135 +1,191 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import Navbar from './Navbar';
 import { publishLocalFile, shareUrls } from '../lib/cloudShare';
+import { useRouter } from './Router';
+import Navbar from './Navbar';
+
+interface Cloud {
+  id: string;
+  file: File;
+  note: string;
+  x: number;
+  y: number;
+  scale: number;
+  hue: number;
+  embed?: string;
+}
 
 export default function QuietNebulaPage() {
-  const [files, setFiles] = useState<File[]>([]);
-  const [accent, setAccent] = useState('#5AC8FA');
-  const [note, setNote] = useState('');
+  const { navigate } = useRouter();
+  const [clouds, setClouds] = useState<Cloud[]>([]);
+  const [title, setTitle] = useState('quiet nebula');
+  const [caption, setCaption] = useState('');
+  const [accent, setAccent] = useState('#BF5AF2');
   const [busy, setBusy] = useState(false);
-  const [warn, setWarn] = useState('');
-  const [links, setLinks] = useState<string[]>([]);
+  const [warns, setWarns] = useState<string[]>([]);
   const [err, setErr] = useState('');
+  const fileRef = useRef<HTMLInputElement>(null);
 
-  const onDrop = (list: FileList | null) => {
-    const next = Array.from(list || []);
-    setFiles((prev) => [...prev, ...next].slice(0, 20));
-    const big = next.some((f) => f.size > 40 * 1024 * 1024);
-    setWarn(big ? 'some clouds are dense. encoding may feel slow. no hard limit.' : '');
+  const addFiles = (list: FileList | File[]) => {
+    const next: Cloud[] = Array.from(list).map((file, i) => ({
+      id: Date.now().toString(36) + i + Math.random().toString(36).slice(2, 5),
+      file,
+      note: '',
+      x: 15 + Math.random() * 70,
+      y: 15 + Math.random() * 55,
+      scale: 0.65 + Math.random() * 0.7,
+      hue: Math.floor(Math.random() * 50) - 25,
+    }));
+    setClouds((c) => [...c, ...next].slice(0, 24));
   };
 
-  const remove = (i: number) => setFiles((prev) => prev.filter((_, idx) => idx !== i));
-
   const publish = async () => {
-    if (files.length === 0) {
+    if (!clouds.length) {
       setErr('drop at least one local file');
       return;
     }
     setBusy(true);
     setErr('');
-    setLinks([]);
-    const made: string[] = [];
-    try {
-      for (const file of files) {
-        const res = await publishLocalFile(file, {
-          caption: note.trim() || 'nebula cloud',
-          cardTitle: file.name,
+    const newWarns: string[] = [];
+    const updated = await Promise.all(
+      clouds.map(async (cloud) => {
+        if (cloud.embed) return cloud;
+        const res = await publishLocalFile(cloud.file, {
+          caption: cloud.note || caption || title,
           color: accent,
-          meta: { desk: 'nebula', note: note.trim() },
+          cardTitle: `${title} — ${cloud.file.name}`,
+          meta: { nebula: true, x: cloud.x, y: cloud.y, scale: cloud.scale },
         });
-        if (!res.ok || !res.id) {
-          setErr(res.error || `failed on ${file.name}`);
-          break;
+        if (res.ok && res.embed) {
+          if (res.warn) newWarns.push(res.warn);
+          return { ...cloud, embed: res.embed };
         }
-        if (res.warn) setWarn(res.warn);
-        made.push(shareUrls(res.id).app);
-      }
-      setLinks(made);
-      if (made[0]) {
-        try { await navigator.clipboard.writeText(made.join('\n')); } catch {}
-      }
-    } catch (e: any) {
-      setErr(e?.message || 'publish failed');
-    } finally {
-      setBusy(false);
+        if (!res.ok) setErr(res.error || `failed on ${cloud.file.name}`);
+        return cloud;
+      })
+    );
+    setClouds(updated);
+    setWarns(newWarns);
+    setBusy(false);
+    const made = updated.filter((c) => c.embed).map((c) => c.embed!);
+    if (made[0]) {
+      try { await navigator.clipboard.writeText(made.join('\n')); } catch {}
     }
   };
 
   return (
     <div className="mesh min-h-screen">
       <Navbar />
-      <div className="pt-28 pb-20 px-5 max-w-2xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
+      <div className="pt-28 pb-20 px-6 max-w-3xl mx-auto">
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 110, damping: 16 }}
-          className="glass rounded-[32px] p-8"
+          transition={{ type: 'spring', stiffness: 90, damping: 18 }}
+          className="text-4xl md:text-5xl font-semibold tracking-tight text-center"
         >
-          <p className="text-sm mb-2 tracking-wide" style={{ color: accent }}>nebula</p>
-          <h1 className="text-3xl font-semibold mb-3 tracking-tight">drifting clouds of files.</h1>
-          <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-            Drop several local files. Each settles as a soft drifting cloud in a quiet nebula, tinted with your accent. Share links unfurl with polished Discord cards. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
-          </p>
-          <div className="flex items-center gap-3 mb-4">
-            <label className="text-xs text-neutral-500">accent</label>
-            <input
-              type="color"
-              value={accent}
-              onChange={(e) => setAccent(e.target.value)}
-              className="w-10 h-10 rounded-full border border-white/10 bg-transparent cursor-pointer"
-            />
-            <span className="text-xs text-neutral-400">{accent}</span>
-          </div>
-          <textarea
-            value={note}
-            onChange={(e) => setNote(e.target.value)}
-            placeholder="optional note for the nebula…"
-            rows={2}
-            className="w-full mb-4 px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-sm placeholder:text-neutral-500 focus:outline-none focus:border-[#5AC8FA]/50 transition resize-none"
+          Quiet nebula.
+        </motion.h1>
+        <p className="text-neutral-400 text-center mt-2 mb-8 text-sm">
+          Drop local files as soft glowing clouds. They drift with quiet springs. Per-cloud notes. Shared title and accent. Soft size warnings only.
+        </p>
+
+        <div className="glass rounded-[2rem] p-6 mb-6">
+          <input
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="shared title"
+            className="w-full bg-white/5 rounded-xl px-4 py-3 text-sm mb-3 outline-none focus:ring-1 focus:ring-white/20"
           />
-          <label
-            className="block cursor-pointer rounded-2xl border border-dashed border-white/15 hover:border-[#5AC8FA]/40 p-8 text-center transition mb-4"
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={(e) => { e.preventDefault(); onDrop(e.dataTransfer.files); }}
-          >
-            <input type="file" multiple className="hidden" onChange={(e) => onDrop(e.target.files)} />
-            <p className="text-sm text-neutral-300">drop or click for local files (up to twenty clouds)</p>
-          </label>
+          <textarea
+            value={caption}
+            onChange={(e) => setCaption(e.target.value)}
+            placeholder="shared caption"
+            className="w-full bg-white/5 rounded-xl px-4 py-3 text-sm mb-3 h-20 resize-none outline-none focus:ring-1 focus:ring-white/20"
+          />
+          <div className="flex items-center gap-3">
+            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-8 h-8 rounded-full border border-white/10" />
+            <span className="text-xs text-neutral-500">nebula accent</span>
+          </div>
+        </div>
+
+        <div
+          className="relative glass rounded-[2rem] min-h-[380px] border-dashed border-2 border-white/10 cursor-pointer overflow-hidden"
+          onClick={() => fileRef.current?.click()}
+          onDragOver={(e) => e.preventDefault()}
+          onDrop={(e) => {
+            e.preventDefault();
+            if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+          }}
+        >
+          <input ref={fileRef} type="file" multiple hidden onChange={(e) => e.target.files && addFiles(e.target.files)} />
+          {clouds.length === 0 && (
+            <div className="absolute inset-0 grid place-items-center text-neutral-500 text-sm">drop files as nebula clouds</div>
+          )}
           <AnimatePresence>
-            {files.map((f, i) => (
+            {clouds.map((cloud) => (
               <motion.div
-                key={f.name + i}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, height: 0 }}
-                className="flex items-center justify-between text-xs text-neutral-400 mb-1 px-1"
-              >
-                <span className="truncate max-w-[70%]">☁ {f.name}</span>
-                <button type="button" onClick={() => remove(i)} className="text-neutral-500 hover:text-white">remove</button>
-              </motion.div>
+                key={cloud.id}
+                initial={{ opacity: 0, scale: 0.4 }}
+                animate={{ opacity: 0.85, scale: cloud.scale }}
+                exit={{ opacity: 0 }}
+                transition={{ type: 'spring', stiffness: 120, damping: 14 }}
+                style={{
+                  left: `${cloud.x}%`,
+                  top: `${cloud.y}%`,
+                  background: `radial-gradient(circle, ${accent}88 0%, transparent 70%)`,
+                  filter: `hue-rotate(${cloud.hue}deg)`,
+                }}
+                className="absolute -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full blur-md pointer-events-none"
+                title={cloud.file.name}
+              />
             ))}
           </AnimatePresence>
-          {warn && <p className="text-xs text-amber-300/80 mb-3 mt-2">{warn}</p>}
-          {err && <p className="text-xs text-red-400 mb-3">{err}</p>}
+        </div>
+
+        <div className="mt-6 space-y-3">
+          {clouds.map((cloud) => (
+            <div key={cloud.id} className="glass rounded-2xl p-4 flex flex-col sm:flex-row gap-3 items-start">
+              <div className="flex-1">
+                <p className="text-sm font-medium">{cloud.file.name}</p>
+                <p className="text-xs text-neutral-500">{(cloud.file.size / 1024 / 1024).toFixed(1)} MB</p>
+                <input
+                  value={cloud.note}
+                  onChange={(e) => setClouds((c) => c.map((x) => (x.id === cloud.id ? { ...x, note: e.target.value } : x)))}
+                  placeholder="quiet note for this cloud"
+                  className="mt-2 w-full bg-white/5 rounded-lg px-3 py-1.5 text-xs outline-none"
+                />
+              </div>
+              {cloud.embed && (
+                <a href={cloud.embed} className="text-[#BF5AF2] text-xs break-all underline self-center">
+                  {cloud.embed.slice(-12)}
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+
+        {clouds.length > 0 && (
           <motion.button
-            whileTap={{ scale: 0.97 }}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={publish}
-            disabled={busy || files.length === 0}
-            className="w-full py-3 rounded-full text-white text-sm font-medium disabled:opacity-50 transition mt-2"
-            style={{ background: accent }}
+            disabled={busy}
+            className="mt-6 w-full py-3.5 bg-[#BF5AF2] text-white rounded-full text-sm font-medium"
           >
-            {busy ? 'drifting…' : 'publish nebula'}
+            {busy ? 'settling nebula…' : 'publish nebula'}
           </motion.button>
-          {links.length > 0 && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-5 text-xs text-neutral-400 space-y-1">
-              <p>share links (copied):</p>
-              {links.map((l) => (
-                <div key={l} className="break-all">{l}</div>
-              ))}
-            </motion.div>
-          )}
-        </motion.div>
+        )}
+
+        {err && <p className="mt-4 text-red-400 text-xs">{err}</p>}
+        {warns.length > 0 && (
+          <div className="mt-4 text-amber-400 text-xs space-y-1">
+            {warns.map((w, i) => <p key={i}>{w}</p>)}
+          </div>
+        )}
+
+        <button onClick={() => navigate('home')} className="mt-10 block mx-auto text-sm text-neutral-500 hover:text-white transition">
+          ← home
+        </button>
       </div>
     </div>
   );

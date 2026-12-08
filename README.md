@@ -39,13 +39,14 @@ Drop local files into a refined vault. They stay local-first, then publish to a 
 - **Quiet Prism Spiral**: drop local files into a living prism spiral. Each settles at its own radius and angle with quiet notes. Shared title, caption, and prism accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault.
 - **Quiet Constellation**: scatter local files as quiet stars across a living night sky. Soft spring positions, per-star notes, shared title and cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault.
 - **Quiet Lumen Echo**: drop local files as sequential quiet echoes along a soft path. Per-echo notes, shared title and accent color. Staggered Apple-style springs, frosted glass. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault.
+- **Quiet Frost Pulse**: drop a single local file under a soft living frost pulse. Optional title, note, and accent. Soft size warnings only. Polished Discord embeds on every link. Apple-style springs on frosted glass. Different from the pure file vault.
 
 ## Features
 - Local-first storage (IndexedDB) with optional cloud publish via Supabase.
 - Soft warnings for large files (may feel slow) — no hard caps.
 - Professional Discord embeds on every share link (dynamic title, description, image when applicable).
 - Sleek Apple-inspired UI: spring animations, glass surfaces, subtle motion.
-- Multiple specialized pages (desks, orbits, archives, galleries, notes, library, storybooks, harbors, observatories, solstices, tidepools, lunars, bundles, mosaics, lumen studio, embers, lantern trails, aurora veils, prism spirals, constellations, nebulae, dawn paths, lumen horizons, lumen echoes, quiet pulse, lumen forge, whisper desk, etc.) for different sharing experiences. All preserved.
+- Multiple specialized pages (desks, orbits, archives, galleries, notes, library, storybooks, harbors, observatories, solstices, tidepools, lunars, bundles, mosaics, lumen studio, embers, lantern trails, aurora veils, prism spirals, constellations, nebulae, dawn paths, lumen horizons, lumen echoes, quiet pulse, lumen forge, whisper desk, frost pulse, etc.) for different sharing experiences. All preserved.
 - No traces of boosting.
 
 ## Deploy

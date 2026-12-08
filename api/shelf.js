@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietappleorbit')) {
+    title = 'Quiet Apple Orbit — rankvault';
+    description = 'Drop several local files. They settle into a living orbit of frosted glass cards with staggered Apple-style springs. Shared title, quiet notes, and cool accent. Soft size warnings only — never hard limits. Every link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact.';
   } else if (path.includes('/quietapplefolio')) {
     title = 'Quiet Apple Folio — rankvault';
     description = 'Drop several local files into a living Apple-style folio of floating glass cards. They settle with staggered springs on frosted glass. Shared title, caption, and cool accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact.';

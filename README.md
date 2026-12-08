@@ -13,6 +13,7 @@ Drop local files into a refined vault. They stay local-first, then publish to a 
 - **Quill Letter**: compose a short letter with optional file attachment. Soft springs, polished embeds.
 - **Aurora Drop**: multi-file gallery share with soft aurora glows, shared note, and polished embeds.
 - **Frost Echo**: cool multi-file drop with frosted glass, shared note, ice-blue accent, soft springs, and Discord-ready links.
+- **Quiet Nebula**: drop local files as soft glowing nebula clouds. They drift with quiet Apple-style springs on frosted glass. Per-cloud notes, shared title/caption/accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault.
 - **Lumen Horizon Canvas**: drop local files onto a living horizon canvas. Staggered Apple-style springs, per-file notes, shared title/caption/accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault.
 - **Aether Thread**: weave local files into a sequential narrative thread. Reorder with quiet springs, rich notes per step, shared title/caption/accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault.
 - **Silk Prism**: reorderable multi-file weave with per-file prism accents, shared title and note. Quiet springs, frosted glass, polished Discord embeds on every link. Soft size warnings only.
@@ -38,7 +39,7 @@ Drop local files into a refined vault. They stay local-first, then publish to a 
 - Soft warnings for large files (may feel slow) — no hard caps.
 - Professional Discord embeds on every share link (dynamic title, description, image when applicable).
 - Sleek Apple-inspired UI: spring animations, glass surfaces, subtle motion.
-- Multiple specialized pages (desks, orbits, archives, galleries, notes, library, storybooks, harbors, observatories, solstices, tidepools, lunars, bundles, mosaics, lumen studio, embers, lantern trails, aurora veils, prism spirals, constellations, etc.) for different sharing experiences. All preserved.
+- Multiple specialized pages (desks, orbits, archives, galleries, notes, library, storybooks, harbors, observatories, solstices, tidepools, lunars, bundles, mosaics, lumen studio, embers, lantern trails, aurora veils, prism spirals, constellations, nebulae, etc.) for different sharing experiences. All preserved.
 - No traces of boosting.
 
 ## Deploy

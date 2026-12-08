@@ -1,109 +1,169 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import Navbar from './Navbar';
 import { publishLocalFile } from '../lib/cloudShare';
+import { useRouter } from './Router';
+
+interface Star {
+  id: string;
+  file: File;
+  note: string;
+  x: number;
+  y: number;
+  embed?: string;
+}
 
 export default function QuietConstellationPage() {
-  const [stars, setStars] = useState([{ title: '', note: '', file: null as File | null }]);
-  const [accent, setAccent] = useState('#0A84FF');
+  const { navigate } = useRouter();
+  const [stars, setStars] = useState<Star[]>([]);
+  const [title, setTitle] = useState('quiet constellation');
+  const [caption, setCaption] = useState('');
+  const [accent, setAccent] = useState('#64D2FF');
   const [busy, setBusy] = useState(false);
-  const [link, setLink] = useState<string | null>(null);
-  const [err, setErr] = useState('');
-  const [warn, setWarn] = useState<string | null>(null);
+  const [warns, setWarns] = useState<string[]>([]);
+  const fileRef = useRef<HTMLInputElement>(null);
 
-  const update = (i: number, field: 'title' | 'note', val: string) => {
-    setStars(prev => prev.map((s, idx) => idx === i ? { ...s, [field]: val } : s));
+  const addFiles = (list: FileList | File[]) => {
+    const next: Star[] = Array.from(list).map((file, i) => ({
+      id: Date.now().toString(36) + i,
+      file,
+      note: '',
+      x: 20 + Math.random() * 60,
+      y: 20 + Math.random() * 60,
+    }));
+    setStars((s) => [...s, ...next]);
   };
 
-  const setFile = (i: number, f: File | null) => {
-    setStars(prev => prev.map((s, idx) => idx === i ? { ...s, file: f } : s));
-    if (f && f.size > 40 * 1024 * 1024) setWarn('Large file. May feel slow. No hard limit.');
-  };
-
-  const addStar = () => setStars(prev => [...prev, { title: '', note: '', file: null }]);
-
-  const share = async () => {
-    const valid = stars.filter(s => s.title.trim() || s.note.trim() || s.file);
-    if (!valid.length) return setErr('add at least one star');
+  const publish = async () => {
+    if (!stars.length) return;
     setBusy(true);
-    setErr('');
-    setLink(null);
-    try {
-      let md = `# Quiet Constellation\n\nA quiet map of ideas.\n\n`;
-      const filesToUpload: File[] = [];
-      valid.forEach((s, i) => {
-        md += `## ${i + 1}. ${s.title || 'untitled star'}\n\n${s.note || ''}\n\n`;
-        if (s.file) {
-          md += `*Attached: ${s.file.name}*\n\n`;
-          filesToUpload.push(s.file);
+    const newWarns: string[] = [];
+    const updated = await Promise.all(
+      stars.map(async (star) => {
+        if (star.embed) return star;
+        const res = await publishLocalFile(star.file, {
+          caption: star.note || caption || title,
+          color: accent,
+          cardTitle: `${title} — ${star.file.name}`,
+          meta: { constellation: true, x: star.x, y: star.y },
+        });
+        if (res.ok && res.embed) {
+          if (res.warn) newWarns.push(res.warn);
+          return { ...star, embed: res.embed };
         }
-        md += '---\n\n';
-      });
-      const file = new File([md], 'quiet-constellation.md', { type: 'text/markdown' });
-      if (file.size > 40 * 1024 * 1024) setWarn('Large constellation. May feel slow. No hard limit.');
-      const res = await publishLocalFile(file, {
-        caption: 'a quiet constellation of ideas',
-        color: accent,
-        cardTitle: valid[0].title || 'Quiet Constellation',
-        meta: { desk: 'quietconstellation', stars: valid.length },
-      });
-      if (res.ok && res.embed) {
-        setLink(res.embed);
-        // Optionally upload attached files separately if desired, but main share is the map
-      } else setErr(res.error || 'constellation slowed');
-    } catch (e: any) {
-      setErr(e.message || 'something slowed');
-    }
+        return star;
+      })
+    );
+    setStars(updated);
+    setWarns(newWarns);
     setBusy(false);
   };
 
   return (
-    <div className="mesh min-h-screen">
-      <Navbar />
-      <div className="pt-32 pb-24 px-6 max-w-2xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.98 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ type: 'spring', stiffness: 110, damping: 20 }}
-          className="glass rounded-[32px] p-8 shadow-2xl"
+    <div className="min-h-screen bg-[#050506] text-white pt-20 px-6 pb-20">
+      <div className="max-w-3xl mx-auto">
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: 'spring', stiffness: 90, damping: 18 }}
+          className="text-4xl md:text-5xl font-semibold tracking-tight text-center"
         >
-          <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Quiet Constellation</p>
-          <h1 className="text-[28px] font-semibold tracking-tight mb-3">Map quiet stars of ideas.</h1>
-          <p className="text-neutral-400 text-[14px] leading-relaxed mb-6">
-            Place titles, notes, and optional local files as stars. Publish the whole constellation as one clean markdown share. Permanent Discord-ready link. Soft size warnings only. No hard limits. Different from pure file vaults. Prior features intact. No traces of boosting.
-          </p>
+          Quiet constellation.
+        </motion.h1>
+        <p className="text-neutral-400 text-center mt-2 mb-8 text-sm">
+          Scatter local files as quiet stars. Soft springs. Per-star notes. Shared title. Soft size warnings only.
+        </p>
 
-          <div className="space-y-4 mb-5">
-            {stars.map((s, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="bg-black/10 rounded-[16px] p-4">
-                <input value={s.title} onChange={(ev) => update(i, 'title', ev.target.value)} placeholder={`Star ${i + 1} title`} className="w-full bg-transparent border-b border-white/10 pb-2 mb-2 text-[15px] text-white placeholder:text-neutral-500 focus:outline-none" />
-                <textarea value={s.note} onChange={(ev) => update(i, 'note', ev.target.value)} placeholder="Note…" rows={2} className="w-full bg-transparent text-[14px] text-white placeholder:text-neutral-500 resize-none focus:outline-none" />
-                <input type="file" onChange={(ev) => setFile(i, ev.target.files?.[0] || null)} className="mt-2 text-[12px] text-neutral-400" />
-              </motion.div>
-            ))}
+        <div className="glass rounded-[2rem] p-6 mb-6">
+          <input
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="shared title"
+            className="w-full bg-white/5 rounded-xl px-4 py-3 text-sm mb-3"
+          />
+          <textarea
+            value={caption}
+            onChange={(e) => setCaption(e.target.value)}
+            placeholder="shared caption"
+            className="w-full bg-white/5 rounded-xl px-4 py-3 text-sm mb-3 h-20 resize-none"
+          />
+          <div className="flex items-center gap-3">
+            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-8 h-8 rounded-full" />
+            <span className="text-xs text-neutral-500">accent</span>
           </div>
+        </div>
 
-          <div className="flex items-center gap-4 mb-5">
-            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-full cursor-pointer border-0" />
-            <button type="button" onClick={addStar} className="text-[13px] text-neutral-300 hover:text-white">Add star</button>
-          </div>
-
-          {warn && <p className="text-[12px] text-amber-300/90 mb-3">{warn}</p>}
-
-          <motion.button whileTap={{ scale: 0.96 }} whileHover={{ scale: 1.02 }} onClick={share} disabled={busy} className="w-full rounded-[18px] py-3.5 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-lg" style={{ background: accent }}>
-            {busy ? 'Mapping…' : 'Share the constellation'}
-          </motion.button>
-
-          {err && <p className="text-[13px] text-red-400 mt-3">{err}</p>}
-
+        <div
+          className="relative glass rounded-[2rem] min-h-[320px] border-dashed border-2 border-white/10 cursor-pointer overflow-hidden"
+          onClick={() => fileRef.current?.click()}
+          onDragOver={(e) => e.preventDefault()}
+          onDrop={(e) => {
+            e.preventDefault();
+            if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+          }}
+        >
+          <input ref={fileRef} type="file" multiple hidden onChange={(e) => e.target.files && addFiles(e.target.files)} />
+          {stars.length === 0 && (
+            <div className="absolute inset-0 grid place-items-center text-neutral-500 text-sm">drop files as stars</div>
+          )}
           <AnimatePresence>
-            {link && (
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-6">
-                <a href={link} target="_blank" rel="noreferrer" className="text-[13px] text-blue-300 hover:underline break-all">{link}</a>
-              </motion.div>
-            )}
+            {stars.map((star) => (
+              <motion.div
+                key={star.id}
+                initial={{ opacity: 0, scale: 0.6 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ type: 'spring', stiffness: 140, damping: 16 }}
+                style={{ left: `${star.x}%`, top: `${star.y}%` }}
+                className="absolute -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-white shadow-[0_0_12px_rgba(100,210,255,0.6)]"
+                title={star.file.name}
+              />
+            ))}
           </AnimatePresence>
-        </motion.div>
+        </div>
+
+        <div className="mt-6 space-y-3">
+          {stars.map((star) => (
+            <div key={star.id} className="glass rounded-2xl p-4 flex flex-col sm:flex-row gap-3 items-start">
+              <div className="flex-1">
+                <p className="text-sm font-medium">{star.file.name}</p>
+                <p className="text-xs text-neutral-500">{(star.file.size / 1024 / 1024).toFixed(1)} MB</p>
+                <input
+                  value={star.note}
+                  onChange={(e) => setStars((s) => s.map((x) => (x.id === star.id ? { ...x, note: e.target.value } : x)))}
+                  placeholder="quiet note for this star"
+                  className="mt-2 w-full bg-white/5 rounded-lg px-3 py-1.5 text-xs"
+                />
+              </div>
+              {star.embed && (
+                <a href={star.embed} className="text-[#64D2FF] text-xs break-all underline self-center">
+                  {star.embed.slice(-12)}
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+
+        {stars.length > 0 && (
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={publish}
+            disabled={busy}
+            className="mt-6 w-full py-3.5 bg-[#64D2FF] text-black rounded-full text-sm font-medium"
+          >
+            {busy ? 'settling stars…' : 'publish constellation'}
+          </motion.button>
+        )}
+
+        {warns.length > 0 && (
+          <div className="mt-4 text-amber-400 text-xs space-y-1">
+            {warns.map((w, i) => <p key={i}>{w}</p>)}
+          </div>
+        )}
+
+        <button onClick={() => navigate('home')} className="mt-10 block mx-auto text-sm text-neutral-500">
+          ← home
+        </button>
       </div>
     </div>
   );

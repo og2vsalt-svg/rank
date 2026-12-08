@@ -31,13 +31,14 @@ Drop local files into a refined vault. They stay local-first, then publish to a 
 - **Quiet Lantern Trail**: arrange local files as quiet lanterns along a living trail. Reorder with soft springs, gentle notes per lantern, shared title/caption/warm accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault.
 - **Quiet Aurora Veil**: drop local files as soft layers of a living aurora veil. Adjust opacity and depth per layer. Quiet notes, shared title and cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault.
 - **Quiet Prism Spiral**: drop local files into a living prism spiral. Each settles at its own radius and angle with quiet notes. Shared title, caption, and prism accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault.
+- **Quiet Constellation**: scatter local files as quiet stars across a living night sky. Soft spring positions, per-star notes, shared title and cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault.
 
 ## Features
 - Local-first storage (IndexedDB) with optional cloud publish via Supabase.
 - Soft warnings for large files (may feel slow) — no hard caps.
 - Professional Discord embeds on every share link (dynamic title, description, image when applicable).
 - Sleek Apple-inspired UI: spring animations, glass surfaces, subtle motion.
-- Multiple specialized pages (desks, orbits, archives, galleries, notes, library, storybooks, harbors, observatories, solstices, tidepools, lunars, bundles, mosaics, lumen studio, embers, lantern trails, aurora veils, prism spirals, etc.) for different sharing experiences. All preserved.
+- Multiple specialized pages (desks, orbits, archives, galleries, notes, library, storybooks, harbors, observatories, solstices, tidepools, lunars, bundles, mosaics, lumen studio, embers, lantern trails, aurora veils, prism spirals, constellations, etc.) for different sharing experiences. All preserved.
 - No traces of boosting.
 
 ## Deploy

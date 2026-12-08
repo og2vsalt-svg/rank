@@ -9,6 +9,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'quietlumencascade', label: 'lumen cascade' },
     { to: 'quietapplewell', label: 'apple well' },
     { to: 'quietlumenindex', label: 'lumen index' },
     { to: 'quietechonote', label: 'echo note' },

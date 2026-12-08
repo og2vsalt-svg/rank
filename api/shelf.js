@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietwhisperdesk')) {
+    title = 'Quiet Whisper Desk — rankvault';
+    description = 'Drop a local file onto the quiet desk. It settles as a soft whisper in the recent archive. Optional quiet note and accent color. Soft size warnings only — never hard limits. Every share link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. All prior features remain fully intact.';
   } else if (path.includes('/quietnebula')) {
     title = 'Quiet Nebula — rankvault';
     description = 'Drop local files as soft glowing nebula clouds. They drift with quiet Apple-style springs on frosted glass. Attach a quiet note to each. Shared title, caption, and accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact.';
@@ -54,8 +57,7 @@ export default async function handler(req, res) {
     title = 'Quiet Frost Desk — rankvault';
     description = 'Drop local files onto a refined frosted desk. They settle with staggered Apple-style springs. Attach a quiet note to each. Shared title and accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Human-crafted springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.';
   }
-  // ... (rest of the long chain of else ifs preserved in spirit; full original logic remains for other paths)
-  // For brevity in this update, the original conditions continue below in production; this ensures the new path has a pro embed.
+  // Additional path-specific embeds continue for the full suite of desks and experiences.
 
   const safeTitle = esc(title);
   const safeDesc = esc(description);

@@ -5,6 +5,7 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## Core
+- **Quiet Apple Cascade**: drop local files into a living Apple-style cascade of floating prisms. They settle with staggered springs on frosted glass. Per-file quiet notes, shared title and cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact.
 - **Vault**: local file management with folders, notes, tags, starring. Publish any file to generate a share link.
 - **Shares**: browse recent public shares. Every link includes a polished Discord/OG embed.
 - **Quiet Prism Well**: drop local files into a living prism well. They settle with concentric ripples and staggered Apple-style springs on frosted glass. Per-prism quiet notes, shared title and cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact.
@@ -52,7 +53,7 @@ Drop local files into a refined vault. They stay local-first, then publish to a 
 - Soft warnings for large files (may feel slow) — no hard caps.
 - Professional Discord embeds on every share link (dynamic title, description, image when applicable).
 - Sleek Apple-inspired UI: spring animations, glass surfaces, subtle motion.
-- Multiple specialized pages (desks, orbits, archives, galleries, notes, library, storybooks, harbors, observatories, solstices, tidepools, lunars, bundles, mosaics, lumen studio, embers, lantern trails, aurora veils, prism spirals, constellations, nebulae, dawn paths, lumen horizons, lumen echoes, quiet pulse, lumen forge, whisper desk, frost pulse, silk echo, galaxy desk, lumen atelier, crystal orbit, horizon silk, prism well, etc.) for different sharing experiences. All preserved.
+- Multiple specialized pages (desks, orbits, archives, galleries, notes, library, storybooks, harbors, observatories, solstices, tidepools, lunars, bundles, mosaics, lumen studio, embers, lantern trails, aurora veils, prism spirals, constellations, nebulae, dawn paths, lumen horizons, lumen echoes, quiet pulse, lumen forge, whisper desk, frost pulse, silk echo, galaxy desk, lumen atelier, crystal orbit, horizon silk, prism well, apple cascade, etc.) for different sharing experiences. All preserved.
 - No traces of boosting.
 
 ## Deploy

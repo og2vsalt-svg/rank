@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useRouter } from './Router';
 
 const features = [
+  { title: 'Quiet Lumen Atelier', desc: 'Arrange local files as floating glass panels in a quiet atelier. Reorder with soft springs, individual quiet notes, shared title and accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Different from the pure file vault.', to: 'quietlumenatelier' },
   { title: 'Quiet Galaxy Desk', desc: 'Place local files into a living orbiting galaxy. Staggered Apple-style springs, shared title and quiet note, cool accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Different from the pure file vault.', to: 'quietgalaxydesk' },
   { title: 'Quiet Lumen Horizon', desc: 'Arrange local files along a quiet horizon. Reorder with soft springs, per-file notes, shared title and accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Different from the pure file vault.', to: 'quietlumenhorizon' },
   { title: 'Quiet Aurora Veil', desc: 'Drop local files as soft layers of a living aurora veil. Adjust opacity and depth per layer. Quiet notes, shared title and cool accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Different from the pure file vault.', to: 'quietauroraveil' },

@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietnebula')) {
+    title = 'Quiet Nebula — rankvault';
+    description = 'Drop local files as soft glowing nebula clouds. They drift with quiet Apple-style springs on frosted glass. Attach a quiet note to each. Shared title, caption, and accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact.';
   } else if (path.includes('/lumenhorizoncanvas')) {
     title = 'Lumen Horizon Canvas — rankvault';
     description = 'Drop local files onto a living horizon canvas. They arrive with staggered Apple-style springs on frosted glass. Attach a quiet note to each. Shared title, caption, and accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact.';

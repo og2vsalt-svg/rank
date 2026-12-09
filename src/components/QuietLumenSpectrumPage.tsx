@@ -27,7 +27,7 @@ export default function QuietLumenSpectrumPage() {
   const addFiles = useCallback((list: FileList | File[]) => {
     const arr = Array.from(list);
     const total = arr.reduce((s, f) => s + f.size, 0);
-    setWarn(total > 48_000_000 ? 'Large batch — may feel slower while mapping. No hard limits.' : null);
+    setWarn(total > 48_000_000 ? 'Large batch — may feel slower while the spectrum settles. No hard limits.' : null);
     const next: Item[] = arr.map((file) => ({
       file,
       id: Math.random().toString(36).slice(2, 10),
@@ -75,12 +75,13 @@ export default function QuietLumenSpectrumPage() {
           transition={{ type: 'spring', stiffness: 80, damping: 22 }}
           className="glass rounded-[48px] p-8 md:p-12 border border-white/5 relative overflow-hidden"
         >
-          <div className="absolute -top-24 -left-24 w-72 h-72 bg-[#5AC8FA]/8 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-20 -right-16 w-56 h-56 bg-[#AF52DE]/6 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -top-24 -left-24 w-72 h-72 bg-[#5AC8FA]/12 rounded-full blur-3xl pointer-events-none animate-pulse" />
+          <div className="absolute -bottom-20 -right-16 w-56 h-56 bg-[#BF5AF2]/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-br from-[#64D2FF]/5 via-[#BF5AF2]/5 to-[#FF9F0A]/5 rounded-full blur-3xl pointer-events-none" />
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Lumen Spectrum</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Spectrum of quiet light.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop several local files. They settle into a living spectrum of frosted glass cards with staggered Apple-style springs. Shared title, quiet notes, cool accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact.
+            Drop several local files. They settle into a living spectrum of frosted glass cards with soft color drifts and staggered Apple-style springs. Shared title, quiet notes, cool accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div
@@ -136,7 +137,7 @@ export default function QuietLumenSpectrumPage() {
                   initial={{ opacity: 0, y: 18, scale: 0.96 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.94 }}
-                  transition={{ type: 'spring', stiffness: 200, damping: 24, delay: idx * 0.04 }}
+                  transition={{ type: 'spring', stiffness: 200, damping: 24, delay: idx * 0.05 }}
                   className="glass rounded-2xl p-4 flex flex-col gap-3 border border-white/5"
                 >
                   <div className="flex items-center gap-3">
@@ -163,7 +164,7 @@ export default function QuietLumenSpectrumPage() {
                   <input
                     value={item.note}
                     onChange={(e) => setItems((p) => p.map((i) => i.id === item.id ? { ...i, note: e.target.value } : i))}
-                    placeholder="Quiet note for this card"
+                    placeholder="Quiet note for this spectrum card"
                     className="w-full bg-black/20 border border-white/5 rounded-xl px-3 py-2 text-xs text-white placeholder:text-neutral-600 focus:outline-none focus:border-white/20"
                   />
                 </motion.div>

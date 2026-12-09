@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietsilkprism')) {
+    title = 'Quiet Silk Prism — rankvault';
+    description = 'Drop local files. They fold into a living silk prism of frosted glass panels with staggered Apple-style springs. Shared title, per-file quiet notes, cool accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact.';
   } else if (path.includes('/quietappleorbit')) {
     title = 'Quiet Apple Orbit — rankvault';
     description = 'Drop several local files. They settle into a living orbit of frosted glass cards with staggered Apple-style springs. Shared title, quiet notes, and cool accent. Soft size warnings only — never hard limits. Every link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact.';

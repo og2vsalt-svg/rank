@@ -1,1 +1,60 @@
-PLACEHOLDER_FEATURES
+import { motion } from 'framer-motion';
+
+const features = [
+  {
+    title: 'Quiet local vault',
+    desc: 'Files stay in your browser until you choose to publish. Folders, notes, tags, starring — all preserved.',
+  },
+  {
+    title: 'Soft warnings only',
+    desc: 'No hard size limits. Large drops simply note that the tab may slow. Everything else remains free.',
+  },
+  {
+    title: 'Polished Discord embeds',
+    desc: 'Every share link unfurls with dynamic titles, descriptions, and images when media is present.',
+  },
+  {
+    title: 'Apple-style motion',
+    desc: 'Spring animations, frosted glass, subtle drifts. Human-crafted, never generic.',
+  },
+  {
+    title: 'Many quiet desks',
+    desc: 'Collections, galleries, ribbons, prisms, horizons, and more. Each a different experience. All prior features remain fully intact.',
+  },
+  {
+    title: 'Public shares',
+    desc: 'Publish any local file to the shared database. Browse recent shares. Every link is professional.',
+  },
+];
+
+export default function Features() {
+  return (
+    <section className="py-20 px-6 max-w-5xl mx-auto">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ type: 'spring', stiffness: 90, damping: 20 }}
+        className="text-center mb-14"
+      >
+        <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">Quiet tools for quiet sharing</h2>
+        <p className="text-neutral-400 text-lg max-w-xl mx-auto">Local-first file hosting with professional public links. Soft size warnings only. No traces of anything unnecessary.</p>
+      </motion.div>
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {features.map((f, i) => (
+          <motion.div
+            key={f.title}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ type: 'spring', stiffness: 100, damping: 22, delay: i * 0.05 }}
+            className="glass rounded-3xl p-6 border border-white/5 hover:border-white/10 transition"
+          >
+            <h3 className="text-lg font-medium text-white mb-2">{f.title}</h3>
+            <p className="text-sm text-neutral-400 leading-relaxed">{f.desc}</p>
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  );
+}

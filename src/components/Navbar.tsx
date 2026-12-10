@@ -9,6 +9,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'quietlumenpile', label: 'lumen pile' },
     { to: 'quietsilklattice', label: 'silk lattice' },
     { to: 'quietaurorapath', label: 'aurora path' },
     { to: 'quietlumenriver', label: 'lumen river' },

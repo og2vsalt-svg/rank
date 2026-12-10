@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietlumenpile')) {
+    title = 'Quiet Lumen Pile — rankvault';
+    description = 'Drop several local files. They settle into a living vertical pile of frosted glass cards with staggered Apple-style springs. Shared title, per-card quiet notes, cool accents. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact.';
   } else if (path.includes('/quietlumenspiral')) {
     title = 'Quiet Lumen Spiral — rankvault';
     description = 'Drop several local files. They settle into a living spiral of frosted glass cards with staggered Apple-style springs. Shared title, per-file quiet notes, cool accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact.';

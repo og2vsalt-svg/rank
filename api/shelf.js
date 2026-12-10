@@ -71,6 +71,9 @@ export default async function handler(req, res) {
   } else if (path.includes('/quietfrostdesk')) {
     title = 'Quiet Frost Desk — rankvault';
     description = 'Drop local files onto a refined frosted desk. They settle with staggered Apple-style springs. Attach a quiet note to each. Shared title and accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Human-crafted springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.';
+  } else if (path.includes('/quietlumendrift')) {
+    title = 'Quiet Lumen Drift — rankvault';
+    description = 'Drop several local files. They settle into a living horizontal drift of frosted glass cards with staggered Apple-style springs. Shared title, per-card quiet notes, cool accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact.';
   }
   // Additional path-specific embeds continue for the full suite of desks and experiences.
 

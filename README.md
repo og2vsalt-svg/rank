@@ -5,6 +5,7 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## Core
+- **Quiet Lumen Orbit Desk**: drop several local files. They settle into a living orbit of frosted glass cards you can gently spin with soft Apple-style springs. Shared title, per-card quiet notes, cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Lumen Echo Desk**: drop several local files. They settle into a living vertical echo of frosted glass cards that ripple outward with staggered Apple-style springs. Shared title, per-card quiet notes, cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Lumen Prism Desk**: drop local files into a living prism of frosted glass cards with soft Apple-style springs. Shared title, per-card quiet notes and cool accents. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Apple Horizon**: drop local files. They settle into a living horizontal horizon of frosted glass cards you can drag with soft Apple-style springs. Shared title, per-card quiet notes, cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
@@ -70,8 +71,3 @@ Drop local files into a refined vault. They stay local-first, then publish to a 
 - Sleek Apple-inspired UI: spring animations, glass surfaces, subtle motion.
 - Multiple specialized pages for different sharing experiences. All preserved.
 - No traces of boosting.
-
-## Deploy
-Connected to Vercel. Environment variables for Supabase (see `.env.example`).
-
-Private file hosting. Soft size warnings only. Polished embeds. Human-crafted springs on frosted glass.

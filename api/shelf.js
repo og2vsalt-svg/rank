@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/&/g, '&')
+    .replace(/</g, '<')
+    .replace(/>/g, '>')
+    .replace(/"/g, '"');
 }
 
 export default async function handler(req, res) {
@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietlumenechodesk')) {
+    title = 'Quiet Lumen Echo Desk — rankvault';
+    description = 'Drop several local files. They settle into a living vertical echo of frosted glass cards that ripple outward with staggered Apple-style springs. Shared title, per-card quiet notes, cool accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietlumenechopath')) {
     title = 'Quiet Lumen Echo Path — rankvault';
     description = 'Drop several local files. They settle into a living vertical path of frosted glass cards with staggered Apple-style springs. Shared title, per-card quiet notes, cool accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact.';

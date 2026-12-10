@@ -1,138 +1,140 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useVault } from './VaultContext';
+import { useRouter } from './Router';
 import Navbar from './Navbar';
-import { publishLocalFile } from '../lib/cloudShare';
+import { publishLocalFile, shareUrls } from '../lib/cloudShare';
 
 export default function QuietLumenBloomPage() {
+  const { addFiles } = useVault();
+  const { navigate } = useRouter();
+  const fileRef = useRef<HTMLInputElement>(null);
   const [files, setFiles] = useState<File[]>([]);
-  const [title, setTitle] = useState('');
-  const [caption, setCaption] = useState('');
-  const [accent, setAccent] = useState('#5AC8FA');
   const [busy, setBusy] = useState(false);
-  const [warn, setWarn] = useState<string | null>(null);
-  const [err, setErr] = useState('');
-  const [links, setLinks] = useState<string[]>([]);
+  const [links, setLinks] = useState<{name: string; url: string; accent: string}[]>([]);
+  const [warning, setWarning] = useState('');
+  const [title, setTitle] = useState('');
 
-  const onDrop = (list: FileList | null) => {
+  const accents = ['#0A84FF', '#30D158', '#FF9F0A', '#BF5AF2', '#FF375F', '#64D2FF'];
+
+  const handleFiles = (list: FileList | null) => {
     if (!list) return;
     const arr = Array.from(list);
-    setFiles(prev => [...prev, ...arr]);
-    const large = arr.some(f => f.size > 40 * 1024 * 1024);
-    setWarn(large ? 'Some files are large. Upload may feel slow. No hard limits.' : null);
+    setFiles(arr);
+    const total = arr.reduce((s, f) => s + f.size, 0);
+    setWarning(total > 40 * 1024 * 1024 ? 'Larger bloom. May feel slow to open — never limited.' : '');
   };
 
-  const publishAll = async () => {
-    if (!files.length) return setErr('drop at least one local file');
+  const process = async () => {
+    if (!files.length) return;
     setBusy(true);
-    setErr('');
     setLinks([]);
-    const newLinks: string[] = [];
+    const newLinks: {name: string; url: string; accent: string}[] = [];
     try {
-      for (const file of files) {
-        const res = await publishLocalFile(file, {
-          caption: caption.trim() || title.trim() || 'a quiet lumen bloom',
+      await addFiles(files, 'bloom');
+      for (let i = 0; i < Math.min(files.length, 8); i++) {
+        const f = files[i];
+        const accent = accents[i % accents.length];
+        const res = await publishLocalFile(f, { 
+          caption: title || f.name, 
+          author: 'bloom',
           color: accent,
-          cardTitle: title.trim() || file.name,
-          meta: { desk: 'quietlumenbloom' },
+          cardTitle: title || 'Quiet Bloom'
         });
-        if (res.ok && res.embed) newLinks.push(res.embed);
-        else throw new Error(res.error || 'bloom faded');
+        if (res.ok && res.id) {
+          const u = shareUrls(res.id);
+          newLinks.push({ name: f.name, url: u.embed, accent });
+        }
       }
       setLinks(newLinks);
-      setFiles([]);
-      setWarn(null);
+      if (newLinks[0]) try { await navigator.clipboard.writeText(newLinks[0].url); } catch {}
     } catch (e: any) {
-      setErr(e.message || 'the bloom settled quietly');
+      setWarning(e?.message || 'soft issue');
     }
     setBusy(false);
   };
 
   return (
-    <div className="mesh min-h-screen bg-[#05070a]">
+    <div className="mesh min-h-screen">
       <Navbar />
-      <div className="pt-28 pb-24 px-6 max-w-2xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 100, damping: 22 }}
-          className="glass rounded-[32px] p-8 md:p-10 shadow-2xl"
+      <div className="pt-28 pb-20 px-5 max-w-4xl mx-auto">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }} 
+          animate={{ opacity: 1, y: 0 }} 
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="text-center mb-10"
         >
-          <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Lumen Bloom</p>
-          <h1 className="text-[32px] font-semibold tracking-tight text-white mb-3">Let files bloom quietly.</h1>
-          <p className="text-neutral-400 text-[15px] leading-relaxed mb-8">
-            Drop several local files. They open into a living bloom of frosted glass petals with staggered Apple-style springs. Shared title, quiet caption, cool accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact.
-          </p>
+          <p className="text-[#0A84FF] text-sm font-medium tracking-wide mb-3">quiet lumen bloom</p>
+          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-white mb-4">files that open like petals.</h1>
+          <p className="text-neutral-400 text-lg max-w-xl mx-auto">Drop local files. They settle into a living bloom of frosted glass cards with staggered Apple springs. Soft size warnings only. Polished Discord embeds on every link.</p>
+        </motion.div>
 
-          <input
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder="Shared title…"
-            className="w-full bg-black/20 border border-white/10 rounded-[16px] px-4 py-3 text-white placeholder:text-neutral-500 mb-3 focus:outline-none focus:border-white/25"
-          />
-          <textarea
-            value={caption}
-            onChange={(e) => setCaption(e.target.value)}
-            placeholder="Quiet caption…"
-            rows={2}
-            className="w-full bg-black/20 border border-white/10 rounded-[16px] px-4 py-3 text-white placeholder:text-neutral-500 mb-5 focus:outline-none focus:border-white/25 resize-none"
-          />
+        <div
+          onDragOver={(e) => e.preventDefault()}
+          onDrop={(e) => { e.preventDefault(); handleFiles(e.dataTransfer.files); }}
+          className="glass rounded-[2rem] p-12 text-center apple-card mb-6 cursor-pointer border border-white/10"
+          onClick={() => fileRef.current?.click()}
+        >
+          <input ref={fileRef} type="file" multiple className="hidden" onChange={(e) => handleFiles(e.target.files)} />
+          <div className="text-6xl mb-4 opacity-70">🌸</div>
+          <p className="text-white font-medium text-lg">Drop files to bloom</p>
+          <p className="text-sm text-neutral-500 mt-2">They open outward with quiet springs</p>
+          {files.length > 0 && <p className="mt-4 text-sm text-[#0A84FF]">{files.length} petals ready</p>}
+        </div>
 
-          <div className="flex items-center gap-4 mb-6">
-            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-10 h-10 rounded-full cursor-pointer" />
-            <label className="flex-1 text-[14px] text-neutral-300 cursor-pointer border border-dashed border-white/15 rounded-[16px] px-4 py-6 text-center hover:border-white/30 transition-colors">
-              {files.length ? `${files.length} file${files.length > 1 ? 's' : ''} ready` : 'Drop or choose local files'}
-              <input type="file" multiple className="hidden" onChange={(e) => onDrop(e.target.files)} />
-            </label>
-          </div>
+        <input
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          placeholder="shared title for the bloom (optional)"
+          className="w-full mb-5 px-5 py-3.5 rounded-2xl bg-white/5 border border-white/10 text-sm outline-none focus:border-[#0A84FF]/40 transition"
+        />
 
-          {warn && <p className="text-[13px] text-amber-300/90 mb-4">{warn}</p>}
+        {warning && <p className="text-amber-300/90 text-sm mb-5 text-center">{warning}</p>}
 
-          <div className="flex flex-wrap gap-2 mb-6 min-h-[40px]">
-            <AnimatePresence>
-              {files.map((f, i) => (
+        <div className="flex justify-center gap-3 mb-12">
+          <button 
+            onClick={process} 
+            disabled={!files.length || busy} 
+            className="px-7 py-3.5 rounded-full bg-white text-black font-medium disabled:opacity-40 active:scale-[0.98] transition-all"
+          >
+            {busy ? 'opening…' : 'bloom the files'}
+          </button>
+          <button onClick={() => navigate('vault')} className="px-6 py-3.5 rounded-full glass text-sm">vault</button>
+        </div>
+
+        <AnimatePresence>
+          {links.length > 0 && (
+            <motion.div 
+              initial={{ opacity: 0 }} 
+              animate={{ opacity: 1 }} 
+              className="grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-3xl mx-auto"
+            >
+              {links.map((l, i) => (
                 <motion.div
-                  key={f.name + i}
-                  initial={{ scale: 0.6, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  exit={{ scale: 0.8, opacity: 0 }}
-                  transition={{ type: 'spring', stiffness: 200, damping: 18, delay: i * 0.05 }}
-                  className="glass px-3 py-1.5 rounded-full text-[12px] text-neutral-200"
-                  style={{ borderColor: accent + '55' }}
+                  key={l.url}
+                  initial={{ opacity: 0, scale: 0.6, rotate: -8 + i * 3 }}
+                  animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                  transition={{ 
+                    type: 'spring', 
+                    stiffness: 180, 
+                    damping: 14, 
+                    delay: i * 0.07 
+                  }}
+                  className="glass rounded-2xl p-4 text-left border border-white/10"
+                  style={{ boxShadow: `0 8px 32px ${l.accent}22` }}
                 >
-                  {f.name}
+                  <div className="w-2 h-2 rounded-full mb-2" style={{ background: l.accent }} />
+                  <p className="text-sm text-white truncate font-medium">{l.name}</p>
+                  <code className="text-[10px] text-neutral-400 break-all mt-1 block">{l.url}</code>
                 </motion.div>
               ))}
-            </AnimatePresence>
-          </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
-          <motion.button
-            whileTap={{ scale: 0.97 }}
-            whileHover={{ scale: 1.02 }}
-            onClick={publishAll}
-            disabled={busy || !files.length}
-            className="w-full rounded-[18px] py-4 text-[15px] font-medium text-white disabled:opacity-40 shadow-lg"
-            style={{ background: accent }}
-          >
-            {busy ? 'Blooming…' : 'Publish bloom'}
-          </motion.button>
-
-          <AnimatePresence>
-            {links.length > 0 && (
-              <motion.div
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="mt-6 space-y-2"
-              >
-                {links.map((l) => (
-                  <a key={l} href={l} className="block text-[13px] break-all" style={{ color: accent }}>
-                    {l}
-                  </a>
-                ))}
-              </motion.div>
-            )}
-            {err && <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 text-[13px] text-red-400">{err}</motion.p>}
-          </AnimatePresence>
-        </motion.div>
+        {links.length > 0 && (
+          <p className="text-xs text-neutral-500 text-center mt-8">first link copied · every share has a polished Discord embed</p>
+        )}
       </div>
     </div>
   );

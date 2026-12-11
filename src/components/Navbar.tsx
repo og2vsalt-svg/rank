@@ -16,6 +16,7 @@ export default function Navbar() {
     { to: 'journal', label: 'journal' },
     { to: 'quietlumencurrent', label: 'current' },
     { to: 'quietlumenhalo', label: 'halo' },
+    { to: 'quietlumenripple', label: 'ripple' },
     { to: 'quietjournalforge', label: 'forge' },
     { to: 'home', label: 'home' },
   ];

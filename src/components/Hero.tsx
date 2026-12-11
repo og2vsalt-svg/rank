@@ -23,6 +23,14 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietlumentidepool')}
+            className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
+          >
+            Quiet Lumen Tidepool
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quietlumenequinox')}
             className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
           >
@@ -35,14 +43,6 @@ export default function Hero() {
             className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
           >
             Quiet Lumen Orbit Desk
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietlumenechodesk')}
-            className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
-          >
-            Quiet Lumen Echo Desk
           </motion.button>
           <motion.button
             whileHover={{ scale: 1.02 }}

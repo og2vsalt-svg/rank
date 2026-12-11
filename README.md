@@ -5,6 +5,7 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## Core
+- **Quiet Lumen Canvas**: drop local files onto a free-form canvas. They settle with soft Apple-style springs. Publish any for a polished Discord embed. Soft size warnings only. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Lumen Journal**: write a note and attach local files. They settle into a living vertical timeline of frosted glass cards with staggered Apple-style springs. Shared title, cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Lumen Tidepool**: drop local files. They settle into a living tidepool of rippling frosted glass circles you can gently expand with soft Apple-style springs. Shared title, per-card quiet notes, cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Lumen Polaroid Wall**: drop local files. They settle into a free-form wall of slightly rotated polaroid cards with soft Apple-style springs. Shared note, cool accent, soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
@@ -22,14 +23,14 @@ Drop local files into a refined vault. They stay local-first, then publish to a 
 - **Grok Lumen Desk**: drop local files into a living desk of reorderable frosted glass cards. Drag to arrange the sequence with soft Apple-style springs. Shared note, per-card quiet captions, cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Lumen Bloom**: drop local files. They settle into a living bloom of frosted glass cards that open outward with staggered Apple-style springs. Shared title, cool accents, soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact.
 
-... and dozens more specialized desks (Quiet Lumen Echo Path, Weave, Journal, Archive, Drift, Silk Tide, Story, Harbor, Atlas, Carousel, Constellation, Pile, Lattice, Aurora Path, Wave, River, Orchard, Spiral, Canvas, Haven, Collection, Gallery, Ribbon, Spectrum, Galaxy, Horizon, Aurora, Mosaic, Dock, Canopy, Meadow, Nexus, Frost Grove, Studio, Vortex, Orbit, Ripple, Glass Shelf, Folio, Cascade, Well, Index, Echo Note, Polaroid Wall, Timeline Desk, and many others) remain fully available. All prior features remain fully intact. No traces of boosting.
+... and dozens more specialized desks remain fully available. All prior features remain fully intact. No traces of boosting.
 
 ## Features
 - Local-first storage (IndexedDB) with optional cloud publish via Supabase storage + public_shares table.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds.
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietlumentidepool).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietlumencanvas).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 
 All prior features remain fully intact.

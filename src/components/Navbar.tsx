@@ -9,6 +9,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'quietlumennestdesk', label: 'nest desk' },
     { to: 'quietlumenorbitdesk', label: 'orbit desk' },
     { to: 'quietlumenechodesk', label: 'echo desk' },
     { to: 'quietlumenprismdesk', label: 'prism desk' },

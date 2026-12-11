@@ -5,6 +5,7 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## Core
+- **Quiet Lumen Current**: drop local files. They settle into a living current of frosted glass cards you can gently drag with soft Apple-style springs. Shared title, per-card quiet notes, cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Journal Forge**: write a multi-section journal. Attach local files to each section. They publish to the shared database with polished Discord embeds. Soft size warnings only. Apple-style springs throughout. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Lumen Echo Chamber**: drop local files. They settle into a living vertical echo of frosted glass cards that ripple outward with staggered Apple-style springs. Shared title, per-card quiet notes, warm accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Lumen Narrative**: drop local files into ordered slides. Interleave each with a quiet caption. Preview the living sequence with soft Apple-style springs, then publish. Shared story title, cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
@@ -41,7 +42,7 @@ Drop local files into a refined vault. They stay local-first, then publish to a 
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds.
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietlumennarrative or /quietjournalforge or /quietlumenechochamber).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietlumencurrent or /quietjournalforge or /quietlumenechochamber).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 
 All prior features remain fully intact. No traces of boosting.

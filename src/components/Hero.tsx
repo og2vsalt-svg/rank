@@ -23,6 +23,22 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietjournalforge')}
+            className="px-8 py-3.5 bg-[#30D158] text-black rounded-full text-sm font-medium"
+          >
+            Quiet Journal Forge
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietlumenechochamber')}
+            className="px-8 py-3.5 bg-[#FF9F0A] text-black rounded-full text-sm font-medium"
+          >
+            Quiet Lumen Echo Chamber
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quietlumenweft')}
             className="px-8 py-3.5 bg-[#BF5AF2] text-black rounded-full text-sm font-medium"
           >
@@ -43,22 +59,6 @@ export default function Hero() {
             className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
           >
             Quiet Lumen Galaxy
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietlumenconstellation')}
-            className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
-          >
-            Quiet Lumen Constellation
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietlumenmosaic')}
-            className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
-          >
-            Quiet Lumen Mosaic
           </motion.button>
           <motion.button
             whileHover={{ scale: 1.02 }}

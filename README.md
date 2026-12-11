@@ -5,6 +5,7 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## Core
+- **Quiet Lumen Tidepool**: drop local files. They settle into a living tidepool of rippling frosted glass circles you can gently expand with soft Apple-style springs. Shared title, per-card quiet notes, cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Lumen Polaroid Wall**: drop local files. They settle into a free-form wall of slightly rotated polaroid cards with soft Apple-style springs. Shared note, cool accent, soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Lumen Timeline Desk**: drop local files. They settle into a living vertical timeline of frosted glass cards that appear with staggered Apple-style springs. Shared note, cool accent, soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Lumen Ribbon Desk**: drop local files. They settle into a living horizontal ribbon of frosted glass cards you can gently scroll with soft Apple-style springs. Shared title, per-card quiet notes, cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
@@ -27,7 +28,7 @@ Drop local files into a refined vault. They stay local-first, then publish to a 
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds.
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietlumenpolaroidwall).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietlumentidepool).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 
 All prior features remain fully intact.

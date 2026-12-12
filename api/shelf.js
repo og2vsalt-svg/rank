@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietlumenshore')) {
+    title = 'Quiet Lumen Shore — rankvault';
+    description = 'Drop local files. They wash up onto a living shore of frosted glass cards with soft Apple-style springs. Shared title, per-file quiet notes, soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietlumen')) {
     title = 'Quiet Lumen Desk — rankvault';
     description = 'Drop local files into a refined quiet lumen experience of frosted glass cards with soft Apple-style springs. Shared title, per-file quiet notes, soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';

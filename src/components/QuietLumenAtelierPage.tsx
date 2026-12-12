@@ -1,196 +1,216 @@
-import { useState, useCallback, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useCallback, useEffect, useState } from 'react';
+import { motion, AnimatePresence, Reorder } from 'framer-motion';
+import { useRouter } from './Router';
 import Navbar from './Navbar';
-import { publishLocalFile } from '../lib/cloudShare';
+import { publishLocalFile, listPublicShares, type CloudMeta } from '../lib/cloudShare';
 
-type Panel = {
-  file: File;
-  preview?: string;
-  id: string;
-  note: string;
-  status: 'queued' | 'uploading' | 'done' | 'error';
-  link?: string;
-  error?: string;
-};
+function formatBytes(n: number) {
+  if (n < 1024) return n + ' B';
+  if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+  if (n < 1024 * 1024 * 1024) return (n / (1024 * 1024)).toFixed(2) + ' MB';
+  return (n / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
+}
 
 export default function QuietLumenAtelierPage() {
-  const [panels, setPanels] = useState<Panel[]>([]);
-  const [title, setTitle] = useState('');
-  const [sharedNote, setSharedNote] = useState('');
-  const [accent, setAccent] = useState('#0A84FF');
+  const { navigate } = useRouter();
+  const [files, setFiles] = useState<File[]>([]);
+  const [notes, setNotes] = useState<Record<string, string>>({});
+  const [caption, setCaption] = useState('');
   const [busy, setBusy] = useState(false);
-  const [warn, setWarn] = useState<string | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const [results, setResults] = useState<{ id: string; name: string; embed: string; warn?: string | null; preview?: string }[]>([]);
+  const [recent, setRecent] = useState<CloudMeta[]>([]);
+  const [drag, setDrag] = useState(false);
 
-  const addFiles = useCallback((list: FileList | File[]) => {
-    const arr = Array.from(list);
-    const total = arr.reduce((s, f) => s + f.size, 0);
-    setWarn(total > 48_000_000 ? 'Large batch — uploads may feel slower. No hard limits.' : null);
-    const next: Panel[] = arr.map((file) => ({
-      file,
-      id: Math.random().toString(36).slice(2, 10),
-      note: '',
-      status: 'queued',
-      preview: file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined,
-    }));
-    setPanels((p) => [...p, ...next]);
+  const loadRecent = useCallback(async () => {
+    const list = await listPublicShares(12);
+    setRecent(list);
   }, []);
 
-  const move = (id: string, dir: -1 | 1) => {
-    setPanels((p) => {
-      const i = p.findIndex((x) => x.id === id);
-      if (i < 0) return p;
-      const j = i + dir;
-      if (j < 0 || j >= p.length) return p;
-      const copy = [...p];
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-      return copy;
-    });
+  useEffect(() => {
+    loadRecent();
+  }, [loadRecent]);
+
+  const onDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    setDrag(false);
+    const dropped = Array.from(e.dataTransfer.files);
+    if (dropped.length) setFiles((prev) => [...prev, ...dropped].slice(0, 16));
   };
 
   const publish = async () => {
-    if (!panels.length || busy) return;
+    if (!files.length || busy) return;
     setBusy(true);
-    for (const panel of panels) {
-      if (panel.status === 'done') continue;
-      setPanels((p) => p.map((i) => i.id === panel.id ? { ...i, status: 'uploading' } : i));
-      try {
-        const res = await publishLocalFile(panel.file, {
-          caption: panel.note.trim() || sharedNote.trim() || panel.file.name,
-          color: accent,
-          cardTitle: title.trim() || panel.file.name,
-          meta: { desk: 'quietlumenatelier', sharedTitle: title.trim() || null, sharedNote: sharedNote.trim() || null, panelNote: panel.note.trim() || null },
-        });
-        setPanels((p) => p.map((i) =>
-          i.id === panel.id
-            ? { ...i, status: res.ok ? 'done' : 'error', link: res.embed, error: res.error }
-            : i
-        ));
-      } catch (e: any) {
-        setPanels((p) => p.map((i) => i.id === panel.id ? { ...i, status: 'error', error: e.message } : i));
+    const next: typeof results = [];
+    for (const file of files) {
+      const warn = file.size > 30 * 1024 * 1024 ? 'large piece — may settle more slowly' : null;
+      const res = await publishLocalFile(file, {
+        caption: notes[file.name] || caption || undefined,
+        color: '#64D2FF',
+        cardTitle: caption || file.name,
+      });
+      if (res.ok && res.id && res.embed) {
+        const preview = file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined;
+        next.push({ id: res.id, name: file.name, embed: res.embed, warn: res.warn || warn, preview });
       }
     }
+    setResults(next);
+    setFiles([]);
+    setNotes({});
+    setCaption('');
     setBusy(false);
+    loadRecent();
   };
 
   return (
     <div className="mesh min-h-screen">
       <Navbar />
-      <div className="pt-28 pb-24 px-5 max-w-3xl mx-auto">
+      <div className="pt-28 pb-24 px-5 max-w-5xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 22 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 100, damping: 20 }}
-          className="glass rounded-[36px] p-8 md:p-12 apple-card"
+          transition={{ type: 'spring', stiffness: 90, damping: 22 }}
+          className="text-center mb-12"
         >
-          <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Lumen Atelier</p>
-          <h1 className="text-4xl font-semibold tracking-tight mb-3">Arrange files in a quiet atelier.</h1>
-          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files. Reorder them as floating glass panels with individual notes. Shared title, quiet note, and accent weave them together. Soft size warnings only — never hard limits. Every share link carries a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault.
+          <p className="text-[#64D2FF] text-sm font-medium tracking-wide mb-3">quiet lumen atelier</p>
+          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-white mb-4">studio of living pieces</h1>
+          <p className="text-neutral-400 text-lg max-w-xl mx-auto">
+            Drop local files into a quiet atelier. Arrange them as frosted glass cards that spring gently into place. Add quiet notes. Publish to the shared database with polished Discord embeds. Soft size warnings only. No hard limits.
           </p>
+        </motion.div>
 
-          <div
-            onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('ring-2', 'ring-white/20'); }}
-            onDragLeave={(e) => e.currentTarget.classList.remove('ring-2', 'ring-white/20')}
-            onDrop={(e) => {
-              e.preventDefault();
-              e.currentTarget.classList.remove('ring-2', 'ring-white/20');
-              if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
-            }}
-            onClick={() => inputRef.current?.click()}
-            className="border-2 border-dashed border-white/12 rounded-3xl p-14 text-center mb-7 cursor-pointer hover:border-white/25 transition bg-black/20"
-          >
-            <p className="text-neutral-300 text-[15px]">Drop files here</p>
-            <p className="text-neutral-500 text-sm mt-1">or click to choose</p>
+        <motion.div
+          onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
+          onDragLeave={() => setDrag(false)}
+          onDrop={onDrop}
+          animate={{ scale: drag ? 1.015 : 1, borderColor: drag ? '#64D2FF' : 'rgba(255,255,255,0.08)' }}
+          transition={{ type: 'spring', stiffness: 280, damping: 22 }}
+          className="glass rounded-3xl p-8 mb-8 border-2 border-dashed"
+        >
+          <div className="text-center py-6">
+            <p className="text-neutral-300 mb-2">drop pieces here</p>
+            <p className="text-xs text-neutral-500">any files · large drops warned, never refused</p>
             <input
-              ref={inputRef}
               type="file"
               multiple
               className="hidden"
-              onChange={(e) => e.target.files && addFiles(e.target.files)}
+              id="atelier-input"
+              onChange={(e) => {
+                const selected = Array.from(e.target.files || []);
+                if (selected.length) setFiles((prev) => [...prev, ...selected].slice(0, 16));
+              }}
+            />
+            <label htmlFor="atelier-input" className="mt-4 inline-block px-5 py-2 rounded-full bg-white/10 text-sm cursor-pointer hover:bg-white/15 transition">
+              choose files
+            </label>
+          </div>
+
+          <AnimatePresence>
+            {files.length > 0 && (
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-6 space-y-3">
+                {files.map((f, i) => (
+                  <motion.div
+                    key={f.name + i}
+                    layout
+                    initial={{ opacity: 0, y: 12, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.95 }}
+                    transition={{ type: 'spring', stiffness: 220, damping: 24 }}
+                    className="glass rounded-2xl p-4 flex gap-4 items-start"
+                  >
+                    {f.type.startsWith('image/') && (
+                      <img src={URL.createObjectURL(f)} alt="" className="w-16 h-16 rounded-xl object-cover shrink-0" />
+                    )}
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm truncate">{f.name}</p>
+                      <p className="text-xs text-neutral-500">{formatBytes(f.size)}</p>
+                      <input
+                        value={notes[f.name] || ''}
+                        onChange={(e) => setNotes((prev) => ({ ...prev, [f.name]: e.target.value }))}
+                        placeholder="quiet note for this piece"
+                        className="mt-2 w-full px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs outline-none focus:border-[#64D2FF]/40"
+                      />
+                    </div>
+                  </motion.div>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          <div className="mt-6">
+            <input
+              value={caption}
+              onChange={(e) => setCaption(e.target.value)}
+              placeholder="optional shared title for the atelier"
+              className="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-sm outline-none focus:border-[#64D2FF]/40"
             />
           </div>
 
-          <input
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder="Optional shared title"
-            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-4 focus:outline-none focus:border-white/30 transition"
-          />
-
-          <textarea
-            value={sharedNote}
-            onChange={(e) => setSharedNote(e.target.value)}
-            placeholder="Optional shared quiet note"
-            rows={2}
-            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-5 focus:outline-none focus:border-white/30 transition resize-none"
-          />
-
-          <div className="flex items-center gap-3 mb-6">
-            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-full cursor-pointer border-0" />
-            <span className="text-[13px] text-neutral-500">Accent for embeds</span>
-          </div>
-
-          {warn && <p className="text-[13px] text-amber-300/80 mb-5">{warn}</p>}
-
-          <AnimatePresence>
-            {panels.map((panel, idx) => (
-              <motion.div
-                key={panel.id}
-                layout
-                initial={{ opacity: 0, y: 12, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ type: 'spring', stiffness: 120, damping: 18 }}
-                className="glass rounded-2xl p-4 flex flex-col gap-3 mb-3"
-              >
-                <div className="flex items-center gap-4">
-                  {panel.preview ? (
-                    <img src={panel.preview} alt="" className="w-14 h-14 rounded-xl object-cover" />
-                  ) : (
-                    <div className="w-14 h-14 rounded-xl bg-white/5 grid place-items-center text-[11px] text-neutral-500">file</div>
-                  )}
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium truncate">{panel.file.name}</p>
-                    <p className="text-xs text-neutral-500">{(panel.file.size / 1024 / 1024).toFixed(1)} MB · {panel.status}</p>
-                    {panel.link && (
-                      <a href={panel.link} target="_blank" rel="noreferrer" className="text-xs text-blue-400 truncate block mt-0.5">{panel.link}</a>
-                    )}
-                    {panel.error && <p className="text-xs text-red-400 mt-0.5">{panel.error}</p>}
-                  </div>
-                  <div className="flex flex-col gap-1">
-                    <button onClick={() => move(panel.id, -1)} disabled={idx === 0} className="text-xs text-neutral-500 hover:text-white disabled:opacity-30">↑</button>
-                    <button onClick={() => move(panel.id, 1)} disabled={idx === panels.length - 1} className="text-xs text-neutral-500 hover:text-white disabled:opacity-30">↓</button>
-                  </div>
-                  <button
-                    onClick={() => setPanels((p) => p.filter((i) => i.id !== panel.id))}
-                    className="text-xs text-neutral-500 hover:text-white px-2"
-                  >
-                    remove
-                  </button>
-                </div>
-                <textarea
-                  value={panel.note}
-                  onChange={(e) => setPanels((p) => p.map((i) => i.id === panel.id ? { ...i, note: e.target.value } : i))}
-                  placeholder="Optional quiet note for this panel"
-                  rows={1}
-                  className="w-full bg-black/20 border border-white/5 rounded-xl px-3 py-2 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-white/20 transition resize-none"
-                />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-
           <motion.button
-            whileTap={{ scale: 0.975 }}
-            whileHover={{ scale: 1.004 }}
+            whileHover={{ scale: 1.01 }}
+            whileTap={{ scale: 0.98 }}
+            disabled={!files.length || busy}
             onClick={publish}
-            disabled={busy || !panels.length}
-            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl mt-2"
-            style={{ background: accent }}
+            className="mt-4 w-full py-3 rounded-2xl bg-white text-black text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed"
           >
-            {busy ? 'Publishing…' : panels.length ? `Publish ${panels.length} panel${panels.length === 1 ? '' : 's'}` : 'Drop a file first'}
+            {busy ? 'settling into the atelier…' : `publish ${files.length || ''} piece${files.length === 1 ? '' : 's'}`}
           </motion.button>
         </motion.div>
+
+        {results.length > 0 && (
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 100, damping: 20 }} className="glass rounded-3xl p-6 mb-10">
+            <p className="text-sm text-[#64D2FF] mb-4">atelier links</p>
+            <div className="grid sm:grid-cols-2 gap-4">
+              {results.map((r) => (
+                <div key={r.id} className="bg-white/5 rounded-2xl overflow-hidden">
+                  {r.preview && <img src={r.preview} alt="" className="w-full aspect-video object-cover" />}
+                  <div className="p-4">
+                    <p className="text-sm truncate">{r.name}</p>
+                    <div className="flex gap-2 mt-2">
+                      <button
+                        onClick={() => navigator.clipboard.writeText(r.embed)}
+                        className="text-xs px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15"
+                      >
+                        copy discord link
+                      </button>
+                      <button onClick={() => navigate('share', r.id)} className="text-xs px-3 py-1.5 rounded-full bg-white/5">
+                        open
+                      </button>
+                    </div>
+                    {r.warn && <p className="text-xs text-amber-400/80 mt-1">{r.warn}</p>}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        )}
+
+        <div>
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-xl font-semibold tracking-tight">recent pieces</h2>
+            <button onClick={loadRecent} className="text-xs text-neutral-500 hover:text-neutral-300">refresh</button>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            {recent.map((item) => (
+              <motion.button
+                key={item.id}
+                whileHover={{ y: -3 }}
+                transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+                onClick={() => navigate('share', item.id)}
+                className="aspect-square rounded-2xl overflow-hidden bg-white/5 relative group glass"
+              >
+                {item.fileUrl && item.type.startsWith('image/') ? (
+                  <img src={item.fileUrl} alt="" className="w-full h-full object-cover" />
+                ) : (
+                  <div className="w-full h-full grid place-items-center text-xs text-neutral-500 p-2 text-center">{item.name}</div>
+                )}
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition flex items-end p-2">
+                  <p className="text-xs truncate opacity-0 group-hover:opacity-100">{item.name}</p>
+                </div>
+              </motion.button>
+            ))}
+            {!recent.length && <p className="text-sm text-neutral-500 col-span-full">no pieces yet. drop some above.</p>}
+          </div>
+        </div>
       </div>
     </div>
   );

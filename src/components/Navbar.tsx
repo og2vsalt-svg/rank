@@ -18,6 +18,7 @@ export default function Navbar() {
     { to: 'quietlumengallery', label: 'gallery' },
     { to: 'quietlumenbloom', label: 'bloom' },
     { to: 'quietlumenorbit', label: 'orbit' },
+    { to: 'quietlumenweave', label: 'weave' },
     { to: 'quietstudio', label: 'studio' },
     { to: 'vault', label: 'vault' },
     { to: 'share', label: 'shares' },

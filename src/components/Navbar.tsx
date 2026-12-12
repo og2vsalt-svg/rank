@@ -9,20 +9,15 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'quietlumenatelier', label: 'atelier' },
+    { to: 'quietnoteforge', label: 'forge' },
     { to: 'quietlumennexus', label: 'nexus' },
     { to: 'quietlumengallery', label: 'gallery' },
     { to: 'quietlumenbloom', label: 'bloom' },
     { to: 'quietlumenorbit', label: 'orbit' },
-    { to: 'quietlumenribbon', label: 'ribbon' },
-    { to: 'quietlumenzenith', label: 'zenith' },
     { to: 'quietstudio', label: 'studio' },
     { to: 'vault', label: 'vault' },
     { to: 'share', label: 'shares' },
-    { to: 'journal', label: 'journal' },
-    { to: 'quietlumencurrent', label: 'current' },
-    { to: 'quietlumenhalo', label: 'halo' },
-    { to: 'quietlumenripple', label: 'ripple' },
-    { to: 'quietjournalforge', label: 'forge' },
     { to: 'home', label: 'home' },
   ];
 

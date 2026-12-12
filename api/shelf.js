@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&')
-    .replace(/</g, '<')
-    .replace(/>/g, '>')
-    .replace(/"/g, '"');
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
 export default async function handler(req, res) {
@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietlumencascade')) {
+    title = 'Quiet Lumen Cascade — rankvault';
+    description = 'Drop local files. They cascade into a living sequence of frosted glass cards that gently spring into place one after another. Shared title, per-file quiet notes. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietlumenatelier')) {
     title = 'Quiet Lumen Atelier — rankvault';
     description = 'Drop local files into a living studio of frosted glass cards that gently spring into place. Per-file quiet notes, shared title. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. All prior features remain fully intact. No traces of boosting.';

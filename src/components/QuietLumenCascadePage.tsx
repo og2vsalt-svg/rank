@@ -1,180 +1,250 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from './Navbar';
-import { listPublicShares, publishLocalFile, shareUrls, type CloudMeta } from '../lib/cloudShare';
+import { publishLocalFile, shareUrls } from '../lib/cloudShare';
+import { supabaseConfig } from '../lib/supabase';
+
+type Recent = { id: string; name: string; caption: string | null; created_at: string };
 
 export default function QuietLumenCascadePage() {
-  const [shares, setShares] = useState<CloudMeta[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [err, setErr] = useState('');
-  const [caption, setCaption] = useState('');
-  const [accent, setAccent] = useState('#0A84FF');
+  const [files, setFiles] = useState<File[]>([]);
+  const [captions, setCaptions] = useState<string[]>([]);
+  const [sharedTitle, setSharedTitle] = useState('');
+  const [accent, setAccent] = useState('#5AC8FA');
   const [busy, setBusy] = useState(false);
-  const [results, setResults] = useState<{ embed?: string; warn?: string | null; name: string }[]>([]);
-  const [cascade, setCascade] = useState<{ id: string; name: string; size: number; y: number }[]>([]);
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    try {
-      const list = await listPublicShares(36);
-      setShares(list);
-      setErr('');
-    } catch (e: any) {
-      setErr(e?.message || 'could not load the cascade');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const [warn, setWarn] = useState('');
+  const [links, setLinks] = useState<string[]>([]);
+  const [err, setErr] = useState('');
+  const [recent, setRecent] = useState<Recent[]>([]);
 
   useEffect(() => {
-    load();
-  }, [load]);
-
-  async function onDrop(e: React.DragEvent | React.ChangeEvent<HTMLInputElement>) {
-    e.preventDefault();
-    const files = 'dataTransfer' in e ? Array.from(e.dataTransfer.files) : Array.from(e.target.files || []);
-    if (!files.length) return;
-    setBusy(true);
-    setResults([]);
-    setErr('');
-    const newResults: typeof results = [];
-    const newCascade: typeof cascade = [];
-    for (let i = 0; i < files.length; i++) {
-      const file = files[i];
-      const warn = file.size > 40 * 1024 * 1024 ? 'large file. may feel slow. no hard limit.' : null;
+    (async () => {
       try {
-        const res = await publishLocalFile(file, {
-          caption: caption.trim() || undefined,
-          color: accent,
-          cardTitle: file.name,
-        });
-        if (!res.ok) throw new Error(res.error || 'publish failed');
-        newResults.push({ embed: res.embed, warn: res.warn || warn, name: file.name });
-        newCascade.push({ id: res.id || '', name: file.name, size: file.size, y: i * 12 });
-      } catch (e: any) {
-        setErr(e?.message || 'could not share one of the files');
-      }
+        const res = await fetch(
+          `${supabaseConfig.url}/rest/v1/public_shares?is_public=eq.true&select=id,name,caption,created_at&order=created_at.desc&limit=6`,
+          {
+            headers: {
+              apikey: supabaseConfig.anonKey,
+              Authorization: `Bearer ${supabaseConfig.anonKey}`,
+            },
+          },
+        );
+        if (res.ok) {
+          const rows = await res.json();
+          setRecent(Array.isArray(rows) ? rows : []);
+        }
+      } catch {}
+    })();
+  }, []);
+
+  const onFiles = (list: FileList | null) => {
+    const arr = list ? Array.from(list) : [];
+    setFiles(arr);
+    setCaptions(arr.map(() => ''));
+    const big = arr.some((f) => f.size > 40 * 1024 * 1024);
+    setWarn(
+      big
+        ? 'one or more large files. the browser may feel slow while cascading. no hard limit — only a gentle warning.'
+        : '',
+    );
+  };
+
+  const setCaption = (i: number, v: string) => {
+    setCaptions((prev) => {
+      const next = [...prev];
+      next[i] = v;
+      return next;
+    });
+  };
+
+  const publish = async () => {
+    if (!files.length) {
+      setErr('drop at least one file to cascade');
+      return;
     }
-    setResults(newResults);
-    setCascade((prev) => [...newCascade, ...prev].slice(0, 16));
-    setCaption('');
-    await load();
-    setBusy(false);
-  }
+    setBusy(true);
+    setErr('');
+    setLinks([]);
+    const newLinks: string[] = [];
+    try {
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const fileCaption = captions[i]?.trim() || sharedTitle.trim() || 'cascade drop';
+        const res = await publishLocalFile(file, {
+          caption: fileCaption,
+          cardTitle: file.name,
+          color: accent,
+          meta: { desk: 'quietlumencascade', accent, sharedTitle: sharedTitle.trim() || null, fileCaption, sequence: i },
+        });
+        if (!res.ok || !res.id) {
+          setErr(res.error || 'publish failed for ' + file.name);
+          return;
+        }
+        if (res.warn) setWarn(res.warn);
+        const urls = shareUrls(res.id);
+        newLinks.push(urls.app);
+      }
+      setLinks(newLinks);
+      try {
+        await navigator.clipboard.writeText(newLinks.join('\n'));
+      } catch {}
+    } catch (e: any) {
+      setErr(e?.message || 'error');
+    } finally {
+      setBusy(false);
+    }
+  };
 
   return (
     <div className="mesh min-h-screen">
       <Navbar />
-      <div className="pt-28 pb-20 px-5 max-w-5xl mx-auto">
+      <div className="pt-28 pb-20 px-5 max-w-4xl mx-auto space-y-10">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 110, damping: 22 }}
+          initial={{ opacity: 0, scale: 0.96, y: 16 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ type: 'spring', stiffness: 100, damping: 18 }}
+          className="glass rounded-[36px] p-8 relative overflow-hidden"
         >
-          <p className="text-[#0A84FF] text-sm font-medium mb-2 tracking-wide">quiet lumen cascade</p>
-          <h1 className="text-4xl font-semibold mb-3 tracking-tight">a living cascade of quiet shares.</h1>
-          <p className="text-neutral-400 text-sm mb-8 max-w-2xl leading-relaxed">
-            Drop several local files into the cascade. They settle in staggered Apple-style springs on frosted glass, each a quiet lumen. Shared caption and cool accent. Soft size warnings only — never hard limits. Every link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact.
+          <motion.div
+            className="absolute -bottom-32 -left-32 w-80 h-80 rounded-full blur-3xl pointer-events-none opacity-40"
+            style={{ background: accent }}
+            animate={{ scale: [1, 1.08, 1], opacity: [0.35, 0.5, 0.35] }}
+            transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+          />
+          <div className="absolute -top-24 -right-24 w-64 h-64 bg-white/5 rounded-full blur-3xl pointer-events-none" />
+          <p className="text-sm mb-2 tracking-wide" style={{ color: accent }}>
+            quiet lumen cascade
+          </p>
+          <h1 className="text-3xl font-semibold mb-3 tracking-tight">files fall in sequence.</h1>
+          <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
+            Drop local files. They cascade into a living sequence of frosted glass cards that gently spring into place one after another. Shared title, per-file quiet notes, live previews. Publish to the shared database with polished Discord embeds. Soft size warnings only. Human-crafted Apple-style spring animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
           </p>
 
-          <div
+          <div className="flex items-center gap-3 mb-4">
+            <label className="text-xs text-neutral-400">accent</label>
+            <input
+              type="color"
+              value={accent}
+              onChange={(e) => setAccent(e.target.value)}
+              className="w-10 h-10 rounded-xl border border-white/10 bg-transparent cursor-pointer"
+            />
+            <span className="text-xs text-neutral-500 font-mono">{accent}</span>
+          </div>
+
+          <input
+            value={sharedTitle}
+            onChange={(e) => setSharedTitle(e.target.value)}
+            placeholder="optional shared cascade title"
+            className="w-full mb-4 px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-sm placeholder:text-neutral-500 focus:outline-none transition"
+          />
+
+          <label
+            className="block cursor-pointer rounded-2xl border border-dashed border-white/15 hover:border-white/30 p-8 text-center transition mb-4"
             onDragOver={(e) => e.preventDefault()}
-            onDrop={onDrop}
-            className="glass rounded-[32px] p-8 mb-10 border-dashed border-white/20 relative overflow-hidden"
+            onDrop={(e) => {
+              e.preventDefault();
+              onFiles(e.dataTransfer.files);
+            }}
           >
-            <label className="block cursor-pointer text-center">
-              <input type="file" multiple className="hidden" onChange={onDrop} />
-              <p className="text-sm text-neutral-300 mb-4">drop files or click to choose several</p>
-              <input
-                value={caption}
-                onChange={(e) => setCaption(e.target.value)}
-                placeholder="optional shared caption for the cascade"
-                className="w-full max-w-md mx-auto rounded-2xl bg-black/30 border border-white/10 px-4 py-3 text-sm outline-none focus:border-[#0A84FF]/60 transition mb-4 block"
-              />
-              <div className="flex items-center justify-center gap-3 mb-4">
-                <span className="text-xs text-neutral-500">accent</span>
-                <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-10 h-8 rounded-lg bg-transparent border-0" />
-              </div>
-              <button
-                disabled={busy}
-                className="rounded-full bg-white text-black px-6 py-2.5 text-sm font-medium disabled:opacity-50 active:scale-[0.98] transition"
+            <input type="file" multiple className="hidden" onChange={(e) => onFiles(e.target.files)} />
+            <p className="text-sm text-neutral-300">
+              {files.length
+                ? `${files.length} file${files.length > 1 ? 's' : ''} ready to cascade`
+                : 'drop or click for one or more files'}
+            </p>
+          </label>
+
+          <AnimatePresence>
+            {files.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                className="mb-4 space-y-3"
               >
-                {busy ? 'settling into the cascade…' : 'publish to the cascade'}
-              </button>
-            </label>
-            {err && <p className="text-red-400 text-sm mt-4 text-center">{err}</p>}
-            <AnimatePresence>
-              {results.map((r, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  className="mt-3 text-center"
-                >
-                  {r.warn && <p className="text-amber-300 text-sm">{r.warn}</p>}
-                  {r.embed && (
-                    <p className="text-sm text-neutral-300 break-all">
-                      {r.name}: <a href={r.embed} className="text-[#64d2ff]">{r.embed}</a>
-                    </p>
-                  )}
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </div>
+                {files.map((f, i) => (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.08, type: 'spring', stiffness: 120, damping: 16 }}
+                    className="flex items-center gap-2 text-xs text-neutral-400 glass rounded-xl p-3"
+                  >
+                    <span className="truncate flex-1">
+                      {i + 1}. {f.name} · {(f.size / 1024 / 1024).toFixed(1)} MB
+                    </span>
+                    <input
+                      value={captions[i] || ''}
+                      onChange={(e) => setCaption(i, e.target.value)}
+                      placeholder="quiet note"
+                      className="w-40 px-2 py-1 rounded-lg bg-white/5 border border-white/10 text-xs"
+                    />
+                  </motion.div>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
 
-          <div className="relative min-h-[320px] mb-10 flex flex-col items-center gap-3">
-            <AnimatePresence>
-              {cascade.map((c, i) => (
-                <motion.div
-                  key={c.id || c.name + i}
-                  initial={{ opacity: 0, y: -40, scale: 0.85 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.7 }}
-                  transition={{ type: 'spring', stiffness: 140, damping: 16, delay: i * 0.06 }}
-                  className="glass rounded-2xl px-5 py-3 shadow-xl flex items-center gap-3 w-full max-w-sm"
-                  style={{ marginLeft: `${(i % 3) * 8}px` }}
-                >
-                  <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ background: accent }} />
-                  <div className="min-w-0 flex-1">
-                    <p className="text-xs font-medium truncate">{c.name}</p>
-                    <p className="text-[10px] text-neutral-500">{(c.size / 1024 / 1024).toFixed(1)} MB</p>
-                  </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </div>
+          {warn && <p className="text-xs text-amber-300/80 mb-3">{warn}</p>}
+          {err && <p className="text-xs text-red-400 mb-3">{err}</p>}
 
-          {loading && <p className="text-neutral-500 text-sm">drawing the cascade…</p>}
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {shares.map((s, i) => {
-              const url = shareUrls(s.id).app;
-              return (
+          <motion.button
+            whileTap={{ scale: 0.97 }}
+            whileHover={{ scale: 1.015 }}
+            onClick={publish}
+            disabled={busy || !files.length}
+            className="w-full py-3 rounded-full text-black text-sm font-medium disabled:opacity-50 transition"
+            style={{ background: accent }}
+          >
+            {busy ? 'cascading…' : 'cascade files'}
+          </motion.button>
+
+          {links.length > 0 && (
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mt-5 text-xs text-neutral-400 space-y-1"
+            >
+              <p>copied cascade links:</p>
+              {links.map((l, i) => (
+                <p key={i} className="break-all">
+                  {l}
+                </p>
+              ))}
+            </motion.div>
+          )}
+        </motion.div>
+
+        {recent.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="mt-4"
+          >
+            <h2 className="text-sm text-neutral-400 mb-4 tracking-wide">recent public cascades</h2>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              {recent.map((r, idx) => (
                 <motion.a
-                  key={s.id}
-                  href={url}
-                  target="_blank"
-                  rel="noreferrer"
+                  key={r.id}
+                  href={`/s/${r.id}`}
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ type: 'spring', stiffness: 140, damping: 18, delay: i * 0.02 }}
-                  whileHover={{ y: -4, scale: 1.02 }}
-                  className="glass rounded-2xl p-4 block hover:bg-white/[0.06]"
+                  transition={{ delay: idx * 0.06 }}
+                  className="glass rounded-2xl p-4 block hover:scale-[1.02] transition-transform"
                 >
-                  <div className="flex items-center gap-3">
-                    <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ background: s.color || accent }} />
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium truncate">{s.name || 'untitled'}</p>
-                      <p className="text-xs text-neutral-500 truncate">{s.caption || 'shared quietly'}</p>
-                    </div>
-                  </div>
-                  <p className="text-[10px] text-neutral-600 mt-2">{s.size ? `${(s.size / 1024 / 1024).toFixed(1)} MB` : ''}</p>
+                  <p className="text-sm font-medium truncate">{r.name}</p>
+                  {r.caption && (
+                    <p className="text-xs text-neutral-500 mt-1 line-clamp-2">{r.caption}</p>
+                  )}
+                  <p className="text-[10px] text-neutral-600 mt-2">
+                    {new Date(r.created_at).toLocaleDateString()}
+                  </p>
                 </motion.a>
-              );
-            })}
-          </div>
-          {!loading && shares.length === 0 && <p className="text-neutral-500 text-sm mt-6">the cascade is still. drop the first files.</p>}
-        </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        )}
       </div>
     </div>
   );

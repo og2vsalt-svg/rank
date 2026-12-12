@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&')
-    .replace(/</g, '<')
-    .replace(/>/g, '>')
-    .replace(/"/g, '"');
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
 export default async function handler(req, res) {
@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietlumenspectrum')) {
+    title = 'Quiet Lumen Spectrum — rankvault';
+    description = 'Drop local files. They settle into a living spectrum of frosted glass cards that gently shift hue with soft Apple-style springs. Shared title, per-file quiet notes, soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietlumenshore')) {
     title = 'Quiet Lumen Shore — rankvault';
     description = 'Drop local files. They wash up onto a living shore of frosted glass cards with soft Apple-style springs. Shared title, per-file quiet notes, soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. All prior features remain fully intact. No traces of boosting.';

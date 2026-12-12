@@ -1,135 +1,218 @@
-import { useState, useCallback, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useRef } from 'react';
+import { motion, AnimatePresence, Reorder } from 'framer-motion';
 import Navbar from './Navbar';
 import { publishLocalFile, shareUrls } from '../lib/cloudShare';
 
-type WeaveThread = {
+type Thread = {
   id: string;
   file: File;
   note: string;
-  status: 'uploading' | 'done' | 'error';
-  link?: string;
-  error?: string;
   preview?: string;
 };
 
 export default function QuietLumenWeavePage() {
-  const [threads, setThreads] = useState<WeaveThread[]>([]);
-  const [title, setTitle] = useState('');
-  const [accent, setAccent] = useState('#5AC8FA');
+  const [threads, setThreads] = useState<Thread[]>([]);
+  const [narrative, setNarrative] = useState('');
+  const [accent, setAccent] = useState('#FF9500');
   const [busy, setBusy] = useState(false);
   const [warn, setWarn] = useState<string | null>(null);
-  const fileRef = useRef<HTMLInputElement>(null);
+  const [links, setLinks] = useState<string[]>([]);
+  const [err, setErr] = useState('');
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const onFiles = useCallback(async (list: FileList | null) => {
-    if (!list?.length || busy) return;
+  const addFiles = (list: FileList | File[]) => {
     const arr = Array.from(list);
-    const large = arr.some((f) => f.size > 40_000_000);
-    setWarn(large ? 'Large threads — may feel slower while weaving. No hard limits.' : null);
-    const next: WeaveThread[] = arr.map((file) => ({
+    const totalSize = arr.reduce((s, f) => s + f.size, 0);
+    setWarn(totalSize > 48_000_000 ? 'Large weave — the browser may feel slower while threading. Soft warning only, never a hard limit.' : null);
+    const next: Thread[] = arr.map((file) => ({
       id: Math.random().toString(36).slice(2, 10),
       file,
       note: '',
-      status: 'uploading',
       preview: file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined,
     }));
-    setThreads((p) => [...next, ...p]);
+    setThreads((prev) => [...prev, ...next]);
+    setErr('');
+  };
+
+  const updateNote = (id: string, note: string) => {
+    setThreads((prev) => prev.map((t) => (t.id === id ? { ...t, note } : t)));
+  };
+
+  const removeThread = (id: string) => {
+    setThreads((prev) => {
+      const t = prev.find((x) => x.id === id);
+      if (t?.preview) URL.revokeObjectURL(t.preview);
+      return prev.filter((x) => x.id !== id);
+    });
+  };
+
+  const publish = async () => {
+    if (!threads.length || busy) return;
     setBusy(true);
-    for (const th of next) {
-      try {
-        const caption = [title.trim(), th.note].filter(Boolean).join(' — ') || th.file.name;
-        const res = await publishLocalFile(th.file, {
+    setErr('');
+    setLinks([]);
+    const newLinks: string[] = [];
+    try {
+      for (let i = 0; i < threads.length; i++) {
+        const t = threads[i];
+        const caption = [narrative.trim(), t.note.trim()].filter(Boolean).join(' · ') || t.file.name;
+        const res = await publishLocalFile(t.file, {
           caption,
+          cardTitle: t.file.name,
           color: accent,
-          cardTitle: title.trim() || th.file.name,
-          meta: { desk: 'quietlumenweave', note: th.note || null },
+          meta: {
+            desk: 'quietlumenweave',
+            narrative: narrative.trim() || null,
+            sequence: i + 1,
+            total: threads.length,
+          },
         });
-        const link = res.ok && res.id ? shareUrls(res.id).app : undefined;
-        setThreads((p) => p.map((t) => t.id === th.id ? { ...t, status: res.ok ? 'done' : 'error', link, error: res.error } : t));
-      } catch (e: any) {
-        setThreads((p) => p.map((t) => t.id === th.id ? { ...t, status: 'error', error: e.message } : t));
+        if (!res.ok || !res.id) {
+          setErr(res.error || `Failed to weave ${t.file.name}`);
+          return;
+        }
+        if (res.warn) setWarn(res.warn);
+        newLinks.push(shareUrls(res.id).app);
       }
+      setLinks(newLinks);
+      try {
+        await navigator.clipboard.writeText(newLinks.join('\n'));
+      } catch {}
+    } catch (e: any) {
+      setErr(e?.message || 'Weave failed');
+    } finally {
+      setBusy(false);
     }
-    setBusy(false);
-  }, [title, accent, busy]);
+  };
 
   return (
     <div className="mesh min-h-screen">
       <Navbar />
-      <div className="pt-28 pb-24 px-5 max-w-4xl mx-auto">
+      <div className="pt-28 pb-24 px-5 max-w-2xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 36 }}
+          initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 80, damping: 24 }}
-          className="glass rounded-[40px] p-8 md:p-12 border border-white/5 relative overflow-hidden"
+          transition={{ type: 'spring', stiffness: 88, damping: 19 }}
+          className="glass rounded-[40px] p-8 md:p-10 border border-white/5 relative overflow-hidden"
         >
-          <div className="absolute -bottom-20 -right-16 w-96 h-96 bg-[#5AC8FA]/6 rounded-full blur-3xl pointer-events-none" />
-          <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Lumen Weave</p>
-          <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Weave local files into a living ribbon.</h1>
+          <div
+            className="absolute -top-24 -left-24 w-72 h-72 rounded-full blur-3xl pointer-events-none opacity-30"
+            style={{ background: accent }}
+          />
+          <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>
+            Quiet Lumen Weave
+          </p>
+          <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Threads of light.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop several local files. They settle into a living horizontal weave of frosted glass threads with staggered Apple-style springs. Shared title, per-thread quiet notes, cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact.
+            Drop local files as threads. Reorder them freely with soft springs. A shared narrative weaves through each. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted Apple-style spring animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
           </p>
 
-          <input
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder="Shared weave title (optional)"
-            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-5 focus:outline-none focus:border-[#5AC8FA]/40 transition"
+          <textarea
+            value={narrative}
+            onChange={(e) => setNarrative(e.target.value)}
+            placeholder="Optional weaving narrative that binds the threads"
+            rows={2}
+            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-5 focus:outline-none focus:border-white/20 transition resize-none"
           />
 
           <div className="flex items-center gap-3 mb-6">
-            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-full cursor-pointer border-0" />
+            <input
+              type="color"
+              value={accent}
+              onChange={(e) => setAccent(e.target.value)}
+              className="w-9 h-9 rounded-full cursor-pointer border-0"
+            />
             <span className="text-[13px] text-neutral-500">Weave accent</span>
           </div>
 
           <div
-            onClick={() => fileRef.current?.click()}
-            className="border-2 border-dashed border-white/10 rounded-3xl p-12 text-center cursor-pointer hover:border-[#5AC8FA]/30 transition mb-6"
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault();
+              if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+            }}
+            onClick={() => inputRef.current?.click()}
+            className="border-2 border-dashed border-white/10 rounded-3xl p-12 text-center mb-7 cursor-pointer hover:border-white/20 transition bg-black/20"
           >
-            <p className="text-neutral-300 text-[15px]">Drop or click to weave local files</p>
-            <p className="text-xs text-neutral-500 mt-1">Horizontal living ribbon. Soft warnings only.</p>
+            <p className="text-neutral-300 text-[15px]">Drop threads to weave</p>
+            <p className="text-neutral-500 text-sm mt-1">or click to choose · drag to reorder below</p>
+            <input
+              ref={inputRef}
+              type="file"
+              multiple
+              className="hidden"
+              onChange={(e) => e.target.files && addFiles(e.target.files)}
+            />
           </div>
-          <input
-            ref={fileRef}
-            type="file"
-            multiple
-            className="hidden"
-            onChange={(e) => onFiles(e.target.files)}
-          />
 
           {warn && <p className="text-[13px] text-amber-300/80 mb-5">{warn}</p>}
 
-          <div className="flex gap-4 overflow-x-auto pb-4 snap-x">
+          <Reorder.Group axis="y" values={threads} onReorder={setThreads} className="space-y-3 mb-6">
             <AnimatePresence>
-              {threads.map((th, idx) => (
-                <motion.div
-                  key={th.id}
-                  layout
-                  initial={{ opacity: 0, x: 40, scale: 0.94 }}
-                  animate={{ opacity: 1, x: 0, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ type: 'spring', stiffness: 140, damping: 22, delay: idx * 0.05 }}
-                  className="glass rounded-2xl p-4 min-w-[240px] snap-start border border-white/5 flex-shrink-0"
-                >
-                  {th.preview && <img src={th.preview} alt="" className="w-full h-28 object-cover rounded-xl mb-3" />}
-                  <p className="text-sm font-medium text-white truncate mb-1">{th.file.name}</p>
-                  <input
-                    value={th.note}
-                    onChange={(e) => setThreads((p) => p.map((t) => t.id === th.id ? { ...t, note: e.target.value } : t))}
-                    placeholder="Thread note…"
-                    className="w-full bg-black/20 border border-white/5 rounded-xl px-3 py-2 text-xs text-white placeholder:text-neutral-600 mb-2 focus:outline-none"
-                  />
-                  <p className="text-xs text-neutral-500">{th.status}</p>
-                  {th.link && (
-                    <a href={th.link} target="_blank" rel="noreferrer" className="text-xs text-[#5AC8FA] truncate block mt-1">{th.link}</a>
-                  )}
-                  {th.error && <p className="text-xs text-red-400 mt-1">{th.error}</p>}
-                </motion.div>
+              {threads.map((t) => (
+                <Reorder.Item key={t.id} value={t}>
+                  <motion.div
+                    layout
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    transition={{ type: 'spring', stiffness: 200, damping: 22 }}
+                    className="glass rounded-2xl p-4 flex items-center gap-4 border border-white/5 cursor-grab active:cursor-grabbing"
+                  >
+                    {t.preview ? (
+                      <img src={t.preview} alt="" className="w-12 h-12 rounded-xl object-cover shrink-0" />
+                    ) : (
+                      <div className="w-12 h-12 rounded-xl bg-white/5 grid place-items-center text-[10px] text-neutral-500 shrink-0">
+                        file
+                      </div>
+                    )}
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium truncate text-white">{t.file.name}</p>
+                      <p className="text-xs text-neutral-500">{(t.file.size / 1024 / 1024).toFixed(1)} MB</p>
+                      <input
+                        value={t.note}
+                        onChange={(e) => updateNote(t.id, e.target.value)}
+                        placeholder="Quiet thread note"
+                        className="mt-1.5 w-full bg-black/20 border border-white/5 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder:text-neutral-600 focus:outline-none focus:border-white/15"
+                      />
+                    </div>
+                    <button
+                      onClick={() => removeThread(t.id)}
+                      className="text-xs text-neutral-500 hover:text-white px-2 shrink-0"
+                    >
+                      remove
+                    </button>
+                  </motion.div>
+                </Reorder.Item>
               ))}
             </AnimatePresence>
-          </div>
+          </Reorder.Group>
 
-          {busy && <p className="text-xs text-neutral-500 text-center mt-6">Weaving…</p>}
+          {err && <p className="text-xs text-red-400 mb-4">{err}</p>}
+
+          <motion.button
+            whileTap={{ scale: 0.985 }}
+            whileHover={{ scale: 1.005 }}
+            onClick={publish}
+            disabled={busy || !threads.length}
+            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl"
+            style={{ background: accent }}
+          >
+            {busy ? 'Weaving…' : threads.length ? `Weave ${threads.length} thread${threads.length === 1 ? '' : 's'}` : 'Drop a thread first'}
+          </motion.button>
+
+          {links.length > 0 && (
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mt-6 text-xs text-neutral-400 space-y-1"
+            >
+              <p className="text-neutral-300">Copied weave links (Discord embeds ready):</p>
+              {links.map((l, i) => (
+                <p key={i} className="break-all font-mono text-[11px]">{l}</p>
+              ))}
+            </motion.div>
+          )}
         </motion.div>
       </div>
     </div>

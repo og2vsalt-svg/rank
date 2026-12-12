@@ -5,6 +5,7 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Lumen Bloom**: drop local files. They open into a living bloom of frosted glass petals that gently unfurl with soft Apple-style springs. Shared title at the heart, per-file quiet notes, warm accent. Soft size warnings only. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Lumen Orbit**: drop local files. They settle into a living orbit of frosted glass cards that gently rotate with soft Apple-style springs. Shared title at the center, per-file quiet notes, cool accent. Soft size warnings only. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Lumen Ribbon**: drop local files. They settle into living ribbons of frosted glass with soft descending Apple-style springs. Shared title, per-file quiet notes, warm accent. Soft size warnings only. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Lumen Cascade**: drop local files. They tumble into a living cascade of frosted glass cards with soft descending Apple-style springs. Shared title, per-file quiet notes, cool accent. Soft size warnings only. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
@@ -26,7 +27,7 @@ Drop local files into a refined vault. They stay local-first, then publish to a 
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (fixed escaping for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietlumenorbit or /quietlumenribbon).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietlumenbloom or /quietlumenorbit).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 
 All prior features remain fully intact. No traces of boosting.

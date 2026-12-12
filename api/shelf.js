@@ -3,7 +3,7 @@ function esc(s) {
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/\"/g, '&quot;');
 }
 
 export default async function handler(req, res) {
@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietlumenprism')) {
+    title = 'Quiet Lumen Prism — rankvault';
+    description = 'Drop local files. They settle into layered frosted glass cards that gently spring and offset like a quiet prism. Shared title, per-file quiet notes. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietlumencascade')) {
     title = 'Quiet Lumen Cascade — rankvault';
     description = 'Drop local files. They cascade into a living sequence of frosted glass cards that gently spring into place one after another. Shared title, per-file quiet notes. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. All prior features remain fully intact. No traces of boosting.';

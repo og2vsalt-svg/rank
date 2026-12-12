@@ -19,7 +19,15 @@ export default function Hero() {
         <p className="text-lg md:text-xl text-neutral-400 max-w-xl mx-auto leading-relaxed">
           Private file hosting. Soft size warnings only. Every link ships with polished Discord embeds.
         </p>
-        <div className="flex flex-col sm:flex-row gap-3 justify-center pt-4">
+        <div className="flex flex-col sm:flex-row gap-3 justify-center pt-4 flex-wrap">
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietlumengallery')}
+            className="px-8 py-3.5 bg-[#64D2FF] text-black rounded-full text-sm font-medium"
+          >
+            Open Gallery
+          </motion.button>
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}

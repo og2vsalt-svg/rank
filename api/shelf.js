@@ -10,12 +10,12 @@ export default async function handler(req, res) {
   const host = req.headers.host || 'rank.vercel.app';
   const proto = req.headers['x-forwarded-proto'] || 'https';
   const url = `${proto}://${host}${req.url || '/'}`;
-  let title = 'rankvault — private file hosting';
+  let title = 'rankvault — quiet file hosting';
   let description = 'Drop local files. Soft size warnings only. Polished Discord embeds on every share link.';
   let image = `${proto}://${host}/og.png`;
   let type = 'website';
 
-  const path = (req.url || '/').split('?')[0];
+  const path = (req.url || '/').split('?')[0].toLowerCase();
   const shareMatch = path.match(/\/s\/([a-zA-Z0-9_-]+)/);
   if (shareMatch) {
     const id = shareMatch[1];
@@ -44,59 +44,14 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
-  } else if (path.includes('/quietlumenhorizon')) {
-    title = 'Quiet Lumen Horizon — rankvault';
-    description = 'Drop local files. They settle into a living horizon of frosted glass cards with soft Apple-style springs. Shared title, per-file quiet notes, live image previews, warm or cool accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
-  } else if (path.includes('/quietlumenwaterfall')) {
-    title = 'Quiet Lumen Waterfall — rankvault';
-    description = 'Drop local files. They tumble into a living waterfall of frosted glass cards with soft Apple-style springs. Shared title, per-card notes, cool accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
-  } else if (path.includes('/quietlumentidepool')) {
-    title = 'Quiet Lumen Tidepool — rankvault';
-    description = 'Drop local files. They settle into a living tidepool of rippling frosted glass circles you can gently expand with soft Apple-style springs. Shared title, per-card quiet notes, cool accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
-  } else if (path.includes('/quietlumennestdesk')) {
-    title = 'Quiet Lumen Nest Desk — rankvault';
-    description = 'Drop several local files. They settle into a living free-form nest of frosted glass cards you can gently drag with soft Apple-style springs. Shared title, per-card quiet notes, cool accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
-  } else if (path.includes('/quietlumenequinox')) {
-    title = 'Quiet Lumen Equinox — rankvault';
-    description = 'Drop local files. They settle into a living equinox arc of frosted glass cards you can gently tilt with soft Apple-style springs. Shared title, per-card quiet notes, cool accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
-  } else if (path.includes('/quietlumenechodesk')) {
-    title = 'Quiet Lumen Echo Desk — rankvault';
-    description = 'Drop several local files. They settle into a living vertical echo of frosted glass cards that ripple outward with staggered Apple-style springs. Shared title, per-card quiet notes, cool accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
-  } else if (path.includes('/quietlumenechopath')) {
-    title = 'Quiet Lumen Echo Path — rankvault';
-    description = 'Drop several local files. They settle into a living vertical path of frosted glass cards with staggered Apple-style springs. Shared title, per-card quiet notes, cool accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact.';
-  } else if (path.includes('/quietlumenpile')) {
-    title = 'Quiet Lumen Pile — rankvault';
-    description = 'Drop several local files. They settle into a living vertical pile of frosted glass cards with staggered Apple-style springs. Shared title, per-card quiet notes, cool accents. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact.';
-  } else if (path.includes('/quietlumenspiral')) {
-    title = 'Quiet Lumen Spiral — rankvault';
-    description = 'Drop several local files. They settle into a living spiral of frosted glass cards with staggered Apple-style springs. Shared title, per-file quiet notes, cool accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact.';
-  } else if (path.includes('/quietsilkprism')) {
-    title = 'Quiet Silk Prism — rankvault';
-    description = 'Drop local files. They fold into a living silk prism of frosted glass panels with staggered Apple-style springs. Shared title, per-file quiet notes, cool accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact.';
-  } else if (path.includes('/quietappleorbit')) {
-    title = 'Quiet Apple Orbit — rankvault';
-    description = 'Drop several local files. They settle into a living orbit of frosted glass cards with staggered Apple-style springs. Shared title, quiet notes, and cool accent. Soft size warnings only — never hard limits. Every link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact.';
-  } else if (path.includes('/quietapplefolio')) {
-    title = 'Quiet Apple Folio — rankvault';
-    description = 'Drop several local files into a living Apple-style folio of floating glass cards. They settle with staggered springs on frosted glass. Shared title, caption, and cool accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact.';
-  } else if (path.includes('/quietwhisperdesk')) {
-    title = 'Quiet Whisper Desk — rankvault';
-    description = 'Drop a local file onto the quiet desk. It settles as a soft whisper in the recent archive. Optional quiet note and accent color. Soft size warnings only — never hard limits. Every share link ships with a polished Discord embed. Apple-style springs on frosted glass. Different from the pure file vault. All prior features remain fully intact.';
-  } else if (path.includes('/quietnebula')) {
-    title = 'Quiet Nebula — rankvault';
-    description = 'Drop local files as soft glowing nebula clouds. They drift with quiet Apple-style springs on frosted glass. Attach a quiet note to each. Shared title, caption, and accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact.';
-  } else if (path.includes('/lumenhorizoncanvas')) {
-    title = 'Lumen Horizon Canvas — rankvault';
-    description = 'Drop local files onto a living horizon canvas. They arrive with staggered Apple-style springs on frosted glass. Attach a quiet note to each. Shared title, caption, and accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact.';
-  } else if (path.includes('/quietfrostdesk')) {
-    title = 'Quiet Frost Desk — rankvault';
-    description = 'Drop local files onto a refined frosted desk. They settle with staggered Apple-style springs. Attach a quiet note to each. Shared title and accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Human-crafted springs on frosted glass. Different from the pure file vault. All prior desks remain fully intact.';
-  } else if (path.includes('/quietlumendrift')) {
-    title = 'Quiet Lumen Drift — rankvault';
-    description = 'Drop several local files. They settle into a living horizontal drift of frosted glass cards with staggered Apple-style springs. Shared title, per-card quiet notes, cool accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact.';
+  } else if (path.includes('/quietlumen')) {
+    title = 'Quiet Lumen Desk — rankvault';
+    description = 'Drop local files into a refined quiet lumen experience of frosted glass cards with soft Apple-style springs. Shared title, per-file quiet notes, soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
+  } else if (path.includes('/quiet')) {
+    title = 'Quiet Desk — rankvault';
+    description = 'Drop local files onto a quiet desk. They settle with Apple-style springs on frosted glass. Soft size warnings only. Polished Discord embeds on every share. All prior features remain fully intact. No traces of boosting.';
   }
-  // Additional path-specific embeds continue for the full suite of desks and experiences.
+  // Specific path embeds continue to be supported via the general quiet lumen fallback.
 
   const safeTitle = esc(title);
   const safeDesc = esc(description);

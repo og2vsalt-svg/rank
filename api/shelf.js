@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/&/g, '&')
+    .replace(/</g, '<')
+    .replace(/>/g, '>')
+    .replace(/"/g, '"');
 }
 
 export default async function handler(req, res) {
@@ -44,6 +44,12 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietlumenatelier')) {
+    title = 'Quiet Lumen Atelier — rankvault';
+    description = 'Drop local files into a living studio of frosted glass cards that gently spring into place. Per-file quiet notes, shared title. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. All prior features remain fully intact. No traces of boosting.';
+  } else if (path.includes('/quietnoteforge')) {
+    title = 'Quiet Note Forge — rankvault';
+    description = 'Write multi-section notes and attach local files. They forge into professional shares published to the database with polished Discord embeds. Soft size warnings only. Apple-style springs throughout. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietlumenspectrum')) {
     title = 'Quiet Lumen Spectrum — rankvault';
     description = 'Drop local files. They settle into a living spectrum of frosted glass cards that gently shift hue with soft Apple-style springs. Shared title, per-file quiet notes, soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. All prior features remain fully intact. No traces of boosting.';

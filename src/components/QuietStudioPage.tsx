@@ -1,177 +1,260 @@
-import { useState, useCallback, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import Navbar from './Navbar';
-import { publishLocalFile, shareUrls } from '../lib/cloudShare';
-import { useRouter } from './Router';
+import { useState, useCallback } from 'react';
+import { motion, AnimatePresence, Reorder } from 'framer-motion';
+import { Upload, Share2, AlertTriangle, Image as ImageIcon, FileText, Music, Video, File, GripVertical, X } from 'lucide-react';
+import { publishLocalFile } from '../lib/cloudShare';
+import { useVault } from './VaultContext';
 
-type Item = {
-  file: File;
-  preview?: string;
+type BoardItem = {
   id: string;
-  status: 'queued' | 'uploading' | 'done' | 'error';
-  link?: string;
-  error?: string;
+  file: File;
   note: string;
 };
 
 export default function QuietStudioPage() {
-  const { navigate } = useRouter();
-  const [items, setItems] = useState<Item[]>([]);
+  const { addFiles } = useVault();
+  const [items, setItems] = useState<BoardItem[]>([]);
   const [title, setTitle] = useState('');
+  const [boardNote, setBoardNote] = useState('');
   const [accent, setAccent] = useState('#0A84FF');
-  const [busy, setBusy] = useState(false);
+  const [publishing, setPublishing] = useState(false);
+  const [result, setResult] = useState<{ id: string; embed: string; warn?: string | null } | null>(null);
   const [warn, setWarn] = useState<string | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
 
-  const addFiles = useCallback((list: FileList | File[]) => {
-    const arr = Array.from(list);
-    const total = arr.reduce((s, f) => s + f.size, 0);
-    setWarn(total > 50_000_000 ? 'Large collection — browser may slow during upload. No hard limits.' : null);
-    const next: Item[] = arr.map((file) => ({
-      file,
-      id: Math.random().toString(36).slice(2, 10),
-      status: 'queued',
+  const onDrop = useCallback((e: React.DragEvent) => {
+    e.preventDefault();
+    const list = Array.from(e.dataTransfer.files);
+    if (!list.length) return;
+    const next = list.map(f => ({
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      file: f,
       note: '',
-      preview: file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined,
     }));
-    setItems((p) => [...p, ...next]);
+    setItems(prev => [...prev, ...next]);
+    const big = list.find(f => f.size > 40 * 1024 * 1024);
+    if (big) setWarn('Large file detected. Encoding and upload may feel slower. No hard limit.');
   }, []);
 
+  const onFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!e.target.files) return;
+    const list = Array.from(e.target.files);
+    const next = list.map(f => ({
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      file: f,
+      note: '',
+    }));
+    setItems(prev => [...prev, ...next]);
+    const big = list.find(f => f.size > 40 * 1024 * 1024);
+    if (big) setWarn('Large file detected. Encoding and upload may feel slower. No hard limit.');
+  };
+
+  const updateNote = (id: string, note: string) => {
+    setItems(prev => prev.map(it => it.id === id ? { ...it, note } : it));
+  };
+
+  const remove = (id: string) => setItems(prev => prev.filter(it => it.id !== id));
+
+  const primary = items[0]?.file;
+  const previewTitle = title || primary?.name || 'Untitled studio board';
+  const previewNote = boardNote || items.map(it => it.note).filter(Boolean).join(' · ') || 'A quiet studio composition from rankvault.';
+
   const publish = async () => {
-    if (!items.length || busy) return;
-    setBusy(true);
-    for (const item of items) {
-      if (item.status === 'done') continue;
-      setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'uploading' } : i));
-      try {
-        const caption = [title.trim(), item.note.trim()].filter(Boolean).join(' · ') || item.file.name;
-        const res = await publishLocalFile(item.file, {
-          caption,
-          color: accent,
-          cardTitle: item.file.name,
-          meta: { desk: 'quietstudio', title: title.trim() || null },
-        });
-        const link = res.ok && res.id ? shareUrls(res.id).app : undefined;
-        setItems((p) => p.map((i) =>
-          i.id === item.id
-            ? { ...i, status: res.ok ? 'done' : 'error', link, error: res.error }
-            : i
-        ));
-      } catch (e: any) {
-        setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'error', error: e.message } : i));
+    if (!items.length) return;
+    setPublishing(true);
+    try {
+      const files = items.map(it => it.file);
+      await addFiles(files as any);
+      const caption = [
+        boardNote,
+        ...items.map((it, i) => it.note ? `${i + 1}. ${it.note}` : null).filter(Boolean),
+      ].filter(Boolean).join('\n');
+      const res = await publishLocalFile(primary, {
+        cardTitle: title || primary.name,
+        caption: caption || 'Quiet studio board',
+        color: accent,
+        meta: {
+          board: items.map(it => ({ name: it.file.name, note: it.note, size: it.file.size })),
+          kind: 'studio',
+        },
+      });
+      if (res.ok && res.id && res.embed) {
+        setResult({ id: res.id, embed: res.embed, warn: res.warn });
+        setItems([]);
+        setTitle('');
+        setBoardNote('');
+      } else {
+        alert(res.error || 'Publish failed');
       }
+    } finally {
+      setPublishing(false);
     }
-    setBusy(false);
+  };
+
+  const iconFor = (type: string) => {
+    if (type.startsWith('image/')) return <ImageIcon className="w-4 h-4" />;
+    if (type.startsWith('video/')) return <Video className="w-4 h-4" />;
+    if (type.startsWith('audio/')) return <Music className="w-4 h-4" />;
+    if (type.includes('text') || type.includes('pdf')) return <FileText className="w-4 h-4" />;
+    return <File className="w-4 h-4" />;
   };
 
   return (
-    <div className="mesh min-h-screen">
-      <Navbar />
-      <div className="pt-28 pb-24 px-5 max-w-4xl mx-auto">
+    <div className="min-h-screen bg-[#0b0b0d] text-white p-6 md:p-12">
+      <div className="max-w-5xl mx-auto space-y-10">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 90, damping: 22 }}
-          className="glass rounded-[36px] p-8 md:p-12 border border-white/5 relative overflow-hidden"
+          transition={{ type: 'spring', stiffness: 120, damping: 22 }}
+          className="text-center space-y-3"
         >
-          <div className="absolute -top-24 -right-24 w-72 h-72 bg-[#0A84FF]/8 rounded-full blur-3xl pointer-events-none" />
-          <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Studio</p>
-          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-3 text-white">Collect. Arrange. Share.</h1>
-          <p className="text-neutral-400 text-[16px] leading-relaxed mb-8 max-w-2xl">
-            Drop local files into a living studio grid. Add a shared title and per-file notes. Soft size warnings only — never hard limits. Every published link unfurls with polished Discord embeds.
-          </p>
-
-          <div
-            onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('ring-2', 'ring-[#0A84FF]/30'); }}
-            onDragLeave={(e) => e.currentTarget.classList.remove('ring-2', 'ring-[#0A84FF]/30')}
-            onDrop={(e) => {
-              e.preventDefault();
-              e.currentTarget.classList.remove('ring-2', 'ring-[#0A84FF]/30');
-              if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
-            }}
-            onClick={() => inputRef.current?.click()}
-            className="border-2 border-dashed border-white/10 rounded-3xl p-12 text-center mb-7 cursor-pointer hover:border-[#0A84FF]/30 transition bg-black/20"
-          >
-            <p className="text-neutral-300 text-[15px]">Drop files here</p>
-            <p className="text-neutral-500 text-sm mt-1">or click to browse</p>
-            <input
-              ref={inputRef}
-              type="file"
-              multiple
-              className="hidden"
-              onChange={(e) => e.target.files && addFiles(e.target.files)}
-            />
-          </div>
-
-          <input
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder="Optional studio title"
-            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-5 focus:outline-none focus:border-[#0A84FF]/40 transition"
-          />
-
-          <div className="flex items-center gap-3 mb-6">
-            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-full cursor-pointer border-0" />
-            <span className="text-[13px] text-neutral-500">Accent</span>
-          </div>
-
-          {warn && <p className="text-[13px] text-amber-300/80 mb-5">{warn}</p>}
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-            <AnimatePresence>
-              {items.map((item) => (
-                <motion.div
-                  key={item.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ type: 'spring', stiffness: 200, damping: 24 }}
-                  className="glass rounded-2xl p-4 border border-white/5"
-                >
-                  <div className="flex items-start gap-3 mb-3">
-                    {item.preview ? (
-                      <img src={item.preview} alt="" className="w-16 h-16 rounded-xl object-cover shrink-0" />
-                    ) : (
-                      <div className="w-16 h-16 rounded-xl bg-white/5 grid place-items-center text-[11px] text-neutral-500 shrink-0">file</div>
-                    )}
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium truncate text-white">{item.file.name}</p>
-                      <p className="text-xs text-neutral-500">{(item.file.size / 1024 / 1024).toFixed(1)} MB · {item.status}</p>
-                      {item.link && (
-                        <button onClick={() => navigate('share', item.link!.split('/').pop() || '')} className="text-xs text-blue-400 truncate block mt-1 text-left">{item.link}</button>
-                      )}
-                      {item.error && <p className="text-xs text-red-400 mt-1">{item.error}</p>}
-                    </div>
-                    <button
-                      onClick={() => setItems((p) => p.filter((i) => i.id !== item.id))}
-                      className="text-xs text-neutral-500 hover:text-white"
-                    >
-                      ×
-                    </button>
-                  </div>
-                  <input
-                    value={item.note}
-                    onChange={(e) => setItems((p) => p.map((i) => i.id === item.id ? { ...i, note: e.target.value } : i))}
-                    placeholder="Note for this file"
-                    className="w-full bg-black/20 border border-white/5 rounded-xl px-3 py-2 text-xs text-white placeholder:text-neutral-600 focus:outline-none focus:border-white/20"
-                  />
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </div>
-
-          <motion.button
-            whileTap={{ scale: 0.985 }}
-            whileHover={{ scale: 1.005 }}
-            onClick={publish}
-            disabled={busy || !items.length}
-            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl"
-            style={{ background: accent }}
-          >
-            {busy ? 'Publishing…' : items.length ? `Publish ${items.length} file${items.length === 1 ? '' : 's'}` : 'Drop files first'}
-          </motion.button>
+          <p className="text-xs tracking-[0.2em] text-[#0A84FF] uppercase">Quiet Studio</p>
+          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight">Arrange the board</h1>
+          <p className="text-neutral-400 text-lg">Drop local files, write quiet notes beside each, reorder with soft springs, then publish the composition. Soft size warnings only.</p>
         </motion.div>
+
+        <div className="grid md:grid-cols-2 gap-8">
+          <div className="space-y-6">
+            <motion.div
+              onDragOver={e => e.preventDefault()}
+              onDrop={onDrop}
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ type: 'spring', stiffness: 100, damping: 20 }}
+              className="relative glass rounded-3xl border border-white/10 p-10 text-center cursor-pointer hover:border-[#0A84FF]/40 transition-colors"
+              onClick={() => document.getElementById('studio-file')?.click()}
+            >
+              <Upload className="w-10 h-10 mx-auto mb-4 text-[#0A84FF]" />
+              <p className="text-lg">Drop files or click to browse</p>
+              <p className="text-sm text-neutral-500 mt-1">Build a board. No hard limits.</p>
+              <input id="studio-file" type="file" multiple className="hidden" onChange={onFile} />
+            </motion.div>
+
+            {warn && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                className="flex items-center gap-2 text-amber-400 text-sm bg-amber-400/10 rounded-xl px-4 py-3"
+              >
+                <AlertTriangle className="w-4 h-4" />
+                {warn}
+              </motion.div>
+            )}
+
+            <AnimatePresence>
+              {items.length > 0 && (
+                <Reorder.Group axis="y" values={items} onReorder={setItems} className="space-y-3">
+                  {items.map((it) => (
+                    <Reorder.Item
+                      key={it.id}
+                      value={it}
+                      className="glass rounded-2xl px-4 py-3"
+                    >
+                      <div className="flex items-start gap-3">
+                        <GripVertical className="w-4 h-4 mt-1 text-neutral-600 cursor-grab active:cursor-grabbing" />
+                        <div className="flex-1 min-w-0 space-y-2">
+                          <div className="flex items-center gap-2">
+                            {iconFor(it.file.type)}
+                            <p className="truncate text-sm">{it.file.name}</p>
+                            <span className="text-xs text-neutral-500 ml-auto">{(it.file.size / 1024 / 1024).toFixed(1)} MB</span>
+                          </div>
+                          <input
+                            value={it.note}
+                            onChange={e => updateNote(it.id, e.target.value)}
+                            placeholder="Quiet note for this piece"
+                            className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#0A84FF]/50"
+                          />
+                        </div>
+                        <button onClick={() => remove(it.id)} className="text-neutral-500 hover:text-white">
+                          <X className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </Reorder.Item>
+                  ))}
+                </Reorder.Group>
+              )}
+            </AnimatePresence>
+
+            <div className="space-y-4">
+              <input
+                value={title}
+                onChange={e => setTitle(e.target.value)}
+                placeholder="Board title"
+                className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-[#0A84FF]/50"
+              />
+              <textarea
+                value={boardNote}
+                onChange={e => setBoardNote(e.target.value)}
+                placeholder="Overall quiet note for the embed"
+                rows={3}
+                className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-[#0A84FF]/50 resize-none"
+              />
+              <div className="flex items-center gap-3">
+                <label className="text-xs text-neutral-500">Accent</label>
+                <input type="color" value={accent} onChange={e => setAccent(e.target.value)} className="w-10 h-10 rounded-full border border-white/10 bg-transparent cursor-pointer" />
+              </div>
+            </div>
+
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              disabled={!items.length || publishing}
+              onClick={publish}
+              className="w-full py-3.5 bg-[#0A84FF] text-white rounded-full text-sm font-medium disabled:opacity-40 flex items-center justify-center gap-2"
+            >
+              <Share2 className="w-4 h-4" />
+              {publishing ? 'Publishing…' : 'Publish board & generate embed'}
+            </motion.button>
+          </div>
+
+          <div className="space-y-4">
+            <div className="flex items-center gap-2 text-sm text-neutral-400">
+              Live Discord embed preview
+            </div>
+            <motion.div
+              layout
+              className="glass rounded-3xl overflow-hidden border border-white/10"
+              style={{ borderTopColor: accent, borderTopWidth: 4 }}
+            >
+              <div className="p-5 space-y-3">
+                <p className="text-xs text-neutral-500">rankvault · studio</p>
+                <h3 className="text-lg font-semibold leading-tight" style={{ color: accent }}>{previewTitle}</h3>
+                <p className="text-sm text-neutral-300 leading-relaxed whitespace-pre-wrap">{previewNote}</p>
+                {items.length > 0 && (
+                  <p className="text-xs text-neutral-500 pt-2 border-t border-white/10">
+                    {items.length} piece{items.length === 1 ? '' : 's'} · primary {primary?.name}
+                  </p>
+                )}
+              </div>
+            </motion.div>
+            <p className="text-xs text-neutral-500">The published link carries polished Open Graph / Discord embeds automatically. Individual notes travel in the caption.</p>
+          </div>
+        </div>
+
+        <AnimatePresence>
+          {result && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="glass rounded-3xl p-6 space-y-4 max-w-2xl mx-auto"
+            >
+              <p className="text-sm text-neutral-400">Board ready. Discord embeds ship automatically on this link.</p>
+              <div className="flex items-center gap-2 bg-black/40 rounded-xl px-3 py-2 text-xs font-mono break-all">
+                {result.embed}
+              </div>
+              {result.warn && <p className="text-xs text-amber-400">{result.warn}</p>}
+              <div className="flex gap-2">
+                <button
+                  onClick={() => navigator.clipboard.writeText(result.embed)}
+                  className="flex-1 py-2 bg-white/10 rounded-full text-xs"
+                >
+                  Copy Link
+                </button>
+                <a href={result.embed} target="_blank" rel="noreferrer" className="flex-1 py-2 bg-[#0A84FF] text-center rounded-full text-xs">
+                  Open
+                </a>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   );

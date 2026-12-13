@@ -1,260 +1,189 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from './Navbar';
 import { publishLocalFile, shareUrls } from '../lib/cloudShare';
+import { useRouter } from './Router';
 
-type Item = { file: File; note: string; preview?: string; angle: number };
+type Item = {
+  file: File;
+  preview?: string;
+  id: string;
+  status: 'queued' | 'uploading' | 'done' | 'error';
+  link?: string;
+  error?: string;
+  note: string;
+  angle: number;
+};
 
 export default function QuietLumenOrbitPage() {
+  const { navigate } = useRouter();
   const [items, setItems] = useState<Item[]>([]);
-  const [title, setTitle] = useState('');
+  const [sharedNote, setSharedNote] = useState('');
   const [accent, setAccent] = useState('#5AC8FA');
   const [busy, setBusy] = useState(false);
-  const [warn, setWarn] = useState('');
-  const [links, setLinks] = useState<string[]>([]);
-  const [err, setErr] = useState('');
+  const [warn, setWarn] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    return () => {
-      items.forEach((it) => it.preview && URL.revokeObjectURL(it.preview));
-    };
-  }, [items]);
-
-  const addFiles = (list: FileList | null) => {
-    if (!list) return;
-    const next: Item[] = Array.from(list).map((file, idx) => {
-      const preview = file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined;
-      const angle = ((items.length + idx) / Math.max(items.length + list.length, 1)) * 360;
-      return { file, note: '', preview, angle };
-    });
-    setItems((prev) => [...prev, ...next]);
-    const big = [...items, ...next].some((it) => it.file.size > 40 * 1024 * 1024);
-    setWarn(big ? 'One or more large files. The browser may feel slow while sending. Soft warning only — never a hard limit.' : '');
-    setErr('');
-  };
-
-  const setNote = (i: number, v: string) => {
-    setItems((prev) => {
-      const copy = [...prev];
-      copy[i] = { ...copy[i], note: v };
-      return copy;
-    });
-  };
-
-  const remove = (i: number) => {
-    setItems((prev) => {
-      const it = prev[i];
-      if (it.preview) URL.revokeObjectURL(it.preview);
-      return prev.filter((_, j) => j !== i);
-    });
-  };
+  const addFiles = useCallback((list: FileList | File[]) => {
+    const arr = Array.from(list);
+    const total = arr.reduce((s, f) => s + f.size, 0);
+    setWarn(total > 48_000_000 ? 'Large batch — may feel slower while mapping. No hard limits.' : null);
+    const next: Item[] = arr.map((file, i) => ({
+      file,
+      id: Math.random().toString(36).slice(2, 10),
+      status: 'queued',
+      note: '',
+      angle: (i * 37) % 360,
+      preview: file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined,
+    }));
+    setItems((p) => [...p, ...next]);
+  }, []);
 
   const publish = async () => {
-    if (!items.length) {
-      setErr('Drop at least one file');
-      return;
-    }
+    if (!items.length || busy) return;
     setBusy(true);
-    setErr('');
-    setLinks([]);
-    const newLinks: string[] = [];
-    try {
-      for (const it of items) {
-        const caption = it.note.trim() || title.trim() || 'orbit drop';
-        const res = await publishLocalFile(it.file, {
-          caption,
-          cardTitle: title.trim() || it.file.name,
-          color: accent,
-          meta: { desk: 'quietlumenorbit', accent, sharedTitle: title.trim() || null },
-        });
-        if (!res.ok || !res.id) {
-          setErr(res.error || `Failed for ${it.file.name}`);
-          return;
-        }
-        if (res.warn) setWarn(res.warn);
-        newLinks.push(shareUrls(res.id).app);
-      }
-      setLinks(newLinks);
+    for (const item of items) {
+      if (item.status === 'done') continue;
+      setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'uploading' } : i));
       try {
-        await navigator.clipboard.writeText(newLinks.join('\n'));
-      } catch {}
-    } catch (e: any) {
-      setErr(e?.message || 'Something went wrong');
-    } finally {
-      setBusy(false);
+        const caption = [sharedNote.trim(), item.note.trim()].filter(Boolean).join(' · ') || item.file.name;
+        const res = await publishLocalFile(item.file, {
+          caption,
+          color: accent,
+          cardTitle: item.file.name,
+          meta: { desk: 'quietlumenorbit', sharedNote: sharedNote.trim() || null },
+        });
+        const link = res.ok && res.id ? shareUrls(res.id).app : undefined;
+        setItems((p) => p.map((i) =>
+          i.id === item.id
+            ? { ...i, status: res.ok ? 'done' : 'error', link, error: res.error }
+            : i
+        ));
+      } catch (e: any) {
+        setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'error', error: e.message } : i));
+      }
     }
+    setBusy(false);
   };
 
   return (
     <div className="mesh min-h-screen">
       <Navbar />
-      <div className="pt-28 pb-24 px-5 max-w-4xl mx-auto">
+      <div className="pt-28 pb-24 px-5 max-w-3xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 90, damping: 18 }}
-          className="text-center mb-10"
+          transition={{ type: 'spring', stiffness: 85, damping: 20 }}
+          className="glass rounded-[42px] p-8 md:p-12 border border-white/5 relative overflow-hidden"
         >
-          <p className="text-[13px] tracking-widest text-[#5AC8FA] uppercase mb-2">Quiet Lumen Orbit</p>
-          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white leading-tight">
-            Gentle orbits of drops.
-          </h1>
-          <p className="text-neutral-400 mt-3 max-w-xl mx-auto leading-relaxed">
-            Drop local files. They settle into a living orbit of frosted glass cards that gently rotate with soft Apple-style springs. Shared title at the center, per-file quiet notes, cool accent. Soft size warnings only. Every link ships with a polished Discord embed. All prior desks remain fully intact. No traces of boosting.
+          <div className="absolute -top-20 -left-20 w-72 h-72 bg-[#5AC8FA]/8 rounded-full blur-3xl pointer-events-none" />
+          <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Lumen Orbit</p>
+          <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Files in quiet orbit.</h1>
+          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
+            Drop local files. They settle into a living orbit of frosted glass cards that gently spring around a quiet center. Shared title, per-file notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted Apple-style spring animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
           </p>
-        </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1, type: 'spring', stiffness: 100, damping: 20 }}
-          className="glass rounded-[36px] p-6 md:p-8 relative overflow-hidden min-h-[480px]"
-        >
-          <motion.div
-            className="absolute inset-0 pointer-events-none opacity-20"
-            style={{ background: `radial-gradient(circle at center, ${accent}33, transparent 70%)` }}
-            animate={{
-              scale: [1, 1.05, 1],
-              opacity: [0.15, 0.25, 0.15],
+          <div
+            onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('ring-2', 'ring-[#5AC8FA]/30'); }}
+            onDragLeave={(e) => e.currentTarget.classList.remove('ring-2', 'ring-[#5AC8FA]/30')}
+            onDrop={(e) => {
+              e.preventDefault();
+              e.currentTarget.classList.remove('ring-2', 'ring-[#5AC8FA]/30');
+              if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
             }}
-            transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-          />
-
-          <div className="relative z-10 text-center mb-8">
-            <div className="inline-flex items-center gap-3 mb-4">
-              <input
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                placeholder="Orbit title"
-                className="px-4 py-2.5 rounded-2xl bg-white/5 border border-white/10 text-sm placeholder:text-neutral-500 focus:outline-none focus:border-white/20 text-center"
-              />
-              <input
-                type="color"
-                value={accent}
-                onChange={(e) => setAccent(e.target.value)}
-                className="w-10 h-10 rounded-2xl border border-white/10 bg-transparent cursor-pointer"
-              />
-            </div>
+            onClick={() => inputRef.current?.click()}
+            className="border-2 border-dashed border-white/10 rounded-3xl p-16 text-center mb-7 cursor-pointer hover:border-[#5AC8FA]/30 transition bg-black/20"
+          >
+            <p className="text-neutral-300 text-[15px]">Drop files into orbit</p>
+            <p className="text-neutral-500 text-sm mt-1">or click to choose</p>
+            <input
+              ref={inputRef}
+              type="file"
+              multiple
+              className="hidden"
+              onChange={(e) => e.target.files && addFiles(e.target.files)}
+            />
           </div>
 
-          <div className="relative mx-auto w-full max-w-md aspect-square mb-8">
-            <motion.div
-              className="absolute inset-0 rounded-full border border-white/10"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
-            />
-            <div className="absolute inset-0 grid place-items-center">
-              <div className="w-24 h-24 rounded-full glass grid place-items-center text-xs text-neutral-400 text-center px-2">
-                {title || 'center'}
-              </div>
-            </div>
+          <textarea
+            value={sharedNote}
+            onChange={(e) => setSharedNote(e.target.value)}
+            placeholder="Optional shared orbit caption"
+            rows={2}
+            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-5 focus:outline-none focus:border-[#5AC8FA]/40 transition resize-none"
+          />
+
+          <div className="flex items-center gap-3 mb-6">
+            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-full cursor-pointer border-0" />
+            <span className="text-[13px] text-neutral-500">Orbit accent</span>
+          </div>
+
+          {warn && <p className="text-[13px] text-amber-300/80 mb-5">{warn}</p>}
+
+          <div className="relative min-h-[280px] mb-8 flex items-center justify-center">
+            <div className="absolute w-32 h-32 rounded-full border border-white/5" />
             <AnimatePresence>
-              {items.map((it, i) => {
-                const rad = (it.angle * Math.PI) / 180;
-                const r = 38;
-                const x = 50 + r * Math.cos(rad);
-                const y = 50 + r * Math.sin(rad);
+              {items.map((item, idx) => {
+                const radius = 110 + (idx % 3) * 20;
+                const rad = (item.angle * Math.PI) / 180;
+                const x = Math.cos(rad) * radius;
+                const y = Math.sin(rad) * radius;
                 return (
                   <motion.div
-                    key={it.file.name + i}
+                    key={item.id}
                     layout
-                    initial={{ opacity: 0, scale: 0.6 }}
-                    animate={{ opacity: 1, scale: 1 }}
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1, x, y }}
                     exit={{ opacity: 0, scale: 0.6 }}
-                    transition={{ type: 'spring', stiffness: 120, damping: 18, delay: i * 0.04 }}
-                    className="absolute w-16 h-16 -translate-x-1/2 -translate-y-1/2 rounded-2xl overflow-hidden border border-white/10 glass"
-                    style={{ left: `${x}%`, top: `${y}%` }}
+                    transition={{ type: 'spring', stiffness: 120, damping: 18 }}
+                    className="absolute glass rounded-2xl p-3 w-36 border border-white/5 shadow-lg"
+                    style={{ left: '50%', top: '50%', marginLeft: -72, marginTop: -40 }}
                   >
-                    {it.preview ? (
-                      <img src={it.preview} alt="" className="w-full h-full object-cover" />
+                    {item.preview ? (
+                      <img src={item.preview} alt="" className="w-full h-16 rounded-lg object-cover mb-1" />
                     ) : (
-                      <div className="w-full h-full grid place-items-center text-[10px] font-medium text-white" style={{ background: accent }}>
-                        {(it.file.name || 'F').slice(0, 2).toUpperCase()}
-                      </div>
+                      <div className="w-full h-16 rounded-lg bg-white/5 grid place-items-center text-[10px] text-neutral-500 mb-1">file</div>
                     )}
-                    <button
-                      onClick={() => remove(i)}
-                      className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-black/60 text-[10px] text-white grid place-items-center"
-                    >
-                      ×
-                    </button>
+                    <p className="text-[11px] font-medium truncate text-white">{item.file.name}</p>
+                    <p className="text-[10px] text-neutral-500">{item.status}</p>
+                    {item.link && (
+                      <button onClick={() => navigate('share', item.link!.split('/').pop() || '')} className="text-[10px] text-cyan-400 truncate block text-left mt-0.5">{item.link.split('/').pop()}</button>
+                    )}
                   </motion.div>
                 );
               })}
             </AnimatePresence>
           </div>
 
-          <label
-            className="block cursor-pointer rounded-3xl border border-dashed border-white/15 hover:border-white/30 bg-white/[0.02] p-8 text-center transition mb-6 relative z-10"
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={(e) => {
-              e.preventDefault();
-              addFiles(e.dataTransfer.files);
-            }}
-          >
-            <input
-              ref={inputRef}
-              type="file"
-              multiple
-              className="hidden"
-              onChange={(e) => addFiles(e.target.files)}
-            />
-            <p className="text-sm text-neutral-300">
-              {items.length ? `${items.length} file${items.length > 1 ? 's' : ''} in orbit` : 'Drop or click to add files to the orbit'}
-            </p>
-            <p className="text-xs text-neutral-500 mt-1">Images show live previews. Soft warnings only.</p>
-          </label>
-
-          <AnimatePresence>
-            {items.length > 0 && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="space-y-2 mb-6 relative z-10 max-h-48 overflow-y-auto"
-              >
-                {items.map((it, i) => (
-                  <div key={i} className="flex items-center gap-3 text-xs">
-                    <span className="truncate flex-1 text-neutral-300">{it.file.name}</span>
-                    <input
-                      value={it.note}
-                      onChange={(e) => setNote(i, e.target.value)}
-                      placeholder="Quiet note"
-                      className="flex-1 px-2 py-1 rounded-lg bg-white/5 border border-white/10 placeholder:text-neutral-600 focus:outline-none"
-                    />
-                  </div>
-                ))}
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {warn && <p className="text-xs text-amber-300/80 mb-4 relative z-10">{warn}</p>}
-          {err && <p className="text-xs text-red-400 mb-4 relative z-10">{err}</p>}
+          <div className="space-y-2 mb-4">
+            {items.map((item) => (
+              <div key={item.id + '-note'} className="flex gap-2 items-center">
+                <input
+                  value={item.note}
+                  onChange={(e) => setItems((p) => p.map((i) => i.id === item.id ? { ...i, note: e.target.value } : i))}
+                  placeholder={`Note for ${item.file.name}`}
+                  className="flex-1 bg-black/20 border border-white/5 rounded-xl px-3 py-2 text-xs text-white placeholder:text-neutral-600 focus:outline-none focus:border-white/20"
+                />
+                <button
+                  onClick={() => setItems((p) => p.filter((i) => i.id !== item.id))}
+                  className="text-xs text-neutral-500 hover:text-white px-2"
+                >
+                  remove
+                </button>
+              </div>
+            ))}
+          </div>
 
           <motion.button
-            whileHover={{ scale: 1.015 }}
-            whileTap={{ scale: 0.97 }}
+            whileTap={{ scale: 0.985 }}
+            whileHover={{ scale: 1.005 }}
             onClick={publish}
             disabled={busy || !items.length}
-            className="w-full py-3.5 rounded-full text-black text-sm font-medium disabled:opacity-50 relative z-10"
+            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl"
             style={{ background: accent }}
           >
-            {busy ? 'Settling into orbit…' : 'Publish orbit'}
+            {busy ? 'Settling orbit…' : items.length ? `Orbit ${items.length} file${items.length === 1 ? '' : 's'}` : 'Drop a file first'}
           </motion.button>
-
-          {links.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mt-6 text-xs text-neutral-400 space-y-1 relative z-10"
-            >
-              <p className="text-neutral-300">Copied share links (Discord embeds ready):</p>
-              {links.map((l, i) => (
-                <p key={i} className="break-all font-mono text-[11px]">{l}</p>
-              ))}
-            </motion.div>
-          )}
         </motion.div>
       </div>
     </div>

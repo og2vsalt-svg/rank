@@ -23,6 +23,14 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietmosaic')}
+            className="px-8 py-3.5 bg-[#BF5AF2] text-black rounded-full text-sm font-medium"
+          >
+            Open Mosaic
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quietresonance')}
             className="px-8 py-3.5 bg-[#BF5AF2] text-black rounded-full text-sm font-medium"
           >

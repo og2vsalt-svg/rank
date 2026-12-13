@@ -1,156 +1,185 @@
-import { useState, useEffect, useCallback } from 'react';
-import { motion } from 'framer-motion';
+import { useState, useCallback, useRef } from 'react';
+import { motion, AnimatePresence, Reorder } from 'framer-motion';
 import Navbar from './Navbar';
 import { publishLocalFile, shareUrls } from '../lib/cloudShare';
+import { useRouter } from './Router';
+
+type Item = {
+  file: File;
+  preview?: string;
+  id: string;
+  status: 'queued' | 'uploading' | 'done' | 'error';
+  link?: string;
+  error?: string;
+  note: string;
+};
 
 export default function QuietLumenForgePage() {
-  const [file, setFile] = useState<File | null>(null);
-  const [caption, setCaption] = useState('');
-  const [title, setTitle] = useState('');
+  const { navigate } = useRouter();
+  const [items, setItems] = useState<Item[]>([]);
+  const [sharedTitle, setSharedTitle] = useState('');
+  const [sharedNote, setSharedNote] = useState('');
   const [accent, setAccent] = useState('#0A84FF');
-  const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState<{ embed?: string; warn?: string | null; id?: string } | null>(null);
-  const [err, setErr] = useState('');
-  const [previewUrl, setPreviewUrl] = useState('');
+  const [warn, setWarn] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    if (file) {
-      const url = URL.createObjectURL(file);
-      setPreviewUrl(url);
-      return () => URL.revokeObjectURL(url);
-    }
-    setPreviewUrl('');
-  }, [file]);
+  const addFiles = useCallback((list: FileList | File[]) => {
+    const arr = Array.from(list);
+    const total = arr.reduce((s, f) => s + f.size, 0);
+    setWarn(total > 48_000_000 ? 'Large batch — may feel slower while mapping. No hard limits.' : null);
+    const next: Item[] = arr.map((file) => ({
+      file,
+      id: Math.random().toString(36).slice(2, 10),
+      status: 'queued',
+      note: '',
+      preview: file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined,
+    }));
+    setItems((p) => [...p, ...next]);
+  }, []);
 
-  async function publish() {
-    if (!file) return;
+  const publish = async () => {
+    if (!items.length || busy) return;
     setBusy(true);
-    setErr('');
-    setResult(null);
-    try {
-      const res = await publishLocalFile(file, {
-        caption: caption.trim() || note.trim() || undefined,
-        color: accent,
-        cardTitle: title.trim() || file.name,
-        meta: { note: note.trim() || null },
-      });
-      if (!res.ok) throw new Error(res.error || 'forge failed');
-      setResult({ embed: res.embed, warn: res.warn || null, id: res.id });
-    } catch (e: any) {
-      setErr(e?.message || 'could not forge the share');
-    } finally {
-      setBusy(false);
+    for (const item of items) {
+      if (item.status === 'done') continue;
+      setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'uploading' } : i));
+      try {
+        const caption = [sharedTitle.trim(), sharedNote.trim(), item.note.trim()].filter(Boolean).join(' · ') || item.file.name;
+        const res = await publishLocalFile(item.file, {
+          caption,
+          color: accent,
+          cardTitle: sharedTitle.trim() || item.file.name,
+          meta: { desk: 'quietlumenforge', sharedTitle: sharedTitle.trim() || null, sharedNote: sharedNote.trim() || null },
+        });
+        const link = res.ok && res.id ? shareUrls(res.id).app : undefined;
+        setItems((p) => p.map((i) =>
+          i.id === item.id
+            ? { ...i, status: res.ok ? 'done' : 'error', link, error: res.error }
+            : i
+        ));
+      } catch (e: any) {
+        setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'error', error: e.message } : i));
+      }
     }
-  }
+    setBusy(false);
+  };
 
   return (
     <div className="mesh min-h-screen">
       <Navbar />
-      <div className="pt-28 pb-20 px-5 max-w-5xl mx-auto">
+      <div className="pt-28 pb-24 px-5 max-w-2xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 100, damping: 20 }}
-          className="grid md:grid-cols-2 gap-8"
+          transition={{ type: 'spring', stiffness: 85, damping: 20 }}
+          className="glass rounded-[42px] p-8 md:p-12 border border-white/5 relative overflow-hidden"
         >
-          <div>
-            <p className="text-[#0A84FF] text-sm font-medium mb-2 tracking-wide">quiet lumen forge</p>
-            <h1 className="text-4xl font-semibold mb-3 tracking-tight">forge a quiet share.</h1>
-            <p className="text-neutral-400 text-sm mb-8 max-w-md leading-relaxed">
-              Drop a local file. Craft a title, caption, and quiet note. Choose an accent. Watch a live Discord-style preview form. Soft size warnings only — never hard limits. Polished embeds on every link. Apple-style springs on frosted glass.
-            </p>
+          <div className="absolute -top-20 -right-20 w-64 h-64 bg-[#0A84FF]/10 rounded-full blur-3xl pointer-events-none" />
+          <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Lumen Forge</p>
+          <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Shape the drop.</h1>
+          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
+            Drop local files. Reorder them freely with soft springs. Shared title and note weave through each. Live previews, per-file quiet notes. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted Apple-style animations on frosted glass.
+          </p>
 
-            <div
-              onDragOver={(e) => e.preventDefault()}
-              onDrop={(e) => {
-                e.preventDefault();
-                const f = e.dataTransfer.files[0];
-                if (f) setFile(f);
-              }}
-              className="glass rounded-3xl p-6 mb-6 border-dashed border-white/20"
-            >
-              <label className="block cursor-pointer">
-                <input
-                  type="file"
-                  className="hidden"
-                  onChange={(e) => {
-                    const f = e.target.files?.[0];
-                    if (f) setFile(f);
-                  }}
-                />
-                <p className="text-sm text-neutral-300 mb-4">drop a file or click to choose</p>
-                {file && (
-                  <p className="text-xs text-neutral-400 mb-4 truncate">{file.name} · {(file.size / 1024 / 1024).toFixed(1)} MB</p>
-                )}
-                <input
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  placeholder="card title (optional)"
-                  className="w-full rounded-2xl bg-black/30 border border-white/10 px-4 py-3 text-sm outline-none focus:border-[#0A84FF]/60 transition mb-3"
-                />
-                <input
-                  value={caption}
-                  onChange={(e) => setCaption(e.target.value)}
-                  placeholder="short caption"
-                  className="w-full rounded-2xl bg-black/30 border border-white/10 px-4 py-3 text-sm outline-none focus:border-[#0A84FF]/60 transition mb-3"
-                />
-                <textarea
-                  value={note}
-                  onChange={(e) => setNote(e.target.value)}
-                  placeholder="quiet note (appears in the embed)"
-                  rows={3}
-                  className="w-full rounded-2xl bg-black/30 border border-white/10 px-4 py-3 text-sm outline-none focus:border-[#0A84FF]/60 transition mb-3 resize-none"
-                />
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="text-xs text-neutral-500">accent</span>
-                  <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-10 h-8 rounded-lg bg-transparent border-0" />
-                </div>
-                <button
-                  onClick={publish}
-                  disabled={!file || busy}
-                  className="rounded-full bg-white text-black px-5 py-2.5 text-sm font-medium disabled:opacity-50 active:scale-[0.98] transition"
-                >
-                  {busy ? 'forging…' : 'forge share'}
-                </button>
-              </label>
-              {err && <p className="text-red-400 text-sm mt-3">{err}</p>}
-              {result?.warn && <p className="text-amber-300 text-sm mt-3">large file. may feel slow while it settles. no hard limit.</p>}
-              {result?.embed && (
-                <p className="text-sm text-neutral-300 mt-3 break-all">
-                  share link <a href={result.embed} className="text-[#64d2ff] underline" target="_blank" rel="noreferrer">{result.embed}</a>
-                </p>
-              )}
-            </div>
+          <div
+            onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('ring-2', 'ring-[#0A84FF]/30'); }}
+            onDragLeave={(e) => e.currentTarget.classList.remove('ring-2', 'ring-[#0A84FF]/30')}
+            onDrop={(e) => {
+              e.preventDefault();
+              e.currentTarget.classList.remove('ring-2', 'ring-[#0A84FF]/30');
+              if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+            }}
+            onClick={() => inputRef.current?.click()}
+            className="border-2 border-dashed border-white/10 rounded-3xl p-16 text-center mb-7 cursor-pointer hover:border-[#0A84FF]/30 transition bg-black/20"
+          >
+            <p className="text-neutral-300 text-[15px]">Drop files to forge</p>
+            <p className="text-neutral-500 text-sm mt-1">or click to choose</p>
+            <input
+              ref={inputRef}
+              type="file"
+              multiple
+              className="hidden"
+              onChange={(e) => e.target.files && addFiles(e.target.files)}
+            />
           </div>
 
-          <div>
-            <p className="text-xs text-neutral-500 mb-3 tracking-wide uppercase">live embed preview</p>
-            <motion.div
-              layout
-              className="glass rounded-3xl p-6 overflow-hidden"
-              style={{ borderColor: accent + '40' }}
-            >
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-2xl" style={{ background: accent }} />
-                <div>
-                  <p className="text-sm font-medium">{title || file?.name || 'untitled share'}</p>
-                  <p className="text-xs text-neutral-500">rankvault</p>
-                </div>
-              </div>
-              {previewUrl && file?.type.startsWith('image/') && (
-                <img src={previewUrl} alt="" className="w-full rounded-2xl mb-4 max-h-48 object-cover" />
-              )}
-              <p className="text-sm text-neutral-300 mb-2">{caption || 'a quiet share'}</p>
-              <p className="text-xs text-neutral-500 leading-relaxed">{note || 'crafted in the lumen forge. soft springs. polished embeds.'}</p>
-              <div className="mt-4 pt-4 border-t border-white/10 text-[10px] text-neutral-600">
-                discord embed · every link ships with this
-              </div>
-            </motion.div>
-            <p className="text-xs text-neutral-600 mt-4 leading-relaxed">
-              The preview approximates the Discord/OG embed. Actual embeds are generated server-side for every share link.
-            </p>
+          <input
+            value={sharedTitle}
+            onChange={(e) => setSharedTitle(e.target.value)}
+            placeholder="Optional shared title"
+            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-3 focus:outline-none focus:border-[#0A84FF]/40 transition"
+          />
+          <textarea
+            value={sharedNote}
+            onChange={(e) => setSharedNote(e.target.value)}
+            placeholder="Optional shared note"
+            rows={2}
+            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-5 focus:outline-none focus:border-[#0A84FF]/40 transition resize-none"
+          />
+
+          <div className="flex items-center gap-3 mb-6">
+            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-full cursor-pointer border-0" />
+            <span className="text-[13px] text-neutral-500">Forge accent</span>
           </div>
+
+          {warn && <p className="text-[13px] text-amber-300/80 mb-5">{warn}</p>}
+
+          <Reorder.Group axis="y" values={items} onReorder={setItems} className="space-y-3">
+            <AnimatePresence>
+              {items.map((item) => (
+                <Reorder.Item key={item.id} value={item} className="list-none">
+                  <motion.div
+                    layout
+                    initial={{ opacity: 0, y: 14, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    transition={{ type: 'spring', stiffness: 210, damping: 23 }}
+                    className="glass rounded-2xl p-4 flex flex-col gap-3 border border-white/5 cursor-grab active:cursor-grabbing"
+                  >
+                    <div className="flex items-center gap-4">
+                      {item.preview ? (
+                        <img src={item.preview} alt="" className="w-14 h-14 rounded-xl object-cover" />
+                      ) : (
+                        <div className="w-14 h-14 rounded-xl bg-white/5 grid place-items-center text-[11px] text-neutral-500">file</div>
+                      )}
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-medium truncate text-white">{item.file.name}</p>
+                        <p className="text-xs text-neutral-500">{(item.file.size / 1024 / 1024).toFixed(1)} MB · {item.status}</p>
+                        {item.link && (
+                          <button onClick={() => navigate('share', item.link!.split('/').pop() || '')} className="text-xs text-blue-400 truncate block mt-0.5 text-left">{item.link}</button>
+                        )}
+                        {item.error && <p className="text-xs text-red-400 mt-0.5">{item.error}</p>}
+                      </div>
+                      <button
+                        onClick={() => setItems((p) => p.filter((i) => i.id !== item.id))}
+                        className="text-xs text-neutral-500 hover:text-white px-2"
+                      >
+                        remove
+                      </button>
+                    </div>
+                    <input
+                      value={item.note}
+                      onChange={(e) => setItems((p) => p.map((i) => i.id === item.id ? { ...i, note: e.target.value } : i))}
+                      placeholder="Optional note for this file"
+                      className="w-full bg-black/20 border border-white/5 rounded-xl px-3 py-2 text-xs text-white placeholder:text-neutral-600 focus:outline-none focus:border-white/20"
+                    />
+                  </motion.div>
+                </Reorder.Item>
+              ))}
+            </AnimatePresence>
+          </Reorder.Group>
+
+          <motion.button
+            whileTap={{ scale: 0.985 }}
+            whileHover={{ scale: 1.005 }}
+            onClick={publish}
+            disabled={busy || !items.length}
+            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl mt-6"
+            style={{ background: accent }}
+          >
+            {busy ? 'Forging…' : items.length ? `Forge ${items.length} file${items.length === 1 ? '' : 's'}` : 'Drop a file first'}
+          </motion.button>
         </motion.div>
       </div>
     </div>

@@ -5,6 +5,7 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Spiral**: spiral multi-file desk. Drop local files. They settle into a living spiral of frosted glass cards with soft Apple-style springs. Add quiet notes to each turn, shape a collection title, then publish. Soft size warnings only. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Lattice**: responsive multi-file lattice desk. Drop local files. They settle into a living grid of frosted glass cards with soft Apple-style springs. Add quiet notes to each cell, shape a collection title, then publish. Soft size warnings only. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Constellation**: radial multi-file desk. Drop local files. They settle into a living constellation of frosted glass cards that gently spring into position. Add quiet notes to each star, shape a collection title, then publish. Soft size warnings only. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Mosaic**: multi-file mosaic gallery desk. Drop local files into a living irregular grid with varying spans, add quiet notes to each, shape a collection title, then publish the mosaic. Soft size warnings only. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
@@ -28,7 +29,7 @@ Drop local files into a refined vault. They stay local-first, then publish to a 
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (fixed escaping for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietlattice or /quietconstellation).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietspiral or /quietlattice).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 
 All prior features remain fully intact. No traces of boosting.

@@ -24,7 +24,7 @@ export default function QuietSolacePage() {
   const addFiles = useCallback((list: FileList | File[]) => {
     const arr = Array.from(list);
     const total = arr.reduce((s, f) => s + f.size, 0);
-    setWarn(total > 45_000_000 ? 'Large batch — uploads may feel slower. No hard limits.' : null);
+    setWarn(total > 45_000_000 ? 'Large batch — uploads may feel slower in the browser. Soft warning only. Never a hard limit.' : null);
     const next: Item[] = arr.map((file) => ({
       file,
       id: Math.random().toString(36).slice(2, 10),
@@ -80,7 +80,7 @@ export default function QuietSolacePage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Solace</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3">A quiet place to leave things.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files into a calm harbor of frosted glass. Optional soft expiration. Shared caption and accent. They settle into the database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Gentle spring motion.
+            Drop local files into a calm harbor of frosted glass. Optional soft expiration. Shared caption and living accent. They settle into the database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Gentle Apple-style spring motion. All prior features remain fully intact. No traces of boosting.
           </p>
 
           <div

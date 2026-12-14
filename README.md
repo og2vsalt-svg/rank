@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Constellation**: scatter local files as stars across a dark sky. Each settles with soft spring motion. Shared sky title and caption, per-star quiet notes. Soft size warnings only. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+- **Quiet Polaroid**: drop local files onto a desk of polaroid frames. Each tilts gently into place with Apple-style springs. Scribble notes on the borders. Soft size warnings only. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Orchard**: plant local files into a living grove of frosted glass cards that gently spring into place. Shared grove note, per-file quiet notes. Soft size warnings only. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Lockbox**: seal local files behind a quiet passphrase. Soft Apple-style springs. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. All prior features remain fully intact. No traces of boosting.
 - **Quiet Chronicle**: drop local files onto a living timeline. Each settles into its moment with soft springs. Shared chapter, per-file notes and dates. Soft size warnings only. Polished Discord embeds on every link. All prior features remain fully intact. No traces of boosting.
@@ -19,7 +21,7 @@ All prior features remain fully intact. No traces of boosting.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (fixed escaping for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietorchard or /quietlockbox).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietconstellation or /quietpolaroid).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 
 All prior features remain fully intact. No traces of boosting.

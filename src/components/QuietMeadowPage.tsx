@@ -1,225 +1,177 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useVault } from './VaultContext';
-import { publishLocalFile, shareUrls, listPublicShares } from '../lib/cloudShare';
+import Navbar from './Navbar';
+import { publishLocalFile, shareUrls } from '../lib/cloudShare';
+import { useRouter } from './Router';
+
+type Item = {
+  file: File;
+  preview?: string;
+  id: string;
+  status: 'queued' | 'uploading' | 'done' | 'error';
+  link?: string;
+  error?: string;
+  note: string;
+};
 
 export default function QuietMeadowPage() {
-  const { addFiles } = useVault();
-  const [files, setFiles] = useState<File[]>([]);
-  const [caption, setCaption] = useState('');
-  const [color, setColor] = useState('#30D158');
-  const [status, setStatus] = useState<'idle' | 'uploading' | 'done' | 'error'>('idle');
-  const [results, setResults] = useState<{ id: string; name: string; embed: string; warn?: string | null }[]>([]);
-  const [error, setError] = useState('');
-  const [publicShares, setPublicShares] = useState<any[]>([]);
+  const { navigate } = useRouter();
+  const [items, setItems] = useState<Item[]>([]);
+  const [collectionTitle, setCollectionTitle] = useState('');
+  const [accent, setAccent] = useState('#34C759');
+  const [busy, setBusy] = useState(false);
+  const [warn, setWarn] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    listPublicShares(16).then(setPublicShares).catch(() => {});
-  }, []);
-
-  const onDrop = useCallback((list: FileList | File[]) => {
+  const addFiles = useCallback((list: FileList | File[]) => {
     const arr = Array.from(list);
-    setFiles((prev) => [...prev, ...arr]);
-    setStatus('idle');
-    setError('');
+    const total = arr.reduce((s, f) => s + f.size, 0);
+    setWarn(total > 48_000_000 ? 'Large batch — may feel slower while mapping. No hard limits.' : null);
+    const next: Item[] = arr.map((file) => ({
+      file,
+      id: Math.random().toString(36).slice(2, 10),
+      status: 'queued',
+      note: '',
+      preview: file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined,
+    }));
+    setItems((p) => [...p, ...next]);
   }, []);
 
-  const onFile = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files) onDrop(e.target.files);
-  };
-
-  const remove = (idx: number) => setFiles((f) => f.filter((_, i) => i !== idx));
-
-  const shareAll = async () => {
-    if (!files.length) return;
-    setStatus('uploading');
-    setError('');
-    setResults([]);
-    try {
-      await addFiles(files, 'meadow');
-      const out: typeof results = [];
-      for (const file of files) {
-        const res = await publishLocalFile(file, {
-          caption: caption || undefined,
-          color,
-          cardTitle: file.name,
-          author: 'rankvault',
-          meta: { desk: 'quietmeadow' },
+  const publish = async () => {
+    if (!items.length || busy) return;
+    setBusy(true);
+    for (const item of items) {
+      if (item.status === 'done') continue;
+      setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'uploading' } : i));
+      try {
+        const caption = [collectionTitle.trim(), item.note.trim()].filter(Boolean).join(' · ') || item.file.name;
+        const res = await publishLocalFile(item.file, {
+          caption,
+          color: accent,
+          cardTitle: item.file.name,
+          meta: { desk: 'quietmeadow', collectionTitle: collectionTitle.trim() || null },
         });
-        if (res.ok && res.id) {
-          const urls = shareUrls(res.id);
-          out.push({ id: res.id, name: file.name, embed: urls.embed, warn: res.warn || null });
-        } else {
-          out.push({ id: '', name: file.name, embed: '', warn: res.error || 'failed' });
-        }
+        const link = res.ok && res.id ? shareUrls(res.id).app : undefined;
+        setItems((p) => p.map((i) =>
+          i.id === item.id
+            ? { ...i, status: res.ok ? 'done' : 'error', link, error: res.error }
+            : i
+        ));
+      } catch (e: any) {
+        setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'error', error: e.message } : i));
       }
-      setResults(out);
-      setStatus('done');
-      listPublicShares(16).then(setPublicShares).catch(() => {});
-    } catch (e: any) {
-      setError(e?.message || 'something went wrong');
-      setStatus('error');
     }
+    setBusy(false);
   };
-
-  const large = files.some((f) => f.size > 40 * 1024 * 1024);
 
   return (
-    <div className="min-h-screen bg-[#0b0b0d] text-white pt-24 px-5 pb-20">
-      <div className="max-w-3xl mx-auto">
-        <motion.h1
-          initial={{ opacity: 0, y: 14 }}
+    <div className="mesh min-h-screen">
+      <Navbar />
+      <div className="pt-28 pb-24 px-5 max-w-3xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 100, damping: 20 }}
-          className="text-4xl sm:text-5xl font-semibold tracking-tight mb-3"
+          transition={{ type: 'spring', stiffness: 70, damping: 18 }}
+          className="glass rounded-[48px] p-8 md:p-12 border border-white/5 relative overflow-hidden"
         >
-          quiet meadow
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.08 }}
-          className="text-neutral-400 mb-10 leading-relaxed"
-        >
-          Drop local files into a soft meadow. They settle as spring-animated frosted glass grasses that gently sway in the breeze. Batch-publish to the database with polished Discord embeds. Soft size warnings only. No hard limits. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
-        </motion.p>
+          <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-[#34C759]/8 rounded-full blur-3xl pointer-events-none" />
+          <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Meadow</p>
+          <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Soft gathering.</h1>
+          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
+            Drop local files into a quiet meadow. They settle as gentle blades of frosted glass that rise and sway with soft Apple-style springs. Shape a collection title, add quiet notes to each, then publish. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations.
+          </p>
 
-        <div
-          className="glass rounded-3xl p-10 mb-6 text-center cursor-pointer border border-white/10 hover:border-[#30D158]/40 transition"
-          onDragOver={(e) => e.preventDefault()}
-          onDrop={(e) => {
-            e.preventDefault();
-            if (e.dataTransfer.files) onDrop(e.dataTransfer.files);
-          }}
-        >
-          <input type="file" onChange={onFile} className="hidden" id="meadow-file" multiple />
-          <label htmlFor="meadow-file" className="cursor-pointer block">
-            <div className="text-neutral-500 text-sm mb-1">drag files into the meadow or click</div>
-            <div className="text-xs text-neutral-600">multi-file · swaying grasses · discord embeds</div>
-          </label>
-        </div>
-
-        {large && (
-          <motion.div initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} className="text-amber-400 text-xs mb-5">
-            large drops in the meadow. the browser may feel slow while encoding or uploading. no hard limit.
-          </motion.div>
-        )}
-
-        <AnimatePresence>
-          {files.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6"
-            >
-              {files.map((f, i) => (
-                <motion.div
-                  key={f.name + i + f.size}
-                  initial={{ opacity: 0, y: 20, rotate: 5 }}
-                  animate={{ opacity: 1, y: 0, rotate: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{ type: 'spring', stiffness: 120, damping: 14, delay: i * 0.05 }}
-                  className="glass rounded-2xl p-4 text-center relative"
-                >
-                  <motion.div
-                    animate={{ rotate: [0, 4, -4, 0], y: [0, -2, 0] }}
-                    transition={{ repeat: Infinity, duration: 4 + (i % 5), ease: 'easeInOut' }}
-                    className="text-2xl mb-1"
-                    style={{ color }}
-                  >
-                    🌾
-                  </motion.div>
-                  <p className="text-xs truncate">{f.name}</p>
-                  <button onClick={() => remove(i)} className="absolute top-1 right-1 text-neutral-500 hover:text-white text-xs">×</button>
-                </motion.div>
-              ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        <input
-          value={caption}
-          onChange={(e) => setCaption(e.target.value)}
-          placeholder="optional shared caption for Discord cards"
-          className="w-full glass rounded-2xl px-4 py-3 text-sm mb-4 outline-none"
-        />
-
-        <div className="flex items-center gap-3 mb-8">
-          <label className="text-xs text-neutral-400">accent</label>
-          <input type="color" value={color} onChange={(e) => setColor(e.target.value)} className="w-10 h-10 rounded-full border-0 cursor-pointer" />
-        </div>
-
-        <motion.button
-          whileTap={{ scale: 0.97 }}
-          onClick={shareAll}
-          disabled={!files.length || status === 'uploading'}
-          className="w-full py-3.5 rounded-full bg-[#30D158] text-black font-medium disabled:opacity-50"
-        >
-          {status === 'uploading' ? 'settling…' : `settle ${files.length || ''} in the meadow`}
-        </motion.button>
-
-        <AnimatePresence>
-          {status === 'done' && results.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mt-8 space-y-3"
-            >
-              {results.map((r, i) => (
-                <motion.div
-                  key={r.id || i}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.05 }}
-                  className="glass rounded-2xl p-4"
-                >
-                  <p className="text-sm font-medium mb-1 truncate">{r.name}</p>
-                  {r.embed ? (
-                    <>
-                      <p className="text-xs text-neutral-400 break-all mb-2">{r.embed}</p>
-                      {r.warn && <p className="text-amber-400 text-xs mb-1">{r.warn}</p>}
-                      <button
-                        onClick={() => navigator.clipboard.writeText(r.embed)}
-                        className="text-xs text-[#30D158]"
-                      >
-                        copy embed link
-                      </button>
-                    </>
-                  ) : (
-                    <p className="text-xs text-red-400">{r.warn}</p>
-                  )}
-                </motion.div>
-              ))}
-            </motion.div>
-          )}
-          {status === 'error' && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 text-red-400 text-sm">
-              {error}
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {publicShares.length > 0 && (
-          <div className="mt-16">
-            <h2 className="text-lg font-medium mb-4 text-neutral-300">meadow nearby</h2>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {publicShares.map((s, i) => (
-                <motion.a
-                  key={s.id}
-                  href={`/s/${s.id}`}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.03 }}
-                  className="glass rounded-2xl p-3 text-center hover:bg-white/5 transition block"
-                >
-                  <div className="text-xl mb-1">🌾</div>
-                  <p className="text-xs truncate">{s.name}</p>
-                </motion.a>
-              ))}
-            </div>
+          <div
+            onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('ring-2', 'ring-[#34C759]/30'); }}
+            onDragLeave={(e) => e.currentTarget.classList.remove('ring-2', 'ring-[#34C759]/30')}
+            onDrop={(e) => {
+              e.preventDefault();
+              e.currentTarget.classList.remove('ring-2', 'ring-[#34C759]/30');
+              if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+            }}
+            onClick={() => inputRef.current?.click()}
+            className="border-2 border-dashed border-white/10 rounded-3xl p-16 text-center mb-7 cursor-pointer hover:border-[#34C759]/30 transition bg-black/20"
+          >
+            <p className="text-neutral-300 text-[15px]">Drop files into the meadow</p>
+            <p className="text-neutral-500 text-sm mt-1">or click to choose</p>
+            <input
+              ref={inputRef}
+              type="file"
+              multiple
+              className="hidden"
+              onChange={(e) => e.target.files && addFiles(e.target.files)}
+            />
           </div>
-        )}
+
+          <input
+            value={collectionTitle}
+            onChange={(e) => setCollectionTitle(e.target.value)}
+            placeholder="Optional meadow collection title"
+            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-5 focus:outline-none focus:border-[#34C759]/40 transition"
+          />
+
+          <div className="flex items-center gap-3 mb-6">
+            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-full cursor-pointer border-0" />
+            <span className="text-[13px] text-neutral-500">Meadow accent</span>
+          </div>
+
+          {warn && <p className="text-[13px] text-amber-300/80 mb-5">{warn}</p>}
+
+          <div className="grid gap-3 mb-6">
+            <AnimatePresence>
+              {items.map((item, idx) => (
+                <motion.div
+                  key={item.id}
+                  layout
+                  initial={{ opacity: 0, y: 20, rotate: -1 }}
+                  animate={{ opacity: 1, y: 0, rotate: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ type: 'spring', stiffness: 180, damping: 22, delay: idx * 0.03 }}
+                  className="glass rounded-2xl p-4 flex flex-col gap-3 border border-white/5"
+                >
+                  <div className="flex items-center gap-4">
+                    {item.preview ? (
+                      <img src={item.preview} alt="" className="w-14 h-14 rounded-xl object-cover" />
+                    ) : (
+                      <div className="w-14 h-14 rounded-xl bg-white/5 grid place-items-center text-[11px] text-neutral-500">file</div>
+                    )}
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium truncate text-white">{item.file.name}</p>
+                      <p className="text-xs text-neutral-500">{(item.file.size / 1024 / 1024).toFixed(1)} MB · {item.status}</p>
+                      {item.link && (
+                        <button onClick={() => navigate('share', item.link!.split('/').pop() || '')} className="text-xs text-green-400 truncate block mt-0.5 text-left">{item.link}</button>
+                      )}
+                      {item.error && <p className="text-xs text-red-400 mt-0.5">{item.error}</p>}
+                    </div>
+                    <button
+                      onClick={() => setItems((p) => p.filter((i) => i.id !== item.id))}
+                      className="text-xs text-neutral-500 hover:text-white px-2"
+                    >
+                      remove
+                    </button>
+                  </div>
+                  <input
+                    value={item.note}
+                    onChange={(e) => setItems((p) => p.map((i) => i.id === item.id ? { ...i, note: e.target.value } : i))}
+                    placeholder="Optional note for this blade"
+                    className="w-full bg-black/20 border border-white/5 rounded-xl px-3 py-2 text-xs text-white placeholder:text-neutral-600 focus:outline-none focus:border-white/20"
+                  />
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </div>
+
+          <motion.button
+            whileTap={{ scale: 0.985 }}
+            whileHover={{ scale: 1.005 }}
+            onClick={publish}
+            disabled={busy || !items.length}
+            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl"
+            style={{ background: accent }}
+          >
+            {busy ? 'Gathering…' : items.length ? `Gather ${items.length} file${items.length === 1 ? '' : 's'}` : 'Drop a file first'}
+          </motion.button>
+        </motion.div>
       </div>
     </div>
   );

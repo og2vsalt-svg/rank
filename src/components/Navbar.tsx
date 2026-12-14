@@ -12,6 +12,7 @@ export default function Navbar() {
     { to: 'quietmeadow', label: 'meadow' },
     { to: 'quietcanopy', label: 'canopy' },
     { to: 'quietlattice', label: 'lattice' },
+    { to: 'quietbreeze', label: 'breeze' },
     { to: 'quietlumencanvas', label: 'canvas' },
     { to: 'quietlumenhorizon', label: 'horizon' },
     { to: 'quietlumenprism', label: 'prism' },

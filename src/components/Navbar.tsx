@@ -9,6 +9,9 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'quietorchard', label: 'orchard' },
+    { to: 'quietlockbox', label: 'lockbox' },
+    { to: 'quietchronicle', label: 'chronicle' },
     { to: 'quietlumenpulse', label: 'pulse' },
     { to: 'quietlumenmist', label: 'mist' },
     { to: 'quietmeadow', label: 'meadow' },
@@ -49,12 +52,12 @@ export default function Navbar() {
             rank<span className="text-[#0A84FF]">vault</span>
           </button>
 
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden md:flex items-center gap-1 overflow-x-auto">
             {links.map((l) => (
               <button
                 key={l.to}
                 onClick={() => navigate(l.to)}
-                className={`px-3 py-1.5 rounded-full text-[13px] transition ${route === l.to || (l.to === 'home' && !route) ? 'bg-white/10 text-white' : 'text-neutral-400 hover:text-white'}`}
+                className={`px-3 py-1.5 rounded-full text-[13px] transition shrink-0 ${route === l.to || (l.to === 'home' && !route) ? 'bg-white/10 text-white' : 'text-neutral-400 hover:text-white'}`}
               >
                 {l.label}
               </button>
@@ -76,7 +79,7 @@ export default function Navbar() {
           </div>
         </motion.nav>
         {open && (
-          <div className="md:hidden mt-2 glass rounded-3xl p-4 space-y-1">
+          <div className="md:hidden mt-2 glass rounded-3xl p-4 space-y-1 max-h-80 overflow-y-auto">
             {links.map((l) => (
               <button key={l.to} onClick={() => { navigate(l.to); setOpen(false); }} className="block w-full text-left px-3 py-2 text-sm text-neutral-300 hover:text-white rounded-xl">{l.label}</button>
             ))}

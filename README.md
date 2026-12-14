@@ -5,6 +5,7 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Dune**: drop local files. Each settles into a soft layered dune with gentle Apple-style springs. Scribble notes on each. Shared dune caption. Soft size warnings only. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Gallery**: drop local files into a living masonry wall of frosted cards. Images settle with soft Apple-style springs. Per-piece captions and a shared collection note. Soft size warnings only. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Journal**: write a quiet entry and optionally bind local files alongside the words. Soft springs settle the page. Publish for professional embeds. Soft size warnings only. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Cascade**: drop local files. They cascade downward with staggered Apple-style springs into frosted cards. Per-piece quiet notes, shared title. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
@@ -24,7 +25,7 @@ All prior features remain fully intact. No traces of boosting.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (fixed escaping for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietgallery or /quietjournal).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietgallery or /quietdune).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 
 All prior features remain fully intact. No traces of boosting.

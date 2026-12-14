@@ -1,157 +1,282 @@
-import { useState, useEffect } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import Navbar from './Navbar';
-import { publishLocalFile, shareUrls } from '../lib/cloudShare';
+import { Upload, Share2, AlertTriangle, Image as ImageIcon, FileText, Music, Video, File, X, Waves } from 'lucide-react';
+import { publishLocalFile } from '../lib/cloudShare';
+import { useVault } from './VaultContext';
+
+type TideItem = {
+  id: string;
+  file: File;
+  note: string;
+  preview?: string;
+};
 
 export default function QuietTidePage() {
-  const [files, setFiles] = useState<File[]>([]);
-  const [accent, setAccent] = useState('#5AC8FA');
-  const [note, setNote] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [warn, setWarn] = useState('');
-  const [links, setLinks] = useState<string[]>([]);
-  const [err, setErr] = useState('');
-  const [phase, setPhase] = useState(0);
+  const { addFiles } = useVault();
+  const [items, setItems] = useState<TideItem[]>([]);
+  const [title, setTitle] = useState('');
+  const [tideNote, setTideNote] = useState('');
+  const [accent, setAccent] = useState('#64D2FF');
+  const [publishing, setPublishing] = useState(false);
+  const [result, setResult] = useState<{ id: string; embed: string; warn?: string | null } | null>(null);
+  const [warn, setWarn] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    const id = setInterval(() => setPhase((p) => p + 0.02), 16);
-    return () => clearInterval(id);
-  }, []);
-
-  const onDrop = (list: FileList | null) => {
-    const next = Array.from(list || []);
-    setFiles((prev) => [...prev, ...next].slice(0, 10));
-    const big = next.some((f) => f.size > 40 * 1024 * 1024);
-    setWarn(big ? 'some waves are heavy. the browser may pause while it settles. no hard limit.' : '');
+  const placeItems = (files: File[]) => {
+    const next: TideItem[] = files.map((f) => {
+      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      let preview: string | undefined;
+      if (f.type.startsWith('image/')) {
+        preview = URL.createObjectURL(f);
+      }
+      return { id, file: f, note: '', preview };
+    });
+    setItems(prev => [...prev, ...next]);
+    const big = files.find(f => f.size > 40 * 1024 * 1024);
+    if (big) setWarn('Large file detected. Encoding and upload may feel slower. No hard limit.');
   };
 
-  const remove = (i: number) => setFiles((prev) => prev.filter((_, idx) => idx !== i));
+  const onDrop = useCallback((e: React.DragEvent) => {
+    e.preventDefault();
+    const list = Array.from(e.dataTransfer.files);
+    if (!list.length) return;
+    placeItems(list);
+  }, []);
+
+  const onFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!e.target.files) return;
+    placeItems(Array.from(e.target.files));
+    if (fileRef.current) fileRef.current.value = '';
+  };
+
+  const updateNote = (id: string, note: string) => {
+    setItems(prev => prev.map(it => it.id === id ? { ...it, note } : it));
+  };
+
+  const remove = (id: string) => {
+    setItems(prev => {
+      const item = prev.find(it => it.id === id);
+      if (item?.preview) URL.revokeObjectURL(item.preview);
+      return prev.filter(it => it.id !== id);
+    });
+  };
+
+  const primary = items[0]?.file;
+  const previewTitle = title || primary?.name || 'Untitled tide';
+  const previewNote = tideNote || items.map(it => it.note).filter(Boolean).join(' · ') || 'A quiet tide from rankvault.';
 
   const publish = async () => {
-    if (files.length === 0) {
-      setErr('drop at least one local file');
-      return;
-    }
-    setBusy(true);
-    setErr('');
-    setLinks([]);
-    const made: string[] = [];
+    if (!items.length) return;
+    setPublishing(true);
     try {
-      for (const file of files) {
-        const res = await publishLocalFile(file, {
-          caption: note.trim() || 'tidal drop',
-          cardTitle: file.name,
-          color: accent,
-          meta: { desk: 'tide', note: note.trim() },
-        });
-        if (!res.ok || !res.id) {
-          setErr(res.error || `failed on ${file.name}`);
-          break;
-        }
-        if (res.warn) setWarn(res.warn);
-        made.push(shareUrls(res.id).app);
+      const files = items.map(it => it.file);
+      await addFiles(files as any);
+      const caption = [
+        tideNote,
+        ...items.map((it, i) => it.note ? `${i + 1}. ${it.note}` : null).filter(Boolean),
+      ].filter(Boolean).join('\n');
+      const res = await publishLocalFile(primary, {
+        cardTitle: title || primary.name,
+        caption: caption || 'Quiet tide arrangement',
+        color: accent,
+        meta: {
+          tide: items.map(it => ({ name: it.file.name, note: it.note, size: it.file.size })),
+          kind: 'tide',
+        },
+      });
+      if (res.ok && res.id && res.embed) {
+        setResult({ id: res.id, embed: res.embed, warn: res.warn });
+        items.forEach(it => it.preview && URL.revokeObjectURL(it.preview));
+        setItems([]);
+        setTitle('');
+        setTideNote('');
+      } else {
+        alert(res.error || 'Publish failed');
       }
-      setLinks(made);
-      if (made[0]) {
-        try { await navigator.clipboard.writeText(made.join('\n')); } catch {}
-      }
-    } catch (e: any) {
-      setErr(e?.message || 'publish failed');
     } finally {
-      setBusy(false);
+      setPublishing(false);
     }
+  };
+
+  const iconFor = (type: string) => {
+    if (type.startsWith('image/')) return <ImageIcon className="w-4 h-4" />;
+    if (type.startsWith('video/')) return <Video className="w-4 h-4" />;
+    if (type.startsWith('audio/')) return <Music className="w-4 h-4" />;
+    if (type.includes('text') || type.includes('pdf')) return <FileText className="w-4 h-4" />;
+    return <File className="w-4 h-4" />;
   };
 
   return (
-    <div className="mesh min-h-screen">
-      <Navbar />
-      <div className="pt-28 pb-20 px-5 max-w-2xl mx-auto">
+    <div className="min-h-screen bg-[#0b0b0d] text-white p-6 md:p-12">
+      <div className="max-w-5xl mx-auto space-y-10">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 110, damping: 16 }}
-          className="glass rounded-[32px] p-8"
+          transition={{ type: 'spring', stiffness: 120, damping: 22 }}
+          className="text-center space-y-3"
         >
-          <p className="text-sm mb-2 tracking-wide" style={{ color: accent }}>tide</p>
-          <h1 className="text-3xl font-semibold mb-3 tracking-tight">files wash in on a quiet tide.</h1>
-          <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-            Drop several local files. They settle into a soft tidal wave of frosted glass, rising and falling with a gentle spring. Share links unfurl with polished Discord cards. Large files receive only a soft warning of possible slowness. No hard limits. Prior desks stay fully intact.
-          </p>
-          <div className="flex items-center gap-3 mb-4">
-            <label className="text-xs text-neutral-500">accent</label>
-            <input
-              type="color"
-              value={accent}
-              onChange={(e) => setAccent(e.target.value)}
-              className="w-10 h-10 rounded-full border border-white/10 bg-transparent cursor-pointer"
-            />
-            <span className="text-xs text-neutral-400">{accent}</span>
-          </div>
-          <textarea
-            value={note}
-            onChange={(e) => setNote(e.target.value)}
-            placeholder="optional note for the tide…"
-            rows={2}
-            className="w-full mb-4 px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-sm placeholder:text-neutral-500 focus:outline-none focus:border-[#5AC8FA]/50 transition resize-none"
-          />
-          <div className="relative h-64 mb-6 overflow-hidden rounded-2xl border border-white/10 bg-black/20">
-            <svg className="absolute inset-0 w-full h-full" preserveAspectRatio="none">
-              <path
-                d={`M0,${120 + Math.sin(phase) * 18} Q150,${90 + Math.sin(phase + 1) * 22} 300,${130 + Math.sin(phase + 0.5) * 16} T600,${110 + Math.sin(phase + 1.2) * 20} V256 H0 Z`}
-                fill={accent + '18'}
-                stroke={accent + '40'}
-                strokeWidth="1.5"
-              />
-            </svg>
-            <AnimatePresence>
-              {files.map((f, i) => {
-                const y = 40 + ((i * 28) % 140) + Math.sin(phase + i) * 12;
-                const x = 20 + (i * 48) % 280;
-                return (
+          <p className="text-xs tracking-[0.2em] text-[#64D2FF] uppercase">Quiet Tide</p>
+          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight">Let a quiet tide rise</h1>
+          <p className="text-neutral-400 text-lg">Drop local files. They settle into a living current of frosted glass cards that gently rise and fall with soft Apple-style springs. Add quiet notes to each, shape a collection title, then publish. Soft size warnings only.</p>
+        </motion.div>
+
+        <div className="grid lg:grid-cols-3 gap-8">
+          <div className="lg:col-span-2 space-y-6">
+            <motion.div
+              onDragOver={e => e.preventDefault()}
+              onDrop={onDrop}
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ type: 'spring', stiffness: 100, damping: 20 }}
+              className="relative glass rounded-3xl border border-white/10 p-8 text-center cursor-pointer hover:border-[#64D2FF]/40 transition-colors min-h-[180px]"
+              onClick={() => fileRef.current?.click()}
+            >
+              <Upload className="w-10 h-10 mx-auto mb-4 text-[#64D2FF]" />
+              <p className="text-lg">Drop files or click to browse</p>
+              <p className="text-sm text-neutral-500 mt-1">They form a quiet tide. No hard limits.</p>
+              <input ref={fileRef} type="file" multiple className="hidden" onChange={onFile} />
+            </motion.div>
+
+            {warn && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                className="flex items-center gap-2 text-amber-400 text-sm bg-amber-400/10 rounded-xl px-4 py-3"
+              >
+                <AlertTriangle className="w-4 h-4" />
+                {warn}
+              </motion.div>
+            )}
+
+            <div className="space-y-4">
+              <AnimatePresence>
+                {items.map((it, idx) => (
                   <motion.div
-                    key={f.name + i}
-                    initial={{ opacity: 0, y: 40 }}
-                    animate={{ opacity: 1, y, x }}
-                    exit={{ opacity: 0, y: -20 }}
-                    transition={{ type: 'spring', stiffness: 70, damping: 12 }}
-                    className="absolute px-3 py-1.5 rounded-full glass text-xs max-w-[130px] truncate"
-                    style={{ borderColor: accent + '55', top: 0, left: 0 }}
+                    key={it.id}
+                    initial={{ opacity: 0, x: idx % 2 === 0 ? -20 : 20, y: 12 }}
+                    animate={{ opacity: 1, x: 0, y: 0 }}
+                    exit={{ opacity: 0, x: idx % 2 === 0 ? -10 : 10 }}
+                    transition={{ type: 'spring', stiffness: 130, damping: 18, delay: idx * 0.04 }}
+                    className="glass rounded-2xl overflow-hidden border border-white/10 group relative flex items-stretch"
+                    style={{ marginLeft: idx % 3 === 0 ? 0 : idx % 3 === 1 ? '1.5rem' : '3rem' }}
                   >
-                    {f.name}
-                    <button type="button" onClick={() => remove(i)} className="ml-1 text-neutral-500 hover:text-white">×</button>
+                    <div className="w-24 h-24 bg-white/5 flex items-center justify-center flex-shrink-0">
+                      {it.preview ? (
+                        <img src={it.preview} alt="" className="w-full h-full object-cover" />
+                      ) : (
+                        <div className="text-[#64D2FF]">{iconFor(it.file.type)}</div>
+                      )}
+                    </div>
+                    <div className="flex-1 p-3 flex flex-col justify-center">
+                      <p className="text-sm truncate">{it.file.name}</p>
+                      <input
+                        value={it.note}
+                        onChange={e => updateNote(it.id, e.target.value)}
+                        placeholder="Quiet note for this wave"
+                        className="w-full bg-transparent text-xs text-neutral-400 focus:outline-none placeholder:text-neutral-600 mt-1"
+                      />
+                    </div>
+                    <button
+                      onClick={() => remove(it.id)}
+                      className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 bg-black/70 rounded-full p-1 text-xs transition"
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
                   </motion.div>
-                );
-              })}
-            </AnimatePresence>
+                ))}
+              </AnimatePresence>
+              {items.length === 0 && (
+                <div className="flex flex-col items-center justify-center py-16 text-neutral-500">
+                  <Waves className="w-8 h-8 mb-2 opacity-50" />
+                  <p className="text-sm">Tide awaits your files</p>
+                </div>
+              )}
+            </div>
           </div>
-          <label
-            className="block cursor-pointer rounded-2xl border border-dashed border-white/15 hover:border-[#5AC8FA]/40 p-6 text-center transition mb-4"
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={(e) => { e.preventDefault(); onDrop(e.dataTransfer.files); }}
-          >
-            <input type="file" multiple className="hidden" onChange={(e) => onDrop(e.target.files)} />
-            <p className="text-sm text-neutral-300">drop or click for local files (up to ten on the tide)</p>
-          </label>
-          {warn && <p className="text-xs text-amber-300/80 mb-3">{warn}</p>}
-          {err && <p className="text-xs text-red-400 mb-3">{err}</p>}
-          <motion.button
-            whileTap={{ scale: 0.97 }}
-            onClick={publish}
-            disabled={busy || files.length === 0}
-            className="w-full py-3 rounded-full text-white text-sm font-medium disabled:opacity-50 transition"
-            style={{ background: accent }}
-          >
-            {busy ? 'settling…' : 'publish tide'}
-          </motion.button>
-          {links.length > 0 && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-5 text-xs text-neutral-400 space-y-1">
-              <p>share links (copied):</p>
-              {links.map((l) => (
-                <div key={l} className="break-all">{l}</div>
-              ))}
+
+          <div className="space-y-6">
+            <div className="space-y-4">
+              <input
+                value={title}
+                onChange={e => setTitle(e.target.value)}
+                placeholder="Tide title"
+                className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-[#64D2FF]/50"
+              />
+              <textarea
+                value={tideNote}
+                onChange={e => setTideNote(e.target.value)}
+                placeholder="Overall quiet note for the embed"
+                rows={4}
+                className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-[#64D2FF]/50 resize-none"
+              />
+              <div className="flex items-center gap-3">
+                <label className="text-xs text-neutral-500">Accent</label>
+                <input type="color" value={accent} onChange={e => setAccent(e.target.value)} className="w-10 h-10 rounded-full border border-white/10 bg-transparent cursor-pointer" />
+              </div>
+            </div>
+
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              disabled={!items.length || publishing}
+              onClick={publish}
+              className="w-full py-3.5 bg-[#64D2FF] text-black rounded-full text-sm font-medium disabled:opacity-40 flex items-center justify-center gap-2"
+            >
+              <Share2 className="w-4 h-4" />
+              {publishing ? 'Publishing…' : 'Publish tide & generate embed'}
+            </motion.button>
+
+            <div className="space-y-4 pt-4 border-t border-white/10">
+              <div className="flex items-center gap-2 text-sm text-neutral-400">
+                Live Discord embed preview
+              </div>
+              <motion.div
+                layout
+                className="glass rounded-3xl overflow-hidden border border-white/10"
+                style={{ borderTopColor: accent, borderTopWidth: 4 }}
+              >
+                <div className="p-5 space-y-3">
+                  <p className="text-xs text-neutral-500">rankvault · tide</p>
+                  <h3 className="text-lg font-semibold leading-tight" style={{ color: accent }}>{previewTitle}</h3>
+                  <p className="text-sm text-neutral-300 leading-relaxed whitespace-pre-wrap">{previewNote}</p>
+                  {items.length > 0 && (
+                    <p className="text-xs text-neutral-500 pt-2 border-t border-white/10">
+                      {items.length} wave{items.length === 1 ? '' : 's'} in tide · primary {primary?.name}
+                    </p>
+                  )}
+                </div>
+              </motion.div>
+              <p className="text-xs text-neutral-500">The published link carries polished Open Graph / Discord embeds automatically. Notes travel in the caption.</p>
+            </div>
+          </div>
+        </div>
+
+        <AnimatePresence>
+          {result && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="glass rounded-3xl p-6 space-y-4 max-w-2xl mx-auto"
+            >
+              <p className="text-sm text-neutral-400">Tide ready. Discord embeds ship automatically on this link.</p>
+              <div className="flex items-center gap-2 bg-black/40 rounded-xl px-3 py-2 text-xs font-mono break-all">
+                {result.embed}
+              </div>
+              {result.warn && <p className="text-xs text-amber-400">{result.warn}</p>}
+              <div className="flex gap-2">
+                <button
+                  onClick={() => navigator.clipboard.writeText(result.embed)}
+                  className="flex-1 py-2 bg-white/10 rounded-full text-xs"
+                >
+                  Copy Link
+                </button>
+                <a href={result.embed} target="_blank" rel="noreferrer" className="flex-1 py-2 bg-[#64D2FF] text-black text-center rounded-full text-xs">
+                  Open
+                </a>
+              </div>
             </motion.div>
           )}
-        </motion.div>
+        </AnimatePresence>
       </div>
     </div>
   );

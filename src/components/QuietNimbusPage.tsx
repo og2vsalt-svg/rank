@@ -1,185 +1,185 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { publishLocalFile, shareUrls, listPublicShares, type CloudMeta } from '../lib/cloudShare';
 import Navbar from './Navbar';
+import { publishLocalFile, shareUrls } from '../lib/cloudShare';
+import { useRouter } from './Router';
+
+type Item = {
+  file: File;
+  preview?: string;
+  id: string;
+  status: 'queued' | 'uploading' | 'done' | 'error';
+  link?: string;
+  error?: string;
+  note: string;
+  drift: number;
+};
 
 export default function QuietNimbusPage() {
-  const [files, setFiles] = useState<File[]>([]);
-  const [caption, setCaption] = useState('');
-  const [color, setColor] = useState('#5AC8FA');
-  const [status, setStatus] = useState<'idle' | 'uploading' | 'done'>('idle');
-  const [results, setResults] = useState<{ id: string; name: string; embed: string }[]>([]);
-  const [recent, setRecent] = useState<CloudMeta[]>([]);
+  const { navigate } = useRouter();
+  const [items, setItems] = useState<Item[]>([]);
+  const [sharedNote, setSharedNote] = useState('');
+  const [accent, setAccent] = useState('#64D2FF');
+  const [busy, setBusy] = useState(false);
   const [warn, setWarn] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    listPublicShares(8).then(setRecent).catch(() => {});
-  }, []);
-
-  const onDrop = useCallback((list: FileList | File[]) => {
+  const addFiles = useCallback((list: FileList | File[]) => {
     const arr = Array.from(list);
-    if (arr.some(f => f.size > 40 * 1024 * 1024)) {
-      setWarn('large files detected. the browser may feel slow while uploading. no hard limit.');
-    } else setWarn(null);
-    setFiles(prev => [...prev, ...arr]);
-    setStatus('idle');
+    const total = arr.reduce((s, f) => s + f.size, 0);
+    setWarn(total > 48_000_000 ? 'Large batch — may feel slower while the nimbus drifts. No hard limits.' : null);
+    const next: Item[] = arr.map((file) => ({
+      file,
+      id: Math.random().toString(36).slice(2, 10),
+      status: 'queued',
+      note: '',
+      drift: Math.random() * 24 - 12,
+      preview: file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined,
+    }));
+    setItems((p) => [...p, ...next]);
   }, []);
 
-  const shareAll = async () => {
-    if (!files.length) return;
-    setStatus('uploading');
-    const out = [];
-    for (const file of files) {
-      const res = await publishLocalFile(file, {
-        caption: caption || undefined,
-        color,
-        cardTitle: file.name,
-        author: 'rankvault',
-        meta: { desk: 'quietnimbus' },
-      });
-      if (res.ok && res.id) {
-        out.push({
-          id: res.id,
-          name: file.name,
-          embed: shareUrls(res.id).embed,
+  const publish = async () => {
+    if (!items.length || busy) return;
+    setBusy(true);
+    for (const item of items) {
+      if (item.status === 'done') continue;
+      setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'uploading' } : i));
+      try {
+        const caption = [sharedNote.trim(), item.note.trim()].filter(Boolean).join(' · ') || item.file.name;
+        const res = await publishLocalFile(item.file, {
+          caption,
+          color: accent,
+          cardTitle: item.file.name,
+          meta: { desk: 'quietnimbus', sharedNote: sharedNote.trim() || null },
         });
+        const link = res.ok && res.id ? shareUrls(res.id).app : undefined;
+        setItems((p) => p.map((i) =>
+          i.id === item.id
+            ? { ...i, status: res.ok ? 'done' : 'error', link, error: res.error }
+            : i
+        ));
+      } catch (e: any) {
+        setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'error', error: e.message } : i));
       }
     }
-    setResults(out);
-    setFiles([]);
-    setStatus('done');
-    listPublicShares(8).then(setRecent).catch(() => {});
+    setBusy(false);
   };
 
   return (
     <div className="mesh min-h-screen">
       <Navbar />
-      <div className="min-h-screen bg-transparent text-white pt-24 px-5 pb-16 relative overflow-hidden">
-        {/* soft floating orbs */}
-        {Array.from({ length: 8 }).map((_, i) => (
+      <div className="pt-28 pb-24 px-5 max-w-2xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: 'spring', stiffness: 80, damping: 16 }}
+          className="glass rounded-[42px] p-8 md:p-12 border border-white/5 relative overflow-hidden"
+        >
           <motion.div
-            key={i}
-            className="absolute rounded-full pointer-events-none blur-2xl opacity-20"
-            style={{
-              width: 60 + (i % 4) * 20,
-              height: 60 + (i % 4) * 20,
-              background: color,
-              left: `${8 + (i * 12) % 80}%`,
-              top: `${15 + (i * 9) % 70}%`,
-            }}
-            animate={{
-              y: [0, -30, 0],
-              x: [0, (i % 2 ? 12 : -12), 0],
-              scale: [1, 1.1, 1],
-            }}
-            transition={{ duration: 8 + (i % 5), repeat: Infinity, ease: 'easeInOut', delay: i * 0.4 }}
+            className="absolute -top-40 -right-40 w-[420px] h-[420px] rounded-full blur-3xl pointer-events-none"
+            style={{ background: `${accent}22` }}
+            animate={{ x: [0, 30, -20, 0], y: [0, -15, 10, 0], scale: [1, 1.08, 0.96, 1] }}
+            transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
           />
-        ))}
+          <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Nimbus</p>
+          <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Cloud drop.</h1>
+          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
+            Drop local files into a soft nimbus of frosted glass. Each drifts gently into place with quiet Apple-style springs, floating like a living cloud. Shared caption, per-item notes, accent that glows. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted motion. Different from the pure file vault.
+          </p>
 
-        <div className="max-w-5xl mx-auto relative">
-          <motion.h1
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ type: 'spring', stiffness: 100, damping: 20 }}
-            className="text-4xl font-semibold tracking-tight mb-2"
+          <div
+            onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('ring-2', 'ring-current'); }}
+            onDragLeave={(e) => e.currentTarget.classList.remove('ring-2', 'ring-current')}
+            onDrop={(e) => {
+              e.preventDefault();
+              e.currentTarget.classList.remove('ring-2', 'ring-current');
+              if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+            }}
+            onClick={() => inputRef.current?.click()}
+            className="border-2 border-dashed border-white/10 rounded-3xl p-16 text-center mb-7 cursor-pointer hover:border-white/30 transition bg-black/20"
+            style={{ borderColor: `${accent}33` }}
           >
-            quiet nimbus
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.1 }}
-            className="text-neutral-400 mb-8 max-w-2xl"
-          >
-            Drop local files into a soft nimbus of floating light. They settle as gentle orbs of frosted glass with spring motion. Shared caption and cool accent. Lands in storage and the public record. Every link unfurls a polished Discord embed. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
-          </motion.p>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            <div>
-              <label
-                onDragOver={e => e.preventDefault()}
-                onDrop={e => { e.preventDefault(); onDrop(e.dataTransfer.files); }}
-                className="block rounded-3xl border-2 border-dashed border-white/20 bg-white/5 p-10 text-center cursor-pointer hover:border-white/40 transition"
-              >
-                <input type="file" multiple className="hidden" onChange={e => e.target.files && onDrop(e.target.files)} />
-                <div className="text-lg font-medium mb-1">drop files into the nimbus</div>
-                <div className="text-sm text-neutral-500">or click to browse · soft size warnings only</div>
-                {warn && <div className="mt-3 text-amber-300 text-sm">{warn}</div>}
-              </label>
-
-              {files.length > 0 && (
-                <div className="mt-4 space-y-2">
-                  {files.map((f, i) => (
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0, scale: 0.95 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ type: 'spring', stiffness: 200, damping: 20 }}
-                      className="flex justify-between text-sm bg-white/5 rounded-xl px-3 py-2"
-                    >
-                      <span className="truncate">{f.name}</span>
-                      <span className="text-neutral-500">{(f.size / 1024 / 1024).toFixed(1)} MB</span>
-                    </motion.div>
-                  ))}
-                </div>
-              )}
-
-              <div className="mt-6 space-y-4">
-                <input
-                  type="text"
-                  placeholder="shared caption (optional)"
-                  value={caption}
-                  onChange={e => setCaption(e.target.value)}
-                  className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-sm outline-none focus:border-white/30"
-                />
-                <div className="flex gap-4 items-center">
-                  <label className="text-sm text-neutral-400">accent</label>
-                  <input type="color" value={color} onChange={e => setColor(e.target.value)} className="w-12 h-10 rounded-xl bg-transparent border-0" />
-                </div>
-                <button
-                  onClick={shareAll}
-                  disabled={!files.length || status === 'uploading'}
-                  className="w-full rounded-2xl bg-white text-black font-medium py-3 disabled:opacity-40 transition hover:scale-[1.01] active:scale-[0.99]"
-                >
-                  {status === 'uploading' ? 'floating…' : 'float & publish'}
-                </button>
-              </div>
-
-              <AnimatePresence>
-                {results.length > 0 && (
-                  <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-6 space-y-3">
-                    {results.map(r => (
-                      <div key={r.id} className="bg-white/5 rounded-2xl p-4">
-                        <div className="font-medium">{r.name}</div>
-                        <a href={r.embed} className="text-sm text-blue-400 mt-2 inline-block" target="_blank" rel="noreferrer">{r.embed}</a>
-                      </div>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            <div>
-              <h2 className="text-lg font-medium mb-4">recent nimbus</h2>
-              <div className="space-y-3">
-                {recent.map(item => (
-                  <motion.a
-                    key={item.id}
-                    href={`/s/${item.id}`}
-                    initial={{ opacity: 0, x: 10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    whileHover={{ scale: 1.02 }}
-                    className="block bg-white/5 hover:bg-white/10 rounded-2xl p-4 transition"
-                  >
-                    <div className="font-medium truncate">{item.name}</div>
-                    <div className="text-xs text-neutral-500 mt-1">{item.caption || 'shared from rankvault'}</div>
-                  </motion.a>
-                ))}
-                {recent.length === 0 && <div className="text-neutral-500 text-sm">no public nimbus yet</div>}
-              </div>
-            </div>
+            <p className="text-neutral-300 text-[15px]">Drop files to drift</p>
+            <p className="text-neutral-500 text-sm mt-1">or click to choose</p>
+            <input
+              ref={inputRef}
+              type="file"
+              multiple
+              className="hidden"
+              onChange={(e) => e.target.files && addFiles(e.target.files)}
+            />
           </div>
-        </div>
+
+          <textarea
+            value={sharedNote}
+            onChange={(e) => setSharedNote(e.target.value)}
+            placeholder="Optional shared nimbus caption"
+            rows={2}
+            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-5 focus:outline-none focus:border-white/40 transition resize-none"
+          />
+
+          <div className="flex items-center gap-3 mb-6">
+            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-full cursor-pointer border-0" />
+            <span className="text-[13px] text-neutral-500">Nimbus accent</span>
+          </div>
+
+          {warn && <p className="text-[13px] text-amber-300/80 mb-5">{warn}</p>}
+
+          <AnimatePresence>
+            {items.map((item, idx) => (
+              <motion.div
+                key={item.id}
+                layout
+                initial={{ opacity: 0, y: 40, x: item.drift, scale: 0.92 }}
+                animate={{ opacity: 1, y: 0, x: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9, y: -20 }}
+                transition={{ type: 'spring', stiffness: 120, damping: 18, delay: idx * 0.07 }}
+                className="glass rounded-2xl p-4 flex flex-col gap-3 mb-3 border border-white/5"
+                style={{ transform: `translateX(${item.drift * 0.3}px)` }}
+              >
+                <div className="flex items-center gap-4">
+                  {item.preview ? (
+                    <img src={item.preview} alt="" className="w-14 h-14 rounded-xl object-cover" />
+                  ) : (
+                    <div className="w-14 h-14 rounded-xl bg-white/5 grid place-items-center text-[11px] text-neutral-500">file</div>
+                  )}
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-medium truncate text-white">{item.file.name}</p>
+                    <p className="text-xs text-neutral-500">{(item.file.size / 1024 / 1024).toFixed(1)} MB · {item.status}</p>
+                    {item.link && (
+                      <button onClick={() => navigate('share', item.link!.split('/').pop() || '')} className="text-xs truncate block mt-0.5 text-left" style={{ color: accent }}>{item.link}</button>
+                    )}
+                    {item.error && <p className="text-xs text-red-400 mt-0.5">{item.error}</p>}
+                  </div>
+                  <button
+                    onClick={() => setItems((p) => p.filter((i) => i.id !== item.id))}
+                    className="text-xs text-neutral-500 hover:text-white px-2"
+                  >
+                    remove
+                  </button>
+                </div>
+                <input
+                  value={item.note}
+                  onChange={(e) => setItems((p) => p.map((i) => i.id === item.id ? { ...i, note: e.target.value } : i))}
+                  placeholder="Optional quiet note"
+                  className="w-full bg-black/20 border border-white/5 rounded-xl px-3 py-2 text-xs text-white placeholder:text-neutral-600 focus:outline-none focus:border-white/20"
+                />
+              </motion.div>
+            ))}
+          </AnimatePresence>
+
+          <motion.button
+            whileTap={{ scale: 0.985 }}
+            whileHover={{ scale: 1.005 }}
+            onClick={publish}
+            disabled={busy || !items.length}
+            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl mt-2"
+            style={{ background: accent }}
+          >
+            {busy ? 'Drifting…' : items.length ? `Drift ${items.length} file${items.length === 1 ? '' : 's'}` : 'Drop a file first'}
+          </motion.button>
+        </motion.div>
       </div>
     </div>
   );

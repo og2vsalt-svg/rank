@@ -9,6 +9,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'quietaetherfold', label: 'aether fold' },
     { to: 'quietaethercurrent', label: 'aether current' },
     { to: 'quietaetherecho', label: 'aether echo' },
     { to: 'quietaetherharbor', label: 'aether harbor' },

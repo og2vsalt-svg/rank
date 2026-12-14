@@ -1,193 +1,178 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { publishLocalFile, shareUrls, listPublicShares, type CloudMeta } from '../lib/cloudShare';
 import Navbar from './Navbar';
+import { publishLocalFile, shareUrls } from '../lib/cloudShare';
+import { useRouter } from './Router';
 
 export default function QuietJournalPage() {
+  const { navigate } = useRouter();
+  const [files, setFiles] = useState<File[]>([]);
+  const [previews, setPreviews] = useState<(string | null)[]>([]);
   const [entry, setEntry] = useState('');
-  const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
-  const [file, setFile] = useState<File | null>(null);
-  const [caption, setCaption] = useState('');
-  const [color, setColor] = useState('#5AC8FA');
-  const [status, setStatus] = useState<'idle' | 'uploading' | 'done'>('idle');
-  const [result, setResult] = useState<{ id: string; embed: string } | null>(null);
-  const [recent, setRecent] = useState<CloudMeta[]>([]);
+  const [title, setTitle] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [results, setResults] = useState<{ link?: string; error?: string; name: string }[]>([]);
   const [warn, setWarn] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    listPublicShares(6).then(setRecent).catch(() => {});
-  }, []);
-
-  const onFile = useCallback((list: FileList | File[]) => {
-    const f = Array.from(list)[0];
-    if (!f) return;
-    if (f.size > 40 * 1024 * 1024) {
-      setWarn('large file detected. the browser may feel slow while uploading. no hard limit.');
-    } else setWarn(null);
-    setFile(f);
-    setStatus('idle');
-  }, []);
-
-  const publish = async () => {
-    if (!entry.trim() && !file) return;
-    setStatus('uploading');
-    const title = `journal · ${date}`;
-    const noteText = entry.trim() || '(attached file)';
-    const blob = new Blob([`${date}\n\n${noteText}`], { type: 'text/plain' });
-    const textFile = file || new File([blob], `${date}-journal.txt`, { type: 'text/plain' });
-    const res = await publishLocalFile(textFile, {
-      caption: caption || noteText.slice(0, 280),
-      color,
-      cardTitle: title,
-      author: 'rankvault',
-      meta: { desk: 'quietjournal', date, entry: noteText.slice(0, 4000) },
-    });
-    if (res.ok && res.id) {
-      setResult({ id: res.id, embed: shareUrls(res.id).embed });
-      setEntry('');
-      setFile(null);
-      setCaption('');
-      listPublicShares(6).then(setRecent).catch(() => {});
+  const addFiles = useCallback((list: FileList | File[]) => {
+    const next = Array.from(list);
+    setFiles((prev) => [...prev, ...next]);
+    const urls = next.map((f) => (f.type.startsWith('image/') ? URL.createObjectURL(f) : null));
+    setPreviews((prev) => [...prev, ...urls]);
+    if (next.some((f) => f.size > 40_000_000)) {
+      setWarn('Large file(s) — the entry may take a quiet moment to bind. Soft warning only. No hard limits.');
     }
-    setStatus('done');
+    setResults([]);
+  }, []);
+
+  const publishAll = async () => {
+    if ((!files.length && !entry.trim()) || busy) return;
+    setBusy(true);
+    setResults([]);
+    const out: typeof results = [];
+    const note = entry.trim();
+    if (files.length === 0 && note) {
+      // Text-only share via a tiny dummy or just note; for now attach as caption to a placeholder if needed, but prefer files
+      // For pure notes, we can still publish a text file or just use meta
+      const blob = new Blob([note], { type: 'text/plain' });
+      const file = new File([blob], `${title || 'journal-entry'}.txt`, { type: 'text/plain' });
+      try {
+        const res = await publishLocalFile(file, {
+          caption: note,
+          cardTitle: title.trim() || 'Journal entry',
+          meta: { desk: 'quietjournal', pureNote: true },
+        });
+        if (res.ok && res.id) {
+          out.push({ link: shareUrls(res.id).app, name: file.name });
+        } else {
+          out.push({ error: res.error || 'Could not bind the entry.', name: file.name });
+        }
+      } catch (e: any) {
+        out.push({ error: e.message, name: 'entry' });
+      }
+    } else {
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        try {
+          const res = await publishLocalFile(file, {
+            caption: note || undefined,
+            cardTitle: title.trim() || file.name,
+            meta: { desk: 'quietjournal', index: i },
+          });
+          if (res.ok && res.id) {
+            out.push({ link: shareUrls(res.id).app, name: file.name });
+          } else {
+            out.push({ error: res.error || 'Could not bind the page.', name: file.name });
+          }
+        } catch (e: any) {
+          out.push({ error: e.message, name: file.name });
+        }
+      }
+    }
+    setResults(out);
+    setBusy(false);
   };
 
   return (
     <div className="mesh min-h-screen">
       <Navbar />
-      <div className="min-h-screen bg-transparent text-white pt-24 px-5 pb-16 relative overflow-hidden">
-        {Array.from({ length: 6 }).map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute rounded-full pointer-events-none blur-sm"
-            style={{
-              width: 6 + (i % 2) * 4,
-              height: 6 + (i % 2) * 4,
-              background: color,
-              left: `${8 + (i * 14) % 84}%`,
-              top: `${15 + (i * 9) % 60}%`,
-              opacity: 0.18,
-            }}
-            animate={{
-              y: [0, -12, 0],
-              opacity: [0.12, 0.28, 0.12],
-            }}
-            transition={{ duration: 5 + i * 0.5, repeat: Infinity, ease: 'easeInOut', delay: i * 0.4 }}
-          />
-        ))}
+      <div className="pt-28 pb-24 px-5 max-w-3xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: 'spring', stiffness: 75, damping: 21 }}
+          className="glass rounded-[40px] p-8 md:p-12 border border-white/10 backdrop-blur-2xl bg-white/5"
+        >
+          <p className="text-[13px] font-medium tracking-wide text-[#FF9F0A] mb-2">Quiet Journal</p>
+          <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Pages that hold still.</h1>
+          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
+            Write a quiet entry. Optionally drop local files to bind alongside the words. Soft Apple-style springs settle everything into place. Publish to the database for polished Discord embeds on every link. Soft size warnings only. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+          </p>
 
-        <div className="max-w-5xl mx-auto relative">
-          <motion.h1
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ type: 'spring', stiffness: 100, damping: 20 }}
-            className="text-4xl font-semibold tracking-tight mb-2"
-          >
-            quiet journal
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.1 }}
-            className="text-neutral-400 mb-8 max-w-2xl"
-          >
-            Keep a quiet dated entry. Write a note or drop a single local file that settles into storage and the public record. Soft accent, live preview. Every link unfurls a polished Discord embed. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
-          </motion.p>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            <div>
-              <div className="flex gap-3 mb-4">
-                <input
-                  type="date"
-                  value={date}
-                  onChange={e => setDate(e.target.value)}
-                  className="bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-sm outline-none focus:border-white/30"
-                />
-              </div>
-
-              <textarea
-                value={entry}
-                onChange={e => setEntry(e.target.value)}
-                placeholder="today's quiet entry…"
-                className="w-full h-48 bg-white/5 border border-white/10 rounded-3xl px-5 py-4 text-sm outline-none focus:border-white/30 resize-none"
-              />
-
-              <label
-                onDragOver={e => e.preventDefault()}
-                onDrop={e => { e.preventDefault(); onFile(e.dataTransfer.files); }}
-                className="mt-4 block rounded-3xl border-2 border-dashed border-white/20 bg-white/5 p-6 text-center cursor-pointer hover:border-white/40 transition"
-              >
-                <input type="file" className="hidden" onChange={e => e.target.files && onFile(e.target.files)} />
-                <div className="text-sm font-medium">{file ? file.name : 'optional local file'}</div>
-                <div className="text-xs text-neutral-500 mt-1">or click to browse · soft size warnings only</div>
-                {warn && <div className="mt-2 text-amber-300 text-xs">{warn}</div>}
-              </label>
-
-              <div className="mt-6 space-y-4">
-                <input
-                  type="text"
-                  placeholder="shared caption (optional)"
-                  value={caption}
-                  onChange={e => setCaption(e.target.value)}
-                  className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-sm outline-none focus:border-white/30"
-                />
-                <div className="flex gap-4 items-center">
-                  <label className="text-sm text-neutral-400">journal accent</label>
-                  <input type="color" value={color} onChange={e => setColor(e.target.value)} className="w-12 h-10 rounded-xl bg-transparent border-0" />
-                </div>
-                <button
-                  onClick={publish}
-                  disabled={(!entry.trim() && !file) || status === 'uploading'}
-                  className="w-full rounded-2xl bg-white text-black font-medium py-3 disabled:opacity-40 transition hover:scale-[1.01] active:scale-[0.99]"
-                >
-                  {status === 'uploading' ? 'binding the entry…' : 'publish journal entry'}
-                </button>
-              </div>
-
-              <AnimatePresence>
-                {result && (
-                  <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-6 bg-white/5 rounded-2xl p-4">
-                    <div className="font-medium">shared</div>
-                    <a href={result.embed} className="text-sm text-blue-400 mt-2 inline-block" target="_blank" rel="noreferrer">{result.embed}</a>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            <div>
-              <h2 className="text-lg font-medium mb-4">live preview</h2>
-              <motion.div
-                className="bg-white/5 backdrop-blur-md rounded-3xl p-6 border border-white/10 min-h-[200px]"
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ type: 'spring', stiffness: 120, damping: 18 }}
-              >
-                <div className="text-xs text-neutral-500 mb-2">{date}</div>
-                <div className="text-sm leading-relaxed whitespace-pre-wrap">{entry || 'your entry will settle here…'}</div>
-                {file && <div className="mt-4 text-xs text-neutral-500">attached: {file.name}</div>}
-                {caption && <div className="mt-3 text-xs italic text-neutral-400">caption: {caption}</div>}
-              </motion.div>
-
-              <h2 className="text-lg font-medium mt-8 mb-4">recent entries</h2>
-              <div className="space-y-3">
-                {recent.map(item => (
-                  <motion.a
-                    key={item.id}
-                    href={`/s/${item.id}`}
-                    initial={{ opacity: 0, x: 10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    whileHover={{ scale: 1.02 }}
-                    className="block bg-white/5 hover:bg-white/10 rounded-2xl p-4 transition"
-                  >
-                    <div className="font-medium truncate">{item.name}</div>
-                    <div className="text-xs text-neutral-500 mt-1 line-clamp-2">{item.caption || 'shared from rankvault'}</div>
-                  </motion.a>
-                ))}
-                {recent.length === 0 && <div className="text-neutral-500 text-sm">no public entries yet</div>}
-              </div>
-            </div>
+          <div className="space-y-4 mb-6">
+            <input
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="Entry title"
+              className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 focus:outline-none focus:border-white/30 transition"
+            />
+            <textarea
+              value={entry}
+              onChange={(e) => setEntry(e.target.value)}
+              placeholder="Write the quiet page…"
+              rows={8}
+              className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 focus:outline-none focus:border-white/30 transition resize-none leading-relaxed"
+            />
           </div>
-        </div>
+
+          <div
+            onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('ring-2', 'ring-[#FF9F0A]/40'); }}
+            onDragLeave={(e) => e.currentTarget.classList.remove('ring-2', 'ring-[#FF9F0A]/40')}
+            onDrop={(e) => {
+              e.preventDefault();
+              e.currentTarget.classList.remove('ring-2', 'ring-[#FF9F0A]/40');
+              if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+            }}
+            onClick={() => inputRef.current?.click()}
+            className="border-2 border-dashed border-white/15 rounded-3xl p-8 text-center mb-7 cursor-pointer hover:border-white/30 transition bg-black/20"
+          >
+            <p className="text-neutral-300 text-[15px]">Optional: drop files to bind with the entry</p>
+            <p className="text-neutral-500 text-sm mt-1">or click to browse</p>
+            <input
+              ref={inputRef}
+              type="file"
+              multiple
+              className="hidden"
+              onChange={(e) => e.target.files && addFiles(e.target.files)}
+            />
+          </div>
+
+          {files.length > 0 && (
+            <div className="flex flex-wrap gap-3 mb-6">
+              {files.map((f, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ scale: 0.9, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ type: 'spring', stiffness: 160, damping: 18 }}
+                  className="w-20 h-20 rounded-xl overflow-hidden border border-white/10 bg-black/50"
+                >
+                  {previews[i] ? <img src={previews[i]!} alt="" className="w-full h-full object-cover" /> : <div className="w-full h-full grid place-items-center text-[9px] text-neutral-500 p-1 text-center">{f.name.slice(0, 12)}</div>}
+                </motion.div>
+              ))}
+            </div>
+          )}
+
+          {warn && <p className="text-[13px] text-amber-300/80 mb-4">{warn}</p>}
+
+          <motion.button
+            whileTap={{ scale: 0.985 }}
+            whileHover={{ scale: 1.005 }}
+            onClick={publishAll}
+            disabled={busy || (!files.length && !entry.trim())}
+            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl bg-[#FF9F0A]"
+          >
+            {busy ? 'Binding pages…' : 'Publish entry'}
+          </motion.button>
+
+          <AnimatePresence>
+            {results.length > 0 && (
+              <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-6 space-y-3">
+                {results.map((r, i) => (
+                  <div key={i} className="glass rounded-2xl p-4">
+                    <p className="text-sm text-neutral-400 mb-1">{r.name}</p>
+                    {r.link ? (
+                      <button onClick={() => navigate('share', r.link!.split('/').pop() || '')} className="text-sm break-all text-left text-[#FF9F0A]">{r.link}</button>
+                    ) : (
+                      <p className="text-sm text-red-400">{r.error}</p>
+                    )}
+                  </div>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </div>
   );

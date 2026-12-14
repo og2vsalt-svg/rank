@@ -1,135 +1,180 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from './Navbar';
-import { listPublicShares, publishLocalFile, type CloudMeta } from '../lib/cloudShare';
+import { publishLocalFile, shareUrls } from '../lib/cloudShare';
+import { useRouter } from './Router';
 
 export default function QuietGalleryPage() {
-  const [shares, setShares] = useState<CloudMeta[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { navigate } = useRouter();
+  const [files, setFiles] = useState<File[]>([]);
+  const [previews, setPreviews] = useState<(string | null)[]>([]);
+  const [captions, setCaptions] = useState<string[]>([]);
+  const [title, setTitle] = useState('');
+  const [sharedNote, setSharedNote] = useState('');
   const [busy, setBusy] = useState(false);
+  const [results, setResults] = useState<{ link?: string; error?: string; name: string }[]>([]);
   const [warn, setWarn] = useState<string | null>(null);
-  const [links, setLinks] = useState<{ name: string; embed: string }[]>([]);
-  const [err, setErr] = useState('');
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    const rows = await listPublicShares(36);
-    setShares(rows);
-    setLoading(false);
-  }, []);
-
-  useEffect(() => {
-    load();
-  }, [load]);
-
-  const onFiles = useCallback(async (list: FileList | null) => {
-    if (!list || list.length === 0) return;
-    setBusy(true);
-    setErr('');
-    setLinks([]);
-    let large = false;
-    const made: { name: string; embed: string }[] = [];
-    try {
-      for (const file of Array.from(list)) {
-        if (file.size > 40 * 1024 * 1024) large = true;
-        const res = await publishLocalFile(file, {
-          caption: 'from the quiet gallery',
-          color: '#0A84FF',
-          cardTitle: file.name,
-          meta: { desk: 'quietgallery' },
-        });
-        if (res.ok && res.embed) {
-          made.push({ name: file.name, embed: res.embed });
-        } else {
-          setErr(res.error || `failed on ${file.name}`);
-          break;
-        }
-      }
-      setLinks(made);
-      setWarn(large ? 'One or more files are large. Uploads may feel slow. No hard limit.' : null);
-      if (made.length) load();
-    } catch (e: any) {
-      setErr(e.message || 'something slowed');
+  const addFiles = useCallback((list: FileList | File[]) => {
+    const next = Array.from(list);
+    setFiles((prev) => [...prev, ...next]);
+    const urls = next.map((f) => (f.type.startsWith('image/') ? URL.createObjectURL(f) : null));
+    setPreviews((prev) => [...prev, ...urls]);
+    setCaptions((prev) => [...prev, ...next.map(() => '')]);
+    if (next.some((f) => f.size > 40_000_000)) {
+      setWarn('Large file(s) — the gallery may take a quiet moment to arrange. Soft warning only. No hard limits.');
     }
+    if (!title && next[0]) setTitle(next[0].name.replace(/\.[^.]+$/, ''));
+    setResults([]);
+  }, [title]);
+
+  const updateCaption = (i: number, v: string) => {
+    setCaptions((prev) => {
+      const next = [...prev];
+      next[i] = v;
+      return next;
+    });
+  };
+
+  const publishAll = async () => {
+    if (!files.length || busy) return;
+    setBusy(true);
+    setResults([]);
+    const out: typeof results = [];
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      try {
+        const res = await publishLocalFile(file, {
+          caption: [sharedNote.trim(), captions[i]?.trim()].filter(Boolean).join(' · ') || undefined,
+          cardTitle: title.trim() || file.name,
+          meta: { desk: 'quietgallery', index: i, caption: captions[i] || null },
+        });
+        if (res.ok && res.id) {
+          out.push({ link: shareUrls(res.id).app, name: file.name });
+        } else {
+          out.push({ error: res.error || 'Could not hang the piece.', name: file.name });
+        }
+      } catch (e: any) {
+        out.push({ error: e.message, name: file.name });
+      }
+    }
+    setResults(out);
     setBusy(false);
-  }, [load]);
+  };
 
   return (
-    <div className="mesh min-h-screen bg-[#0b0b0d]">
+    <div className="mesh min-h-screen">
       <Navbar />
-      <div className="pt-28 pb-20 px-5 max-w-5xl mx-auto">
+      <div className="pt-28 pb-24 px-5 max-w-5xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 100, damping: 20 }}
-          className="mb-10 text-center"
+          transition={{ type: 'spring', stiffness: 80, damping: 20 }}
+          className="glass rounded-[36px] p-8 md:p-12 border border-white/10 backdrop-blur-2xl bg-white/5"
         >
-          <p className="text-[#0A84FF] text-sm font-medium tracking-wide mb-2">Quiet Gallery</p>
-          <h1 className="text-4xl font-semibold tracking-tight text-white mb-3">Recent public shares</h1>
-          <p className="text-neutral-400 text-base max-w-xl mx-auto">
-            A still visual archive of what has settled in the public record. Drop local files to add them. Soft size warnings only. No hard limits. Every link carries a polished Discord embed. All prior desks remain fully intact.
+          <p className="text-[13px] font-medium tracking-wide text-[#30D158] mb-2">Quiet Gallery</p>
+          <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">A living wall of quiet pieces.</h1>
+          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
+            Drop local files into a refined gallery. Images settle into a soft masonry wall with Apple-style springs. Add captions to each piece and a shared note. Every link arrives with a polished Discord embed. Soft size warnings only. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
           </p>
-        </motion.div>
 
-        <label className="block rounded-3xl border border-dashed border-white/15 bg-black/20 p-8 text-center cursor-pointer hover:border-white/25 transition mb-10 max-w-2xl mx-auto">
-          <input type="file" multiple className="hidden" onChange={(e) => onFiles(e.target.files)} disabled={busy} />
-          <p className="text-[15px] text-neutral-300">{busy ? 'Settling…' : 'Drop files or click to add to the gallery'}</p>
-          <p className="text-[12px] text-neutral-500 mt-1">Images preview live. Large files warned, never refused.</p>
-        </label>
+          <div
+            onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('ring-2', 'ring-[#30D158]/40'); }}
+            onDragLeave={(e) => e.currentTarget.classList.remove('ring-2', 'ring-[#30D158]/40')}
+            onDrop={(e) => {
+              e.preventDefault();
+              e.currentTarget.classList.remove('ring-2', 'ring-[#30D158]/40');
+              if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+            }}
+            onClick={() => inputRef.current?.click()}
+            className="border-2 border-dashed border-white/15 rounded-3xl p-12 text-center mb-7 cursor-pointer hover:border-white/30 transition bg-black/20"
+          >
+            <p className="text-neutral-300 text-[15px]">Drop files to hang in the gallery</p>
+            <p className="text-neutral-500 text-sm mt-1">or click to browse · images preferred</p>
+            <input
+              ref={inputRef}
+              type="file"
+              multiple
+              accept="image/*,*/*"
+              className="hidden"
+              onChange={(e) => e.target.files && addFiles(e.target.files)}
+            />
+          </div>
 
-        {warn && <p className="text-center text-[12px] text-amber-300/90 mb-6">{warn}</p>}
+          {files.length > 0 && (
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-6">
+              <div className="columns-2 md:columns-3 gap-4 mb-8">
+                {files.map((f, i) => (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.05, type: 'spring', stiffness: 120, damping: 18 }}
+                    className="break-inside-avoid mb-4 rounded-2xl overflow-hidden border border-white/10 bg-black/40"
+                  >
+                    {previews[i] ? (
+                      <img src={previews[i]!} alt="" className="w-full object-cover" />
+                    ) : (
+                      <div className="h-32 grid place-items-center text-xs text-neutral-500 p-4 text-center">{f.name}</div>
+                    )}
+                    <input
+                      value={captions[i] || ''}
+                      onChange={(e) => updateCaption(i, e.target.value)}
+                      placeholder="caption"
+                      className="w-full bg-black/60 text-xs text-white px-3 py-2 placeholder:text-neutral-500 focus:outline-none"
+                    />
+                  </motion.div>
+                ))}
+              </div>
 
-        <AnimatePresence>
-          {links.length > 0 && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-8 text-center space-y-1">
-              <p className="text-[13px] text-neutral-400">New share links:</p>
-              {links.map((l) => (
-                <a key={l.embed} href={l.embed} className="block text-[13px] text-[#0A84FF] break-all">{l.name}</a>
-              ))}
+              <div className="space-y-4">
+                <input
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  placeholder="Gallery title"
+                  className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 focus:outline-none focus:border-white/30 transition"
+                />
+                <textarea
+                  value={sharedNote}
+                  onChange={(e) => setSharedNote(e.target.value)}
+                  placeholder="Shared note for the collection"
+                  rows={2}
+                  className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 focus:outline-none focus:border-white/30 transition resize-none"
+                />
+                {warn && <p className="text-[13px] text-amber-300/80">{warn}</p>}
+              </div>
             </motion.div>
           )}
-          {err && <motion.p className="text-center text-red-400 text-sm mb-6">{err}</motion.p>}
-        </AnimatePresence>
 
-        {loading ? (
-          <div className="grid place-items-center py-20 text-neutral-500 text-sm">opening the gallery…</div>
-        ) : shares.length === 0 ? (
-          <p className="text-center text-neutral-500 text-sm">No public shares yet. Drop one above.</p>
-        ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-            {shares.map((s, i) => (
-              <motion.a
-                key={s.id}
-                href={`/s/${s.id}`}
-                target="_blank"
-                rel="noreferrer"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ type: 'spring', stiffness: 120, damping: 18, delay: Math.min(i * 0.03, 0.4) }}
-                whileHover={{ scale: 1.02, y: -2 }}
-                className="glass rounded-2xl overflow-hidden block group"
-              >
-                {s.type?.startsWith('image/') && s.fileUrl ? (
-                  <img src={s.fileUrl} alt="" className="w-full aspect-square object-cover" />
-                ) : (
-                  <div className="w-full aspect-square bg-white/5 grid place-items-center text-neutral-500 text-xs">file</div>
-                )}
-                <div className="p-3">
-                  <p className="text-[13px] truncate font-medium">{s.name || 'untitled'}</p>
-                  <p className="text-[11px] text-neutral-500 truncate">{s.caption || prettySize(s.size)}</p>
-                </div>
-              </motion.a>
-            ))}
-          </div>
-        )}
+          <motion.button
+            whileTap={{ scale: 0.985 }}
+            whileHover={{ scale: 1.005 }}
+            onClick={publishAll}
+            disabled={busy || !files.length}
+            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl bg-[#30D158]"
+          >
+            {busy ? 'Hanging pieces…' : files.length ? `Publish ${files.length} piece${files.length > 1 ? 's' : ''}` : 'Add files first'}
+          </motion.button>
+
+          <AnimatePresence>
+            {results.length > 0 && (
+              <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-6 space-y-3">
+                {results.map((r, i) => (
+                  <div key={i} className="glass rounded-2xl p-4">
+                    <p className="text-sm text-neutral-400 mb-1">{r.name}</p>
+                    {r.link ? (
+                      <button onClick={() => navigate('share', r.link!.split('/').pop() || '')} className="text-sm break-all text-left text-[#30D158]">{r.link}</button>
+                    ) : (
+                      <p className="text-sm text-red-400">{r.error}</p>
+                    )}
+                  </div>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </div>
   );
-}
-
-function prettySize(n: number) {
-  if (n < 1024) return n + ' B';
-  if (n < 1048576) return Math.round(n / 1024) + ' KB';
-  if (n < 1073741824) return (n / 1048576).toFixed(1) + ' MB';
-  return (n / 1073741824).toFixed(2) + ' GB';
 }

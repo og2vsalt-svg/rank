@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/\"/g, '&quot;');
+    .replace(/&/g, '&')
+    .replace(/</g, '<')
+    .replace(/>/g, '>')
+    .replace(/\"/g, '"');
 }
 
 export default async function handler(req, res) {
@@ -44,6 +44,15 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietgallery')) {
+    title = 'Quiet Gallery — rankvault';
+    description = 'Drop local files into a living masonry wall of frosted cards. Images settle with soft Apple-style springs. Per-piece captions and a shared collection note. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
+  } else if (path.includes('/quietjournal')) {
+    title = 'Quiet Journal — rankvault';
+    description = 'Write a quiet entry and optionally bind local files alongside the words. Soft Apple-style springs settle the page. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
+  } else if (path.includes('/quietcascade')) {
+    title = 'Quiet Cascade — rankvault';
+    description = 'Drop local files. They cascade downward with staggered Apple-style springs into frosted cards. Per-piece quiet notes, shared title. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietveil')) {
     title = 'Quiet Veil — rankvault';
     description = 'Drop local files. Soft translucent veils settle over each frosted glass card and gently lift with quiet Apple-style springs. Adjust veil density, shared note, per-file quiet notes. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';

@@ -3,7 +3,7 @@ function esc(s) {
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/\"/g, '&quot;');
 }
 
 export default async function handler(req, res) {
@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietveil')) {
+    title = 'Quiet Veil — rankvault';
+    description = 'Drop local files. Soft translucent veils settle over each frosted glass card and gently lift with quiet Apple-style springs. Adjust veil density, shared note, per-file quiet notes. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietnimbus')) {
     title = 'Quiet Nimbus — rankvault';
     description = 'Drop local files. They drift into a living nimbus of frosted glass cards that gently settle with soft Apple-style springs. Shared caption, per-file quiet notes. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';

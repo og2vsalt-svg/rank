@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietnimbus')) {
+    title = 'Quiet Nimbus — rankvault';
+    description = 'Drop local files. They drift into a living nimbus of frosted glass cards that gently settle with soft Apple-style springs. Shared caption, per-file quiet notes. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quiethelix')) {
     title = 'Quiet Helix — rankvault';
     description = 'Drop local files. They settle into a living helix of frosted glass cards that gently offset and spring into a soft spiral with Apple-style motion. Shared title, per-file quiet notes. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. All prior features remain fully intact. No traces of boosting.';

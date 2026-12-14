@@ -17,6 +17,7 @@ export default function Navbar() {
     { to: 'quietorchard', label: 'orchard' },
     { to: 'quietlockbox', label: 'lockbox' },
     { to: 'quietchronicle', label: 'chronicle' },
+    { to: 'quietdune', label: 'dune' },
     { to: 'quietlumenpulse', label: 'pulse' },
     { to: 'quietlumenmist', label: 'mist' },
     { to: 'quietmeadow', label: 'meadow' },

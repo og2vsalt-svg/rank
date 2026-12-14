@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/&/g, '&')
+    .replace(/</g, '<')
+    .replace(/>/g, '>')
+    .replace(/"/g, '"');
 }
 
 export default async function handler(req, res) {
@@ -44,6 +44,12 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietlumenpulse')) {
+    title = 'Quiet Lumen Pulse — rankvault';
+    description = 'Drop local files. They settle as gentle pulsing orbs of frosted glass that softly expand and spring with Apple-style motion. Shared title, per-file quiet notes. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. All prior features remain fully intact. No traces of boosting.';
+  } else if (path.includes('/quietlumenmist')) {
+    title = 'Quiet Lumen Mist — rankvault';
+    description = 'Drop local files. They settle as gentle wisps of frosted glass that softly drift and spring into place with Apple-style motion. Shared title, per-file quiet notes. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietconstellation')) {
     title = 'Quiet Constellation — rankvault';
     description = 'Drop local files. They settle into a living radial constellation of frosted glass cards that gently spring into place with Apple-style springs. Shared title, per-file quiet notes. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';

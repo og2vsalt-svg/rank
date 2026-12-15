@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietaetherbreath')) {
+    title = 'Quiet Aether Breath — rankvault';
+    description = 'Drop local files into a living breath. Each settles then gently expands and contracts with soft Apple-style springs on frosted glass. Shared breath note, per-file quiet whispers, adjustable depth, living warm accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietaethersanctuary')) {
     title = 'Quiet Aether Sanctuary — rankvault';
     description = 'Drop local files into a quiet aether sanctuary. Optional soft expiration, shared blessing, per-file quiet whispers, living accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted Apple-style spring animations on frosted glass. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';

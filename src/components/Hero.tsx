@@ -31,6 +31,22 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietaetherspiral')}
+            className="px-8 py-3.5 bg-[#BF5AF2] text-black rounded-full text-sm font-medium"
+          >
+            Open Aether Spiral
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietaetherhorizon')}
+            className="px-8 py-3.5 bg-[#FF9F0A] text-black rounded-full text-sm font-medium"
+          >
+            Open Aether Horizon
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quietaetherwave')}
             className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
           >

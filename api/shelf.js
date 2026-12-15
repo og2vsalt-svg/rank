@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietaetherember')) {
+    title = 'Quiet Aether Ember — rankvault';
+    description = 'Drop local files into a quiet aether ember. Each settles with staggered Apple-style springs and soft pulsing glows. Shared note, per-file quiet whispers, living warm accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietillumination')) {
     title = 'Quiet Illumination — rankvault';
     description = 'Compose a living illumination. Write chapters and attach local files as quiet lights to each. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted Apple-style spring animations on frosted glass. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';

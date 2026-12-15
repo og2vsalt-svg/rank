@@ -9,6 +9,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'quietnest', label: 'nest' },
     { to: 'quietsnippet', label: 'snippet' },
     { to: 'quietqr', label: 'qr' },
     { to: 'quietaethercore', label: 'core' },

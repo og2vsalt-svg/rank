@@ -44,6 +44,7 @@ const DESK_TITLES = {
   quietlumenhorizon: 'Quiet Lumen Horizon',
   quietlumenzenith: 'Quiet Lumen Zenith',
   quietlumenorbit: 'Quiet Lumen Orbit',
+  quietaetherlantern: 'Quiet Aether Lantern',
 };
 
 export default async function handler(req, res) {
@@ -69,7 +70,9 @@ export default async function handler(req, res) {
                 ? 'Flowing ribbons of drops. Soft warnings only. Discord embeds on every link.'
                 : page === 'quietlumenorbit'
                   ? 'Gentle orbits of drops. Soft warnings only. Discord embeds on every link.'
-                  : 'Private file hosting. Discord cards on every link. Soft size warnings only.';
+                  : page === 'quietaetherlantern'
+                    ? 'Hanging quiet lights. Files settle as lanterns with soft glow. Soft warnings only. Discord embeds on every link.'
+                    : 'Private file hosting. Discord cards on every link. Soft size warnings only.';
   let image = FALLBACK;
 
   if (page === 'impost' && id) {
@@ -87,7 +90,7 @@ export default async function handler(req, res) {
       desc = String(slip.body || '').slice(0, 180);
     }
   }
-  if ((page === 's' || page === 'share' || page === 'novaprism' || page === 'quietharbor' || page === 'quietsignal' || page === 'centralprism' || page === 'quietlumenribbon' || page === 'quietlumennimbus' || page === 'quietlumenhorizon' || page === 'quietlumenzenith' || page === 'quietlumenorbit') && id) {
+  if ((page === 's' || page === 'share' || page === 'novaprism' || page === 'quietharbor' || page === 'quietsignal' || page === 'centralprism' || page === 'quietlumenribbon' || page === 'quietlumennimbus' || page === 'quietlumenhorizon' || page === 'quietlumenzenith' || page === 'quietlumenorbit' || page === 'quietaetherlantern') && id) {
     const share = await row('public_shares', id);
     if (share) {
       title = (share.name || 'shared file') + (DESK_TITLES[page] ? ' — ' + DESK_TITLES[page] : '');

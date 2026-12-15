@@ -5,6 +5,7 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Aether Breath**: drop local files into a living breath. Each settles then gently expands and contracts with soft Apple-style springs on frosted glass. Shared breath note, per-file quiet whispers, adjustable depth, living warm accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Aether Zenith**: drop local files into a quiet aether zenith. Each rises with staggered Apple-style springs and soft upward lift on frosted glass. Shared zenith note, per-file quiet whispers, living accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Aether Nexus**: drop local files into a quiet aether nexus. Each settles as a connected node with staggered Apple-style springs and soft connecting glows on frosted glass. Shared thread, per-file quiet notes, living accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Aether Still**: drop local files into a calm centered still. Each settles with staggered Apple-style springs on frosted glass. Shared still title, per-file quiet notes, living accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
@@ -43,7 +44,7 @@ All prior features remain fully intact. No traces of boosting.
 ## Features
 - Local-first storage (IndexedDB) with optional cloud publish via Supabase storage + public_shares table.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
-- Every share link ships with polished Discord / Open Graph embeds (fixed escaping for reliability).
+- Every share link ships with polished Discord / Open Graph embeds (escaping fixed for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
 - Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietsolace or /quietaethersanctuary).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.

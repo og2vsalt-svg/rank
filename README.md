@@ -5,6 +5,7 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Lantern**: drop local files into a quiet lantern of soft glowing light. Shared caption and warm accent. Soft orbs illuminate and settle each file with staggered spring motion on frosted glass. Soft size warnings only. Polished Discord embeds on every link. Human-crafted Apple-style spring animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Aether Sanctuary**: drop local files into a quiet sanctuary of layered soft light. Shared blessing and accent. Soft glowing light settles each file with staggered spring motion on frosted glass. Soft size warnings only. Polished Discord embeds on every link. Human-crafted Apple-style spring animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Aether Lumen Desk**: drop local files onto a quiet lumen desk. Shared caption and accent. Soft glowing light settles each file with spring motion on frosted glass. Soft size warnings only. Polished Discord embeds on every link. Human-crafted Apple-style spring animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Aether Lumen Horizon**: drop local files into a quiet horizon of soft lumen light. Shared caption and accent. The light settles each file with spring motion on frosted glass, opening to a calm horizon. Soft size warnings only. Polished Discord embeds on every link. Human-crafted Apple-style spring animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
@@ -27,7 +28,7 @@ All prior features remain fully intact. No traces of boosting.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (escaping fixed for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietaetherlumen or /quietvoice or /quietaethermosaic or /aetherlumendesk or /aethersanctuary).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietlantern or /quietaetherlumen or /quietvoice or /quietaethermosaic or /aetherlumendesk or /aethersanctuary).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 
 All prior features remain fully intact. No traces of boosting.

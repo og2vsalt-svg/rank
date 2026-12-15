@@ -14,6 +14,7 @@ export default function Navbar() {
     { to: 'quietsnippet', label: 'snippet' },
     { to: 'quietqr', label: 'qr' },
     { to: 'quietaethercore', label: 'core' },
+    { to: 'quietaethermosaic', label: 'mosaic' },
     { to: 'quietaetherripple', label: 'ripple' },
     { to: 'quietaetherorbit', label: 'orbit' },
     { to: 'quietaetherlattice', label: 'lattice' },

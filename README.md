@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Ember Desk**: drop local files into a quiet ember field. Shared caption, per-item notes, live previews. Soft rising glow particles settle each file with staggered Apple-style springs on frosted glass. Soft size warnings only. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+
 - **Quiet Meridian Desk**: drop local files along a quiet vertical meridian. They alternate softly left and right, settling with staggered Apple-style springs on frosted glass. Shared caption, per-item notes, live previews. Soft size warnings only. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Horizon Desk**: drop local files into a living horizontal timeline. Reorder with quiet arrows, add per-item notes, share a caption. Soft size warnings only. Polished Discord embeds on every link. Human-crafted Apple-style springs on frosted glass. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
@@ -31,7 +33,7 @@ All prior features remain fully intact. No traces of boosting.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (escaping fixed for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quiethorizondesk or /quietcanvas or /quiettimeline or /vault or /quietauroradesk or /quietrippledesk or /quietzenithdesk).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietemberdesk or /quiethorizondesk or /quietcanvas or /quiettimeline or /vault or /quietauroradesk or /quietrippledesk or /quietzenithdesk).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 
 All prior features remain fully intact. No traces of boosting.

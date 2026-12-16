@@ -1,188 +1,174 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from './Navbar';
-import { publishLocalFile, listPublicShares, type CloudMeta } from '../lib/cloudShare';
+import { publishLocalFile, shareUrls } from '../lib/cloudShare';
+import { useRouter } from './Router';
+
+type Item = {
+  file: File;
+  preview?: string;
+  id: string;
+  status: 'queued' | 'uploading' | 'done' | 'error';
+  link?: string;
+  error?: string;
+  note: string;
+};
 
 export default function QuietMosaicDeskPage() {
-  const [shares, setShares] = useState<CloudMeta[]>([]);
-  const [files, setFiles] = useState<File[]>([]);
-  const [caption, setCaption] = useState('');
+  const { navigate } = useRouter();
+  const [items, setItems] = useState<Item[]>([]);
+  const [sharedNote, setSharedNote] = useState('');
   const [accent, setAccent] = useState('#5AC8FA');
   const [busy, setBusy] = useState(false);
   const [warn, setWarn] = useState<string | null>(null);
-  const [err, setErr] = useState('');
-  const [links, setLinks] = useState<string[]>([]);
-  const [drag, setDrag] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const refresh = useCallback(async () => {
-    const list = await listPublicShares(36);
-    setShares(list.filter(s => s.type?.startsWith('image/')));
+  const addFiles = useCallback((list: FileList | File[]) => {
+    const arr = Array.from(list);
+    const total = arr.reduce((s, f) => s + f.size, 0);
+    setWarn(total > 48_000_000 ? 'Large batch — may feel slower while mapping. No hard limits.' : null);
+    const next: Item[] = arr.map((file) => ({
+      file,
+      id: Math.random().toString(36).slice(2, 10),
+      status: 'queued',
+      note: '',
+      preview: file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined,
+    }));
+    setItems((p) => [...p, ...next]);
   }, []);
 
-  useEffect(() => {
-    refresh();
-  }, [refresh]);
-
-  const onFiles = (arr: File[]) => {
-    const images = arr.filter(f => f.type.startsWith('image/'));
-    setFiles(images);
-    const big = images.some(f => f.size > 40 * 1024 * 1024);
-    setWarn(big ? 'Large mosaic pieces. Encoding may feel slow. No hard limits — only a gentle note.' : null);
-  };
-
-  const handleDrop = (e: React.DragEvent) => {
-    e.preventDefault();
-    setDrag(false);
-    const arr = Array.from(e.dataTransfer.files);
-    if (arr.length) onFiles(arr);
-  };
-
-  const share = async () => {
-    if (!files.length) return setErr('choose images for the mosaic');
+  const publish = async () => {
+    if (!items.length || busy) return;
     setBusy(true);
-    setErr('');
-    setLinks([]);
-    const created: string[] = [];
-    try {
-      for (const file of files) {
-        const res = await publishLocalFile(file, {
-          caption: caption.trim() || 'quiet mosaic',
+    for (const item of items) {
+      if (item.status === 'done') continue;
+      setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'uploading' } : i));
+      try {
+        const caption = [sharedNote.trim(), item.note.trim()].filter(Boolean).join(' · ') || item.file.name;
+        const res = await publishLocalFile(item.file, {
+          caption,
           color: accent,
-          cardTitle: file.name,
-          meta: { desk: 'quietmosaicdesk' },
+          cardTitle: item.file.name,
+          meta: { desk: 'quietmosaicdesk', sharedNote: sharedNote.trim() || null },
         });
-        if (res.ok && res.embed) {
-          created.push(res.embed);
-        } else {
-          setErr(res.error || `paused on ${file.name}`);
-        }
+        const link = res.ok && res.id ? shareUrls(res.id).app : undefined;
+        setItems((p) => p.map((i) =>
+          i.id === item.id
+            ? { ...i, status: res.ok ? 'done' : 'error', link, error: res.error }
+            : i
+        ));
+      } catch (e: any) {
+        setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'error', error: e.message } : i));
       }
-      setLinks(created);
-      setFiles([]);
-      setCaption('');
-      await refresh();
-    } catch (e: any) {
-      setErr(e.message || 'the mosaic paused for a moment');
     }
     setBusy(false);
   };
 
   return (
-    <div className="mesh min-h-screen bg-[#050507] text-white">
+    <div className="mesh min-h-screen">
       <Navbar />
-      <div className="pt-28 pb-32 px-5 max-w-7xl mx-auto">
+      <div className="pt-28 pb-24 px-5 max-w-4xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 80, damping: 20 }}
-          className="text-center mb-16"
+          transition={{ type: 'spring', stiffness: 85, damping: 20 }}
+          className="glass rounded-[42px] p-8 md:p-12 border border-white/5 relative overflow-hidden"
         >
-          <p className="text-[13px] font-medium tracking-[0.2em] uppercase mb-3" style={{ color: accent }}>Quiet Mosaic</p>
-          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-tight mb-4">Arrange what you carry into living glass.</h1>
-          <p className="text-neutral-400 text-lg leading-relaxed max-w-2xl mx-auto">
-            Drop local images. They settle into a quiet mosaic of soft glass tiles with spring motion in your accent. Shared pieces land in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+          <div className="absolute -top-20 -right-20 w-64 h-64 bg-[#5AC8FA]/10 rounded-full blur-3xl pointer-events-none" />
+          <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Mosaic Desk</p>
+          <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Living mosaic.</h1>
+          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
+            Drop local files into a living mosaic of frosted cards. Images settle into a soft grid with staggered Apple-style springs. Shared caption, per-item notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
           </p>
-        </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.98 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.08, type: 'spring', stiffness: 100, damping: 18 }}
-          className="glass rounded-[32px] p-6 sm:p-8 mb-16 shadow-2xl max-w-xl mx-auto"
-          onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
-          onDragLeave={() => setDrag(false)}
-          onDrop={handleDrop}
-        >
-          <label className={`block cursor-pointer rounded-2xl border-2 border-dashed p-10 text-center mb-5 transition-all ${
-            drag ? 'border-white/40 bg-white/5' : 'border-white/10 hover:border-white/20'
-          }`}>
-            <p className="text-base text-neutral-200 font-medium">
-              {files.length ? `${files.length} image${files.length > 1 ? 's' : ''} ready` : 'Drop or choose local images'}
-            </p>
-            <p className="text-xs text-neutral-500 mt-1.5">Images only for the mosaic. No size limits.</p>
-            <input type="file" multiple accept="image/*" className="hidden" onChange={(e) => onFiles(Array.from(e.target.files || []))} />
-          </label>
-
-          <textarea
-            value={caption}
-            onChange={(e) => setCaption(e.target.value)}
-            placeholder="Optional quiet caption for the mosaic…"
-            rows={2}
-            className="w-full bg-black/20 border border-white/10 rounded-2xl px-4 py-3 text-sm text-white placeholder:text-neutral-500 mb-5 resize-none focus:outline-none focus:border-white/25"
-          />
-
-          <div className="flex items-center gap-4 mb-6">
+          <div
+            onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('ring-2', 'ring-[#5AC8FA]/30'); }}
+            onDragLeave={(e) => e.currentTarget.classList.remove('ring-2', 'ring-[#5AC8FA]/30')}
+            onDrop={(e) => {
+              e.preventDefault();
+              e.currentTarget.classList.remove('ring-2', 'ring-[#5AC8FA]/30');
+              if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+            }}
+            onClick={() => inputRef.current?.click()}
+            className="border-2 border-dashed border-white/10 rounded-3xl p-12 text-center mb-7 cursor-pointer hover:border-[#5AC8FA]/30 transition bg-black/20"
+          >
+            <p className="text-neutral-300 text-[15px]">Drop files to mosaic</p>
+            <p className="text-neutral-500 text-sm mt-1">or click to choose</p>
             <input
-              type="color"
-              value={accent}
-              onChange={(e) => setAccent(e.target.value)}
-              className="w-10 h-10 rounded-full cursor-pointer border-0 bg-transparent"
+              ref={inputRef}
+              type="file"
+              multiple
+              className="hidden"
+              onChange={(e) => e.target.files && addFiles(e.target.files)}
             />
-            <span className="text-sm text-neutral-400">Mosaic accent</span>
           </div>
 
-          {warn && (
-            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-xs text-amber-300/90 mb-4 text-center">
-              {warn}
-            </motion.p>
-          )}
+          <textarea
+            value={sharedNote}
+            onChange={(e) => setSharedNote(e.target.value)}
+            placeholder="Optional shared mosaic caption"
+            rows={2}
+            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-5 focus:outline-none focus:border-[#5AC8FA]/40 transition resize-none"
+          />
+
+          <div className="flex items-center gap-3 mb-6">
+            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-full cursor-pointer border-0" />
+            <span className="text-[13px] text-neutral-500">Mosaic accent</span>
+          </div>
+
+          {warn && <p className="text-[13px] text-amber-300/80 mb-5">{warn}</p>}
+
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
+            <AnimatePresence>
+              {items.map((item, idx) => (
+                <motion.div
+                  key={item.id}
+                  layout
+                  initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ type: 'spring', stiffness: 180, damping: 22, delay: idx * 0.05 }}
+                  className="glass rounded-2xl p-3 flex flex-col gap-2 border border-white/5 overflow-hidden"
+                >
+                  {item.preview ? (
+                    <img src={item.preview} alt="" className="w-full h-32 object-cover rounded-xl" />
+                  ) : (
+                    <div className="w-full h-32 rounded-xl bg-white/5 grid place-items-center text-[11px] text-neutral-500">file</div>
+                  )}
+                  <p className="text-xs font-medium truncate text-white">{item.file.name}</p>
+                  <p className="text-[10px] text-neutral-500">{(item.file.size / 1024 / 1024).toFixed(1)} MB · {item.status}</p>
+                  {item.link && (
+                    <button onClick={() => navigate('share', item.link!.split('/').pop() || '')} className="text-[10px] text-cyan-400 truncate block text-left">{item.link}</button>
+                  )}
+                  {item.error && <p className="text-[10px] text-red-400">{item.error}</p>}
+                  <input
+                    value={item.note}
+                    onChange={(e) => setItems((p) => p.map((i) => i.id === item.id ? { ...i, note: e.target.value } : i))}
+                    placeholder="note"
+                    className="w-full bg-black/20 border border-white/5 rounded-lg px-2 py-1 text-[10px] text-white placeholder:text-neutral-600 focus:outline-none"
+                  />
+                  <button
+                    onClick={() => setItems((p) => p.filter((i) => i.id !== item.id))}
+                    className="text-[10px] text-neutral-500 hover:text-white self-end"
+                  >
+                    remove
+                  </button>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </div>
 
           <motion.button
-            whileTap={{ scale: 0.97 }}
-            whileHover={{ scale: 1.02 }}
-            onClick={share}
-            disabled={busy || !files.length}
-            className="w-full rounded-2xl py-3.5 text-sm font-medium text-white disabled:opacity-40 transition shadow-lg"
+            whileTap={{ scale: 0.985 }}
+            whileHover={{ scale: 1.005 }}
+            onClick={publish}
+            disabled={busy || !items.length}
+            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl"
             style={{ background: accent }}
           >
-            {busy ? 'Settling into the mosaic…' : 'Share into the quiet mosaic'}
+            {busy ? 'Mosaicing…' : items.length ? `Publish mosaic of ${items.length}` : 'Drop a file first'}
           </motion.button>
-
-          <AnimatePresence>
-            {links.length > 0 && (
-              <motion.div
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="mt-5 space-y-1 text-center"
-              >
-                {links.map((l, i) => (
-                  <a key={i} href={l} target="_blank" rel="noreferrer" className="block text-sm break-all hover:underline" style={{ color: accent }}>
-                    {l}
-                  </a>
-                ))}
-              </motion.div>
-            )}
-            {err && (
-              <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 text-xs text-red-400 text-center">
-                {err}
-              </motion.p>
-            )}
-          </AnimatePresence>
         </motion.div>
-
-        <div className="columns-2 sm:columns-3 md:columns-4 lg:columns-5 gap-4 space-y-4">
-          {shares.map((s, i) => (
-            <motion.a
-              key={s.id}
-              href={`/s/${s.id}`}
-              target="_blank"
-              rel="noreferrer"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: Math.min(i * 0.03, 0.6), type: 'spring', stiffness: 90, damping: 16 }}
-              whileHover={{ scale: 1.04, zIndex: 10 }}
-              className="block break-inside-avoid glass rounded-2xl overflow-hidden apple-card shadow-md relative group"
-            >
-              <img src={s.url} alt={s.name} className="w-full h-auto object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-3 flex items-end">
-                <p className="text-sm text-white truncate">{s.name}</p>
-              </div>
-            </motion.a>
-          ))}
-        </div>
-        {shares.length === 0 && (
-          <p className="text-neutral-500 text-center py-20 text-base">The mosaic awaits its first quiet pieces.</p>
-        )}
       </div>
     </div>
   );

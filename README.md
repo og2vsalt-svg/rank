@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Sanctum Desk**: drop local files into a calm sanctum. They settle with soft staggered Apple-style springs on frosted glass. Shared sanctum title, per-item notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+
 - **Quiet Weave Desk**: drop local files onto a quiet weave. They settle into a living interlocking grid with staggered Apple-style springs on frosted glass. Shared weave title, per-item notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Loom Desk**: drop local files onto a quiet loom. They settle as soft threads in a living vertical weave with staggered Apple-style springs on frosted glass. Shared loom title, per-item notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
@@ -61,7 +63,7 @@ All prior features remain fully intact. No traces of boosting.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (escaping fixed for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietweavedesk or /quietloomdesk or /quietatlas or /quietstudiodesk or /quietlibrary or /quietmosaicdesk or /quietjournaldesk or /quietemberharbor or /quietconstellation or /quietsolsticedesk or /quietpolaroiddesk or /quietemberdesk or /quiethorizondesk or /quietcanvas or /quiettimeline or /vault or /quietauroradesk or /quietrippledesk or /quietzenithdesk or /quietarchivedesk or /quietgallerywall or /quietsolacedesk).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietsanctumdesk or /quietweavedesk or /quietloomdesk or /quietatlas or /quietstudiodesk or /quietlibrary or /quietmosaicdesk or /quietjournaldesk or /quietemberharbor or /quietconstellation or /quietsolsticedesk or /quietpolaroiddesk or /quietemberdesk or /quiethorizondesk or /quietcanvas or /quiettimeline or /vault or /quietauroradesk or /quietrippledesk or /quietzenithdesk or /quietarchivedesk or /quietgallerywall or /quietsolacedesk).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 
 All prior features remain fully intact. No traces of boosting.

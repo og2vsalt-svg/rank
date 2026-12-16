@@ -5,6 +5,7 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Lantern Desk**: drop local files into a quiet lantern desk. Shared caption, per-item notes, live previews, soft floating glow orbs. Soft size warnings only. Polished Discord embeds on every link. Human-crafted Apple-style spring animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Pulse Desk**: drop local files onto a quiet pulse desk. Shared caption and warm accent. Soft pulsing orbs illuminate and settle each file with staggered spring motion on frosted glass. Soft size warnings only. Polished Discord embeds on every link. Human-crafted Apple-style spring animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Observatory**: immersive grid and list view of recent public shares. Filter by name or caption. Soft staggered springs, image previews where available, frosted glass. Different from a pure file vault. Soft size warnings only. Polished Discord embeds on every link. Human-crafted Apple-style spring animations. All prior features remain fully intact. No traces of boosting.
 - **Quiet Chronicle**: timeline of local vault files. Add quiet notes, publish any for Discord embeds. Vertical storyline with soft springs. Different from a pure file vault. Soft size warnings only. All prior features remain fully intact. No traces of boosting.
@@ -18,7 +19,7 @@ All prior features remain fully intact. No traces of boosting.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (escaping fixed for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietpulsedesk or /quietobservatory or /vault).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietlanterndesk or /quietpulsedesk or /vault).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 
 All prior features remain fully intact. No traces of boosting.

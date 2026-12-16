@@ -23,6 +23,22 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietobservatory')}
+            className="px-8 py-3.5 bg-[#64D2FF] text-black rounded-full text-sm font-medium"
+          >
+            Open Observatory
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietchronicle')}
+            className="px-8 py-3.5 bg-[#AF52DE] text-white rounded-full text-sm font-medium"
+          >
+            Open Chronicle
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quietaetherveil')}
             className="px-8 py-3.5 bg-[#BF5AF2] text-black rounded-full text-sm font-medium"
           >
@@ -59,110 +75,6 @@ export default function Hero() {
             className="px-8 py-3.5 bg-[#64D2FF] text-black rounded-full text-sm font-medium"
           >
             Open Aether Core
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietaethernexus')}
-            className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
-          >
-            Open Aether Nexus
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietaetherstill')}
-            className="px-8 py-3.5 bg-[#BF5AF2] text-black rounded-full text-sm font-medium"
-          >
-            Open Aether Still
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietaetheratelier')}
-            className="px-8 py-3.5 bg-[#FF9F0A] text-black rounded-full text-sm font-medium"
-          >
-            Open Aether Atelier
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietaetherspiral')}
-            className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
-          >
-            Open Aether Spiral
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietaetherhorizon')}
-            className="px-8 py-3.5 bg-[#64D2FF] text-black rounded-full text-sm font-medium"
-          >
-            Open Aether Horizon
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietaetherwave')}
-            className="px-8 py-3.5 bg-[#AF52DE] text-white rounded-full text-sm font-medium"
-          >
-            Open Aether Wave
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietaethercurrent')}
-            className="px-8 py-3.5 bg-[#64D2FF] text-black rounded-full text-sm font-medium"
-          >
-            Open Aether Current
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietaetherecho')}
-            className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
-          >
-            Open Aether Echo
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietveil')}
-            className="px-8 py-3.5 bg-[#BF5AF2] text-black rounded-full text-sm font-medium"
-          >
-            Open Veil
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietnimbus')}
-            className="px-8 py-3.5 bg-[#64D2FF] text-black rounded-full text-sm font-medium"
-          >
-            Open Nimbus
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quiethelix')}
-            className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
-          >
-            Open Helix
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietorbit')}
-            className="px-8 py-3.5 bg-[#BF5AF2] text-black rounded-full text-sm font-medium"
-          >
-            Open Orbit
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietserenity')}
-            className="px-8 py-3.5 bg-[#64D2FF] text-black rounded-full text-sm font-medium"
-          >
-            Open Serenity
           </motion.button>
           <motion.button
             whileHover={{ scale: 1.02 }}

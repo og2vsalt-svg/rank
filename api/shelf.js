@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietstudiodesk')) {
+    title = 'Quiet Studio Desk — rankvault';
+    description = 'Drop local files into a refined studio desk. They settle into a living grid with staggered Apple-style springs on frosted glass. Shared collection title, per-item notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietmosaicdesk')) {
     title = 'Quiet Mosaic Desk — rankvault';
     description = 'Drop local files into a living mosaic of frosted cards. Images settle into a soft grid with staggered Apple-style springs. Shared caption, per-item notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';

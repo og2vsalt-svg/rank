@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&')
-    .replace(/</g, '<')
-    .replace(/>/g, '>')
-    .replace(/"/g, '"');
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
 export default async function handler(req, res) {
@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quiethorizondesk')) {
+    title = 'Quiet Horizon Desk — rankvault';
+    description = 'Drop local files into a living horizontal timeline. Reorder with quiet arrows, add per-item notes, share a caption. Soft size warnings only — never hard limits. Every share link ships with polished Discord embeds. Apple-style springs on frosted glass. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietauroradesk')) {
     title = 'Quiet Aurora Desk — rankvault';
     description = 'Drop local files into drifting aurora ribbons. Each settles with staggered Apple-style springs while soft color bands float across frosted glass. Shared caption, per-item notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';

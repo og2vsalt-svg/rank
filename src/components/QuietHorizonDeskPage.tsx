@@ -1,207 +1,184 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from './Navbar';
-import { publishLocalFile, listPublicShares, type CloudMeta } from '../lib/cloudShare';
+import { publishLocalFile } from '../lib/cloudShare';
+
+type HorizonItem = {
+  file: File;
+  preview?: string;
+  id: string;
+  status: 'queued' | 'uploading' | 'done' | 'error';
+  link?: string;
+  note: string;
+  error?: string;
+};
 
 export default function QuietHorizonDeskPage() {
-  const [shares, setShares] = useState<CloudMeta[]>([]);
-  const [files, setFiles] = useState<File[]>([]);
-  const [caption, setCaption] = useState('');
-  const [accent, setAccent] = useState('#64D2FF');
+  const [items, setItems] = useState<HorizonItem[]>([]);
+  const [sharedNote, setSharedNote] = useState('');
+  const [accent, setAccent] = useState('#0A84FF');
   const [busy, setBusy] = useState(false);
   const [warn, setWarn] = useState<string | null>(null);
-  const [err, setErr] = useState('');
-  const [links, setLinks] = useState<string[]>([]);
-  const [drag, setDrag] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const refresh = useCallback(async () => {
-    const list = await listPublicShares(16);
-    setShares(list);
+  const addFiles = useCallback((list: FileList | File[]) => {
+    const arr = Array.from(list);
+    const total = arr.reduce((s, f) => s + f.size, 0);
+    setWarn(total > 48_000_000 ? 'Large batch — uploads may feel slower. No hard limits.' : null);
+    const next: HorizonItem[] = arr.map((file) => ({
+      file,
+      id: Math.random().toString(36).slice(2, 10),
+      status: 'queued',
+      preview: file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined,
+      note: '',
+    }));
+    setItems((p) => [...p, ...next]);
   }, []);
 
-  useEffect(() => {
-    refresh();
-  }, [refresh]);
-
-  const onFiles = (arr: File[]) => {
-    setFiles(arr);
-    const big = arr.some(f => f.size > 40 * 1024 * 1024);
-    setWarn(big ? 'Large drop rising to the horizon. May take a quiet moment. No hard limit — only a soft note if it feels slow.' : null);
-  };
-
-  const handleDrop = (e: React.DragEvent) => {
-    e.preventDefault();
-    setDrag(false);
-    const arr = Array.from(e.dataTransfer.files);
-    if (arr.length) onFiles(arr);
-  };
-
-  const share = async () => {
-    if (!files.length) return setErr('choose something to rise to the horizon');
+  const publish = async () => {
+    if (!items.length || busy) return;
     setBusy(true);
-    setErr('');
-    setLinks([]);
-    const created: string[] = [];
-    try {
-      for (const file of files) {
-        const res = await publishLocalFile(file, {
-          caption: caption.trim() || 'quiet horizon drop',
+    for (const item of items) {
+      if (item.status === 'done') continue;
+      setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'uploading' } : i));
+      try {
+        const res = await publishLocalFile(item.file, {
+          caption: item.note.trim() || sharedNote.trim() || item.file.name,
           color: accent,
-          cardTitle: file.name,
-          meta: { desk: 'quiethorizondesk' },
+          cardTitle: item.file.name,
+          meta: { desk: 'quiethorizondesk', sharedNote: sharedNote.trim() || null, itemNote: item.note.trim() || null },
         });
-        if (res.ok && res.embed) {
-          created.push(res.embed);
-        } else {
-          setErr(res.error || `paused on ${file.name}`);
-        }
+        setItems((p) => p.map((i) =>
+          i.id === item.id
+            ? { ...i, status: res.ok ? 'done' : 'error', link: res.embed, error: res.error }
+            : i
+        ));
+      } catch (e: any) {
+        setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'error', error: e.message } : i));
       }
-      setLinks(created);
-      setFiles([]);
-      setCaption('');
-      await refresh();
-    } catch (e: any) {
-      setErr(e.message || 'the horizon paused for a moment');
     }
     setBusy(false);
   };
 
+  const move = (id: string, dir: -1 | 1) => {
+    setItems((prev) => {
+      const idx = prev.findIndex((i) => i.id === id);
+      if (idx < 0) return prev;
+      const next = [...prev];
+      const [it] = next.splice(idx, 1);
+      next.splice(Math.max(0, Math.min(next.length, idx + dir)), 0, it);
+      return next;
+    });
+  };
+
   return (
-    <div className="mesh min-h-screen bg-[#050507] text-white relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute bottom-0 left-0 right-0 h-1/3 bg-gradient-to-t from-[#64D2FF]/10 to-transparent" />
-        {Array.from({ length: 12 }).map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute bottom-1/3 w-px h-32 bg-gradient-to-t from-white/20 to-transparent"
-            style={{ left: `${8 + i * 7.5}%` }}
-            animate={{ opacity: [0.3, 0.7, 0.3], scaleY: [0.8, 1.1, 0.8] }}
-            transition={{ duration: 4 + i * 0.3, repeat: Infinity, ease: 'easeInOut' }}
-          />
-        ))}
-      </div>
+    <div className="mesh min-h-screen">
       <Navbar />
-      <div className="pt-28 pb-32 px-5 max-w-6xl mx-auto relative">
+      <div className="pt-28 pb-24 px-5 max-w-6xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 70, damping: 22 }}
-          className="text-center mb-14"
+          transition={{ type: 'spring', stiffness: 100, damping: 20 }}
+          className="glass rounded-[36px] p-6 md:p-10 apple-card"
         >
-          <p className="text-[13px] font-medium tracking-[0.22em] uppercase mb-3" style={{ color: accent }}>Quiet Horizon</p>
-          <h1 className="text-[44px] sm:text-[52px] font-semibold tracking-tight leading-tight mb-4">Let what you carry rise to the quiet horizon.</h1>
-          <p className="text-neutral-400 text-[17px] leading-relaxed max-w-2xl mx-auto">
-            Drop local files onto a calm glass horizon. Soft cards rise and settle with spring motion in your accent. Shared note. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+          <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Horizon Desk</p>
+          <h1 className="text-4xl font-semibold tracking-tight mb-3">Files drift across a quiet horizon.</h1>
+          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-6">
+            Drop local files into a living horizontal timeline. Reorder with quiet arrows, add per-item notes, share a caption. Soft size warnings only — never hard limits. Every share link ships with polished Discord embeds. Apple-style springs on frosted glass.
           </p>
-        </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.1, type: 'spring', stiffness: 100, damping: 20 }}
-          className="glass rounded-[36px] p-8 sm:p-10 mb-20 shadow-2xl max-w-2xl mx-auto"
-          onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
-          onDragLeave={() => setDrag(false)}
-          onDrop={handleDrop}
-        >
-          <label className={`block cursor-pointer rounded-[28px] border-2 border-dashed p-12 text-center mb-7 transition-all duration-300 ${
-            drag ? 'border-white/40 bg-white/5 scale-[1.01]' : 'border-white/10 hover:border-white/20'
-          }`}>
-            <p className="text-[16px] text-neutral-200 font-medium">
-              {files.length ? `${files.length} file${files.length > 1 ? 's' : ''} ready for the horizon` : 'Drop or choose local files'}
-            </p>
-            <p className="text-[13px] text-neutral-500 mt-2">No size limits. Soft warning only if it may feel slow.</p>
-            <input type="file" multiple className="hidden" onChange={(e) => onFiles(Array.from(e.target.files || []))} />
-          </label>
-
-          <textarea
-            value={caption}
-            onChange={(e) => setCaption(e.target.value)}
-            placeholder="Optional quiet note that travels with the horizon…"
-            rows={2}
-            className="w-full bg-black/30 border border-white/10 rounded-[22px] px-5 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-6 resize-none focus:outline-none focus:border-white/30 transition-colors"
-          />
-
-          <div className="flex items-center gap-5 mb-7">
+          <div
+            onDragOver={(e) => { e.preventDefault(); }}
+            onDrop={(e) => {
+              e.preventDefault();
+              if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+            }}
+            onClick={() => inputRef.current?.click()}
+            className="border-2 border-dashed border-white/12 rounded-3xl p-8 text-center mb-6 cursor-pointer hover:border-white/25 transition bg-black/20"
+          >
+            <p className="text-neutral-300 text-[15px]">Drop files onto the horizon</p>
+            <p className="text-neutral-500 text-sm mt-1">or click to choose</p>
             <input
-              type="color"
-              value={accent}
-              onChange={(e) => setAccent(e.target.value)}
-              className="w-12 h-12 rounded-full cursor-pointer border-0 bg-transparent"
+              ref={inputRef}
+              type="file"
+              multiple
+              className="hidden"
+              onChange={(e) => e.target.files && addFiles(e.target.files)}
             />
-            <span className="text-[14px] text-neutral-400">Horizon accent</span>
           </div>
 
-          {warn && (
-            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-[13px] text-amber-300/90 mb-5 text-center">
-              {warn}
-            </motion.p>
-          )}
+          <textarea
+            value={sharedNote}
+            onChange={(e) => setSharedNote(e.target.value)}
+            placeholder="Optional shared caption for the horizon"
+            rows={2}
+            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3 text-[15px] text-white placeholder:text-neutral-500 mb-4 focus:outline-none focus:border-white/30 transition resize-none"
+          />
+
+          <div className="flex items-center gap-3 mb-5">
+            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-full cursor-pointer border-0" />
+            <span className="text-[13px] text-neutral-500">Accent for embeds</span>
+          </div>
+
+          {warn && <p className="text-[13px] text-amber-300/80 mb-4">{warn}</p>}
+
+          <div className="flex gap-4 overflow-x-auto pb-4 min-h-[280px] scrollbar-thin">
+            <AnimatePresence>
+              {items.map((item, idx) => (
+                <motion.div
+                  key={item.id}
+                  layout
+                  initial={{ opacity: 0, x: 40, scale: 0.94 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ type: 'spring', stiffness: 120, damping: 18, delay: idx * 0.04 }}
+                  className="glass rounded-2xl p-4 w-56 shrink-0"
+                >
+                  {item.preview ? (
+                    <img src={item.preview} alt="" className="w-full h-32 object-cover rounded-xl mb-3" />
+                  ) : (
+                    <div className="w-full h-32 rounded-xl bg-white/5 grid place-items-center text-[12px] text-neutral-500 mb-3">file</div>
+                  )}
+                  <p className="text-sm font-medium truncate mb-2">{item.file.name}</p>
+                  <input
+                    value={item.note}
+                    onChange={(e) => setItems((p) => p.map((i) => i.id === item.id ? { ...i, note: e.target.value } : i))}
+                    placeholder="quiet note"
+                    className="w-full bg-black/30 border border-white/5 rounded-lg px-2 py-1.5 text-[12px] text-white focus:outline-none mb-2"
+                  />
+                  <div className="flex items-center justify-between text-[11px] text-neutral-500">
+                    <span>{item.status}</span>
+                    <div className="flex gap-1">
+                      <button onClick={() => move(item.id, -1)} className="px-1.5 py-0.5 rounded hover:bg-white/10">←</button>
+                      <button onClick={() => move(item.id, 1)} className="px-1.5 py-0.5 rounded hover:bg-white/10">→</button>
+                    </div>
+                  </div>
+                  {item.link && <a href={item.link} target="_blank" rel="noreferrer" className="text-[11px] text-blue-400 truncate block mt-1">open link</a>}
+                  <button
+                    onClick={() => setItems((p) => p.filter((i) => i.id !== item.id))}
+                    className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-white/10 text-[10px] grid place-items-center hover:bg-white/20"
+                  >×</button>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+            {items.length === 0 && (
+              <div className="flex-1 grid place-items-center text-neutral-500 text-sm pointer-events-none min-w-[200px]">
+                Files will settle along the horizon
+              </div>
+            )}
+          </div>
 
           <motion.button
             whileTap={{ scale: 0.975 }}
-            whileHover={{ scale: 1.015 }}
-            onClick={share}
-            disabled={busy || !files.length}
-            className="w-full rounded-[26px] py-4.5 text-[16px] font-medium text-white disabled:opacity-40 transition-all shadow-xl"
+            whileHover={{ scale: 1.004 }}
+            onClick={publish}
+            disabled={busy || !items.length}
+            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl mt-6"
             style={{ background: accent }}
           >
-            {busy ? 'Rising to the horizon…' : 'Share to the horizon'}
+            {busy ? 'Publishing…' : items.length ? `Publish ${items.length} horizon file${items.length === 1 ? '' : 's'}` : 'Drop a file first'}
           </motion.button>
-
-          <AnimatePresence>
-            {links.length > 0 && (
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                className="mt-7 space-y-1.5 text-center"
-              >
-                {links.map((l, i) => (
-                  <a key={i} href={l} target="_blank" rel="noreferrer" className="block text-[14px] break-all hover:underline" style={{ color: accent }}>
-                    {l}
-                  </a>
-                ))}
-              </motion.div>
-            )}
-            {err && (
-              <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-5 text-[13px] text-red-400 text-center">
-                {err}
-              </motion.p>
-            )}
-          </AnimatePresence>
         </motion.div>
-
-        <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-          {shares.map((s, i) => (
-            <motion.a
-              key={s.id}
-              href={`/s/${s.id}`}
-              target="_blank"
-              rel="noreferrer"
-              initial={{ opacity: 0, y: 48, scale: 0.94 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ delay: i * 0.04, type: 'spring', stiffness: 70, damping: 16 }}
-              whileHover={{ y: -12, scale: 1.03 }}
-              className="glass rounded-[26px] p-4 apple-card shadow-lg origin-bottom relative overflow-hidden group"
-            >
-              <div className="absolute inset-0 opacity-20 pointer-events-none transition-opacity group-hover:opacity-35" style={{ background: `linear-gradient(to top, ${s.color || accent}40, transparent 60%)` }} />
-              <div className="aspect-square rounded-[18px] mb-4 overflow-hidden relative" style={{ backgroundColor: (s.color || accent) + '15' }}>
-                {s.type?.startsWith('image/') && s.url ? (
-                  <img src={s.url} alt={s.name} className="w-full h-full object-cover" />
-                ) : (
-                  <div className="w-full h-full grid place-items-center text-[13px] text-neutral-400">{s.type?.split('/')[1] || 'horizon'}</div>
-                )}
-              </div>
-              <p className="text-[15px] font-medium text-white truncate px-1 relative">{s.name || 'untitled'}</p>
-              {s.caption && <p className="text-[13px] text-neutral-400 mt-1.5 line-clamp-2 px-1 relative">{s.caption}</p>}
-              <p className="text-[11px] text-neutral-500 mt-2.5 px-1 relative">{new Date(s.createdAt || '').toLocaleDateString()}</p>
-            </motion.a>
-          ))}
-        </div>
-        {shares.length === 0 && (
-          <p className="text-neutral-500 text-center py-16 text-[16px]">The horizon is open. Let the first rise.</p>
-        )}
       </div>
     </div>
   );

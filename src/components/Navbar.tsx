@@ -19,6 +19,7 @@ export default function Navbar() {
     { to: 'quietpulsedesk', label: 'pulse desk' },
     { to: 'quietobservatory', label: 'observatory' },
     { to: 'quietchronicle', label: 'chronicle' },
+    { to: 'quietmeridiandesk', label: 'meridian desk' },
     { to: 'quietvoice', label: 'voice' },
     { to: 'quietnest', label: 'nest' },
     { to: 'quietsnippet', label: 'snippet' },

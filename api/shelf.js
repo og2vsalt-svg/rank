@@ -71,6 +71,10 @@ export default async function handler(req, res) {
   } else if (path.includes('/quietaethercurrent')) {
     title = 'Quiet Aether Current — rankvault';
     description = 'Drop local files into a quiet aether current. Each drifts into place with staggered Apple-style springs. Shared note, living accent, per-file quiet notes. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
+  } else if (path.includes('/quietmeridiandesk')) {
+    title = 'Quiet Meridian Desk — rankvault';
+    description = 'Drop local files. They settle along a quiet vertical meridian, alternating softly left and right with staggered Apple-style springs on frosted glass. Shared caption, per-item notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
+
   } else if (path.includes('/quietgallery')) {
     title = 'Quiet Gallery — rankvault';
     description = 'Drop local files into a living masonry wall of frosted cards. Images settle with soft Apple-style springs. Per-piece captions and a shared collection note. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';

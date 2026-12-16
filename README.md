@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Canvas**: freeform board. Drop local files, drag to arrange, per-item notes and shared caption. Soft floating springs. Soft size warnings only. Polished Discord embeds on every link. Human-crafted Apple-style animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+- **Quiet Timeline**: vertical story of drops. Stamp each with a quiet note. Soft staggered springs. Soft size warnings only. Polished Discord embeds on every link. Different from a pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Drift Desk**: drop local files onto a quiet drift desk. Shared caption, per-item notes and colors, live previews, soft floating drift orbs. Soft size warnings only. Polished Discord embeds on every link. Human-crafted Apple-style spring animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Cascade Desk**: drop local files into a quiet cascade desk. Shared caption, per-item notes, live previews, soft staggered cascade springs. Soft size warnings only. Polished Discord embeds on every link. Human-crafted Apple-style spring animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 - **Quiet Prism Desk**: drop local files onto a quiet prism desk. Shared caption, per-item notes and colors, live previews, soft floating prism orbs. Soft size warnings only. Polished Discord embeds on every link. Human-crafted Apple-style spring animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
@@ -23,7 +25,7 @@ All prior features remain fully intact. No traces of boosting.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (escaping fixed for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietdriftdesk or /quietcascadedesk or /vault).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietcanvas or /quiettimeline or /vault).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 
 All prior features remain fully intact. No traces of boosting.

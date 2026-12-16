@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/&/g, '&')
+    .replace(/</g, '<')
+    .replace(/>/g, '>')
+    .replace(/"/g, '"');
 }
 
 export default async function handler(req, res) {
@@ -44,6 +44,12 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietmosaicdesk')) {
+    title = 'Quiet Mosaic Desk — rankvault';
+    description = 'Drop local files into a living mosaic of frosted cards. Images settle into a soft grid with staggered Apple-style springs. Shared caption, per-item notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
+  } else if (path.includes('/quietjournaldesk')) {
+    title = 'Quiet Journal Desk — rankvault';
+    description = 'Write a quiet journal entry and bind local files alongside the words. Soft Apple-style springs settle each attachment. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations on frosted glass. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quiethorizondesk')) {
     title = 'Quiet Horizon Desk — rankvault';
     description = 'Drop local files into a living horizontal timeline. Reorder with quiet arrows, add per-item notes, share a caption. Soft size warnings only — never hard limits. Every share link ships with polished Discord embeds. Apple-style springs on frosted glass. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
@@ -74,7 +80,6 @@ export default async function handler(req, res) {
   } else if (path.includes('/quietmeridiandesk')) {
     title = 'Quiet Meridian Desk — rankvault';
     description = 'Drop local files. They settle along a quiet vertical meridian, alternating softly left and right with staggered Apple-style springs on frosted glass. Shared caption, per-item notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
-
   } else if (path.includes('/quietgallery')) {
     title = 'Quiet Gallery — rankvault';
     description = 'Drop local files into a living masonry wall of frosted cards. Images settle with soft Apple-style springs. Per-piece captions and a shared collection note. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';

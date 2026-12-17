@@ -23,6 +23,14 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietfrostedledger')}
+            className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
+          >
+            Open Frosted Ledger
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quietthicket')}
             className="px-8 py-3.5 bg-[#28CD41] text-white rounded-full text-sm font-medium"
           >
@@ -51,46 +59,6 @@ export default function Hero() {
             className="px-8 py-3.5 bg-[#AF52DE] text-white rounded-full text-sm font-medium"
           >
             Open Chronicle
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietaetherveil')}
-            className="px-8 py-3.5 bg-[#BF5AF2] text-black rounded-full text-sm font-medium"
-          >
-            Open Aether Veil
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietvoice')}
-            className="px-8 py-3.5 bg-[#FF453A] text-white rounded-full text-sm font-medium"
-          >
-            Open Voice
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietsnippet')}
-            className="px-8 py-3.5 bg-[#0A84FF] text-black rounded-full text-sm font-medium"
-          >
-            Open Snippet
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietqr')}
-            className="px-8 py-3.5 bg-[#BF5AF2] text-black rounded-full text-sm font-medium"
-          >
-            Open QR
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietaethercore')}
-            className="px-8 py-3.5 bg-[#64D2FF] text-black rounded-full text-sm font-medium"
-          >
-            Open Aether Core
           </motion.button>
           <motion.button
             whileHover={{ scale: 1.02 }}

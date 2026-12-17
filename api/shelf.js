@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietnebulaarchive')) {
+    title = 'Quiet Nebula Archive — rankvault';
+    description = 'Drop local files into a refined nebula archive. They settle as soft glowing nebula clouds with gentle particle drifts and staggered Apple-style springs on frosted glass. Shared archive name, per-cloud notes, live previews, gentle nebula pulses. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietechoweave')) {
     title = 'Quiet Echo Weave — rankvault';
     description = 'Drop local files into a refined echo weave. They settle as floating cards on a soft horizontal timeline with gentle connecting threads and staggered Apple-style springs on frosted glass. Shared weave name, per-card notes, live previews, gentle echo pulses. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
@@ -53,6 +56,9 @@ export default async function handler(req, res) {
   } else if (path.includes('/quietlumencanopy')) {
     title = 'Quiet Lumen Canopy — rankvault';
     description = 'Drop local files into a quiet canopy. They hang as soft luminous lanterns that gently sway with staggered Apple-style springs. Shared canopy name, per-lantern notes, live previews, adjustable wind. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
+  } else if (path.includes('/quietauroradrift')) {
+    title = 'Quiet Aurora Drift — rankvault';
+    description = 'Drop local files into a refined aurora drift. They settle as soft drifting aurora bands with gentle color shifts and staggered Apple-style springs on frosted glass. Shared drift name, per-band notes, live previews, gentle aurora pulses. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
   }
 
   const safeTitle = esc(title);

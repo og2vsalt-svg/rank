@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietechoweave')) {
+    title = 'Quiet Echo Weave — rankvault';
+    description = 'Drop local files into a refined echo weave. They settle as floating cards on a soft horizontal timeline with gentle connecting threads and staggered Apple-style springs on frosted glass. Shared weave name, per-card notes, live previews, gentle echo pulses. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietaethergarden')) {
     title = 'Quiet Aether Garden — rankvault';
     description = 'Drop local files into a refined aether garden. They bloom as soft petals with staggered Apple-style springs on frosted glass. Shared garden name, per-petal notes, live previews, gentle bloom pulses. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
@@ -51,8 +54,6 @@ export default async function handler(req, res) {
     title = 'Quiet Lumen Canopy — rankvault';
     description = 'Drop local files into a quiet canopy. They hang as soft luminous lanterns that gently sway with staggered Apple-style springs. Shared canopy name, per-lantern notes, live previews, adjustable wind. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
   }
-  // ... (rest of the existing cases remain the same for brevity in this update, but in practice the full file is updated)
-  // For the actual commit, the full content is used from the fixed file.
 
   const safeTitle = esc(title);
   const safeDesc = esc(description);

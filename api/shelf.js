@@ -163,9 +163,10 @@ export default async function handler(req, res) {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 's-maxage=60');
   res.status(200).send(`<!doctype html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>${safeTitle}</title>
   <meta name="description" content="${safeDesc}" />
   <meta property="og:type" content="${type}" />
@@ -179,9 +180,15 @@ export default async function handler(req, res) {
   <meta name="twitter:title" content="${safeTitle}" />
   <meta name="twitter:description" content="${safeDesc}" />
   <meta name="twitter:image" content="${safeImage}" />
+  <meta name="theme-color" content="#0A84FF" />
+  <style>body{background:#0b0b0d;color:#e5e5e5;font-family:system-ui;display:grid;place-items:center;min-height:100vh;margin:0;padding:2rem}a{color:#0A84FF}</style>
 </head>
 <body>
-  <p>Redirecting to the full experience…</p>
+  <div style="text-align:center;max-width:40rem">
+    <h1 style="font-weight:600;letter-spacing:-0.02em">${safeTitle}</h1>
+    <p style="color:#a3a3a3">${safeDesc}</p>
+    <p><a href="${safeUrl}">Open in rankvault</a></p>
+  </div>
   <script>location.replace('${safeUrl}');</script>
 </body>
 </html>`);

@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Aether Garden**: drop local files into a refined aether garden. They bloom as soft petals with staggered Apple-style springs on frosted glass. Shared garden name, per-petal notes, live previews, gentle bloom pulses. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+
 - **Quiet Lumen Prism**: drop local files into a refined lumen prism. They refract as soft facets with staggered Apple-style springs on frosted glass. Shared prism name, per-facet notes, live previews, gentle lumen shifts. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Frosted Horizon**: drop local files into a refined frosted horizon. They settle as soft layered panes with staggered Apple-style springs on frosted glass. Shared horizon name, per-pane notes, live previews, gentle frost glow pulses. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
@@ -35,7 +37,7 @@ All prior features remain fully intact. No traces of boosting.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (escaping fixed for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietlumenprism or /quietfrostedhorizon or /quietstarlightcanopy or /quietsilkgallery or /quietfrostedledger or /quietfrostedcanopy).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietaethergarden or /quietlumenprism or /quietfrostedhorizon or /quietstarlightcanopy or /quietsilkgallery or /quietfrostedledger or /quietfrostedcanopy).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 
 All prior features remain fully intact. No traces of boosting.

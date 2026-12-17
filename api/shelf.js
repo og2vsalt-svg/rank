@@ -44,6 +44,12 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietlumencanopy')) {
+    title = 'Quiet Lumen Canopy — rankvault';
+    description = 'Drop local files into a quiet canopy. They hang as soft luminous lanterns that gently sway with staggered Apple-style springs. Shared canopy name, per-lantern notes, live previews, adjustable wind. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
+  } else if (path.includes('/quietlumengrove')) {
+    title = 'Quiet Lumen Grove — rankvault';
+    description = 'Drop local files into a quiet grove. They take root as soft luminous trees with staggered Apple-style springs and gentle glow pulses. Shared grove name, per-tree notes, live previews, adjustable glow intensity. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietlumenshore')) {
     title = 'Quiet Lumen Shore — rankvault';
     description = 'Drop local files onto a quiet lumen shore. They wash in as frosted glass cards with staggered Apple-style springs while soft tide glows rise and fall. Shared shore log, per-item notes, live previews, adjustable tide. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';

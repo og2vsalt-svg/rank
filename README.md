@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Thicket**: drop local files into a quiet thicket. They rise as layered stems in soft undergrowth with staggered Apple-style springs and gentle growth pulses. Shared thicket name, per-stem notes, live previews, height variation. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+
 - **Quiet Night Sky**: drop local files onto a quiet night sky. They settle as soft stars you can drag into place with staggered Apple-style springs. Shared constellation name, per-star notes, live previews, adjustable glow. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Orchard Desk**: drop local files into a quiet orchard. They take root as soft growing trees with staggered Apple-style springs while gentle bloom glows pulse. Shared orchard log, per-tree notes, live previews, adjustable bloom. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
@@ -71,7 +73,7 @@ All prior features remain fully intact. No traces of boosting.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (escaping fixed for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietnightsky or /quietorcharddesk or /quietlumenshore or /quietanchordesk or /quietsanctumdesk or /quietweavedesk or /quietloomdesk or /quietatlas or /quietstudiodesk or /quietlibrary or /quietmosaicdesk or /quietjournaldesk or /quietemberharbor or /quietconstellation or /quietsolsticedesk or /quietpolaroiddesk or /quietemberdesk or /quiethorizondesk or /quietcanvas or /quiettimeline or /vault or /quietauroradesk or /quietrippledesk or /quietzenithdesk or /quietarchivedesk or /quietgallerywall or /quietsolacedesk).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietthicket or /quietnightsky or /quietorcharddesk or /quietlumenshore or /quietanchordesk or /quietsanctumdesk or /quietweavedesk or /quietloomdesk or /quietatlas or /quietstudiodesk or /quietlibrary or /quietmosaicdesk or /quietjournaldesk or /quietemberharbor or /quietconstellation or /quietsolsticedesk or /quietpolaroiddesk or /quietemberdesk or /quiethorizondesk or /quietcanvas or /quiettimeline or /vault or /quietauroradesk or /quietrippledesk or /quietzenithdesk or /quietarchivedesk or /quietgallerywall or /quietsolacedesk).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 
 All prior features remain fully intact. No traces of boosting.

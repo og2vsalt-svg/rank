@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietlumenshore')) {
+    title = 'Quiet Lumen Shore — rankvault';
+    description = 'Drop local files onto a quiet lumen shore. They wash in as frosted glass cards with staggered Apple-style springs while soft tide glows rise and fall. Shared shore log, per-item notes, live previews, adjustable tide. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietanchordesk')) {
     title = 'Quiet Anchor Desk — rankvault';
     description = 'Drop local files as quiet vessels. They settle into berths with staggered Apple-style springs while soft waves rise and fall across frosted glass. Shared harbor log, per-vessel notes, live previews, adjustable tide. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
@@ -137,9 +140,6 @@ export default async function handler(req, res) {
   } else if (path.includes('/quietlumenspectrum')) {
     title = 'Quiet Lumen Spectrum — rankvault';
     description = 'Drop local files. They settle into a living spectrum of frosted glass cards that gently shift hue with soft Apple-style springs. Shared title, per-file quiet notes, soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. All prior features remain fully intact. No traces of boosting.';
-  } else if (path.includes('/quietlumenshore')) {
-    title = 'Quiet Lumen Shore — rankvault';
-    description = 'Drop local files. They wash up onto a living shore of frosted glass cards with soft Apple-style springs. Shared title, per-file quiet notes, soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietlumen')) {
     title = 'Quiet Lumen Desk — rankvault';
     description = 'Drop local files into a refined quiet lumen experience of frosted glass cards with soft Apple-style springs. Shared title, per-file quiet notes, soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';

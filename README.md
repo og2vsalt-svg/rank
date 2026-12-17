@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Discord embed reliability**: fixed HTML escaping in the share link generator so every link produces clean, professional Discord / Open Graph cards. All prior features remain fully intact. No traces of boosting.
+
 - **Quiet Starlight Desk**: drop local files onto a quiet starlight desk. They rise as soft floating stars with staggered Apple-style springs on frosted glass. Shared caption, per-item notes, live previews, gentle twinkle pulses. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Ember Nexus**: drop local files into a refined ember nexus. Group them by soft embers, add quiet notes, and publish with staggered Apple-style springs on frosted glass. Shared caption, per-item notes, live previews, gentle glow pulses. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.

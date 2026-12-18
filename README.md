@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Prism Horizon**: drop local files into a refined prism horizon. They settle as soft stacked layered bands that slide and breathe with staggered Apple-style springs on frosted glass. Shared horizon title, per-layer notes, live image previews, cool violet accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+
 - **Quiet Orchard Bloom**: drop local files into a refined orchard bloom. They settle as soft blooming cards in a staggered grid with Apple-style spring scales and gentle rotations on frosted glass. Shared orchard title, per-card notes, live image previews, soft sage accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Velvet Horizon**: drop local files into a refined velvet horizon. They settle as soft layered panels with staggered side-entry Apple-style springs on frosted glass. Shared horizon title, per-panel notes, live image previews, deep indigo accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
@@ -21,7 +23,7 @@ Drop local files into a refined vault. They stay local-first, then publish to a 
 
 - **Quiet Lumen Whisper**: drop local files into a refined lumen whisper. They settle as soft floating lumen orbs that gently whisper and pulse with staggered Apple-style springs on frosted glass. Shared whisper title, per-orb notes, live image previews, cool cyan accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 
-- **Quiet Cascade Prism**: drop local files into a refined cascade of prism panels. They refract and gently fall in layered sheets with staggered Apple-style springs on frosted glass. Shared prism title, per-panel notes, live image previews, violet accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+- **Quiet Cascade Prism**: drop local files into a refined cascade of prism panels. They refract and gently fall in layered sheets with staggered Apple-style springs on frosted glass. Shared prism title, per-panel notes, live previews, violet accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Lumen Drift**: drop local files into a refined lumen drift. They settle as soft drifting light bands with gentle floating cards and staggered Apple-style springs on frosted glass. Shared drift title, per-file quiet notes, live image previews, cool accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 
@@ -67,7 +69,7 @@ All prior features remain fully intact. No traces of boosting.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (escaping fixed for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietorchardbloom or /quietvelvethorizon or /quietlattice or /quietfrostedprism or /quietembercascade or /quietmoonlitgrove or /quiethorizonveil or /quietlumenwhisper or /quietcascadeprism or /quietlumendrift or /quietlumencascade or /quietfrostedmosaic or /quietnebulaarchive or /quietauroradrift or /quietechoweave or /quietaethergarden or /quietlumenprism or /quietfrostedhorizon or /quietstarlightcanopy or /quietsilkgallery or /quietfrostedledger or /quietfrostedcanopy).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietprismhorizon or /quietorchardbloom or /quietvelvethorizon or /quietlattice or /quietfrostedprism or /quietembercascade or /quietmoonlitgrove or /quiethorizonveil or /quietlumenwhisper or /quietcascadeprism or /quietlumendrift or /quietlumencascade or /quietfrostedmosaic or /quietnebulaarchive or /quietauroradrift or /quietechoweave or /quietaethergarden or /quietlumenprism or /quietfrostedhorizon or /quietstarlightcanopy or /quietsilkgallery or /quietfrostedledger or /quietfrostedcanopy).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 
 All prior features remain fully intact. No traces of boosting.

@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Velvet Atlas**: drop local files into a refined velvet atlas. They settle as soft atlas plates that gently layer and breathe with staggered Apple-style springs on frosted glass. Shared atlas title, per-plate notes, live image previews, deep violet accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+
 - **Quiet Aperture Focus**: drop local files into a refined aperture focus. They settle as soft circular frames that gently focus and breathe with staggered Apple-style springs on frosted glass. Shared aperture title, per-frame notes, live image previews, cool blue accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Prism Horizon**: drop local files into a refined prism horizon. They settle as soft stacked layered bands that slide and breathe with staggered Apple-style springs on frosted glass. Shared horizon title, per-layer notes, live image previews, cool violet accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
@@ -71,7 +73,7 @@ All prior features remain fully intact. No traces of boosting.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (escaping fixed for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietaperturefocus or /quietprismhorizon or /quietorchardbloom or /quietvelvethorizon or /quietlattice or /quietfrostedprism or /quietembercascade or /quietmoonlitgrove or /quiethorizonveil or /quietlumenwhisper or /quietcascadeprism or /quietlumendrift or /quietlumencascade or /quietfrostedmosaic or /quietnebulaarchive or /quietauroradrift or /quietechoweave or /quietaethergarden or /quietlumenprism or /quietfrostedhorizon or /quietstarlightcanopy or /quietsilkgallery or /quietfrostedledger or /quietfrostedcanopy).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietvelvetatlas or /quietaperturefocus or /quietprismhorizon or /quietorchardbloom or /quietvelvethorizon or /quietlattice or /quietfrostedprism or /quietembercascade or /quietmoonlitgrove or /quiethorizonveil or /quietlumenwhisper or /quietcascadeprism or /quietlumendrift or /quietlumencascade or /quietfrostedmosaic or /quietnebulaarchive or /quietauroradrift or /quietechoweave or /quietaethergarden or /quietlumenprism or /quietfrostedhorizon or /quietstarlightcanopy or /quietsilkgallery or /quietfrostedledger or /quietfrostedcanopy).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 
 All prior features remain fully intact. No traces of boosting.

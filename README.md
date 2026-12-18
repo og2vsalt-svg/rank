@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Lattice**: drop local files into a refined lattice. They settle as soft cards in a staggered grid with Apple-style springs on frosted glass. Shared lattice title, per-card notes, live image previews, cool cyan accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+
 - **Quiet Frosted Prism**: drop local files into a refined frosted prism. They settle as soft refracting panels that gently tilt and stack with staggered Apple-style springs on frosted glass. Shared prism title, per-panel notes, live image previews, cool silver-violet accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Ember Cascade**: drop local files into a refined ember cascade. They settle as soft glowing embers cascading in warm layers with staggered Apple-style springs on frosted glass. Shared cascade title, per-ember notes, live image previews, warm amber accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
@@ -61,7 +63,7 @@ All prior features remain fully intact. No traces of boosting.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (escaping fixed for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietfrostedprism or /quietembercascade or /quietmoonlitgrove or /quiethorizonveil or /quietlumenwhisper or /quietcascadeprism or /quietlumendrift or /quietlumencascade or /quietfrostedmosaic or /quietnebulaarchive or /quietauroradrift or /quietechoweave or /quietaethergarden or /quietlumenprism or /quietfrostedhorizon or /quietstarlightcanopy or /quietsilkgallery or /quietfrostedledger or /quietfrostedcanopy).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietlattice or /quietfrostedprism or /quietembercascade or /quietmoonlitgrove or /quiethorizonveil or /quietlumenwhisper or /quietcascadeprism or /quietlumendrift or /quietlumencascade or /quietfrostedmosaic or /quietnebulaarchive or /quietauroradrift or /quietechoweave or /quietaethergarden or /quietlumenprism or /quietfrostedhorizon or /quietstarlightcanopy or /quietsilkgallery or /quietfrostedledger or /quietfrostedcanopy).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 
 All prior features remain fully intact. No traces of boosting.

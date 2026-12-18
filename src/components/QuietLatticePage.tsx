@@ -1,290 +1,176 @@
 import { useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Upload, Share2, AlertTriangle, Image as ImageIcon, FileText, Music, Video, File, X, Grid3X3 } from 'lucide-react';
-import { publishLocalFile } from '../lib/cloudShare';
-import { useVault } from './VaultContext';
+import { Upload, Share2, Image as ImageIcon, FileText, X } from 'lucide-react';
+import { publishLocalFile, shareUrls } from '../lib/cloudShare';
 
 type LatticeItem = {
   id: string;
   file: File;
   note: string;
   preview?: string;
-  col: number;
-  row: number;
+  shareUrl?: string;
+  warning?: string;
 };
 
 export default function QuietLatticePage() {
-  const { addFiles } = useVault();
   const [items, setItems] = useState<LatticeItem[]>([]);
-  const [title, setTitle] = useState('');
-  const [latticeNote, setLatticeNote] = useState('');
-  const [accent, setAccent] = useState('#5AC8FA');
-  const [publishing, setPublishing] = useState(false);
-  const [result, setResult] = useState<{ id: string; embed: string; warn?: string | null } | null>(null);
-  const [warn, setWarn] = useState<string | null>(null);
-  const fileRef = useRef<HTMLInputElement>(null);
+  const [title, setTitle] = useState('Quiet Lattice');
+  const [busy, setBusy] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const placeItems = (files: File[]) => {
-    const next: LatticeItem[] = files.map((f, idx) => {
+  const addFiles = useCallback(async (files: FileList | File[]) => {
+    const arr = Array.from(files);
+    if (!arr.length) return;
+    const next: LatticeItem[] = [];
+    for (const file of arr) {
       const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
       let preview: string | undefined;
-      if (f.type.startsWith('image/')) {
-        preview = URL.createObjectURL(f);
+      if (file.type.startsWith('image/')) {
+        preview = URL.createObjectURL(file);
       }
-      const total = items.length + idx;
-      return {
-        id,
-        file: f,
-        note: '',
-        preview,
-        col: total % 4,
-        row: Math.floor(total / 4),
-      };
-    });
-    setItems(prev => [...prev, ...next]);
-    const big = files.find(f => f.size > 40 * 1024 * 1024);
-    if (big) setWarn('Large file detected. Encoding and upload may feel slower. No hard limit.');
-  };
+      const warning = file.size > 25 * 1024 * 1024 ? 'Large file — may feel slow while uploading. No hard limit.' : undefined;
+      next.push({ id, file, note: '', preview, warning });
+    }
+    setItems((prev) => [...next, ...prev]);
+  }, []);
 
   const onDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault();
-    const list = Array.from(e.dataTransfer.files);
-    if (!list.length) return;
-    placeItems(list);
-  }, [items.length]);
+    if (e.dataTransfer.files) addFiles(e.dataTransfer.files);
+  }, [addFiles]);
 
-  const onFile = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (!e.target.files) return;
-    placeItems(Array.from(e.target.files));
-    if (fileRef.current) fileRef.current.value = '';
-  };
-
-  const updateNote = (id: string, note: string) => {
-    setItems(prev => prev.map(it => it.id === id ? { ...it, note } : it));
-  };
-
-  const remove = (id: string) => {
-    setItems(prev => {
-      const item = prev.find(it => it.id === id);
-      if (item?.preview) URL.revokeObjectURL(item.preview);
-      return prev.filter(it => it.id !== id);
-    });
-  };
-
-  const primary = items[0]?.file;
-  const previewTitle = title || primary?.name || 'Untitled lattice';
-  const previewNote = latticeNote || items.map(it => it.note).filter(Boolean).join(' · ') || 'A quiet lattice from rankvault.';
-
-  const publish = async () => {
-    if (!items.length) return;
-    setPublishing(true);
+  const shareOne = async (item: LatticeItem) => {
+    setBusy(true);
     try {
-      const files = items.map(it => it.file);
-      await addFiles(files as any);
-      const caption = [
-        latticeNote,
-        ...items.map((it, i) => it.note ? `${i + 1}. ${it.note}` : null).filter(Boolean),
-      ].filter(Boolean).join('\n');
-      const res = await publishLocalFile(primary, {
-        cardTitle: title || primary.name,
-        caption: caption || 'Quiet lattice arrangement',
-        color: accent,
-        meta: {
-          lattice: items.map(it => ({ name: it.file.name, note: it.note, size: it.file.size, col: it.col, row: it.row })),
-          kind: 'lattice',
-        },
+      const res = await publishLocalFile(item.file, {
+        caption: item.note || title,
+        cardTitle: title,
+        color: '#5AC8FA',
+        meta: { lattice: true },
       });
-      if (res.ok && res.id && res.embed) {
-        setResult({ id: res.id, embed: res.embed, warn: res.warn });
-        items.forEach(it => it.preview && URL.revokeObjectURL(it.preview));
-        setItems([]);
-        setTitle('');
-        setLatticeNote('');
+      if (res.ok && res.id) {
+        const urls = shareUrls(res.id);
+        setItems((prev) => prev.map((it) => (it.id === item.id ? { ...it, shareUrl: urls.embed } : it)));
       } else {
-        alert(res.error || 'Publish failed');
+        alert(res.error || 'Could not publish');
       }
     } finally {
-      setPublishing(false);
+      setBusy(false);
     }
   };
 
-  const iconFor = (type: string) => {
-    if (type.startsWith('image/')) return <ImageIcon className="w-4 h-4" />;
-    if (type.startsWith('video/')) return <Video className="w-4 h-4" />;
-    if (type.startsWith('audio/')) return <Music className="w-4 h-4" />;
-    if (type.includes('text') || type.includes('pdf')) return <FileText className="w-4 h-4" />;
-    return <File className="w-4 h-4" />;
+  const remove = (id: string) => {
+    setItems((prev) => {
+      const hit = prev.find((i) => i.id === id);
+      if (hit?.preview) URL.revokeObjectURL(hit.preview);
+      return prev.filter((i) => i.id !== id);
+    });
   };
 
   return (
-    <div className="min-h-screen bg-[#0b0b0d] text-white p-6 md:p-12">
-      <div className="max-w-5xl mx-auto space-y-10">
+    <div className="min-h-screen bg-[#0b0b0d] text-white">
+      <div className="max-w-5xl mx-auto px-6 py-16">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ type: 'spring', stiffness: 120, damping: 22 }}
-          className="text-center space-y-3"
+          className="mb-10 text-center"
         >
-          <p className="text-xs tracking-[0.2em] text-[#5AC8FA] uppercase">Quiet Lattice</p>
-          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight">Weave a quiet grid</h1>
-          <p className="text-neutral-400 text-lg">Drop local files. They settle into a living lattice of frosted glass cards with soft Apple-style springs. Add quiet notes to each cell, then publish. Soft size warnings only.</p>
+          <input
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            className="bg-transparent text-4xl md:text-5xl font-semibold tracking-tight text-center w-full outline-none placeholder:text-neutral-600"
+            placeholder="Lattice title"
+          />
+          <p className="mt-3 text-neutral-400 text-sm">
+            Drop local files. Soft size warnings only. Every share link ships with polished Discord embeds.
+          </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 space-y-6">
-            <motion.div
-              onDragOver={e => e.preventDefault()}
-              onDrop={onDrop}
-              initial={{ opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ type: 'spring', stiffness: 100, damping: 20 }}
-              className="relative glass rounded-3xl border border-white/10 p-8 text-center cursor-pointer hover:border-[#5AC8FA]/40 transition-colors min-h-[180px]"
-              onClick={() => fileRef.current?.click()}
-            >
-              <Upload className="w-10 h-10 mx-auto mb-4 text-[#5AC8FA]" />
-              <p className="text-lg">Drop files or click to browse</p>
-              <p className="text-sm text-neutral-500 mt-1">They form a quiet lattice. No hard limits.</p>
-              <input ref={fileRef} type="file" multiple className="hidden" onChange={onFile} />
-            </motion.div>
-
-            {warn && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                className="flex items-center gap-2 text-amber-400 text-sm bg-amber-400/10 rounded-xl px-4 py-3"
-              >
-                <AlertTriangle className="w-4 h-4" />
-                {warn}
-              </motion.div>
-            )}
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-              <AnimatePresence>
-                {items.map((it) => (
-                  <motion.div
-                    key={it.id}
-                    initial={{ opacity: 0, scale: 0.85, y: 12 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.8 }}
-                    transition={{ type: 'spring', stiffness: 140, damping: 18 }}
-                    className="glass rounded-2xl overflow-hidden border border-white/10 group relative"
-                  >
-                    <div className="aspect-square bg-white/5 flex items-center justify-center relative">
-                      {it.preview ? (
-                        <img src={it.preview} alt="" className="w-full h-full object-cover" />
-                      ) : (
-                        <div className="text-[#5AC8FA]">{iconFor(it.file.type)}</div>
-                      )}
-                    </div>
-                    <div className="p-2.5">
-                      <input
-                        value={it.note}
-                        onChange={e => updateNote(it.id, e.target.value)}
-                        placeholder="Note"
-                        className="w-full bg-transparent text-[11px] text-neutral-400 focus:outline-none placeholder:text-neutral-600"
-                      />
-                    </div>
-                    <button
-                      onClick={() => remove(it.id)}
-                      className="absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 bg-black/70 rounded-full p-1 text-xs transition"
-                    >
-                      <X className="w-3 h-3" />
-                    </button>
-                  </motion.div>
-                ))}
-              </AnimatePresence>
-              {items.length === 0 && (
-                <div className="col-span-full flex flex-col items-center justify-center py-16 text-neutral-500">
-                  <Grid3X3 className="w-8 h-8 mb-2 opacity-50" />
-                  <p className="text-sm">Lattice awaits your files</p>
-                </div>
-              )}
-            </div>
-          </div>
-
-          <div className="space-y-6">
-            <div className="space-y-4">
-              <input
-                value={title}
-                onChange={e => setTitle(e.target.value)}
-                placeholder="Lattice title"
-                className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-[#5AC8FA]/50"
-              />
-              <textarea
-                value={latticeNote}
-                onChange={e => setLatticeNote(e.target.value)}
-                placeholder="Overall quiet note for the embed"
-                rows={4}
-                className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-[#5AC8FA]/50 resize-none"
-              />
-              <div className="flex items-center gap-3">
-                <label className="text-xs text-neutral-500">Accent</label>
-                <input type="color" value={accent} onChange={e => setAccent(e.target.value)} className="w-10 h-10 rounded-full border border-white/10 bg-transparent cursor-pointer" />
-              </div>
-            </div>
-
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              disabled={!items.length || publishing}
-              onClick={publish}
-              className="w-full py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium disabled:opacity-40 flex items-center justify-center gap-2"
-            >
-              <Share2 className="w-4 h-4" />
-              {publishing ? 'Publishing…' : 'Publish lattice & generate embed'}
-            </motion.button>
-
-            <div className="space-y-4 pt-4 border-t border-white/10">
-              <div className="flex items-center gap-2 text-sm text-neutral-400">
-                Live Discord embed preview
-              </div>
-              <motion.div
-                layout
-                className="glass rounded-3xl overflow-hidden border border-white/10"
-                style={{ borderTopColor: accent, borderTopWidth: 4 }}
-              >
-                <div className="p-5 space-y-3">
-                  <p className="text-xs text-neutral-500">rankvault · lattice</p>
-                  <h3 className="text-lg font-semibold leading-tight" style={{ color: accent }}>{previewTitle}</h3>
-                  <p className="text-sm text-neutral-300 leading-relaxed whitespace-pre-wrap">{previewNote}</p>
-                  {items.length > 0 && (
-                    <p className="text-xs text-neutral-500 pt-2 border-t border-white/10">
-                      {items.length} cell{items.length === 1 ? '' : 's'} in lattice · primary {primary?.name}
-                    </p>
-                  )}
-                </div>
-              </motion.div>
-              <p className="text-xs text-neutral-500">The published link carries polished Open Graph / Discord embeds automatically. Notes travel in the caption.</p>
-            </div>
-          </div>
+        <div
+          onDragOver={(e) => e.preventDefault()}
+          onDrop={onDrop}
+          onClick={() => inputRef.current?.click()}
+          className="relative glass rounded-3xl border border-white/10 p-12 text-center cursor-pointer mb-10 hover:border-white/20 transition-colors"
+        >
+          <Upload className="mx-auto mb-4 text-[#5AC8FA]" size={32} />
+          <p className="text-lg">Drop files or click to add</p>
+          <p className="text-xs text-neutral-500 mt-2">Large files may feel slower — no hard caps.</p>
+          <input
+            ref={inputRef}
+            type="file"
+            multiple
+            className="hidden"
+            onChange={(e) => e.target.files && addFiles(e.target.files)}
+          />
         </div>
 
         <AnimatePresence>
-          {result && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="glass rounded-3xl p-6 space-y-4 max-w-2xl mx-auto"
-            >
-              <p className="text-sm text-neutral-400">Lattice ready. Discord embeds ship automatically on this link.</p>
-              <div className="flex items-center gap-2 bg-black/40 rounded-xl px-3 py-2 text-xs font-mono break-all">
-                {result.embed}
-              </div>
-              {result.warn && <p className="text-xs text-amber-400">{result.warn}</p>}
-              <div className="flex gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {items.map((item, i) => (
+              <motion.div
+                key={item.id}
+                layout
+                initial={{ opacity: 0, y: 20, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ type: 'spring', stiffness: 140, damping: 18, delay: i * 0.04 }}
+                className="glass rounded-2xl p-4 border border-white/8 relative group"
+              >
                 <button
-                  onClick={() => navigator.clipboard.writeText(result.embed)}
-                  className="flex-1 py-2 bg-white/10 rounded-full text-xs"
+                  onClick={() => remove(item.id)}
+                  className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded-full hover:bg-white/10"
                 >
-                  Copy Link
+                  <X size={14} />
                 </button>
-                <a href={result.embed} target="_blank" rel="noreferrer" className="flex-1 py-2 bg-[#5AC8FA] text-black text-center rounded-full text-xs">
-                  Open
-                </a>
-              </div>
-            </motion.div>
-          )}
+
+                {item.preview ? (
+                  <img src={item.preview} alt="" className="w-full h-40 object-cover rounded-xl mb-3" />
+                ) : (
+                  <div className="w-full h-40 rounded-xl bg-white/5 grid place-items-center mb-3">
+                    {item.file.type.startsWith('image/') ? <ImageIcon /> : <FileText />}
+                  </div>
+                )}
+
+                <div className="text-sm font-medium truncate">{item.file.name}</div>
+                <div className="text-xs text-neutral-500 mb-2">
+                  {(item.file.size / 1024 / 1024).toFixed(1)} MB
+                  {item.warning && <span className="text-amber-400 ml-2">{item.warning}</span>}
+                </div>
+
+                <textarea
+                  value={item.note}
+                  onChange={(e) => setItems((prev) => prev.map((it) => (it.id === item.id ? { ...it, note: e.target.value } : it)))}
+                  placeholder="Quiet note…"
+                  className="w-full bg-white/5 rounded-lg p-2 text-xs resize-none outline-none mb-3 min-h-[60px]"
+                />
+
+                {item.shareUrl ? (
+                  <a
+                    href={item.shareUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block text-center text-xs py-2 rounded-full bg-[#5AC8FA] text-black font-medium"
+                  >
+                    Open share link
+                  </a>
+                ) : (
+                  <button
+                    disabled={busy}
+                    onClick={() => shareOne(item)}
+                    className="w-full flex items-center justify-center gap-2 text-xs py-2 rounded-full bg-white/10 hover:bg-white/15 disabled:opacity-50"
+                  >
+                    <Share2 size={12} /> Share
+                  </button>
+                )}
+              </motion.div>
+            ))}
+          </div>
         </AnimatePresence>
+
+        {items.length === 0 && (
+          <p className="text-center text-neutral-600 text-sm mt-8">Lattice is empty. Drop something quiet.</p>
+        )}
       </div>
     </div>
   );

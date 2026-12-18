@@ -1,179 +1,164 @@
 import { useState, useCallback, useRef } from 'react';
-import { motion, AnimatePresence, Reorder } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from './Navbar';
 import { publishLocalFile, shareUrls } from '../lib/cloudShare';
 import { useRouter } from './Router';
 
-type CascadeItem = {
-  file: File;
-  preview?: string;
-  id: string;
-  status: 'queued' | 'uploading' | 'done' | 'error';
-  link?: string;
-  error?: string;
-  note: string;
-  order: number;
-};
-
 export default function QuietLumenCascadePage() {
   const { navigate } = useRouter();
-  const [items, setItems] = useState<CascadeItem[]>([]);
-  const [sharedTitle, setSharedTitle] = useState('');
+  const [files, setFiles] = useState<File[]>([]);
+  const [title, setTitle] = useState('');
+  const [note, setNote] = useState('');
   const [accent, setAccent] = useState('#5AC8FA');
   const [busy, setBusy] = useState(false);
-  const [warn, setWarn] = useState<string | null>(null);
+  const [progress, setProgress] = useState(0);
+  const [links, setLinks] = useState<{ id: string; name: string; link: string; warn?: string }[]>([]);
+  const [error, setError] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
 
   const addFiles = useCallback((list: FileList | File[]) => {
-    const arr = Array.from(list);
-    const total = arr.reduce((s, f) => s + f.size, 0);
-    setWarn(total > 48_000_000 ? 'Large cascade — may feel slower while flowing. No hard limits.' : null);
-    const next: CascadeItem[] = arr.map((file, i) => ({
-      file,
-      id: Math.random().toString(36).slice(2, 10),
-      status: 'queued',
-      note: '',
-      order: items.length + i,
-      preview: file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined,
-    }));
-    setItems((p) => [...p, ...next]);
-  }, [items.length]);
+    const next = Array.from(list);
+    setFiles(prev => [...prev, ...next].slice(0, 12));
+    setLinks([]);
+    setError('');
+  }, []);
+
+  const remove = (idx: number) => setFiles(prev => prev.filter((_, i) => i !== idx));
 
   const publish = async () => {
-    if (!items.length || busy) return;
+    if (!files.length || busy) return;
     setBusy(true);
-    for (const item of items) {
-      if (item.status === 'done') continue;
-      setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'uploading' } : i));
-      try {
-        const caption = [sharedTitle.trim(), item.note.trim()].filter(Boolean).join(' · ') || item.file.name;
-        const res = await publishLocalFile(item.file, {
-          caption,
-          color: accent,
-          cardTitle: item.file.name,
-          meta: { desk: 'quietlumencascade', sharedTitle: sharedTitle.trim() || null, order: item.order },
+    setError('');
+    setProgress(0);
+    const out: typeof links = [];
+
+    for (let i = 0; i < files.length; i++) {
+      const f = files[i];
+      const res = await publishLocalFile(f, {
+        caption: note.trim() || title.trim() || f.name,
+        color: accent,
+        cardTitle: title.trim() || f.name,
+        meta: { desk: 'quietlumencascade', cascade: title.trim() || 'lumen cascade', index: i },
+      });
+      if (res.ok && res.id) {
+        out.push({
+          id: res.id,
+          name: f.name,
+          link: shareUrls(res.id).embed,
+          warn: res.warn || undefined,
         });
-        const link = res.ok && res.id ? shareUrls(res.id).app : undefined;
-        setItems((p) => p.map((i) =>
-          i.id === item.id
-            ? { ...i, status: res.ok ? 'done' : 'error', link, error: res.error }
-            : i
-        ));
-      } catch (e: any) {
-        setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'error', error: e.message } : i));
+      } else if (res.error) {
+        setError(res.error);
       }
+      setProgress(Math.round(((i + 1) / files.length) * 100));
     }
+    setLinks(out);
     setBusy(false);
   };
+
+  const totalSize = files.reduce((a, f) => a + f.size, 0);
 
   return (
     <div className="mesh min-h-screen">
       <Navbar />
       <div className="pt-28 pb-24 px-5 max-w-2xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 70, damping: 18 }}
-          className="glass rounded-[48px] p-8 md:p-12 border border-white/5 relative overflow-hidden"
+          transition={{ type: 'spring', stiffness: 68, damping: 15 }}
+          className="glass rounded-[40px] p-8 md:p-12"
         >
-          <div className="absolute -bottom-32 -left-32 w-80 h-80 bg-[#5AC8FA]/8 rounded-full blur-3xl pointer-events-none" />
-          <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Lumen Cascade</p>
-          <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Flowing cascade.</h1>
-          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files. They cascade gently down as layered frosted glass cards you can reorder with soft springs. Shared title, per-file notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted Apple-style animations. Different from the pure file vault.
+          <p className="text-[#5AC8FA] text-sm tracking-widest uppercase mb-3">quiet lumen cascade</p>
+          <h1 className="text-4xl font-semibold tracking-tight text-white mb-3">Lumen cascade.</h1>
+          <p className="text-neutral-400 text-sm leading-relaxed mb-10">
+            Drop local files into a refined cascade of light veils. They settle as soft falling sheets with staggered Apple-style springs on frosted glass. Shared cascade name, per-veil notes, live previews, gentle lumen drifts. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault.
           </p>
 
-          <div
-            onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('ring-2', 'ring-[#5AC8FA]/30'); }}
-            onDragLeave={(e) => e.currentTarget.classList.remove('ring-2', 'ring-[#5AC8FA]/30')}
-            onDrop={(e) => {
-              e.preventDefault();
-              e.currentTarget.classList.remove('ring-2', 'ring-[#5AC8FA]/30');
-              if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
-            }}
-            onClick={() => inputRef.current?.click()}
-            className="border-2 border-dashed border-white/10 rounded-3xl p-16 text-center mb-7 cursor-pointer hover:border-[#5AC8FA]/30 transition bg-black/20"
-          >
-            <p className="text-neutral-300 text-[15px]">Drop files to cascade</p>
-            <p className="text-neutral-500 text-sm mt-1">or click to choose</p>
-            <input
-              ref={inputRef}
-              type="file"
-              multiple
-              className="hidden"
-              onChange={(e) => e.target.files && addFiles(e.target.files)}
-            />
-          </div>
-
           <input
-            value={sharedTitle}
-            onChange={(e) => setSharedTitle(e.target.value)}
-            placeholder="Optional shared cascade title"
-            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-5 focus:outline-none focus:border-[#5AC8FA]/40 transition"
+            value={title}
+            onChange={e => setTitle(e.target.value)}
+            placeholder="Cascade title"
+            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3 text-sm text-white placeholder:text-neutral-500 mb-4 focus:outline-none focus:border-[#5AC8FA]/40"
           />
 
-          <div className="flex items-center gap-3 mb-6">
-            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-full cursor-pointer border-0" />
-            <span className="text-[13px] text-neutral-500">Cascade accent</span>
+          <textarea
+            value={note}
+            onChange={e => setNote(e.target.value)}
+            placeholder="Shared note"
+            rows={2}
+            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3 text-sm text-white placeholder:text-neutral-500 mb-6 focus:outline-none focus:border-[#5AC8FA]/40 resize-none"
+          />
+
+          <div className="flex items-center gap-3 mb-8">
+            <input type="color" value={accent} onChange={e => setAccent(e.target.value)} className="w-9 h-9 rounded-full cursor-pointer border-0" />
+            <span className="text-xs text-neutral-500">Accent glow</span>
           </div>
 
-          {warn && <p className="text-[13px] text-amber-300/80 mb-5">{warn}</p>}
+          <div
+            onClick={() => inputRef.current?.click()}
+            onDragOver={e => e.preventDefault()}
+            onDrop={e => {
+              e.preventDefault();
+              if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+            }}
+            className="border-2 border-dashed border-white/10 rounded-3xl p-10 text-center mb-6 cursor-pointer hover:border-[#5AC8FA]/40 transition bg-black/20"
+          >
+            <input ref={inputRef} type="file" multiple className="hidden" onChange={e => e.target.files && addFiles(e.target.files)} />
+            <p className="text-neutral-300 text-sm">{files.length ? `${files.length} file${files.length > 1 ? 's' : ''} ready` : 'Drop files or click to choose'}</p>
+          </div>
 
-          <Reorder.Group axis="y" values={items} onReorder={setItems} className="space-y-3">
-            <AnimatePresence>
-              {items.map((item) => (
-                <Reorder.Item key={item.id} value={item} className="cursor-grab active:cursor-grabbing">
-                  <motion.div
-                    layout
-                    initial={{ opacity: 0, y: 20, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.94 }}
-                    transition={{ type: 'spring', stiffness: 180, damping: 22 }}
-                    className="glass rounded-2xl p-4 flex flex-col gap-3 border border-white/5"
-                  >
-                    <div className="flex items-center gap-4">
-                      {item.preview ? (
-                        <img src={item.preview} alt="" className="w-14 h-14 rounded-xl object-cover" />
-                      ) : (
-                        <div className="w-14 h-14 rounded-xl bg-white/5 grid place-items-center text-[11px] text-neutral-500">file</div>
-                      )}
-                      <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium truncate text-white">{item.file.name}</p>
-                        <p className="text-xs text-neutral-500">{(item.file.size / 1024 / 1024).toFixed(1)} MB · {item.status}</p>
-                        {item.link && (
-                          <button onClick={() => navigate('share', item.link!.split('/').pop() || '')} className="text-xs text-sky-400 truncate block mt-0.5 text-left">{item.link}</button>
-                        )}
-                        {item.error && <p className="text-xs text-red-400 mt-0.5">{item.error}</p>}
-                      </div>
-                      <button
-                        onClick={() => setItems((p) => p.filter((i) => i.id !== item.id))}
-                        className="text-xs text-neutral-500 hover:text-white px-2"
-                      >
-                        remove
-                      </button>
-                    </div>
-                    <input
-                      value={item.note}
-                      onChange={(e) => setItems((p) => p.map((i) => i.id === item.id ? { ...i, note: e.target.value } : i))}
-                      placeholder="Optional cascade note"
-                      className="w-full bg-black/20 border border-white/5 rounded-xl px-3 py-2 text-xs text-white placeholder:text-neutral-600 focus:outline-none focus:border-white/20"
-                    />
-                  </motion.div>
-                </Reorder.Item>
+          {files.length > 0 && (
+            <div className="space-y-3 mb-6">
+              {files.map((f, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: -20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ type: 'spring', stiffness: 80, damping: 14, delay: i * 0.06 }}
+                  className="glass rounded-2xl p-4 flex items-center justify-between"
+                  style={{ borderColor: accent + '33' }}
+                >
+                  <div className="min-w-0">
+                    <p className="text-sm text-white truncate">{f.name}</p>
+                    <p className="text-xs text-neutral-500">{(f.size / 1024 / 1024).toFixed(1)} MB</p>
+                  </div>
+                  <button onClick={() => remove(i)} className="text-xs text-neutral-400 hover:text-white shrink-0 ml-3">remove</button>
+                </motion.div>
               ))}
-            </AnimatePresence>
-          </Reorder.Group>
+            </div>
+          )}
+
+          {totalSize > 40 * 1024 * 1024 && (
+            <p className="text-xs text-amber-300/80 mb-4">large cascade — may feel slow while uploading. nothing is blocked.</p>
+          )}
 
           <motion.button
-            whileTap={{ scale: 0.985 }}
-            whileHover={{ scale: 1.005 }}
+            whileHover={{ scale: 1.01 }}
+            whileTap={{ scale: 0.98 }}
             onClick={publish}
-            disabled={busy || !items.length}
-            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl mt-6"
+            disabled={!files.length || busy}
+            className="w-full rounded-2xl py-3.5 text-sm font-medium text-white disabled:opacity-40"
             style={{ background: accent }}
           >
-            {busy ? 'Cascading…' : items.length ? `Cascade ${items.length} file${items.length === 1 ? '' : 's'}` : 'Drop a file first'}
+            {busy ? `publishing… ${progress}%` : 'publish cascade'}
           </motion.button>
+
+          <AnimatePresence>
+            {error && <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-xs text-red-400 mt-4 text-center">{error}</motion.p>}
+            {links.length > 0 && (
+              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-8 space-y-3">
+                <p className="text-xs text-neutral-500">discord embeds ready</p>
+                {links.map(l => (
+                  <div key={l.id} className="glass rounded-2xl p-4">
+                    <p className="text-xs text-neutral-400 mb-1">{l.name}</p>
+                    <p className="text-sm text-[#5AC8FA] break-all">{l.link}</p>
+                    {l.warn && <p className="text-xs text-amber-300/70 mt-1">{l.warn}</p>}
+                    <button onClick={() => navigate('share', l.id)} className="text-xs text-white underline mt-2">view</button>
+                  </div>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.div>
       </div>
     </div>

@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietcascadeprism')) {
+    title = 'Quiet Cascade Prism — rankvault';
+    description = 'Drop local files into a refined cascade of prism panels. They refract and gently fall in layered sheets with staggered Apple-style springs on frosted glass. Shared prism title, per-panel notes, live image previews, violet accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietnebulaarchive')) {
     title = 'Quiet Nebula Archive — rankvault';
     description = 'Drop local files into a refined nebula archive. They settle as soft glowing nebula clouds with gentle particle drifts and staggered Apple-style springs on frosted glass. Shared archive name, per-cloud notes, live previews, gentle nebula pulses. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';

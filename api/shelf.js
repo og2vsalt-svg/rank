@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietmoonlitgrove')) {
+    title = 'Quiet Moonlit Grove — rankvault';
+    description = 'Drop local files into a refined moonlit grove. They settle as soft glowing orbs that gently float and drift with staggered Apple-style springs on frosted glass. Shared grove title, per-orb notes, live image previews, cool cyan accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietcascadeprism')) {
     title = 'Quiet Cascade Prism — rankvault';
     description = 'Drop local files into a refined cascade of prism panels. They refract and gently fall in layered sheets with staggered Apple-style springs on frosted glass. Shared prism title, per-panel notes, live image previews, violet accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';

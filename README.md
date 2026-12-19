@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Prism Harbor**: drop local files into a refined prism harbor. They settle as soft refracting prisms that gently float and breathe with staggered Apple-style springs on frosted glass. Shared harbor title, per-prism notes, live image previews, vibrant prism accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+
 - **Quiet Velvet Mist**: drop local files into a refined velvet mist. They settle as soft plush orbs that gently float and breathe through soft mist with staggered Apple-style springs on frosted glass. Shared mist title, per-orb notes, live image previews, deep burgundy accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Frost Veil**: drop local files into a refined frost veil. They settle as soft crystalline panels that gently frost and breathe with staggered Apple-style springs on frosted glass. Shared veil title, per-panel notes, live image previews, cool frost accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.

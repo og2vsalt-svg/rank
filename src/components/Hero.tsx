@@ -23,6 +23,22 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietlumenorchard')}
+            className="px-8 py-3.5 bg-[#FF9F0A] text-black rounded-full text-sm font-medium"
+          >
+            Open Lumen Orchard
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietobsidianlattice')}
+            className="px-8 py-3.5 bg-[#FFD60A] text-black rounded-full text-sm font-medium"
+          >
+            Open Obsidian Lattice
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quietvelvetcanopy')}
             className="px-8 py-3.5 bg-[#6B3A4A] text-white rounded-full text-sm font-medium"
           >
@@ -35,166 +51,6 @@ export default function Hero() {
             className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
           >
             Open Moonlit Dock
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietobsidiancascade')}
-            className="px-8 py-3.5 bg-[#FF9F0A] text-black rounded-full text-sm font-medium"
-          >
-            Open Obsidian Cascade
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietaurorasilk')}
-            className="px-8 py-3.5 bg-[#BF5AF2] text-white rounded-full text-sm font-medium"
-          >
-            Open Aurora Silk
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietprismharbor')}
-            className="px-8 py-3.5 bg-[#BF5AF2] text-white rounded-full text-sm font-medium"
-          >
-            Open Prism Harbor
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietvelvetmist')}
-            className="px-8 py-3.5 bg-[#6B3A4A] text-white rounded-full text-sm font-medium"
-          >
-            Open Velvet Mist
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietlinenweave')}
-            className="px-8 py-3.5 bg-[#C7A27C] text-black rounded-full text-sm font-medium"
-          >
-            Open Linen Weave
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietembergrove')}
-            className="px-8 py-3.5 bg-[#FF9F0A] text-black rounded-full text-sm font-medium"
-          >
-            Open Ember Grove
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietprismatlas')}
-            className="px-8 py-3.5 bg-[#BF5AF2] text-white rounded-full text-sm font-medium"
-          >
-            Open Prism Atlas
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietlattice')}
-            className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
-          >
-            Open Quiet Lattice
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietfrostedmosaic')}
-            className="px-8 py-3.5 bg-[#BF5AF2] text-white rounded-full text-sm font-medium"
-          >
-            Open Frosted Mosaic
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietnebulaarchive')}
-            className="px-8 py-3.5 bg-[#BF5AF2] text-white rounded-full text-sm font-medium"
-          >
-            Open Nebula Archive
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietauroradrift')}
-            className="px-8 py-3.5 bg-[#64D2FF] text-black rounded-full text-sm font-medium"
-          >
-            Open Aurora Drift
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietaethergarden')}
-            className="px-8 py-3.5 bg-[#34C759] text-black rounded-full text-sm font-medium"
-          >
-            Open Aether Garden
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietlumenprism')}
-            className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
-          >
-            Open Lumen Prism
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietstarlightcanopy')}
-            className="px-8 py-3.5 bg-[#AF52DE] text-white rounded-full text-sm font-medium"
-          >
-            Open Starlight Canopy
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietsilkgallery')}
-            className="px-8 py-3.5 bg-[#FF9F0A] text-black rounded-full text-sm font-medium"
-          >
-            Open Silk Gallery
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietfrostedledger')}
-            className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
-          >
-            Open Frosted Ledger
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietthicket')}
-            className="px-8 py-3.5 bg-[#28CD41] text-white rounded-full text-sm font-medium"
-          >
-            Open Thicket
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietemberharbor')}
-            className="px-8 py-3.5 bg-[#FF453A] text-white rounded-full text-sm font-medium"
-          >
-            Open Ember Harbor
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietobservatory')}
-            className="px-8 py-3.5 bg-[#64D2FF] text-black rounded-full text-sm font-medium"
-          >
-            Open Observatory
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietchronicle')}
-            className="px-8 py-3.5 bg-[#AF52DE] text-white rounded-full text-sm font-medium"
-          >
-            Open Chronicle
           </motion.button>
           <motion.button
             whileHover={{ scale: 1.02 }}

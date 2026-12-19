@@ -3,7 +3,7 @@ function esc(s) {
     .replace(/&/g, '&')
     .replace(/</g, '<')
     .replace(/>/g, '>')
-    .replace(/\"/g, '\"');
+    .replace(/\"/g, '"');
 }
 
 export default async function handler(req, res) {
@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietpearlmist')) {
+    title = 'Quiet Pearl Mist — rankvault';
+    description = 'Drop local files into a refined pearl mist. They settle as soft luminous pearl orbs that gently float and cascade through soft mist with staggered Apple-style springs on frosted glass. Shared mist title, per-pearl notes, live image previews, warm pearl accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietsilkorchard')) {
     title = 'Quiet Silk Orchard — rankvault';
     description = 'Drop local files into a refined silk orchard. They settle as soft flowing silk panels that gently drape and breathe with staggered Apple-style springs on frosted glass. Shared orchard title, per-panel notes, live image previews, warm rose accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';

@@ -9,6 +9,8 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'quietcrystalshelf', label: 'crystal shelf' },
+    { to: 'quietlumenforge', label: 'lumen forge' },
     { to: 'quietprismhaven', label: 'prism haven' },
     { to: 'quietnebulashelf', label: 'nebula shelf' },
     { to: 'quietlumenorchard', label: 'lumen orchard' },

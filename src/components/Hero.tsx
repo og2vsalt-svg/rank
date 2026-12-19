@@ -23,6 +23,14 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietvelvetmist')}
+            className="px-8 py-3.5 bg-[#6B3A4A] text-white rounded-full text-sm font-medium"
+          >
+            Open Velvet Mist
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quietlinenweave')}
             className="px-8 py-3.5 bg-[#C7A27C] text-black rounded-full text-sm font-medium"
           >

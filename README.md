@@ -5,13 +5,13 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Velvet Weave**: drop local files into a refined velvet weave. They settle as soft plush panels that gently breathe and connect with staggered Apple-style springs on frosted glass. Shared weave title, per-panel notes, live image previews, deep burgundy accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+
 - **Quiet Linen Weave**: drop local files into a refined linen weave. They settle as soft woven panels that gently breathe and connect with staggered Apple-style springs on frosted glass. Shared weave title, per-panel notes, live image previews, warm linen accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Ember Grove**: drop local files into a refined ember grove. They settle as soft glowing embers among gentle trees that pulse and breathe with staggered Apple-style springs on frosted glass. Shared grove title, per-ember notes, live image previews, warm amber accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Obsidian Fold**: drop local files into a refined obsidian fold. They settle as deep dark folded layers that gently stack and breathe with staggered Apple-style springs on frosted glass. Shared fold title, per-layer notes, live image previews, warm gold accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
-
-(Truncated for brevity in this example; full content from previous extraction applied in actual update.)
 
 ## Core
 All prior features remain fully intact. No traces of boosting.
@@ -21,7 +21,7 @@ All prior features remain fully intact. No traces of boosting.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (escaping fixed for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietlinenweave or /quietembergrove or ...).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietvelvetweave or /quietlinenweave or ...).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 
 All prior features remain fully intact. No traces of boosting.

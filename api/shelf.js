@@ -44,42 +44,15 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietlumenorchard')) {
+    title = 'Quiet Lumen Orchard — rankvault';
+    description = 'Drop local files into a refined lumen orchard. They settle as soft glowing fruit orbs that gently hang and breathe among quiet trees with staggered Apple-style springs on frosted glass. Shared orchard note, per-orb notes, live image previews, warm amber accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
+  } else if (path.includes('/quietobsidianlattice')) {
+    title = 'Quiet Obsidian Lattice — rankvault';
+    description = 'Drop local files into a refined obsidian lattice. They settle as deep dark geometric panels that gently lock and breathe with staggered Apple-style springs on frosted glass. Shared lattice title, per-panel notes, live image previews, warm gold accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietvelvetcanopy')) {
     title = 'Quiet Velvet Canopy — rankvault';
     description = 'Drop local files into a refined velvet canopy. They hang as soft plush cards that gently sway and settle with staggered springs on frosted glass. Shared canopy note, per-card notes, live image previews, deep burgundy accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
-  } else if (path.includes('/quietvelvetmist')) {
-    title = 'Quiet Velvet Mist — rankvault';
-    description = 'Drop local files into a refined velvet mist. They settle as soft plush orbs that gently float and breathe through soft mist with staggered Apple-style springs on frosted glass. Shared mist title, per-orb notes, live image previews, deep burgundy accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
-  } else if (path.includes('/quietpearlmist')) {
-    title = 'Quiet Pearl Mist — rankvault';
-    description = 'Drop local files into a refined pearl mist. They settle as soft luminous pearl orbs that gently float and cascade through soft mist with staggered Apple-style springs on frosted glass. Shared mist title, per-pearl notes, live image previews, warm pearl accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
-  } else if (path.includes('/quietsilkorchard')) {
-    title = 'Quiet Silk Orchard — rankvault';
-    description = 'Drop local files into a refined silk orchard. They settle as soft flowing silk panels that gently drape and breathe with staggered Apple-style springs on frosted glass. Shared orchard title, per-panel notes, live image previews, warm rose accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
-  } else if (path.includes('/quietvelvetatlas')) {
-    title = 'Quiet Velvet Atlas — rankvault';
-    description = 'Drop local files into a refined velvet atlas. They settle as soft atlas plates that gently layer and breathe with staggered Apple-style springs on frosted glass. Shared atlas title, per-plate notes, live image previews, deep violet accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
-  } else if (path.includes('/quietmoonlitgrove')) {
-    title = 'Quiet Moonlit Grove — rankvault';
-    description = 'Drop local files into a refined moonlit grove. They settle as soft glowing orbs that gently float and drift with staggered Apple-style springs on frosted glass. Shared grove title, per-orb notes, live image previews, cool cyan accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
-  } else if (path.includes('/quietcascadeprism')) {
-    title = 'Quiet Cascade Prism — rankvault';
-    description = 'Drop local files into a refined cascade of prism panels. They refract and gently fall in layered sheets with staggered Apple-style springs on frosted glass. Shared prism title, per-panel notes, live image previews, violet accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
-  } else if (path.includes('/quietnebulaarchive')) {
-    title = 'Quiet Nebula Archive — rankvault';
-    description = 'Drop local files into a refined nebula archive. They settle as soft glowing nebula clouds with gentle particle drifts and staggered Apple-style springs on frosted glass. Shared archive name, per-cloud notes, live previews, gentle nebula pulses. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
-  } else if (path.includes('/quietechoweave')) {
-    title = 'Quiet Echo Weave — rankvault';
-    description = 'Drop local files into a refined echo weave. They settle as floating cards on a soft horizontal timeline with gentle connecting threads and staggered Apple-style springs on frosted glass. Shared weave name, per-card notes, live previews, gentle echo pulses. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
-  } else if (path.includes('/quietaethergarden')) {
-    title = 'Quiet Aether Garden — rankvault';
-    description = 'Drop local files into a refined aether garden. They bloom as soft petals with staggered Apple-style springs on frosted glass. Shared garden name, per-petal notes, live previews, gentle bloom pulses. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
-  } else if (path.includes('/quietlumencanopy')) {
-    title = 'Quiet Lumen Canopy — rankvault';
-    description = 'Drop local files into a quiet canopy. They hang as soft luminous lanterns that gently sway with staggered Apple-style springs. Shared canopy name, per-lantern notes, live previews, adjustable wind. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
-  } else if (path.includes('/quietauroradrift')) {
-    title = 'Quiet Aurora Drift — rankvault';
-    description = 'Drop local files into a refined aurora drift. They settle as soft drifting aurora bands with gentle color shifts and staggered Apple-style springs on frosted glass. Shared drift name, per-band notes, live previews, gentle aurora pulses. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
   }
 
   const safeTitle = esc(title);

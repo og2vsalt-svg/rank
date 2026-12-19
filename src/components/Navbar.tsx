@@ -9,6 +9,8 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'quietconstellation', label: 'constellation' },
+    { to: 'quietstoryline', label: 'storyline' },
     { to: 'quietauroraribbon', label: 'aurora ribbon' },
     { to: 'quietcrystalshelf', label: 'crystal shelf' },
     { to: 'quietlumenforge', label: 'lumen forge' },
@@ -17,10 +19,6 @@ export default function Navbar() {
     { to: 'quietlumenorchard', label: 'lumen orchard' },
     { to: 'quietobsidianlattice', label: 'obsidian lattice' },
     { to: 'quietvelvetcanopy', label: 'velvet canopy' },
-    { to: 'quietsilkcascade', label: 'silk cascade' },
-    { to: 'quietpearlmist', label: 'pearl mist' },
-    { to: 'quietsilkorchard', label: 'silk orchard' },
-    { to: 'quietvelvetweave', label: 'velvet weave' },
     { to: 'vault', label: 'vault' },
     { to: 'share', label: 'shares' },
     { to: 'home', label: 'home' },

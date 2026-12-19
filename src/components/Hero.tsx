@@ -23,6 +23,22 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietconstellation')}
+            className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
+          >
+            Open Constellation
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietstoryline')}
+            className="px-8 py-3.5 bg-[#FF9F0A] text-black rounded-full text-sm font-medium"
+          >
+            Open Storyline
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quietcrystalshelf')}
             className="px-8 py-3.5 bg-[#AF52DE] text-white rounded-full text-sm font-medium"
           >
@@ -35,22 +51,6 @@ export default function Hero() {
             className="px-8 py-3.5 bg-[#0A84FF] text-white rounded-full text-sm font-medium"
           >
             Open Lumen Forge
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietlumenorchard')}
-            className="px-8 py-3.5 bg-[#FF9F0A] text-black rounded-full text-sm font-medium"
-          >
-            Open Lumen Orchard
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietobsidianlattice')}
-            className="px-8 py-3.5 bg-[#FFD60A] text-black rounded-full text-sm font-medium"
-          >
-            Open Obsidian Lattice
           </motion.button>
           <motion.button
             whileHover={{ scale: 1.02 }}

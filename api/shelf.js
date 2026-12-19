@@ -44,9 +44,12 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietcrystalshelf')) {
+    title = 'Quiet Crystal Shelf — rankvault';
+    description = 'Drop local files onto a quiet crystal shelf. They settle as refractive crystal panels that gently shift, lock, and catch light with staggered Apple-style springs on frosted glass. Reorder freely. Shared crystal note, optional password & expiry, per-panel notes, live image previews, soft violet accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietlumenforge')) {
     title = 'Quiet Lumen Forge — rankvault';
-    description = 'Drop local files into a refined lumen forge. They settle as tempered luminous tools that gently glow and settle with staggered Apple-style springs on frosted glass. Shared forge note, optional password & expiry, per-item notes, live image previews, cool steel-blue accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
+    description = 'Drop local files into a refined lumen forge. Reorder them freely with soft springs. Shared title and note weave through each. Live previews, per-file quiet notes. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted Apple-style animations on frosted glass.';
   } else if (path.includes('/quietprismhaven')) {
     title = 'Quiet Prism Haven — rankvault';
     description = 'Drop local files into a refined prism haven. They settle as refractive crystal panels that gently shift and catch light with staggered Apple-style springs on frosted glass. Shared prism note, per-panel notes, live image previews, soft violet accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';

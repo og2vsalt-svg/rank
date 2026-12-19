@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Nebula Shelf**: drop local files onto a quiet nebula shelf. They settle as soft glowing clouds that gently expand, drift, and breathe with staggered Apple-style springs on frosted glass. Shared nebula note, per-cloud notes, live image previews, deep indigo accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+
 - **Quiet Ember Hearth**: drop local files into a refined ember hearth. They settle as soft glowing coals that gently pulse and breathe with staggered Apple-style springs on frosted glass. Shared hearth note, per-ember notes, live image previews, warm orange accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Obsidian Lattice**: drop local files into a refined obsidian lattice. They settle as deep dark geometric panels that gently lock and breathe with staggered Apple-style springs on frosted glass. Shared lattice title, per-panel notes, live image previews, warm gold accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
@@ -23,7 +25,7 @@ All prior features remain fully intact. No traces of boosting.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (escaping fixed for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietlumenorchard or /quietobsidianlattice or /quietemberhearth or ...).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietnebulashelf or /quietlumenorchard or /quietobsidianlattice or ...).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 
 All prior features remain fully intact. No traces of boosting.

@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/&/g, '&')
+    .replace(/</g, '<')
+    .replace(/>/g, '>')
+    .replace(/"/g, '"');
 }
 
 export default async function handler(req, res) {
@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietprismhaven')) {
+    title = 'Quiet Prism Haven — rankvault';
+    description = 'Drop local files into a refined prism haven. They settle as refractive crystal panels that gently shift and catch light with staggered Apple-style springs on frosted glass. Shared prism note, per-panel notes, live image previews, soft violet accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietnebulashelf')) {
     title = 'Quiet Nebula Shelf — rankvault';
     description = 'Drop local files onto a quiet nebula shelf. They settle as soft glowing clouds that gently expand, drift, and breathe with staggered Apple-style springs on frosted glass. Shared nebula note, per-cloud notes, live image previews, deep indigo accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';

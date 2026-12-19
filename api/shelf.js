@@ -3,7 +3,7 @@ function esc(s) {
     .replace(/&/g, '&')
     .replace(/</g, '<')
     .replace(/>/g, '>')
-    .replace(/\"/g, '"');
+    .replace(/"/g, '"');
 }
 
 export default async function handler(req, res) {
@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietvelvetcanopy')) {
+    title = 'Quiet Velvet Canopy — rankvault';
+    description = 'Drop local files into a refined velvet canopy. They hang as soft plush cards that gently sway and settle with staggered springs on frosted glass. Shared canopy note, per-card notes, live image previews, deep burgundy accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietvelvetmist')) {
     title = 'Quiet Velvet Mist — rankvault';
     description = 'Drop local files into a refined velvet mist. They settle as soft plush orbs that gently float and breathe through soft mist with staggered Apple-style springs on frosted glass. Shared mist title, per-orb notes, live image previews, deep burgundy accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.';

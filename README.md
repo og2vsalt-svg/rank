@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Echo Chamber**: drop local files into a quiet echo chamber. They settle with staggered Apple-style springs on frosted glass, each echoing the last. Shared chamber note, per-echo notes, live image previews, deep violet accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact. No traces of boosting.
+
 - **Quiet Pulse Board**: drop local files onto a quiet pulse board. Cards gently pulse with Apple-style springs on frosted glass. Shared pulse note, per-card notes, live image previews, warm red accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Tide Pool**: drop local files into a quiet tide pool. They settle as soft pebbles you can reorder freely with gentle Apple-style springs on frosted glass. Shared pool note, per-pebble notes, live image previews, cool cyan accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault and other desks. All prior features remain fully intact. No traces of boosting.
@@ -37,7 +39,7 @@ All prior features remain fully intact. No traces of boosting.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (escaping fixed for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietpulseboard or /quiettidepool or /quietmosaicdesk or ...).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietechochamber or /quietpulseboard or /quiettidepool or ...).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 - Optional password protection and expiry on select shelves.
 

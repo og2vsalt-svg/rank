@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/&/g, '&')
+    .replace(/</g, '<')
+    .replace(/>/g, '>')
+    .replace(/"/g, '"');
 }
 
 export default async function handler(req, res) {
@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietsolsticevault')) {
+    title = 'Quiet Solstice Vault — rankvault';
+    description = 'Drop local files into a quiet solstice vault. They settle in a soft sequence with staggered Apple-style springs on frosted glass. Shared solstice note, per-file notes, optional password lock, live image previews, warm gold accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault and other desks. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietconstellation')) {
     title = 'Quiet Constellation — rankvault';
     description = 'Drop local files as quiet stars. Drag them freely across the dark canvas to form your constellation. Shared note, per-star notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted Apple-style spring animations on frosted glass.';

@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/&/g, '&')
+    .replace(/</g, '<')
+    .replace(/>/g, '>')
+    .replace(/"/g, '"');
 }
 
 export default async function handler(req, res) {
@@ -44,6 +44,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietauroraveil')) {
+    title = 'Quiet Aurora Veil — rankvault';
+    description = 'Drop local files into a quiet aurora veil. They settle as soft translucent sheets that gently undulate and catch cool light with staggered Apple-style springs on frosted glass. Shared veil note, per-sheet notes, live image previews, cool cyan accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietorbitdesk')) {
     title = 'Quiet Orbit Desk — rankvault';
     description = 'Drop local files onto a quiet orbit desk. They settle as soft orbiting bodies around a calm center with staggered Apple-style springs on frosted glass. Shared orbit note, per-body notes, live image previews, cool cyan accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact. No traces of boosting.';

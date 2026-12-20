@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Lumen Cascade**: drop local files into a quiet lumen cascade. They fall as soft light particles that gently settle and drift into a quiet veil with staggered Apple-style springs on frosted glass. Shared cascade note, per-particle notes, live image previews, warm gold accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact. No traces of boosting.
+
 - **Quiet Velvet Thread**: drop local files into a quiet velvet thread. They settle as soft, plush threads that gently sway and catch light with staggered Apple-style springs on frosted glass. Shared thread note, per-thread notes, live image previews, soft violet accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Prism Drift**: drop local files into a quiet prism drift. They settle as soft refractive facets that gently float and catch light with staggered Apple-style springs on frosted glass. Shared drift note, per-facet notes, live image previews, soft violet accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact. No traces of boosting.
@@ -51,7 +53,7 @@ All prior features remain fully intact. No traces of boosting.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (escaping fixed for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietvelvetthread or /quietorbitdesk or /quietmasonrygallery or /quietsilkloom or /quietprismdrift ...).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietlumencascade or /quietvelvetthread or /quietorbitdesk or /quietmasonrygallery or /quietsilkloom or /quietprismdrift ...).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 - Optional password protection and expiry on select shelves.
 

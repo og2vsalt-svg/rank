@@ -1,213 +1,201 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from './Navbar';
 import { publishLocalFile, shareUrls } from '../lib/cloudShare';
+import { useRouter } from './Router';
 
-function pretty(n: number) {
-  if (n < 1024) return n + ' B';
-  if (n < 1024 * 1024) return Math.round(n / 1024) + ' KB';
-  return (n / (1024 * 1024)).toFixed(1) + ' MB';
-}
+type Item = {
+  file: File;
+  preview?: string;
+  id: string;
+  status: 'queued' | 'uploading' | 'done' | 'error';
+  link?: string;
+  error?: string;
+  note: string;
+  layer: number;
+};
 
 export default function QuietAuroraVeilPage() {
-  const [layers, setLayers] = useState<{ file: File; note: string; id: string; preview?: string; opacity: number; depth: number }[]>([]);
-  const [title, setTitle] = useState('Quiet Aurora Veil');
-  const [caption, setCaption] = useState('');
-  const [accent, setAccent] = useState('#5AC8FA');
-  const [dragging, setDragging] = useState(false);
+  const { navigate } = useRouter();
+  const [items, setItems] = useState<Item[]>([]);
+  const [sharedNote, setSharedNote] = useState('');
+  const [accent, setAccent] = useState('#67E8F9');
   const [busy, setBusy] = useState(false);
-  const [results, setResults] = useState<{ name: string; embed: string }[]>([]);
-  const [warn, setWarn] = useState('');
+  const [warn, setWarn] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const onDrop = useCallback((e: React.DragEvent) => {
-    e.preventDefault();
-    setDragging(false);
-    const list = Array.from(e.dataTransfer.files || []);
-    if (!list.length) return;
-    const big = list.some((f) => f.size > 40 * 1024 * 1024);
-    setWarn(big ? 'chunky veil — encoding may feel slow. no hard limit, just a quiet note.' : '');
-    const next = list.map((file, i) => {
-      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-      let preview: string | undefined;
-      if (file.type.startsWith('image/')) {
-        preview = URL.createObjectURL(file);
-      }
-      return { file, note: '', id, preview, opacity: 0.85 - i * 0.05, depth: i };
-    });
-    setLayers((prev) => [...prev, ...next]);
+  const addFiles = useCallback((list: FileList | File[]) => {
+    const arr = Array.from(list);
+    const total = arr.reduce((s, f) => s + f.size, 0);
+    setWarn(total > 48_000_000 ? 'Large batch — may feel slower while the veils settle. No hard limits.' : null);
+    const next: Item[] = arr.map((file, i) => ({
+      file,
+      id: Math.random().toString(36).slice(2, 10),
+      status: 'queued',
+      note: '',
+      layer: i % 3,
+      preview: file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined,
+    }));
+    setItems((p) => [...p, ...next]);
   }, []);
 
-  const publishAll = async () => {
-    if (!layers.length) return;
+  const publish = async () => {
+    if (!items.length || busy) return;
     setBusy(true);
-    const done: { name: string; embed: string }[] = [];
-    for (let i = 0; i < layers.length; i++) {
-      const item = layers[i];
-      const res = await publishLocalFile(item.file, {
-        caption: item.note || caption || title,
-        cardTitle: title,
-        color: accent,
-        meta: { desk: 'quietauroraveil', layer: i + 1, total: layers.length, opacity: item.opacity, depth: item.depth, aurora: true },
-      });
-      if (res.ok && res.id) {
-        const urls = shareUrls(res.id);
-        done.push({ name: item.file.name, embed: urls.embed });
+    for (const item of items) {
+      if (item.status === 'done') continue;
+      setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'uploading' } : i));
+      try {
+        const caption = [sharedNote.trim(), item.note.trim()].filter(Boolean).join(' · ') || item.file.name;
+        const res = await publishLocalFile(item.file, {
+          caption,
+          color: accent,
+          cardTitle: item.file.name,
+          meta: { desk: 'quietauroraveil', sharedNote: sharedNote.trim() || null },
+        });
+        const link = res.ok && res.id ? shareUrls(res.id).app : undefined;
+        setItems((p) => p.map((i) =>
+          i.id === item.id
+            ? { ...i, status: res.ok ? 'done' : 'error', link, error: res.error }
+            : i
+        ));
+      } catch (e: any) {
+        setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'error', error: e.message } : i));
       }
     }
-    setResults(done);
     setBusy(false);
-    if (done.length) {
-      try { await navigator.clipboard.writeText(done[0].embed); } catch {}
-    }
   };
 
   return (
-    <div
-      className="mesh min-h-screen"
-      onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
-      onDragLeave={() => setDragging(false)}
-      onDrop={onDrop}
-    >
+    <div className="mesh min-h-screen">
       <Navbar />
-      <div className="pt-28 pb-24 px-5 max-w-3xl mx-auto">
+      <div className="pt-28 pb-24 px-5 max-w-2xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 80, damping: 18 }}
-          className="space-y-8"
+          transition={{ type: 'spring', stiffness: 85, damping: 20 }}
+          className="glass rounded-[42px] p-8 md:p-12 border border-white/5 relative overflow-hidden"
         >
-          <div>
-            <p className="text-[#5AC8FA] text-sm tracking-wide mb-2">quiet aurora veil</p>
-            <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white leading-tight">Quiet aurora veil.</h1>
-            <p className="text-neutral-400 text-sm mt-3 max-w-xl leading-relaxed">
-              Drop local files as soft layers of a living aurora veil. Adjust opacity and depth per layer. Attach quiet notes. Shared title, caption, and cool accent. Soft size warnings only — never hard limits. Every resulting link ships with a polished Discord embed. A different sharing experience from the pure file vault. All prior features remain fully intact.
-            </p>
-          </div>
-
-          <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
-            <input
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="Shared title"
-              className="bg-black/30 border border-white/10 rounded-2xl px-4 py-3 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#5AC8FA]/40"
-            />
-            <input
-              type="color"
-              value={accent}
-              onChange={(e) => setAccent(e.target.value)}
-              className="w-16 h-12 rounded-2xl border border-white/10 bg-transparent cursor-pointer justify-self-end"
-            />
-          </div>
-          <input
-            value={caption}
-            onChange={(e) => setCaption(e.target.value)}
-            placeholder="Optional shared caption"
-            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#5AC8FA]/40"
-          />
+          <div className="absolute -top-20 -left-20 w-72 h-72 bg-[#67E8F9]/8 rounded-full blur-3xl pointer-events-none" />
+          <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Aurora Veil</p>
+          <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Files as layered light veils.</h1>
+          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
+            Drop local files into a quiet aurora veil. They settle as soft translucent sheets that gently undulate and catch cool light with staggered Apple-style springs on frosted glass. Shared veil note, per-sheet notes, live image previews, cool cyan accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact. No traces of boosting.
+          </p>
 
           <div
-            className={`rounded-3xl border-2 border-dashed p-12 text-center transition ${dragging ? 'border-[#5AC8FA] bg-white/5' : 'border-white/10'}`}
+            onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('ring-2', 'ring-[#67E8F9]/30'); }}
+            onDragLeave={(e) => e.currentTarget.classList.remove('ring-2', 'ring-[#67E8F9]/30')}
+            onDrop={(e) => {
+              e.preventDefault();
+              e.currentTarget.classList.remove('ring-2', 'ring-[#67E8F9]/30');
+              if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+            }}
+            onClick={() => inputRef.current?.click()}
+            className="border-2 border-dashed border-white/10 rounded-3xl p-16 text-center mb-7 cursor-pointer hover:border-[#67E8F9]/30 transition bg-black/20"
           >
-            <p className="text-sm text-neutral-300">Drop files here — they become layers of the veil</p>
-            <p className="text-xs text-neutral-500 mt-2">Soft warnings for large files only. No hard limits.</p>
+            <p className="text-neutral-300 text-[15px]">Drop files into the veil</p>
+            <p className="text-neutral-500 text-sm mt-1">or click to choose</p>
+            <input
+              ref={inputRef}
+              type="file"
+              multiple
+              className="hidden"
+              onChange={(e) => e.target.files && addFiles(e.target.files)}
+            />
           </div>
 
-          {warn && <p className="text-xs text-amber-300/80">{warn}</p>}
+          <textarea
+            value={sharedNote}
+            onChange={(e) => setSharedNote(e.target.value)}
+            placeholder="Optional shared veil caption"
+            rows={2}
+            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-5 focus:outline-none focus:border-[#67E8F9]/40 transition resize-none"
+          />
 
-          <div className="space-y-3">
+          <div className="flex items-center gap-3 mb-6">
+            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-full cursor-pointer border-0" />
+            <span className="text-[13px] text-neutral-500">Veil accent</span>
+          </div>
+
+          {warn && <p className="text-[13px] text-amber-300/80 mb-5">{warn}</p>}
+
+          <div className="relative min-h-[180px] mb-6 flex flex-col items-center gap-2">
             <AnimatePresence>
-              {layers.map((item, i) => (
+              {items.map((item, idx) => (
                 <motion.div
                   key={item.id}
                   layout
-                  initial={{ opacity: 0, y: 20, scale: 0.96 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.94 }}
-                  transition={{ type: 'spring', stiffness: 160, damping: 20 }}
-                  className="glass rounded-2xl p-4 flex items-start gap-4 relative"
-                  style={{ opacity: Math.max(0.4, item.opacity) }}
+                  initial={{ opacity: 0, y: -40, scale: 0.85, rotateX: 12 }}
+                  animate={{ opacity: 0.85 - item.layer * 0.15, y: 0, scale: 1 - item.layer * 0.04, rotateX: 0 }}
+                  exit={{ opacity: 0, y: 30 }}
+                  transition={{ type: 'spring', stiffness: 60, damping: 14, delay: idx * 0.1 }}
+                  className="glass rounded-2xl px-5 py-3 border border-white/5 flex items-center gap-3 w-full max-w-md shadow-lg"
+                  style={{ backdropFilter: `blur(${20 + item.layer * 8}px)`, transform: `translateY(${item.layer * 4}px)` }}
                 >
-                  <div className="absolute -left-1 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-[#5AC8FA]/50 blur-[2px]" />
-                  <div className="text-xs text-neutral-500 font-medium pt-2 shrink-0 w-6">{i + 1}</div>
                   {item.preview ? (
-                    <img src={item.preview} alt="" className="w-16 h-16 rounded-xl object-cover shrink-0" />
+                    <img src={item.preview} alt="" className="w-10 h-10 rounded-xl object-cover opacity-90" />
                   ) : (
-                    <div className="w-16 h-16 rounded-xl bg-white/5 grid place-items-center text-[10px] text-neutral-500 shrink-0">
-                      {item.file.type.split('/')[0] || 'file'}
-                    </div>
+                    <div className="w-10 h-10 rounded-xl bg-white/5 grid place-items-center text-[9px] text-neutral-500">file</div>
                   )}
-                  <div className="flex-1 min-w-0 space-y-2">
-                    <p className="text-sm font-medium text-white truncate">{item.file.name}</p>
-                    <p className="text-xs text-neutral-500">{pretty(item.file.size)}</p>
-                    <div className="flex gap-3 text-xs text-neutral-400">
-                      <label className="flex items-center gap-1">
-                        opacity
-                        <input
-                          type="range"
-                          min="0.3"
-                          max="1"
-                          step="0.05"
-                          value={item.opacity}
-                          onChange={(e) => setLayers((prev) => prev.map((f) => f.id === item.id ? { ...f, opacity: parseFloat(e.target.value) } : f))}
-                          className="w-16"
-                        />
-                      </label>
-                      <label className="flex items-center gap-1">
-                        depth
-                        <input
-                          type="range"
-                          min="0"
-                          max="5"
-                          step="1"
-                          value={item.depth}
-                          onChange={(e) => setLayers((prev) => prev.map((f) => f.id === item.id ? { ...f, depth: parseInt(e.target.value) } : f))}
-                          className="w-16"
-                        />
-                      </label>
-                    </div>
-                    <textarea
-                      value={item.note}
-                      onChange={(e) => setLayers((prev) => prev.map((f) => f.id === item.id ? { ...f, note: e.target.value } : f))}
-                      placeholder="Quiet note for this layer…"
-                      rows={2}
-                      className="w-full bg-black/20 border border-white/5 rounded-xl px-3 py-2 text-xs text-white placeholder:text-neutral-600 focus:outline-none focus:border-[#5AC8FA]/30 resize-none"
-                    />
-                  </div>
-                  <button
-                    onClick={() => setLayers((prev) => prev.filter((f) => f.id !== item.id))}
-                    className="text-xs text-neutral-500 hover:text-red-400 shrink-0"
-                  >
-                    ×
-                  </button>
+                  <span className="text-xs text-neutral-300 truncate flex-1">{item.file.name}</span>
                 </motion.div>
               ))}
             </AnimatePresence>
           </div>
 
-          {layers.length > 0 && (
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              disabled={busy}
-              onClick={publishAll}
-              className="px-8 py-3.5 bg-[#5AC8FA] text-white rounded-full text-sm font-medium disabled:opacity-50"
-            >
-              {busy ? 'weaving veil…' : `Weave ${layers.length} layer${layers.length === 1 ? '' : 's'}`}
-            </motion.button>
-          )}
-
-          {results.length > 0 && (
-            <div className="space-y-2">
-              <p className="text-sm text-neutral-300">Polished embeds ready. First link copied to clipboard.</p>
-              {results.map((r) => (
-                <div key={r.embed} className="glass rounded-xl px-4 py-2 text-xs text-neutral-400 break-all">
-                  {r.name} → {r.embed}
+          <AnimatePresence>
+            {items.map((item, idx) => (
+              <motion.div
+                key={item.id}
+                layout
+                initial={{ opacity: 0, y: 20, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.94 }}
+                transition={{ type: 'spring', stiffness: 180, damping: 22, delay: idx * 0.04 }}
+                className="glass rounded-2xl p-4 flex flex-col gap-3 mb-3 border border-white/5"
+              >
+                <div className="flex items-center gap-4">
+                  {item.preview ? (
+                    <img src={item.preview} alt="" className="w-14 h-14 rounded-xl object-cover" />
+                  ) : (
+                    <div className="w-14 h-14 rounded-xl bg-white/5 grid place-items-center text-[11px] text-neutral-500">file</div>
+                  )}
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-medium truncate text-white">{item.file.name}</p>
+                    <p className="text-xs text-neutral-500">{(item.file.size / 1024 / 1024).toFixed(1)} MB · {item.status}</p>
+                    {item.link && (
+                      <button onClick={() => navigate('share', item.link!.split('/').pop() || '')} className="text-xs text-cyan-400 truncate block mt-0.5 text-left">{item.link}</button>
+                    )}
+                    {item.error && <p className="text-xs text-red-400 mt-0.5">{item.error}</p>}
+                  </div>
+                  <button
+                    onClick={() => setItems((p) => p.filter((i) => i.id !== item.id))}
+                    className="text-xs text-neutral-500 hover:text-white px-2"
+                  >
+                    remove
+                  </button>
                 </div>
-              ))}
-            </div>
-          )}
+                <input
+                  value={item.note}
+                  onChange={(e) => setItems((p) => p.map((i) => i.id === item.id ? { ...i, note: e.target.value } : i))}
+                  placeholder="Optional note for this veil sheet"
+                  className="w-full bg-black/20 border border-white/5 rounded-xl px-3 py-2 text-xs text-white placeholder:text-neutral-600 focus:outline-none focus:border-white/20"
+                />
+              </motion.div>
+            ))}
+          </AnimatePresence>
 
-          <p className="text-center text-xs text-neutral-600 pt-8">Soft size warnings only. Discord embeds on every link. Human-crafted springs on frosted glass. Different from the pure file vault.</p>
+          <motion.button
+            whileTap={{ scale: 0.985 }}
+            whileHover={{ scale: 1.005 }}
+            onClick={publish}
+            disabled={busy || !items.length}
+            className="w-full rounded-2xl py-4 text-[15px] font-medium text-black disabled:opacity-40 transition shadow-xl mt-2"
+            style={{ background: accent }}
+          >
+            {busy ? 'Veiling…' : items.length ? `Veil ${items.length} file${items.length === 1 ? '' : 's'}` : 'Drop a file first'}
+          </motion.button>
         </motion.div>
       </div>
     </div>

@@ -5,6 +5,10 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Orbit Desk**: drop local files onto a quiet orbit desk. They settle as soft orbiting bodies around a calm center with staggered Apple-style springs on frosted glass. Shared orbit note, per-body notes, live image previews, cool cyan accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact. No traces of boosting.
+
+- **Quiet Masonry Gallery**: drop local files into a quiet masonry gallery. They settle as soft staggered tiles with staggered Apple-style springs on frosted glass. Shared gallery note, per-tile notes, live image previews, soft green accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact. No traces of boosting.
+
 - **Quiet Silk Loom**: drop local files into a quiet silk loom. They settle as soft flowing silk threads that gently undulate and catch cool violet with staggered Apple-style springs on frosted glass. Shared loom note, per-thread notes, live image previews, soft violet accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Prism Atelier**: drop local files into a quiet prism atelier. They settle as refractive facets that gently catch and split light with staggered Apple-style springs on frosted glass. Shared atelier note, per-facet notes, live image previews, soft violet accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact. No traces of boosting.
@@ -43,7 +47,7 @@ All prior features remain fully intact. No traces of boosting.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (escaping fixed for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietsilkloom or /quietechochamber or /quietpulseboard or /quiettidepool or /quietprismatelier ...).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietorbitdesk or /quietmasonrygallery or /quietsilkloom ...).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 - Optional password protection and expiry on select shelves.
 

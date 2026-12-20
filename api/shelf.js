@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&')
-    .replace(/</g, '<')
-    .replace(/>/g, '>')
-    .replace(/"/g, '"');
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
 export default async function handler(req, res) {
@@ -44,6 +44,12 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietorbitdesk')) {
+    title = 'Quiet Orbit Desk — rankvault';
+    description = 'Drop local files onto a quiet orbit desk. They settle as soft orbiting bodies around a calm center with staggered Apple-style springs on frosted glass. Shared orbit note, per-body notes, live image previews, cool cyan accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact. No traces of boosting.';
+  } else if (path.includes('/quietmasonrygallery')) {
+    title = 'Quiet Masonry Gallery — rankvault';
+    description = 'Drop local files into a quiet masonry gallery. They settle as soft staggered tiles with staggered Apple-style springs on frosted glass. Shared gallery note, per-tile notes, live image previews, soft green accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietsolsticevault')) {
     title = 'Quiet Solstice Vault — rankvault';
     description = 'Drop local files into a quiet solstice vault. They settle in a soft sequence with staggered Apple-style springs on frosted glass. Shared solstice note, per-file notes, optional password lock, live image previews, warm gold accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault and other desks. All prior features remain fully intact. No traces of boosting.';

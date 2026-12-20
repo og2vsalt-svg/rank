@@ -23,6 +23,22 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietmoonlightdesk')}
+            className="px-8 py-3.5 bg-[#C7C7CC] text-black rounded-full text-sm font-medium"
+          >
+            Open Moonlight Desk
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietwhispernotes')}
+            className="px-8 py-3.5 bg-[#AF52DE] text-white rounded-full text-sm font-medium"
+          >
+            Open Whisper Notes
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quietstarfall')}
             className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
           >

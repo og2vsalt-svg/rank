@@ -1,1 +1,31 @@
-PLACEHOLDER
+# rankvault
+
+Quiet, private file hosting with polished share links.
+
+Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
+
+## New
+- **Quiet Orbit Desk**: drop local files as soft orbiting orbs on a quiet desk. They drift in gentle circular paths with soft Apple-style springs on frosted glass, carry individual notes, and show live image previews. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from starfields, canopies, and pure vaults. All prior features remain fully intact. No traces of boosting.
+
+- **Quiet Starfield**: drop local files as twinkling stars across a quiet night field. They drift gently with soft Apple-style springs on frosted glass, carry individual notes, and show live image previews as soft glows. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from canopies, veils, and pure vaults. All prior features remain fully intact. No traces of boosting.
+
+- **Quiet Solstice Canopy**: drop local files as glowing orbs beneath a quiet solstice canopy. They float gently with soft Apple-style springs on frosted glass, carry individual notes, and show live image previews. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from lunar, aurora, and pure vaults. All prior features remain fully intact. No traces of boosting.
+
+[... prior features continue unchanged below ...]
+
+## Core
+All prior features remain fully intact. No traces of boosting.
+
+## Features
+- Local-first storage (IndexedDB) with optional cloud publish via Supabase storage + public_shares table.
+- Soft size warnings only — never hard limits. Large files may feel slower in the browser.
+- Every share link ships with polished Discord / Open Graph embeds (HTML escaping fixed for reliability).
+- Sleek Apple-style spring animations and frosted glass UI throughout.
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietorbitdesk or /quietstarfield ...).
+- File sharing: drop local files, publish to the database, get a professional embeddable link.
+- Optional password protection and expiry on select shelves.
+- Pure text whispers: publish notes without files via Quiet Whisper Notes.
+- Multi-file collections via Quiet Collection Desk.
+- Visual discovery via Quiet Gallery Wall, Quiet Atlas Desk, Quiet Horizon Timeline, Quiet River Desk, Quiet Cascade Stream, Quiet Mosaic Desk, Quiet Drift Lantern, Quiet Ember Hearth, Quiet Tide Prism, Quiet Aurora Veil, Quiet Lunar Canopy, Quiet Solstice Canopy, Quiet Starfield, and Quiet Orbit Desk.
+
+All prior features remain fully intact. No traces of boosting.

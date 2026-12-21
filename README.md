@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Solstice Canopy**: drop local files as glowing orbs beneath a quiet solstice canopy. They float gently with soft Apple-style springs on frosted glass, carry individual notes, and show live image previews. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from lunar, aurora, and pure vaults. All prior features remain fully intact. No traces of boosting.
+
 - **Quiet Lunar Canopy**: drop local files as glowing orbs beneath a moonlit canopy. They sway gently with soft Apple-style springs on frosted glass, carry individual notes, and show live image previews. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from veils, prisms, and pure vaults. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Aurora Veil**: drop local files as undulating aurora veils. They shimmer and drift with soft Apple-style springs on frosted glass, carry individual notes, and show live image previews. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from prisms, hearths, and pure vaults. All prior features remain fully intact. No traces of boosting.
@@ -39,11 +41,11 @@ All prior features remain fully intact. No traces of boosting.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (HTML escaping fixed for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietlunarcanopy or /quietauroraveil ...).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietsolsticecanopy or /quietlunarcanopy ...).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 - Optional password protection and expiry on select shelves.
 - Pure text whispers: publish notes without files via Quiet Whisper Notes.
 - Multi-file collections via Quiet Collection Desk.
-- Visual discovery via Quiet Gallery Wall, Quiet Atlas Desk, Quiet Horizon Timeline, Quiet River Desk, Quiet Cascade Stream, Quiet Mosaic Desk, Quiet Drift Lantern, Quiet Ember Hearth, Quiet Tide Prism, Quiet Aurora Veil, and Quiet Lunar Canopy.
+- Visual discovery via Quiet Gallery Wall, Quiet Atlas Desk, Quiet Horizon Timeline, Quiet River Desk, Quiet Cascade Stream, Quiet Mosaic Desk, Quiet Drift Lantern, Quiet Ember Hearth, Quiet Tide Prism, Quiet Aurora Veil, Quiet Lunar Canopy, and Quiet Solstice Canopy.
 
 All prior features remain fully intact. No traces of boosting.

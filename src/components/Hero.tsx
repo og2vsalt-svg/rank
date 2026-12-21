@@ -23,6 +23,38 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietmistlantern')}
+            className="px-8 py-3.5 bg-[#A5B4FC] text-black rounded-full text-sm font-medium"
+          >
+            Open Mist Lantern
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietsilentgrove')}
+            className="px-8 py-3.5 bg-[#A7F3D0] text-black rounded-full text-sm font-medium"
+          >
+            Open Silent Grove
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietcascadeember')}
+            className="px-8 py-3.5 bg-[#FFB38A] text-black rounded-full text-sm font-medium"
+          >
+            Open Cascade Ember
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quiethorizonprism')}
+            className="px-8 py-3.5 bg-[#C7C7CC] text-black rounded-full text-sm font-medium"
+          >
+            Open Horizon Prism
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quietorbitdesk')}
             className="px-8 py-3.5 bg-[#64D2FF] text-black rounded-full text-sm font-medium"
           >

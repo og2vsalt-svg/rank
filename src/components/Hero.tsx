@@ -23,6 +23,14 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietgallerywall')}
+            className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
+          >
+            Open Gallery Wall
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quietcollectiondesk')}
             className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
           >
@@ -59,86 +67,6 @@ export default function Hero() {
             className="px-8 py-3.5 bg-[#AF52DE] text-white rounded-full text-sm font-medium"
           >
             Open Whisper Notes
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietstarfall')}
-            className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
-          >
-            Open Starfall
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietglimmermeadow')}
-            className="px-8 py-3.5 bg-[#FFD60A] text-black rounded-full text-sm font-medium"
-          >
-            Open Glimmer Meadow
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietsilkloom')}
-            className="px-8 py-3.5 bg-[#AF52DE] text-white rounded-full text-sm font-medium"
-          >
-            Open Silk Loom
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietpulseboard')}
-            className="px-8 py-3.5 bg-[#FF375F] text-white rounded-full text-sm font-medium"
-          >
-            Open Pulse Board
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietdriftshelf')}
-            className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
-          >
-            Open Drift Shelf
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quiethorizonnebula')}
-            className="px-8 py-3.5 bg-[#0A84FF] text-white rounded-full text-sm font-medium"
-          >
-            Open Horizon Nebula
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietconstellation')}
-            className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
-          >
-            Open Constellation
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietstoryline')}
-            className="px-8 py-3.5 bg-[#FF9F0A] text-black rounded-full text-sm font-medium"
-          >
-            Open Storyline
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietcrystalshelf')}
-            className="px-8 py-3.5 bg-[#AF52DE] text-white rounded-full text-sm font-medium"
-          >
-            Open Crystal Shelf
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietlumenforge')}
-            className="px-8 py-3.5 bg-[#0A84FF] text-white rounded-full text-sm font-medium"
-          >
-            Open Lumen Forge
           </motion.button>
           <motion.button
             whileHover={{ scale: 1.02 }}

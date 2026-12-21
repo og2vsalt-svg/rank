@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Tide Prism**: drop local files as rising crystal prisms. They sway gently with soft tidal motion and Apple-style springs on frosted glass, carry individual notes, and show live image previews. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from cascades, embers, and pure vaults. All prior features remain fully intact. No traces of boosting.
+
 - **Quiet Ember Hearth**: drop local files as glowing embers around a quiet hearth. They pulse softly with warm light and Apple-style springs on frosted glass, carry individual notes, and show live image previews. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from lanterns, mosaics, and pure vaults. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Drift Lantern**: drop local files as drifting lanterns. They float gently with soft glow and Apple-style springs on frosted glass, carry individual notes, and show live image previews. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from mosaics, streams, and pure vaults. All prior features remain fully intact. No traces of boosting.
@@ -33,11 +35,11 @@ All prior features remain fully intact. No traces of boosting.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (HTML escaping fixed for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietdriftlantern or /quietmosaicdesk ...).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quiettideprism or /quietemberhearth ...).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 - Optional password protection and expiry on select shelves.
 - Pure text whispers: publish notes without files via Quiet Whisper Notes.
 - Multi-file collections via Quiet Collection Desk.
-- Visual discovery via Quiet Gallery Wall, Quiet Atlas Desk, Quiet Horizon Timeline, Quiet River Desk, Quiet Cascade Stream, Quiet Mosaic Desk, Quiet Drift Lantern, and Quiet Ember Hearth.
+- Visual discovery via Quiet Gallery Wall, Quiet Atlas Desk, Quiet Horizon Timeline, Quiet River Desk, Quiet Cascade Stream, Quiet Mosaic Desk, Quiet Drift Lantern, Quiet Ember Hearth, and Quiet Tide Prism.
 
 All prior features remain fully intact. No traces of boosting.

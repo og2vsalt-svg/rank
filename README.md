@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Velvet Ledger**: drop local files as soft velvet entries in a quiet ledger. They settle with Apple-style springs on frosted glass, carry individual notes, and show live image previews as deep folds. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from linen, silk, and pure vaults. All prior features remain fully intact.
+
 - **Quiet Moonlit Pool**: drop local files as soft floating leaves on a still moonlit pool. Gentle ripples expand with Apple-style springs on frosted glass, carry individual notes, and show live image previews as silver reflections. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from lanterns, groves, and pure vaults. All prior features remain fully intact.
 
 - **Quiet Mist Lantern**: drop local files as soft floating lanterns drifting through a quiet misty meadow. They settle with Apple-style springs on frosted glass, carry individual notes, and show live image previews as gentle glows. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from groves, embers, prisms, and pure vaults. All prior features remain fully intact.
@@ -36,6 +38,6 @@ All prior features remain fully intact.
 - Optional password protection and expiry on select shelves.
 - Pure text whispers: publish notes without files via Quiet Whisper Notes.
 - Multi-file collections via Quiet Collection Desk.
-- Visual discovery via Quiet Gallery Wall, Quiet Atlas Desk, Quiet Horizon Timeline, Quiet River Desk, Quiet Cascade Stream, Quiet Mosaic Desk, Quiet Drift Lantern, Quiet Ember Hearth, Quiet Tide Prism, Quiet Aurora Veil, Quiet Lunar Canopy, Quiet Solstice Canopy, Quiet Starfield, Quiet Orbit Desk, Quiet Horizon Prism, Quiet Cascade Ember, Quiet Silent Grove, Quiet Mist Lantern, and Quiet Moonlit Pool.
+- Visual discovery via Quiet Gallery Wall, Quiet Atlas Desk, Quiet Horizon Timeline, Quiet River Desk, Quiet Cascade Stream, Quiet Mosaic Desk, Quiet Drift Lantern, Quiet Ember Hearth, Quiet Tide Prism, Quiet Aurora Veil, Quiet Lunar Canopy, Quiet Solstice Canopy, Quiet Starfield, Quiet Orbit Desk, Quiet Horizon Prism, Quiet Cascade Ember, Quiet Silent Grove, Quiet Mist Lantern, Quiet Moonlit Pool, and Quiet Velvet Ledger.
 
 All prior features remain fully intact.

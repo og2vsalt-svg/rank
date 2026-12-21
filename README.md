@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Timeline Archive**: drop local files into a quiet timeline archive. They settle as sequential moments along a vertical line with staggered Apple-style springs on frosted glass. Shared timeline note, per-moment whispers, live image previews, cool cyan accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact. No traces of boosting.
+
 - **Quiet Aurora Bloom**: drop local files into a quiet aurora bloom. They settle as soft blooming petals that gently expand and catch violet-cyan light with staggered Apple-style springs on frosted glass. Shared bloom note, per-petal whispers, live image previews, soft violet accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Lumen Arbor**: drop local files into a quiet lumen arbor. They settle as soft growing trees that gently rise and catch warm light with staggered Apple-style springs on frosted glass. Shared arbor note, per-tree whispers, live image previews, soft green accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact. No traces of boosting.

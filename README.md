@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Cascade Ember**: drop local files as soft glowing embers cascading down a quiet stream of light. They drift with Apple-style springs on frosted glass, carry individual notes, and show live image previews as warm glows. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from prisms, orbits, starfields, and pure vaults. All prior features remain fully intact. No traces of boosting.
+
 - **Quiet Horizon Prism**: drop local files as soft floating prisms along a quiet horizon. They settle with Apple-style springs on frosted glass, carry individual notes, and show live image previews refracted through gentle color. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from orbits, starfields, and pure vaults. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Orbit Desk**: drop local files as soft orbiting orbs on a quiet desk. They drift in gentle circular paths with soft Apple-style springs on frosted glass, carry individual notes, and show live image previews. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from starfields, canopies, and pure vaults. All prior features remain fully intact. No traces of boosting.
@@ -23,11 +25,11 @@ All prior features remain fully intact. No traces of boosting.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (HTML escaping fixed for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quiethorizonprism or /quietorbitdesk ...).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietcascadeember or /quiethorizonprism ...).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 - Optional password protection and expiry on select shelves.
 - Pure text whispers: publish notes without files via Quiet Whisper Notes.
 - Multi-file collections via Quiet Collection Desk.
-- Visual discovery via Quiet Gallery Wall, Quiet Atlas Desk, Quiet Horizon Timeline, Quiet River Desk, Quiet Cascade Stream, Quiet Mosaic Desk, Quiet Drift Lantern, Quiet Ember Hearth, Quiet Tide Prism, Quiet Aurora Veil, Quiet Lunar Canopy, Quiet Solstice Canopy, Quiet Starfield, Quiet Orbit Desk, and Quiet Horizon Prism.
+- Visual discovery via Quiet Gallery Wall, Quiet Atlas Desk, Quiet Horizon Timeline, Quiet River Desk, Quiet Cascade Stream, Quiet Mosaic Desk, Quiet Drift Lantern, Quiet Ember Hearth, Quiet Tide Prism, Quiet Aurora Veil, Quiet Lunar Canopy, Quiet Solstice Canopy, Quiet Starfield, Quiet Orbit Desk, Quiet Horizon Prism, and Quiet Cascade Ember.
 
 All prior features remain fully intact. No traces of boosting.

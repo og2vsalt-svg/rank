@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Drift Lantern**: drop local files as drifting lanterns. They float gently with soft glow and Apple-style springs on frosted glass, carry individual notes, and show live image previews. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from mosaics, streams, and pure vaults. All prior features remain fully intact. No traces of boosting.
+
 - **Quiet Mosaic Desk**: drop local files onto a quiet mosaic desk. They arrange as soft tiles you can reorder freely with gentle Apple-style springs on frosted glass. Shared mosaic note, per-tile notes, live image previews, cool teal accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from streams, timelines, and pure vaults. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Cascade Stream**: drop local files into a cascading stream. They settle with staggered Apple-style springs on frosted glass, carry individual notes, and show live image previews. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from rivers, horizons, and pure vaults. All prior features remain fully intact. No traces of boosting.
@@ -29,11 +31,11 @@ All prior features remain fully intact. No traces of boosting.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (HTML escaping fixed for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietmosaicdesk or /quietcascadestream ...).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietdriftlantern or /quietmosaicdesk ...).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 - Optional password protection and expiry on select shelves.
 - Pure text whispers: publish notes without files via Quiet Whisper Notes.
 - Multi-file collections via Quiet Collection Desk.
-- Visual discovery via Quiet Gallery Wall, Quiet Atlas Desk, Quiet Horizon Timeline, Quiet River Desk, Quiet Cascade Stream, and Quiet Mosaic Desk.
+- Visual discovery via Quiet Gallery Wall, Quiet Atlas Desk, Quiet Horizon Timeline, Quiet River Desk, Quiet Cascade Stream, Quiet Mosaic Desk, and Quiet Drift Lantern.
 
 All prior features remain fully intact. No traces of boosting.

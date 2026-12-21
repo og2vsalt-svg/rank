@@ -9,6 +9,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'quietmosaicdesk', label: 'mosaic desk' },
     { to: 'quietcascadestream', label: 'cascade stream' },
     { to: 'quiethorizontimeline', label: 'horizon timeline' },
     { to: 'quietatlasdesk', label: 'atlas desk' },

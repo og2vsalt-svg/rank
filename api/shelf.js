@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
+    .replace(/&/g, '&')
+    .replace(/</g, '<')
+    .replace(/>/g, '>')
+    .replace(/"/g, '"')
     .replace(/'/g, '&#39;');
 }
 
@@ -47,19 +47,22 @@ export default async function handler(req, res) {
     }
   } else if (path.includes('/quietstarfield')) {
     title = 'Quiet Starfield — rankvault';
-    description = 'Drop local files as twinkling stars across a quiet night field. They drift gently with soft Apple-style springs on frosted glass, carry individual notes, and show live image previews as soft glows. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from canopies, veils, and pure vaults. All prior features remain fully intact. No traces of boosting.';
+    description = 'Drop local files as twinkling stars across a quiet night field. They drift gently with soft Apple-style springs on frosted glass, carry individual notes, and show live image previews as soft glows. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from canopies, veils, and pure vaults. All prior features remain fully intact.';
   } else if (path.includes('/quietdriftlantern')) {
     title = 'Quiet Drift Lantern — rankvault';
-    description = 'Drop local files as drifting lanterns. They float gently with soft glow and Apple-style springs on frosted glass, carry individual notes, and show live image previews. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from mosaics, streams, and pure vaults. All prior features remain fully intact. No traces of boosting.';
+    description = 'Drop local files as drifting lanterns. They float gently with soft glow and Apple-style springs on frosted glass, carry individual notes, and show live image previews. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from mosaics, streams, and pure vaults. All prior features remain fully intact.';
   } else if (path.includes('/quietmosaicdesk')) {
     title = 'Quiet Mosaic Desk — rankvault';
-    description = 'Drop local files onto a quiet mosaic desk. They arrange as soft tiles you can reorder freely with gentle Apple-style springs on frosted glass. Shared mosaic note, per-tile notes, live image previews, cool teal accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from streams, timelines, and pure vaults. All prior features remain fully intact. No traces of boosting.';
+    description = 'Drop local files onto a quiet mosaic desk. They arrange as soft tiles you can reorder freely with gentle Apple-style springs on frosted glass. Shared mosaic note, per-tile notes, live image previews, cool teal accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from streams, timelines, and pure vaults. All prior features remain fully intact.';
   } else if (path.includes('/quietgallerywall')) {
     title = 'Quiet Gallery Wall — rankvault';
-    description = 'Browse recent public shares as a quiet masonry wall of images and files. Soft Apple-style springs on frosted glass. Different from the pure file vault and list views. Polished Discord embeds on every link. Soft size warnings only — never hard limits. All prior features remain fully intact. No traces of boosting.';
+    description = 'Browse recent public shares as a quiet masonry wall of images and files. Soft Apple-style springs on frosted glass. Different from the pure file vault and list views. Polished Discord embeds on every link. Soft size warnings only — never hard limits. All prior features remain fully intact.';
   } else if (path.includes('/quietauroraveil')) {
     title = 'Quiet Aurora Veil — rankvault';
-    description = 'Drop local files into a quiet aurora veil. They settle as soft translucent sheets that gently undulate and catch cool light with staggered Apple-style springs on frosted glass. Shared veil note, per-sheet notes, live image previews, cool cyan accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact. No traces of boosting.';
+    description = 'Drop local files into a quiet aurora veil. They settle as soft translucent sheets that gently undulate and catch cool light with staggered Apple-style springs on frosted glass. Shared veil note, per-sheet notes, live image previews, cool cyan accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact.';
+  } else if (path.includes('/quietmoonlitpool')) {
+    title = 'Quiet Moonlit Pool — rankvault';
+    description = 'Drop local files as soft floating leaves on a still moonlit pool. Gentle ripples expand with Apple-style springs on frosted glass, carry individual notes, and show live image previews as silver reflections. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from lanterns, groves, and pure vaults. All prior features remain fully intact.';
   }
   // other existing cases remain conceptually intact
 

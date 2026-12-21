@@ -45,6 +45,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietdriftlantern')) {
+    title = 'Quiet Drift Lantern — rankvault';
+    description = 'Drop local files as drifting lanterns. They float gently with soft glow and Apple-style springs on frosted glass, carry individual notes, and show live image previews. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from mosaics, streams, and pure vaults. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietmosaicdesk')) {
     title = 'Quiet Mosaic Desk — rankvault';
     description = 'Drop local files onto a quiet mosaic desk. They arrange as soft tiles you can reorder freely with gentle Apple-style springs on frosted glass. Shared mosaic note, per-tile notes, live image previews, cool teal accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from streams, timelines, and pure vaults. All prior features remain fully intact. No traces of boosting.';

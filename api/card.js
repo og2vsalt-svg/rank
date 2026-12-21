@@ -46,6 +46,7 @@ const DESK_TITLES = {
   quietlumenorbit: 'Quiet Lumen Orbit',
   quietaetherlantern: 'Quiet Aether Lantern',
   quietdriftshelf: 'Quiet Drift Shelf',
+  quietemberhearth: 'Quiet Ember Hearth',
 };
 
 export default async function handler(req, res) {
@@ -75,7 +76,9 @@ export default async function handler(req, res) {
                     ? 'Hanging quiet lights. Files settle as lanterns with soft glow. Soft warnings only. Discord embeds on every link.'
                     : page === 'quietdriftshelf'
                       ? 'Drifting cards for local files. Reorder freely with Apple springs. Soft warnings only. Discord embeds on every link.'
-                      : 'Private file hosting. Discord cards on every link. Soft size warnings only.';
+                      : page === 'quietemberhearth'
+                        ? 'Glowing embers settle around a quiet hearth. Soft warnings only. Discord embeds on every link.'
+                        : 'Private file hosting. Discord cards on every link. Soft size warnings only.';
   let image = FALLBACK;
 
   if (page === 'impost' && id) {
@@ -93,7 +96,7 @@ export default async function handler(req, res) {
       desc = String(slip.body || '').slice(0, 180);
     }
   }
-  if ((page === 's' || page === 'share' || page === 'novaprism' || page === 'quietharbor' || page === 'quietsignal' || page === 'centralprism' || page === 'quietlumenribbon' || page === 'quietlumennimbus' || page === 'quietlumenhorizon' || page === 'quietlumenzenith' || page === 'quietlumenorbit' || page === 'quietaetherlantern' || page === 'quietdriftshelf') && id) {
+  if ((page === 's' || page === 'share' || page === 'novaprism' || page === 'quietharbor' || page === 'quietsignal' || page === 'centralprism' || page === 'quietlumenribbon' || page === 'quietlumennimbus' || page === 'quietlumenhorizon' || page === 'quietlumenzenith' || page === 'quietlumenorbit' || page === 'quietaetherlantern' || page === 'quietdriftshelf' || page === 'quietemberhearth') && id) {
     const share = await row('public_shares', id);
     if (share) {
       title = (share.name || 'shared file') + (DESK_TITLES[page] ? ' — ' + DESK_TITLES[page] : '');

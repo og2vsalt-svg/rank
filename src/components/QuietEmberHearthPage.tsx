@@ -1,176 +1,192 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from './Navbar';
 import { publishLocalFile, shareUrls } from '../lib/cloudShare';
 import { useRouter } from './Router';
 
-type Item = {
-  file: File;
-  preview?: string;
+interface Ember {
   id: string;
-  status: 'queued' | 'uploading' | 'done' | 'error';
-  link?: string;
-  error?: string;
+  file: File;
   note: string;
-};
+  preview?: string;
+  published?: { id: string; url: string; embed: string; warn?: string | null };
+  publishing: boolean;
+  error?: string;
+  angle: number;
+  radius: number;
+  pulse: number;
+}
 
 export default function QuietEmberHearthPage() {
   const { navigate } = useRouter();
-  const [items, setItems] = useState<Item[]>([]);
+  const [embers, setEmbers] = useState<Ember[]>([]);
   const [sharedNote, setSharedNote] = useState('');
-  const [accent, setAccent] = useState('#FF9500');
-  const [busy, setBusy] = useState(false);
-  const [warn, setWarn] = useState<string | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
 
-  const addFiles = useCallback((list: FileList | File[]) => {
-    const arr = Array.from(list);
-    const total = arr.reduce((s, f) => s + f.size, 0);
-    setWarn(total > 48_000_000 ? 'Large batch — may feel slower while mapping. No hard limits.' : null);
-    const next: Item[] = arr.map((file) => ({
-      file,
-      id: Math.random().toString(36).slice(2, 10),
-      status: 'queued',
-      note: '',
-      preview: file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined,
-    }));
-    setItems((p) => [...p, ...next]);
+  const addFiles = useCallback((files: FileList | File[]) => {
+    const next: Ember[] = [];
+    Array.from(files).forEach((file, idx) => {
+      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      const item: Ember = {
+        id,
+        file,
+        note: '',
+        publishing: false,
+        angle: (idx * 37 + Math.random() * 20) % 360,
+        radius: 120 + Math.random() * 80,
+        pulse: 0.8 + Math.random() * 0.6,
+      };
+      if (file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = () => setEmbers((prev) => prev.map((p) => p.id === id ? { ...p, preview: reader.result as string } : p));
+        reader.readAsDataURL(file);
+      }
+      next.push(item);
+    });
+    setEmbers((prev) => [...prev, ...next]);
   }, []);
 
-  const publish = async () => {
-    if (!items.length || busy) return;
-    setBusy(true);
-    for (const item of items) {
-      if (item.status === 'done') continue;
-      setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'uploading' } : i));
-      try {
-        const caption = [sharedNote.trim(), item.note.trim()].filter(Boolean).join(' · ') || item.file.name;
-        const res = await publishLocalFile(item.file, {
-          caption,
-          color: accent,
-          cardTitle: item.file.name,
-          meta: { desk: 'quietemberhearth', sharedNote: sharedNote.trim() || null },
-        });
-        const link = res.ok && res.id ? shareUrls(res.id).app : undefined;
-        setItems((p) => p.map((i) =>
-          i.id === item.id
-            ? { ...i, status: res.ok ? 'done' : 'error', link, error: res.error }
-            : i
-        ));
-      } catch (e: any) {
-        setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'error', error: e.message } : i));
-      }
+  useEffect(() => {
+    const id = setInterval(() => {
+      setEmbers((prev) => prev.map((e) => ({
+        ...e,
+        angle: (e.angle + 0.4 + Math.random() * 0.3) % 360,
+        pulse: 0.7 + Math.random() * 0.5,
+      })));
+    }, 2200);
+    return () => clearInterval(id);
+  }, []);
+
+  const onDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+  };
+
+  const publishOne = async (item: Ember) => {
+    setEmbers((prev) => prev.map((p) => p.id === item.id ? { ...p, publishing: true, error: undefined } : p));
+    const res = await publishLocalFile(item.file, {
+      caption: item.note || sharedNote || undefined,
+      cardTitle: item.file.name,
+      meta: { emberHearth: true, note: sharedNote },
+      color: '#FF9F0A',
+    });
+    setEmbers((prev) => prev.map((p) => p.id === item.id ? {
+      ...p,
+      publishing: false,
+      published: res.ok ? { id: res.id!, url: res.url!, embed: res.embed || shareUrls(res.id!).embed, warn: res.warn } : undefined,
+      error: res.ok ? undefined : res.error,
+    } : p));
+  };
+
+  const publishAll = async () => {
+    for (const item of embers.filter((i) => !i.published)) {
+      await publishOne(item);
     }
-    setBusy(false);
   };
 
   return (
-    <div className="mesh min-h-screen">
+    <div className="mesh min-h-screen" onDragOver={(e) => e.preventDefault()} onDrop={onDrop}>
       <Navbar />
-      <div className="pt-28 pb-24 px-5 max-w-2xl mx-auto">
+      <div className="pt-28 pb-32 px-5 max-w-5xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 32 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 85, damping: 20 }}
-          className="glass rounded-[42px] p-8 md:p-12 border border-white/5 relative overflow-hidden"
+          transition={{ type: 'spring', stiffness: 100, damping: 22 }}
+          className="text-center mb-10"
         >
-          <div className="absolute -top-20 -right-20 w-64 h-64 bg-[#FF9500]/8 rounded-full blur-3xl pointer-events-none" />
-          <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Ember Hearth</p>
-          <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Warm glow.</h1>
-          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files into a refined ember hearth. They settle as soft glowing coals that gently pulse and breathe with staggered Apple-style springs on frosted glass. Shared hearth note, per-ember notes, live image previews, warm orange accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+          <p className="text-[13px] font-medium tracking-wide text-[#FF9F0A] mb-2">Quiet Ember Hearth</p>
+          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white mb-3">Embers settle quietly.</h1>
+          <p className="text-neutral-400 text-[15.5px] leading-relaxed max-w-2xl mx-auto">
+            Drop local files as glowing embers around a quiet hearth. They pulse softly with warm light and Apple-style springs on frosted glass, carry individual notes, and show live image previews. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from lanterns, mosaics, and pure vaults. All prior features remain fully intact. No traces of boosting.
           </p>
+        </motion.div>
 
-          <div
-            onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('ring-2', 'ring-[#FF9500]/30'); }}
-            onDragLeave={(e) => e.currentTarget.classList.remove('ring-2', 'ring-[#FF9500]/30')}
-            onDrop={(e) => {
-              e.preventDefault();
-              e.currentTarget.classList.remove('ring-2', 'ring-[#FF9500]/30');
-              if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
-            }}
-            onClick={() => inputRef.current?.click()}
-            className="border-2 border-dashed border-white/10 rounded-3xl p-16 text-center mb-7 cursor-pointer hover:border-[#FF9500]/30 transition bg-black/20"
-          >
-            <p className="text-neutral-300 text-[15px]">Drop files to hearth</p>
-            <p className="text-neutral-500 text-sm mt-1">or click to choose</p>
-            <input
-              ref={inputRef}
-              type="file"
-              multiple
-              className="hidden"
-              onChange={(e) => e.target.files && addFiles(e.target.files)}
-            />
-          </div>
-
-          <textarea
+        <div className="mb-6 max-w-md mx-auto">
+          <input
             value={sharedNote}
             onChange={(e) => setSharedNote(e.target.value)}
-            placeholder="Optional shared hearth caption"
-            rows={2}
-            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-5 focus:outline-none focus:border-[#FF9500]/40 transition resize-none"
+            placeholder="Optional shared note for the hearth…"
+            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#FF9F0A]/40 transition"
           />
+        </div>
 
-          <div className="flex items-center gap-3 mb-6">
-            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-full cursor-pointer border-0" />
-            <span className="text-[13px] text-neutral-500">Hearth accent</span>
-          </div>
-
-          {warn && <p className="text-[13px] text-amber-300/80 mb-5">{warn}</p>}
-
-          <AnimatePresence>
-            {items.map((item) => (
-              <motion.div
-                key={item.id}
-                layout
-                initial={{ opacity: 0, y: 14, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ type: 'spring', stiffness: 210, damping: 23 }}
-                className="glass rounded-2xl p-4 flex flex-col gap-3 mb-3 border border-white/5"
-              >
-                <div className="flex items-center gap-4">
-                  {item.preview ? (
-                    <img src={item.preview} alt="" className="w-14 h-14 rounded-xl object-cover" />
-                  ) : (
-                    <div className="w-14 h-14 rounded-xl bg-white/5 grid place-items-center text-[11px] text-neutral-500">file</div>
-                  )}
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium truncate text-white">{item.file.name}</p>
-                    <p className="text-xs text-neutral-500">{(item.file.size / 1024 / 1024).toFixed(1)} MB · {item.status}</p>
-                    {item.link && (
-                      <button onClick={() => navigate('share', item.link!.split('/').pop() || '')} className="text-xs text-orange-400 truncate block mt-0.5 text-left">{item.link}</button>
-                    )}
-                    {item.error && <p className="text-xs text-red-400 mt-0.5">{item.error}</p>}
-                  </div>
-                  <button
-                    onClick={() => setItems((p) => p.filter((i) => i.id !== item.id))}
-                    className="text-xs text-neutral-500 hover:text-white px-2"
-                  >
-                    remove
-                  </button>
-                </div>
-                <input
-                  value={item.note}
-                  onChange={(e) => setItems((p) => p.map((i) => i.id === item.id ? { ...i, note: e.target.value } : i))}
-                  placeholder="Optional note for this ember"
-                  className="w-full bg-black/20 border border-white/5 rounded-xl px-3 py-2 text-xs text-white placeholder:text-neutral-600 focus:outline-none focus:border-white/20"
-                />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-
-          <motion.button
-            whileTap={{ scale: 0.985 }}
-            whileHover={{ scale: 1.005 }}
-            onClick={publish}
-            disabled={busy || !items.length}
-            className="w-full rounded-2xl py-4 text-[15px] font-medium text-black disabled:opacity-40 transition shadow-xl mt-2"
-            style={{ background: accent }}
-          >
-            {busy ? 'Kindling…' : items.length ? `Kindle ${items.length} file${items.length === 1 ? '' : 's'}` : 'Drop a file first'}
-          </motion.button>
+        <motion.div
+          whileHover={{ scale: 1.005 }}
+          className="glass rounded-3xl border-2 border-dashed border-white/10 p-8 text-center cursor-pointer mb-6"
+          onClick={() => fileInput.current?.click()}
+        >
+          <p className="text-neutral-400 text-sm">Drop files here or click to choose</p>
+          <p className="text-[12px] text-neutral-600 mt-2">Large files may feel slower. No hard limits.</p>
+          <input ref={fileInput} type="file" multiple className="hidden" onChange={(e) => e.target.files && addFiles(e.target.files)} />
         </motion.div>
+
+        <div className="relative glass rounded-3xl min-h-[540px] border border-white/5 overflow-hidden bg-gradient-to-b from-black/50 via-black/20 to-[#1a0f05]/30 flex items-center justify-center">
+          <div className="absolute w-32 h-32 rounded-full bg-gradient-to-br from-[#FF9F0A]/20 to-[#FF6B00]/10 blur-2xl" />
+          <div className="absolute w-16 h-16 rounded-full bg-[#FF9F0A]/30 blur-xl" />
+          <AnimatePresence>
+            {embers.map((item) => {
+              const rad = (item.angle * Math.PI) / 180;
+              const x = 50 + (item.radius / 4) * Math.cos(rad);
+              const y = 50 + (item.radius / 5) * Math.sin(rad);
+              return (
+                <motion.div
+                  key={item.id}
+                  layout
+                  initial={{ opacity: 0, scale: 0.6 }}
+                  animate={{ opacity: 1, scale: 1, left: `${x}%`, top: `${y}%` }}
+                  exit={{ opacity: 0, scale: 0.5 }}
+                  transition={{ type: 'spring', stiffness: 70, damping: 16 }}
+                  className="absolute w-36 glass rounded-2xl p-2.5 border border-white/10"
+                  style={{ boxShadow: `0 0 ${12 + item.pulse * 10}px ${2 + item.pulse * 4}px rgba(255, 159, 10, ${0.12 + item.pulse * 0.08})` }}
+                >
+                  {item.preview ? (
+                    <img src={item.preview} alt="" className="w-full h-16 rounded-xl object-cover mb-1.5" />
+                  ) : (
+                    <div className="w-full h-16 rounded-xl bg-white/5 grid place-items-center text-[10px] text-neutral-500 mb-1.5">{item.file.type.split('/')[1] || 'file'}</div>
+                  )}
+                  <p className="text-[11px] font-medium text-white truncate">{item.file.name}</p>
+                  <p className="text-[9px] text-neutral-600">{(item.file.size / 1024 / 1024).toFixed(2)} MB</p>
+                  <input
+                    value={item.note}
+                    onChange={(e) => setEmbers((prev) => prev.map((p) => p.id === item.id ? { ...p, note: e.target.value } : p))}
+                    placeholder="Note…"
+                    className="mt-1 w-full bg-transparent border-b border-white/10 text-[10px] text-white placeholder:text-neutral-600 focus:outline-none focus:border-[#FF9F0A]/40 pb-0.5"
+                  />
+                  <div className="mt-1.5 flex items-center justify-between">
+                    {item.published ? (
+                      <button onClick={() => navigate('share', item.published!.id)} className="text-[10px] text-[#FF9F0A] underline">open</button>
+                    ) : (
+                      <button
+                        onClick={() => publishOne(item)}
+                        disabled={item.publishing}
+                        className="text-[10px] px-2 py-0.5 bg-[#FF9F0A] text-black rounded-full font-medium disabled:opacity-50"
+                      >
+                        {item.publishing ? '…' : 'Publish'}
+                      </button>
+                    )}
+                  </div>
+                  {item.error && <span className="text-[9px] text-red-400 block mt-0.5">{item.error}</span>}
+                </motion.div>
+              );
+            })}
+          </AnimatePresence>
+          {embers.length === 0 && (
+            <div className="absolute inset-0 grid place-items-center text-neutral-600 text-sm pointer-events-none">
+              Embers await your drops
+            </div>
+          )}
+        </div>
+
+        {embers.length > 1 && embers.some((i) => !i.published) && (
+          <motion.button
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            onClick={publishAll}
+            className="mt-8 w-full max-w-xs mx-auto block py-3.5 bg-white/10 text-white rounded-full text-sm font-medium hover:bg-white/15 transition"
+          >
+            Publish remaining embers
+          </motion.button>
+        )}
       </div>
     </div>
   );

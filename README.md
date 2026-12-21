@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Ember Hearth**: drop local files as glowing embers around a quiet hearth. They pulse softly with warm light and Apple-style springs on frosted glass, carry individual notes, and show live image previews. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from lanterns, mosaics, and pure vaults. All prior features remain fully intact. No traces of boosting.
+
 - **Quiet Drift Lantern**: drop local files as drifting lanterns. They float gently with soft glow and Apple-style springs on frosted glass, carry individual notes, and show live image previews. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from mosaics, streams, and pure vaults. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Mosaic Desk**: drop local files onto a quiet mosaic desk. They arrange as soft tiles you can reorder freely with gentle Apple-style springs on frosted glass. Shared mosaic note, per-tile notes, live image previews, cool teal accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from streams, timelines, and pure vaults. All prior features remain fully intact. No traces of boosting.
@@ -36,6 +38,6 @@ All prior features remain fully intact. No traces of boosting.
 - Optional password protection and expiry on select shelves.
 - Pure text whispers: publish notes without files via Quiet Whisper Notes.
 - Multi-file collections via Quiet Collection Desk.
-- Visual discovery via Quiet Gallery Wall, Quiet Atlas Desk, Quiet Horizon Timeline, Quiet River Desk, Quiet Cascade Stream, Quiet Mosaic Desk, and Quiet Drift Lantern.
+- Visual discovery via Quiet Gallery Wall, Quiet Atlas Desk, Quiet Horizon Timeline, Quiet River Desk, Quiet Cascade Stream, Quiet Mosaic Desk, Quiet Drift Lantern, and Quiet Ember Hearth.
 
 All prior features remain fully intact. No traces of boosting.

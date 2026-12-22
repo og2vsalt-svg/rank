@@ -9,6 +9,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'quietglassprism', label: 'glass prism' },
     { to: 'quietnightbloom', label: 'nightbloom' },
     { to: 'quietsilkcurrent', label: 'silk current' },
     { to: 'quietvelvetripple', label: 'velvet ripple' },

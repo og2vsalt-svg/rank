@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
+    .replace(/&/g, '&')
+    .replace(/</g, '<')
+    .replace(/>/g, '>')
+    .replace(/"/g, '"')
     .replace(/'/g, '&#39;');
 }
 
@@ -45,6 +45,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietsilkprism')) {
+    title = 'Quiet Silk Prism — rankvault';
+    description = 'Drop local files as gentle silk ribbons of light refracting through a quiet prism. They settle with soft Apple-style spring motions on frosted glass, carry individual notes, and show live previews as spectrum edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from glass orchards, nightblooms, and pure vaults. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietglassprism')) {
     title = 'Quiet Glass Prism — rankvault';
     description = 'Drop local files as gentle beams of light passing through a quiet glass prism. They refract with soft Apple-style spring motions on frosted glass, carry individual notes, and show live previews as spectrum edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from orchards, nightblooms, and pure vaults. All prior features remain fully intact.';

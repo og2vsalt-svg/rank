@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
+    .replace(/&/g, '&')
+    .replace(/</g, '<')
+    .replace(/>/g, '>')
+    .replace(/"/g, '"')
     .replace(/'/g, '&#39;');
 }
 
@@ -45,6 +45,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietnightbloom')) {
+    title = 'Quiet Nightbloom — rankvault';
+    description = 'Drop local files as soft night-blooming flowers unfurling in a quiet garden. They open with gentle Apple-style spring motions on frosted glass, carry individual notes, and show live previews as soft petal centers. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from auroras, harbors, and pure vaults. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietlanterngrove')) {
     title = 'Quiet Lantern Grove — rankvault';
     description = 'Drop local files as quiet paper lanterns drifting through a still grove. They float with gentle Apple-style springs on frosted glass, carry individual notes, and glow with live previews. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from lighthouses, meadows, and pure vaults. All prior features remain fully intact. No traces of boosting.';

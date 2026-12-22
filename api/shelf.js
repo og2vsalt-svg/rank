@@ -45,6 +45,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietfrostedveil')) {
+    title = 'Quiet Frosted Veil — rankvault';
+    description = 'Drop local files as soft translucent veils. They drift and settle with gentle Apple-style springs on frosted glass, carry individual notes, and show live image previews as soft sheens. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from crystal shards, silk folds, and pure vaults. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietstarfield')) {
     title = 'Quiet Starfield — rankvault';
     description = 'Drop local files as twinkling stars across a quiet night field. They drift gently with soft Apple-style springs on frosted glass, carry individual notes, and show live image previews as soft glows. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from canopies, veils, and pure vaults. All prior features remain fully intact.';

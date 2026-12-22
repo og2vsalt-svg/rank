@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Silk Fold**: drop local files as soft silk folds. They drape with Apple-style springs on frosted glass, carry individual notes, and show live image previews as gentle sheen. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from velvet ledgers, moonlit pools, and pure vaults. All prior features remain fully intact.
+
 - **Quiet Velvet Ledger**: drop local files as soft velvet entries in a quiet ledger. They settle with Apple-style springs on frosted glass, carry individual notes, and show live image previews as deep folds. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from linen, silk, and pure vaults. All prior features remain fully intact.
 
 - **Quiet Moonlit Pool**: drop local files as soft floating leaves on a still moonlit pool. Gentle ripples expand with Apple-style springs on frosted glass, carry individual notes, and show live image previews as silver reflections. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from lanterns, groves, and pure vaults. All prior features remain fully intact.
@@ -33,11 +35,11 @@ All prior features remain fully intact.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (HTML escaping fixed for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietmoonlitpool or /quietmistlantern ...).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietsilkfold or /quietvelvetledger ...).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 - Optional password protection and expiry on select shelves.
 - Pure text whispers: publish notes without files via Quiet Whisper Notes.
 - Multi-file collections via Quiet Collection Desk.
-- Visual discovery via Quiet Gallery Wall, Quiet Atlas Desk, Quiet Horizon Timeline, Quiet River Desk, Quiet Cascade Stream, Quiet Mosaic Desk, Quiet Drift Lantern, Quiet Ember Hearth, Quiet Tide Prism, Quiet Aurora Veil, Quiet Lunar Canopy, Quiet Solstice Canopy, Quiet Starfield, Quiet Orbit Desk, Quiet Horizon Prism, Quiet Cascade Ember, Quiet Silent Grove, Quiet Mist Lantern, Quiet Moonlit Pool, and Quiet Velvet Ledger.
+- Visual discovery via Quiet Gallery Wall, Quiet Atlas Desk, Quiet Horizon Timeline, Quiet River Desk, Quiet Cascade Stream, Quiet Mosaic Desk, Quiet Drift Lantern, Quiet Ember Hearth, Quiet Tide Prism, Quiet Aurora Veil, Quiet Lunar Canopy, Quiet Solstice Canopy, Quiet Starfield, Quiet Orbit Desk, Quiet Horizon Prism, Quiet Cascade Ember, Quiet Silent Grove, Quiet Mist Lantern, Quiet Moonlit Pool, Quiet Velvet Ledger, and Quiet Silk Fold.
 
 All prior features remain fully intact.

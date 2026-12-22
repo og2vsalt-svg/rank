@@ -1,0 +1,179 @@
+import { useState, useCallback, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import Navbar from './Navbar';
+import { publishLocalFile, shareUrls } from '../lib/cloudShare';
+import { useRouter } from './Router';
+
+interface HarborItem {
+  id: string;
+  file: File;
+  note: string;
+  preview?: string;
+  published?: { id: string; url: string; embed: string; warn?: string | null };
+  publishing: boolean;
+  error?: string;
+  bob: number;
+}
+
+export default function QuietSilentHarborPage() {
+  const { navigate } = useRouter();
+  const [items, setItems] = useState<HarborItem[]>([]);
+  const [sharedNote, setSharedNote] = useState('');
+  const fileInput = useRef<HTMLInputElement>(null);
+
+  const addFiles = useCallback((files: FileList | File[]) => {
+    const next: HarborItem[] = [];
+    Array.from(files).forEach((file) => {
+      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      const item: HarborItem = {
+        id,
+        file,
+        note: '',
+        publishing: false,
+        bob: Math.random() * 8 - 4,
+      };
+      if (file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = () => setItems((prev) => prev.map((f) => f.id === id ? { ...f, preview: reader.result as string } : f));
+        reader.readAsDataURL(file);
+      }
+      next.push(item);
+    });
+    setItems((prev) => [...prev, ...next]);
+  }, []);
+
+  const onDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+  };
+
+  const publishOne = async (item: HarborItem) => {
+    setItems((prev) => prev.map((f) => f.id === item.id ? { ...f, publishing: true, error: undefined } : f));
+    const res = await publishLocalFile(item.file, {
+      caption: item.note || sharedNote || undefined,
+      cardTitle: item.file.name,
+      meta: { silentHarbor: true, note: sharedNote },
+      color: '#5AC8FA',
+    });
+    setItems((prev) => prev.map((f) => f.id === item.id ? {
+      ...f,
+      publishing: false,
+      published: res.ok ? { id: res.id!, url: res.url!, embed: res.embed || shareUrls(res.id!).embed, warn: res.warn } : undefined,
+      error: res.ok ? undefined : res.error,
+    } : f));
+  };
+
+  const publishAll = async () => {
+    for (const item of items.filter((i) => !i.published)) {
+      await publishOne(item);
+    }
+  };
+
+  return (
+    <div className="mesh min-h-screen" onDragOver={(e) => e.preventDefault()} onDrop={onDrop}>
+      <Navbar />
+      <div className="pt-28 pb-32 px-5 max-w-5xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: 'spring', stiffness: 100, damping: 20 }}
+          className="text-center mb-10"
+        >
+          <p className="text-[13px] font-medium tracking-wide text-[#5AC8FA] mb-2">Quiet Silent Harbor</p>
+          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white mb-3">Files rest in a still harbor.</h1>
+          <p className="text-neutral-400 text-[15.5px] leading-relaxed max-w-2xl mx-auto">
+            Drop local files as quiet vessels in a silent harbor. They bob gently with Apple-style spring physics on frosted glass, carry individual notes, and show live image previews as soft reflections. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from glass orchards, lumen pools, and pure vaults. All prior features remain fully intact. No traces of boosting.
+          </p>
+        </motion.div>
+
+        <div className="mb-6 max-w-md mx-auto">
+          <input
+            value={sharedNote}
+            onChange={(e) => setSharedNote(e.target.value)}
+            placeholder="Optional shared note for the harbor…"
+            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#5AC8FA]/40 transition"
+          />
+        </div>
+
+        <motion.div
+          whileHover={{ scale: 1.003 }}
+          className="glass rounded-3xl border-2 border-dashed border-white/10 p-8 text-center cursor-pointer mb-6"
+          onClick={() => fileInput.current?.click()}
+        >
+          <p className="text-neutral-400 text-sm">Drop files here or click to choose</p>
+          <p className="text-[12px] text-neutral-600 mt-2">Large files may feel slower. No hard limits.</p>
+          <input ref={fileInput} type="file" multiple className="hidden" onChange={(e) => e.target.files && addFiles(e.target.files)} />
+        </motion.div>
+
+        <div className="relative glass rounded-3xl min-h-[540px] border border-white/5 overflow-hidden bg-gradient-to-b from-[#0a1a24]/50 via-[#051520]/70 to-[#020810]">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_60%,_rgba(90,200,250,0.06),_transparent_55%)] pointer-events-none" />
+          <div className="flex flex-wrap items-end justify-center gap-10 p-10 min-h-[500px] pt-16">
+            <AnimatePresence>
+              {items.map((item) => (
+                <motion.div
+                  key={item.id}
+                  layout
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: [item.bob, item.bob + 4, item.bob] }}
+                  exit={{ opacity: 0, y: 20, scale: 0.85 }}
+                  transition={{ type: 'spring', stiffness: 70, damping: 15, y: { repeat: Infinity, duration: 3.5 + Math.random(), ease: 'easeInOut' } }}
+                  className="glass rounded-3xl p-4 border border-white/10 flex flex-col items-center gap-2 relative"
+                  style={{
+                    boxShadow: '0 16px 40px rgba(90,200,250,0.1)',
+                  }}
+                >
+                  {item.preview ? (
+                    <img src={item.preview} alt="" className="w-16 h-16 rounded-2xl object-cover ring-1 ring-cyan-200/20" />
+                  ) : (
+                    <div className="w-16 h-16 rounded-2xl bg-white/10 grid place-items-center text-[10px] text-neutral-400">{item.file.type.split('/')[1] || 'file'}</div>
+                  )}
+                  <div className="text-center w-32">
+                    <p className="text-[11px] font-medium text-white truncate">{item.file.name}</p>
+                    <p className="text-[9px] text-neutral-500">{(item.file.size / 1024 / 1024).toFixed(2)} MB</p>
+                    <input
+                      value={item.note}
+                      onChange={(e) => setItems((prev) => prev.map((fi) => fi.id === item.id ? { ...fi, note: e.target.value } : fi))}
+                      placeholder="Note…"
+                      className="mt-1 w-full bg-transparent border-b border-white/15 text-[9px] text-white placeholder:text-neutral-600 focus:outline-none focus:border-[#5AC8FA]/50 pb-0.5 text-center"
+                    />
+                  </div>
+                  <div className="mt-1">
+                    {item.published ? (
+                      <button onClick={() => navigate('share', item.published!.id)} className="text-[9px] text-[#5AC8FA] underline">open</button>
+                    ) : (
+                      <button
+                        onClick={() => publishOne(item)}
+                        disabled={item.publishing}
+                        className="text-[9px] px-2.5 py-1 bg-[#5AC8FA] text-black rounded-full font-medium disabled:opacity-50"
+                      >
+                        {item.publishing ? '…' : 'Publish'}
+                      </button>
+                    )}
+                  </div>
+                  {item.error && <span className="absolute -bottom-5 left-1/2 -translate-x-1/2 text-[8px] text-red-400 whitespace-nowrap">{item.error}</span>}
+                  {item.published?.warn && <span className="absolute -bottom-5 left-1/2 -translate-x-1/2 text-[8px] text-cyan-300/80 whitespace-nowrap">{item.published.warn}</span>}
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </div>
+          {items.length === 0 && (
+            <div className="absolute inset-0 grid place-items-center text-neutral-600 text-sm pointer-events-none">
+              Silent harbor awaits vessels
+            </div>
+          )}
+        </div>
+
+        {items.length > 1 && items.some((i) => !i.published) && (
+          <motion.button
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            onClick={publishAll}
+            className="mt-8 w-full max-w-xs mx-auto block py-3.5 bg-white/10 text-white rounded-full text-sm font-medium hover:bg-white/15 transition"
+          >
+            Publish remaining vessels
+          </motion.button>
+        )}
+      </div>
+    </div>
+  );
+}

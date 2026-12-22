@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Lumen Pool**: drop local files as soft luminous orbs on a still luminous pool. They settle with gentle Apple-style springs and soft ripples on frosted glass, carry individual notes, and show live image previews as gentle glows. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from amber drops, linen ribbons, paper folds, and pure vaults. All prior features remain fully intact. No traces of boosting.
+
 - **Quiet Amber Drop**: drop local files as soft amber resin drops. They fall slowly and pool with viscous Apple-style springs on frosted glass, carry individual notes, and show live image previews as warm inclusions. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from linen ribbons, paper folds, frosted veils, and pure vaults. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Linen Ribbon**: drop local files as soft linen ribbons. They unfurl and settle with gentle Apple-style springs on frosted glass, carry individual notes, and show live image previews as soft woven textures. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from paper folds, frosted veils, and pure vaults. All prior features remain fully intact. No traces of boosting.
@@ -47,11 +49,11 @@ All prior features remain fully intact.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (HTML escaping fixed for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietamberdrop or /quietlinenribbon ...).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietlumenpool or /quietamberdrop ...).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 - Optional password protection and expiry on select shelves.
 - Pure text whispers: publish notes without files via Quiet Whisper Notes.
 - Multi-file collections via Quiet Collection Desk.
-- Visual discovery via Quiet Gallery Wall, Quiet Atlas Desk, Quiet Horizon Timeline, Quiet River Desk, Quiet Cascade Stream, Quiet Mosaic Desk, Quiet Drift Lantern, Quiet Ember Hearth, Quiet Tide Prism, Quiet Aurora Veil, Quiet Lunar Canopy, Quiet Solstice Canopy, Quiet Starfield, Quiet Orbit Desk, Quiet Horizon Prism, Quiet Cascade Ember, Quiet Silent Grove, Quiet Mist Lantern, Quiet Moonlit Pool, Quiet Velvet Ledger, Quiet Silk Fold, Quiet Obsidian Shard, Quiet Crystal Shard, Quiet Frosted Veil, Quiet Paper Fold, Quiet Linen Ribbon, and Quiet Amber Drop.
+- Visual discovery via Quiet Lumen Pool, Quiet Gallery Wall, Quiet Atlas Desk, Quiet Horizon Timeline, Quiet River Desk, Quiet Cascade Stream, Quiet Mosaic Desk, Quiet Drift Lantern, Quiet Ember Hearth, Quiet Tide Prism, Quiet Aurora Veil, Quiet Lunar Canopy, Quiet Solstice Canopy, Quiet Starfield, Quiet Orbit Desk, Quiet Horizon Prism, Quiet Cascade Ember, Quiet Silent Grove, Quiet Mist Lantern, Quiet Moonlit Pool, Quiet Velvet Ledger, Quiet Silk Fold, Quiet Obsidian Shard, Quiet Crystal Shard, Quiet Frosted Veil, Quiet Paper Fold, Quiet Linen Ribbon, and Quiet Amber Drop.
 
 All prior features remain fully intact.

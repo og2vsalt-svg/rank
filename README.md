@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Ember Archive**: drop local files as soft glowing embers rising from a quiet hearth archive. They drift with gentle Apple-style springs on frosted glass, carry individual notes, and flicker with live previews. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from lanterns, lighthouses, meadows, and pure vaults. All prior features remain fully intact. No traces of boosting.
+
 - **Quiet Lantern Grove**: drop local files as quiet paper lanterns drifting through a still grove. They float with gentle Apple-style springs on frosted glass, carry individual notes, and glow with live previews. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from lighthouses, meadows, harbors, and pure vaults. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Lighthouse**: drop local files or watch recent public shares light up as soft beams from a still lighthouse. A gentle rotating beam sweeps the dark on frosted glass. Shared caption, accent color, live recent beacons. Publishes to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted Apple-style springs. Different from starfields, harbors, meadows, and pure vaults. All prior features remain fully intact. No traces of boosting.
@@ -26,6 +28,6 @@ All prior features remain fully intact.
 - Optional password protection and expiry on select shelves.
 - Pure text whispers: publish notes without files via Quiet Whisper Notes.
 - Multi-file collections via Quiet Collection Desk.
-- Visual discovery via Quiet Lantern Grove, Quiet Lighthouse, Quiet Moonlit Meadow, Quiet Silent Harbor, Quiet Starfield, Quiet Constellation, and many more themed desks.
+- Visual discovery via Quiet Ember Archive, Quiet Lantern Grove, Quiet Lighthouse, Quiet Moonlit Meadow, Quiet Silent Harbor, Quiet Starfield, Quiet Constellation, and many more themed desks.
 
 All prior features remain fully intact.

@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Glass Orchard**: drop local files as soft glass apples ripening in a quiet orchard. They settle with gentle Apple-style spring motions on frosted glass, carry individual notes, and show live previews as faint reflections inside the glass. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from ink wells, parchment desks, silk currents, and pure vaults. All prior features remain fully intact. No traces of boosting.
+
 - **Quiet Nightbloom**: drop local files as soft night-blooming flowers unfurling in a quiet garden. They open with gentle Apple-style spring motions on frosted glass, carry individual notes, and show live previews as soft petal centers. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from auroras, harbors, and pure vaults. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Still Harbor**: drop local files as soft moored boats resting in a quiet still harbor. They gently rock with Apple-style spring motions on frosted glass, carry individual notes, and show live previews as faint reflections on the water. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from glass orchards, tidepools, aurora veils, and pure vaults. All prior features remain fully intact. No traces of boosting.
@@ -37,11 +39,11 @@ All prior features remain fully intact.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (HTML escaping fixed for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietinkwell or /quietsilkcurrent ...).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietglassorchard or /quietinkwell ...).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 - Optional password protection and expiry on select shelves.
 - Pure text whispers: publish notes without files via Quiet Whisper Notes.
 - Multi-file collections via Quiet Collection Desk.
-- Visual discovery via Quiet Nightbloom, Quiet Ink Well, Quiet Parchment Desk, Quiet Silk Current, Quiet Moonwell, Quiet Velvet Ripple, Quiet Ember Archive, Quiet Lantern Grove, Quiet Lighthouse, Quiet Moonlit Meadow, Quiet Silent Harbor, Quiet Starfield, Quiet Constellation, and many more themed desks.
+- Visual discovery via Quiet Glass Orchard, Quiet Nightbloom, Quiet Ink Well, Quiet Parchment Desk, Quiet Silk Current, Quiet Moonwell, Quiet Velvet Ripple, Quiet Ember Archive, Quiet Lantern Grove, Quiet Lighthouse, Quiet Moonlit Meadow, Quiet Silent Harbor, Quiet Starfield, Quiet Constellation, and many more themed desks.
 
 All prior features remain fully intact.

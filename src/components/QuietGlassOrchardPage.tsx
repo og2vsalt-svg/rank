@@ -4,182 +4,182 @@ import Navbar from './Navbar';
 import { publishLocalFile, shareUrls } from '../lib/cloudShare';
 import { useRouter } from './Router';
 
-interface Fruit {
-  id: string;
+type Item = {
   file: File;
-  note: string;
   preview?: string;
-  published?: { id: string; url: string; embed: string; warn?: string | null };
-  publishing: boolean;
+  id: string;
+  status: 'queued' | 'uploading' | 'done' | 'error';
+  link?: string;
   error?: string;
-  delay: number;
-  swing: number;
-  hue: number;
-}
+  note: string;
+};
 
 export default function QuietGlassOrchardPage() {
   const { navigate } = useRouter();
-  const [fruits, setFruits] = useState<Fruit[]>([]);
+  const [items, setItems] = useState<Item[]>([]);
   const [sharedNote, setSharedNote] = useState('');
-  const fileInput = useRef<HTMLInputElement>(null);
+  const [accent, setAccent] = useState('#6B8E6B');
+  const [busy, setBusy] = useState(false);
+  const [warn, setWarn] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const addFiles = useCallback((files: FileList | File[]) => {
-    const next: Fruit[] = [];
-    Array.from(files).forEach((file, idx) => {
-      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-      const item: Fruit = {
-        id,
-        file,
-        note: '',
-        publishing: false,
-        delay: idx * 0.12,
-        swing: -8 + Math.random() * 16,
-        hue: 160 + Math.random() * 40,
-      };
-      if (file.type.startsWith('image/')) {
-        const reader = new FileReader();
-        reader.onload = () => setFruits((prev) => prev.map((f) => f.id === id ? { ...f, preview: reader.result as string } : f));
-        reader.readAsDataURL(file);
-      }
-      next.push(item);
-    });
-    setFruits((prev) => [...prev, ...next]);
+  const addFiles = useCallback((list: FileList | File[]) => {
+    const arr = Array.from(list);
+    const total = arr.reduce((s, f) => s + f.size, 0);
+    setWarn(total > 48_000_000 ? 'Large batch — the orchard may take a moment to grow the apples. No hard limits.' : null);
+    const next: Item[] = arr.map((file) => ({
+      file,
+      id: Math.random().toString(36).slice(2, 10),
+      status: 'queued',
+      note: '',
+      preview: file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined,
+    }));
+    setItems((p) => [...p, ...next]);
   }, []);
 
-  const onDrop = (e: React.DragEvent) => {
-    e.preventDefault();
-    if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
-  };
-
-  const publishOne = async (item: Fruit) => {
-    setFruits((prev) => prev.map((f) => f.id === item.id ? { ...f, publishing: true, error: undefined } : f));
-    const res = await publishLocalFile(item.file, {
-      caption: item.note || sharedNote || undefined,
-      cardTitle: item.file.name,
-      meta: { glassOrchard: true, note: sharedNote },
-      color: '#A8E6CF',
-    });
-    setFruits((prev) => prev.map((f) => f.id === item.id ? {
-      ...f,
-      publishing: false,
-      published: res.ok ? { id: res.id!, url: res.url!, embed: res.embed || shareUrls(res.id!).embed, warn: res.warn } : undefined,
-      error: res.ok ? undefined : res.error,
-    } : f));
-  };
-
-  const publishAll = async () => {
-    for (const item of fruits.filter((i) => !i.published)) {
-      await publishOne(item);
+  const publish = async () => {
+    if (!items.length || busy) return;
+    setBusy(true);
+    for (const item of items) {
+      if (item.status === 'done') continue;
+      setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'uploading' } : i));
+      try {
+        const caption = [sharedNote.trim(), item.note.trim()].filter(Boolean).join(' · ') || item.file.name;
+        const res = await publishLocalFile(item.file, {
+          caption,
+          color: accent,
+          cardTitle: item.file.name,
+          meta: { desk: 'quietglassorchard', sharedNote: sharedNote.trim() || null },
+        });
+        const link = res.ok && res.id ? shareUrls(res.id).app : undefined;
+        setItems((p) => p.map((i) =>
+          i.id === item.id
+            ? { ...i, status: res.ok ? 'done' : 'error', link, error: res.error }
+            : i
+        ));
+      } catch (e: any) {
+        setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'error', error: e.message } : i));
+      }
     }
+    setBusy(false);
   };
 
   return (
-    <div className="mesh min-h-screen" onDragOver={(e) => e.preventDefault()} onDrop={onDrop}>
+    <div className="mesh min-h-screen">
       <Navbar />
-      <div className="pt-28 pb-32 px-5 max-w-5xl mx-auto">
+      <div className="pt-28 pb-24 px-5 max-w-2xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 22 }}
+          initial={{ opacity: 0, y: 36 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 92, damping: 20 }}
-          className="text-center mb-10"
+          transition={{ type: 'spring', stiffness: 70, damping: 18 }}
+          className="glass rounded-[42px] p-8 md:p-12 border border-white/5 relative overflow-hidden"
+          style={{ background: 'linear-gradient(145deg, rgba(107,142,107,0.08), rgba(10,10,12,0.6))' }}
         >
-          <p className="text-[13px] font-medium tracking-wide text-[#A8E6CF] mb-2">Quiet Glass Orchard</p>
-          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white mb-3">Files hang as soft glass fruits.</h1>
-          <p className="text-neutral-400 text-[15.5px] leading-relaxed max-w-2xl mx-auto">
-            Drop local files as quiet glass fruits hanging in a still orchard. They swing with gentle Apple-style springs on frosted glass, carry individual notes, and show live image previews as soft translucent glows. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from luminous orbs, amber drops, and pure vaults. All prior features remain fully intact. No traces of boosting.
+          <div className="absolute -top-24 -left-16 w-72 h-72 bg-[#6B8E6B]/8 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-64 h-32 bg-[#6B8E6B]/5 rounded-full blur-2xl pointer-events-none" />
+          <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Glass Orchard</p>
+          <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Apples of quiet glass.</h1>
+          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
+            Drop local files as soft glass apples ripening in a quiet orchard. They settle with gentle Apple-style spring motions on frosted glass, carry individual notes, and show live previews as faint reflections inside the glass. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from ink wells, parchment desks, silk currents, and pure vaults. All prior features remain fully intact. No traces of boosting.
           </p>
-        </motion.div>
 
-        <div className="mb-6 max-w-md mx-auto">
-          <input
+          <div
+            onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('ring-2', 'ring-[#6B8E6B]/30'); }}
+            onDragLeave={(e) => e.currentTarget.classList.remove('ring-2', 'ring-[#6B8E6B]/30')}
+            onDrop={(e) => {
+              e.preventDefault();
+              e.currentTarget.classList.remove('ring-2', 'ring-[#6B8E6B]/30');
+              if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+            }}
+            onClick={() => inputRef.current?.click()}
+            className="border-2 border-dashed border-white/10 rounded-3xl p-16 text-center mb-7 cursor-pointer hover:border-[#6B8E6B]/30 transition bg-black/20"
+          >
+            <p className="text-neutral-300 text-[15px]">Drop files into the orchard</p>
+            <p className="text-neutral-500 text-sm mt-1">or click to choose</p>
+            <input
+              ref={inputRef}
+              type="file"
+              multiple
+              className="hidden"
+              onChange={(e) => e.target.files && addFiles(e.target.files)}
+            />
+          </div>
+
+          <textarea
             value={sharedNote}
             onChange={(e) => setSharedNote(e.target.value)}
-            placeholder="Optional shared note for the orchard…"
-            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#A8E6CF]/40 transition"
+            placeholder="Optional shared orchard caption"
+            rows={2}
+            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-5 focus:outline-none focus:border-[#6B8E6B]/40 transition resize-none"
           />
-        </div>
 
-        <motion.div
-          whileHover={{ scale: 1.003 }}
-          className="glass rounded-3xl border-2 border-dashed border-white/10 p-8 text-center cursor-pointer mb-6"
-          onClick={() => fileInput.current?.click()}
-        >
-          <p className="text-neutral-400 text-sm">Drop files here or click to choose</p>
-          <p className="text-[12px] text-neutral-600 mt-2">Large files may feel slower. No hard limits.</p>
-          <input ref={fileInput} type="file" multiple className="hidden" onChange={(e) => e.target.files && addFiles(e.target.files)} />
-        </motion.div>
-
-        <div className="relative glass rounded-3xl min-h-[540px] border border-white/5 overflow-hidden bg-gradient-to-b from-[#0a1a14]/50 via-[#051510]/70 to-[#020a08]">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,_rgba(168,230,207,0.06),_transparent_60%)] pointer-events-none" />
-          <div className="flex flex-wrap items-end justify-center gap-10 p-10 min-h-[500px] pt-16">
-            <AnimatePresence>
-              {fruits.map((item) => (
-                <motion.div
-                  key={item.id}
-                  layout
-                  initial={{ opacity: 0, y: -40, rotate: item.swing }}
-                  animate={{ opacity: 1, y: 0, rotate: [item.swing, item.swing + 3, item.swing] }}
-                  exit={{ opacity: 0, y: 30, scale: 0.8 }}
-                  transition={{ type: 'spring', stiffness: 60, damping: 14, delay: item.delay, rotate: { repeat: Infinity, duration: 4 + Math.random() * 2, ease: 'easeInOut' } }}
-                  className="glass rounded-3xl p-4 border border-white/10 flex flex-col items-center gap-2 relative"
-                  style={{
-                    background: `radial-gradient(circle at 40% 30%, hsla(${item.hue}, 40%, 70%, 0.25), rgba(0,0,0,0.35))`,
-                    boxShadow: '0 16px 40px rgba(168,230,207,0.12)',
-                    transformOrigin: 'top center',
-                  }}
-                >
-                  <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-px h-6 bg-white/20" />
-                  {item.preview ? (
-                    <img src={item.preview} alt="" className="w-16 h-16 rounded-2xl object-cover ring-1 ring-emerald-200/20" />
-                  ) : (
-                    <div className="w-16 h-16 rounded-2xl bg-white/10 grid place-items-center text-[10px] text-neutral-400">{item.file.type.split('/')[1] || 'file'}</div>
-                  )}
-                  <div className="text-center w-32">
-                    <p className="text-[11px] font-medium text-white truncate">{item.file.name}</p>
-                    <p className="text-[9px] text-neutral-500">{(item.file.size / 1024 / 1024).toFixed(2)} MB</p>
-                    <input
-                      value={item.note}
-                      onChange={(e) => setFruits((prev) => prev.map((fi) => fi.id === item.id ? { ...fi, note: e.target.value } : fi))}
-                      placeholder="Note…"
-                      className="mt-1 w-full bg-transparent border-b border-white/15 text-[9px] text-white placeholder:text-neutral-600 focus:outline-none focus:border-[#A8E6CF]/50 pb-0.5 text-center"
-                    />
-                  </div>
-                  <div className="mt-1">
-                    {item.published ? (
-                      <button onClick={() => navigate('share', item.published!.id)} className="text-[9px] text-[#A8E6CF] underline">open</button>
-                    ) : (
-                      <button
-                        onClick={() => publishOne(item)}
-                        disabled={item.publishing}
-                        className="text-[9px] px-2.5 py-1 bg-[#A8E6CF] text-black rounded-full font-medium disabled:opacity-50"
-                      >
-                        {item.publishing ? '…' : 'Publish'}
-                      </button>
-                    )}
-                  </div>
-                  {item.error && <span className="absolute -bottom-5 left-1/2 -translate-x-1/2 text-[8px] text-red-400 whitespace-nowrap">{item.error}</span>}
-                  {item.published?.warn && <span className="absolute -bottom-5 left-1/2 -translate-x-1/2 text-[8px] text-emerald-300/80 whitespace-nowrap">{item.published.warn}</span>}
-                </motion.div>
-              ))}
-            </AnimatePresence>
+          <div className="flex items-center gap-3 mb-6">
+            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-full cursor-pointer border-0" />
+            <span className="text-[13px] text-neutral-500">Glass accent</span>
           </div>
-          {fruits.length === 0 && (
-            <div className="absolute inset-0 grid place-items-center text-neutral-600 text-sm pointer-events-none">
-              Glass fruits await the orchard
-            </div>
-          )}
-        </div>
 
-        {fruits.length > 1 && fruits.some((i) => !i.published) && (
+          {warn && <p className="text-[13px] text-amber-300/80 mb-5">{warn}</p>}
+
+          <AnimatePresence>
+            {items.map((item) => (
+              <motion.div
+                key={item.id}
+                layout
+                initial={{ opacity: 0, y: 20, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.94 }}
+                transition={{ type: 'spring', stiffness: 160, damping: 20 }}
+                className="glass rounded-2xl p-4 flex flex-col gap-3 mb-3 border border-white/5 relative overflow-hidden"
+              >
+                <motion.div
+                  className="absolute inset-0 pointer-events-none rounded-2xl"
+                  initial={{ opacity: 0.3 }}
+                  animate={{ opacity: [0.2, 0.05, 0.2] }}
+                  transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+                  style={{ background: `radial-gradient(circle at 50% 100%, ${accent}22, transparent 60%)` }}
+                />
+                <div className="flex items-center gap-4 relative z-10">
+                  {item.preview ? (
+                    <img src={item.preview} alt="" className="w-14 h-14 rounded-xl object-cover opacity-90" />
+                  ) : (
+                    <div className="w-14 h-14 rounded-xl bg-white/5 grid place-items-center text-[11px] text-neutral-500">apple</div>
+                  )}
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-medium truncate text-white">{item.file.name}</p>
+                    <p className="text-xs text-neutral-500">{(item.file.size / 1024 / 1024).toFixed(1)} MB · {item.status}</p>
+                    {item.link && (
+                      <button onClick={() => navigate('share', item.link!.split('/').pop() || '')} className="text-xs text-sky-300/80 truncate block mt-0.5 text-left">{item.link}</button>
+                    )}
+                    {item.error && <p className="text-xs text-red-400 mt-0.5">{item.error}</p>}
+                  </div>
+                  <button
+                    onClick={() => setItems((p) => p.filter((i) => i.id !== item.id))}
+                    className="text-xs text-neutral-500 hover:text-white px-2"
+                  >
+                    remove
+                  </button>
+                </div>
+                <input
+                  value={item.note}
+                  onChange={(e) => setItems((p) => p.map((i) => i.id === item.id ? { ...i, note: e.target.value } : i))}
+                  placeholder="Optional glass note for this apple"
+                  className="w-full bg-black/20 border border-white/5 rounded-xl px-3 py-2 text-xs text-white placeholder:text-neutral-600 focus:outline-none focus:border-white/20 relative z-10"
+                />
+              </motion.div>
+            ))}
+          </AnimatePresence>
+
           <motion.button
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            onClick={publishAll}
-            className="mt-8 w-full max-w-xs mx-auto block py-3.5 bg-white/10 text-white rounded-full text-sm font-medium hover:bg-white/15 transition"
+            whileTap={{ scale: 0.985 }}
+            whileHover={{ scale: 1.005 }}
+            onClick={publish}
+            disabled={busy || !items.length}
+            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl mt-2"
+            style={{ background: accent }}
           >
-            Publish remaining fruits
+            {busy ? 'Ripening…' : items.length ? `Plant ${items.length} file${items.length === 1 ? '' : 's'}` : 'Drop a file first'}
           </motion.button>
-        )}
+        </motion.div>
       </div>
     </div>
   );

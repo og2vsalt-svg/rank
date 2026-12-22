@@ -23,6 +23,14 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietpaperfold')}
+            className="px-8 py-3.5 bg-[#F5F0E6] text-black rounded-full text-sm font-medium"
+          >
+            Open Paper Fold
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quietfrostedveil')}
             className="px-8 py-3.5 bg-[#C7C7CC] text-black rounded-full text-sm font-medium"
           >

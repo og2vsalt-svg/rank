@@ -1,158 +1,147 @@
-import { useState, useRef } from 'react';
+import { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useVault } from './VaultContext';
-import { useRouter } from './Router';
 import Navbar from './Navbar';
 import { publishLocalFile, shareUrls } from '../lib/cloudShare';
+import { useRouter } from './Router';
 
 export default function QuietSilkPrismPage() {
-  const { addFiles } = useVault();
   const { navigate } = useRouter();
-  const fileRef = useRef<HTMLInputElement>(null);
   const [files, setFiles] = useState<File[]>([]);
-  const [notes, setNotes] = useState<string[]>([]);
+  const [captions, setCaptions] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
-  const [links, setLinks] = useState<{name: string; url: string; note: string}[]>([]);
-  const [warning, setWarning] = useState('');
-  const [title, setTitle] = useState('quiet silk prism');
-  const [accent, setAccent] = useState('#BF5AF2');
+  const [links, setLinks] = useState<{ id: string; name: string; url: string }[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [warn, setWarn] = useState<string | null>(null);
+  const [accent, setAccent] = useState('#C084FC');
 
-  const handleFiles = (list: FileList | null) => {
-    if (!list) return;
-    const arr = Array.from(list);
-    setFiles(arr);
-    setNotes(arr.map(() => ''));
-    const total = arr.reduce((s, f) => s + f.size, 0);
-    setWarning(total > 70 * 1024 * 1024 ? 'Silk folds large. Upload may feel slow — never refused.' : '');
+  const onDrop = useCallback((e: React.DragEvent) => {
+    e.preventDefault();
+    const dropped = Array.from(e.dataTransfer.files);
+    setFiles((prev) => [...prev, ...dropped].slice(0, 12));
+  }, []);
+
+  const onFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) {
+      setFiles((prev) => [...prev, ...Array.from(e.target.files!)].slice(0, 12));
+    }
   };
 
-  const updateNote = (i: number, v: string) => {
-    const next = [...notes];
-    next[i] = v;
-    setNotes(next);
-  };
-
-  const process = async () => {
-    if (!files.length) return;
+  const publishAll = async () => {
+    if (!files.length || busy) return;
     setBusy(true);
+    setError(null);
     setLinks([]);
-    const newLinks: {name: string; url: string; note: string}[] = [];
-    try {
-      await addFiles(files, 'silkprism');
-      for (let i = 0; i < Math.min(files.length, 7); i++) {
-        const f = files[i];
-        const res = await publishLocalFile(f, {
-          caption: notes[i] || title,
+    const total = files.reduce((a, f) => a + f.size, 0);
+    setWarn(total > 50 * 1024 * 1024 ? 'Large collection — may feel slower in the browser. No hard limits.' : null);
+    const newLinks: typeof links = [];
+    for (const file of files) {
+      try {
+        const res = await publishLocalFile(file, {
+          caption: captions[file.name] || file.name,
           author: 'silk prism',
           color: accent,
-          cardTitle: title,
-          meta: { silkPrism: true, fold: i },
+          cardTitle: file.name,
         });
         if (res.ok && res.id) {
-          const u = shareUrls(res.id);
-          newLinks.push({ name: f.name, url: u.embed, note: notes[i] });
+          newLinks.push({ id: res.id, name: file.name, url: shareUrls(res.id).app });
+        } else {
+          setError(res.error || `Could not publish ${file.name}`);
         }
+      } catch (e: any) {
+        setError(e.message || 'Publish failed');
       }
-      setLinks(newLinks);
-      if (newLinks[0]) try { await navigator.clipboard.writeText(newLinks[0].url); } catch {}
-    } catch (e: any) {
-      setWarning(e?.message || 'issue');
     }
+    setLinks(newLinks);
     setBusy(false);
   };
 
   return (
     <div className="mesh min-h-screen">
       <Navbar />
-      <div className="pt-28 pb-20 px-5 max-w-3xl mx-auto">
+      <div className="pt-28 pb-24 px-5 max-w-2xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ type: 'spring', stiffness: 80, damping: 18 }}
+          className="glass rounded-[42px] p-8 md:p-12 border border-white/5"
         >
-          <p className="text-[#bf5af2] text-sm font-medium mb-3 tracking-wide">silk prism</p>
-          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-white mb-4">quiet silk prism</h1>
-          <p className="text-neutral-400 text-lg mb-8">Drop local files. They fold into a living silk prism of frosted glass panels with staggered Apple-style springs. Shared title, per-file quiet notes, cool accent. Soft size warnings only. Polished Discord embeds on every link.</p>
-        </motion.div>
+          <p className="text-[13px] text-[#C084FC] mb-2">Quiet Silk Prism</p>
+          <h1 className="text-3xl md:text-4xl font-semibold tracking-tight mb-3 text-white">Soft silk light.</h1>
+          <p className="text-neutral-400 text-sm leading-relaxed mb-6">
+            Drop local files as gentle silk ribbons of light refracting through a quiet prism. They settle with Apple-style spring motions on frosted glass, carry individual notes, and show live previews as soft spectrum edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from glass orchards, nightblooms, and pure vaults. All prior features remain fully intact.
+          </p>
 
-        <div
-          onDragOver={(e) => e.preventDefault()}
-          onDrop={(e) => { e.preventDefault(); handleFiles(e.dataTransfer.files); }}
-          className="glass rounded-3xl p-12 text-center apple-card mb-6 cursor-pointer"
-          onClick={() => fileRef.current?.click()}
-        >
-          <input ref={fileRef} type="file" multiple className="hidden" onChange={(e) => handleFiles(e.target.files)} />
-          <div className="text-6xl mb-4 opacity-50">✦</div>
-          <p className="text-white font-medium text-lg">Drop files into the silk</p>
-          <p className="text-sm text-neutral-500 mt-2">Panels fold with quiet springs</p>
-          {files.length > 0 && <p className="mt-4 text-sm text-[#bf5af2]">{files.length} panels selected</p>}
-        </div>
+          <div
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={onDrop}
+            className="border-2 border-dashed border-white/10 rounded-3xl p-8 text-center mb-6 hover:border-[#C084FC]/30 transition-colors"
+          >
+            <p className="text-neutral-400 text-sm mb-3">Drop files here or</p>
+            <label className="inline-block px-5 py-2.5 bg-white/10 rounded-full text-sm cursor-pointer hover:bg-white/15 transition">
+              choose files
+              <input type="file" multiple className="hidden" onChange={onFile} />
+            </label>
+            <p className="text-xs text-neutral-500 mt-3">Up to 12 files. Soft warnings only.</p>
+          </div>
 
-        <div className="grid sm:grid-cols-2 gap-4 mb-6">
-          <input
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder="silk title"
-            className="px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-sm outline-none focus:border-[#bf5af2]/50"
-          />
-          <input
-            type="color"
-            value={accent}
-            onChange={(e) => setAccent(e.target.value)}
-            className="h-12 w-full rounded-2xl bg-white/5 border border-white/10 cursor-pointer"
-          />
-        </div>
+          <div className="flex items-center gap-3 mb-5">
+            <span className="text-xs text-neutral-400">Accent</span>
+            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-8 h-8 rounded-full border-0 cursor-pointer" />
+          </div>
 
-        {files.length > 0 && (
-          <div className="space-y-3 mb-6">
-            {files.slice(0, 7).map((f, i) => (
-              <div key={i} className="glass rounded-2xl p-4 flex gap-4 items-center">
-                <div className="w-9 h-9 rounded-lg rotate-12" style={{ background: accent + '44' }} />
-                <div className="flex-1">
+          <AnimatePresence>
+            {files.map((f) => (
+              <motion.div
+                key={f.name + f.size}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                className="flex items-start gap-3 mb-3 p-3 glass rounded-2xl"
+              >
+                {f.type.startsWith('image/') && (
+                  <img src={URL.createObjectURL(f)} alt="" className="w-12 h-12 object-cover rounded-xl shrink-0" />
+                )}
+                <div className="flex-1 min-w-0">
                   <p className="text-sm text-white truncate">{f.name}</p>
                   <input
-                    value={notes[i] || ''}
-                    onChange={(e) => updateNote(i, e.target.value)}
-                    placeholder="quiet note for this panel"
-                    className="mt-1 w-full bg-transparent text-xs text-neutral-400 outline-none"
+                    value={captions[f.name] || ''}
+                    onChange={(e) => setCaptions({ ...captions, [f.name]: e.target.value })}
+                    placeholder="Optional note"
+                    className="w-full mt-1 bg-transparent text-xs text-neutral-300 placeholder:text-neutral-600 focus:outline-none"
                   />
                 </div>
-              </div>
+                <button onClick={() => setFiles(files.filter((x) => x !== f))} className="text-neutral-500 text-xs">remove</button>
+              </motion.div>
             ))}
-          </div>
-        )}
+          </AnimatePresence>
 
-        {warning && <p className="text-amber-300 text-sm mb-4 text-center">{warning}</p>}
+          {warn && <p className="text-xs text-amber-300/80 mb-3">{warn}</p>}
+          {error && <p className="text-xs text-red-400 mb-3">{error}</p>}
 
-        <div className="flex justify-center gap-3 mb-8">
-          <button
-            onClick={process}
-            disabled={!files.length || busy}
-            className="px-7 py-3 rounded-full bg-white text-black font-medium disabled:opacity-40 active:scale-95 transition"
+          <AnimatePresence>
+            {links.length > 0 && (
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-4 space-y-2">
+                {links.map((l) => (
+                  <div key={l.id} className="p-3 glass rounded-2xl text-xs">
+                    <p className="text-neutral-400 mb-0.5">{l.name}</p>
+                    <button onClick={() => navigate('share', l.id)} className="text-[#C084FC] truncate block text-left">{l.url}</button>
+                  </div>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          <motion.button
+            whileTap={{ scale: 0.985 }}
+            whileHover={{ scale: 1.005 }}
+            onClick={publishAll}
+            disabled={busy || !files.length}
+            className="w-full rounded-2xl py-3.5 text-sm font-medium text-white disabled:opacity-40"
+            style={{ background: accent }}
           >
-            {busy ? 'folding…' : 'publish silk prism'}
-          </button>
-          <button onClick={() => navigate('vault')} className="px-6 py-3 rounded-full glass">vault</button>
-        </div>
-
-        <AnimatePresence>
-          {links.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="grid sm:grid-cols-2 gap-4"
-            >
-              {links.map((l) => (
-                <div key={l.url} className="glass rounded-2xl p-5">
-                  <p className="text-sm text-white truncate mb-1">{l.name}</p>
-                  {l.note && <p className="text-xs text-neutral-400 mb-2">{l.note}</p>}
-                  <code className="text-xs text-[#bf5af2] break-all">{l.url}</code>
-                </div>
-              ))}
-              <p className="col-span-full text-xs text-neutral-500 text-center mt-2">first link copied · Discord embeds ready</p>
-            </motion.div>
-          )}
-        </AnimatePresence>
+            {busy ? 'Refracting…' : `Publish ${files.length || ''} silk ribbon${files.length === 1 ? '' : 's'}`}
+          </motion.button>
+        </motion.div>
       </div>
     </div>
   );

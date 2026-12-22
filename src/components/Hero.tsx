@@ -23,6 +23,14 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietlinenribbon')}
+            className="px-8 py-3.5 bg-[#E8DCC8] text-black rounded-full text-sm font-medium"
+          >
+            Open Linen Ribbon
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quietpaperfold')}
             className="px-8 py-3.5 bg-[#F5F0E6] text-black rounded-full text-sm font-medium"
           >

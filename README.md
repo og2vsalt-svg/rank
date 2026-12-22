@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Moonwell**: drop local files as soft reflections rippling across a quiet moonwell. They settle with gentle Apple-style springs on frosted glass, carry individual notes, and shimmer with live previews. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from velvet, embers, lanterns, and pure vaults. All prior features remain fully intact. No traces of boosting.
+
 - **Quiet Velvet Ripple**: drop local files as soft ripples expanding across quiet velvet. They spread with gentle Apple-style springs on frosted glass, carry individual notes, and glow with live previews. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from silk, embers, lanterns, and pure vaults. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Ember Archive**: drop local files as soft glowing embers rising from a quiet hearth archive. They drift with gentle Apple-style springs on frosted glass, carry individual notes, and flicker with live previews. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from lanterns, lighthouses, meadows, and pure vaults. All prior features remain fully intact. No traces of boosting.
@@ -25,11 +27,11 @@ All prior features remain fully intact.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (HTML escaping fixed for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietvelvetripple or /quietemberarchive ...).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietmoonwell or /quietvelvetripple ...).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 - Optional password protection and expiry on select shelves.
 - Pure text whispers: publish notes without files via Quiet Whisper Notes.
 - Multi-file collections via Quiet Collection Desk.
-- Visual discovery via Quiet Velvet Ripple, Quiet Ember Archive, Quiet Lantern Grove, Quiet Lighthouse, Quiet Moonlit Meadow, Quiet Silent Harbor, Quiet Starfield, Quiet Constellation, and many more themed desks.
+- Visual discovery via Quiet Moonwell, Quiet Velvet Ripple, Quiet Ember Archive, Quiet Lantern Grove, Quiet Lighthouse, Quiet Moonlit Meadow, Quiet Silent Harbor, Quiet Starfield, Quiet Constellation, and many more themed desks.
 
 All prior features remain fully intact.

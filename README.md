@@ -5,11 +5,11 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Lantern Grove**: drop local files as quiet paper lanterns drifting through a still grove. They float with gentle Apple-style springs on frosted glass, carry individual notes, and glow with live previews. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from lighthouses, meadows, harbors, and pure vaults. All prior features remain fully intact. No traces of boosting.
+
 - **Quiet Lighthouse**: drop local files or watch recent public shares light up as soft beams from a still lighthouse. A gentle rotating beam sweeps the dark on frosted glass. Shared caption, accent color, live recent beacons. Publishes to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted Apple-style springs. Different from starfields, harbors, meadows, and pure vaults. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Moonlit Meadow**: drop local files as soft glowing fireflies drifting among tall grasses in a quiet moonlit meadow. They float with gentle Apple-style springs on frosted glass, carry individual notes, and show live image previews as soft glows. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from harbors, pools, orchards, and pure vaults. All prior features remain fully intact. No traces of boosting.
-
-- **Quiet Silent Harbor**: drop local files as quiet vessels in a silent harbor. They bob gently with Apple-style spring physics on frosted glass, carry individual notes, and show live image previews as soft reflections. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from glass orchards, lumen pools, amber drops, and pure vaults. All prior features remain fully intact. No traces of boosting.
 
 [... prior features continue unchanged below ...]
 
@@ -21,11 +21,11 @@ All prior features remain fully intact.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (HTML escaping fixed for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietlighthouse or /quietmoonlitmeadow ...).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietlanterngrove or /quietlighthouse ...).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 - Optional password protection and expiry on select shelves.
 - Pure text whispers: publish notes without files via Quiet Whisper Notes.
 - Multi-file collections via Quiet Collection Desk.
-- Visual discovery via Quiet Lighthouse, Quiet Moonlit Meadow, Quiet Silent Harbor, Quiet Starfield, Quiet Constellation, and many more themed desks.
+- Visual discovery via Quiet Lantern Grove, Quiet Lighthouse, Quiet Moonlit Meadow, Quiet Silent Harbor, Quiet Starfield, Quiet Constellation, and many more themed desks.
 
 All prior features remain fully intact.

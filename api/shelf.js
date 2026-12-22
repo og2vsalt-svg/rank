@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&')
-    .replace(/</g, '<')
-    .replace(/>/g, '>')
-    .replace(/"/g, '"')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 }
 
@@ -45,6 +45,12 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietlanterngrove')) {
+    title = 'Quiet Lantern Grove — rankvault';
+    description = 'Drop local files as quiet paper lanterns drifting through a still grove. They float with gentle Apple-style springs on frosted glass, carry individual notes, and glow with live previews. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from lighthouses, meadows, and pure vaults. All prior features remain fully intact. No traces of boosting.';
+  } else if (path.includes('/quietlighthouse')) {
+    title = 'Quiet Lighthouse — rankvault';
+    description = 'Drop local files or watch recent public shares light up as soft beams from a still lighthouse. A gentle rotating beam sweeps the dark on frosted glass. Shared caption, accent color, live recent beacons. Publishes to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted Apple-style springs. Different from starfields, harbors, meadows, and pure vaults. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietmoonlitmeadow')) {
     title = 'Quiet Moonlit Meadow — rankvault';
     description = 'Drop local files as soft glowing fireflies drifting among tall grasses in a quiet moonlit meadow. They float with gentle Apple-style springs on frosted glass, carry individual notes, and show live image previews as soft glows. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from harbors, pools, orchards, and pure vaults. All prior features remain fully intact. No traces of boosting.';

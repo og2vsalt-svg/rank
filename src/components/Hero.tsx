@@ -23,6 +23,14 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietcrystalshard')}
+            className="px-8 py-3.5 bg-[#7DD3FC] text-black rounded-full text-sm font-medium"
+          >
+            Open Crystal Shard
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quietmistlantern')}
             className="px-8 py-3.5 bg-[#A5B4FC] text-black rounded-full text-sm font-medium"
           >

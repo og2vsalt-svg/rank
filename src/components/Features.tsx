@@ -19,7 +19,7 @@ const features = [
   },
   {
     title: 'Many quiet desks',
-    desc: 'Collections, galleries, ribbons, prisms, horizons, and more. Each a different experience. All prior features remain fully intact.',
+    desc: 'Collections, galleries, ribbons, amber drops, prisms, horizons, and more. Each a different experience. All prior features remain fully intact.',
   },
   {
     title: 'Public shares',

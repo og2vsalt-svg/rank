@@ -45,6 +45,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietlumendrop')) {
+    title = 'Quiet Lumen Drop — rankvault';
+    description = 'Drop local files into a refined lumen of light. Attach private notes, shared captions, and living accents. Soft size warnings only — never hard limits. Publish to the shared database with polished Discord embeds on every link. Apple-style springs on frosted glass. Human-crafted. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietlinenfold')) {
     title = 'Quiet Linen Fold — rankvault';
     description = 'Drop local files as soft linen folds settling into a quiet drape. They crease with Apple-style spring motions on frosted glass, carry shared and individual notes, optional soft lock and gentle expiry, and preview as gentle woven edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from velvet, marble, pearl, and crystal. All prior features remain fully intact. No traces of boosting.';

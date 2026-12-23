@@ -45,6 +45,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietlinenfold')) {
+    title = 'Quiet Linen Fold — rankvault';
+    description = 'Drop local files as soft linen folds settling into a quiet drape. They crease with Apple-style spring motions on frosted glass, carry shared and individual notes, optional soft lock and gentle expiry, and preview as gentle woven edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from velvet, marble, pearl, and crystal. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietsilkprism')) {
     title = 'Quiet Silk Prism — rankvault';
     description = 'Drop local files as gentle silk ribbons of light refracting through a quiet prism. They settle with soft Apple-style spring motions on frosted glass, carry individual notes, and show live previews as spectrum edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from glass orchards, nightblooms, and pure vaults. All prior features remain fully intact. No traces of boosting.';

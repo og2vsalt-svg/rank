@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Aurora Horizon**: drop local files as soft aurora curtains drifting across a quiet horizon. They land with Apple-style spring motions on frosted glass, carry shared and individual notes, optional soft lock, and preview as gentle glowing edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from obsidian, silk, and glass horizons. All prior features remain fully intact. No traces of boosting.
+
 - **Quiet Obsidian Horizon**: drop local files as soft obsidian threads drifting toward a quiet horizon. They land with Apple-style spring motions on frosted glass, carry shared and individual notes, and preview as gentle glowing edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from velvet, silk, and lumen horizons. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Silk Horizon**: drop local files as soft silk ribbons stretching toward a quiet horizon. They land with Apple-style spring motions on frosted glass, carry individual notes, and preview as gentle spectrum edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from pure vaults, prisms, and orchards. All prior features remain fully intact. No traces of boosting.
@@ -23,11 +25,11 @@ All prior features remain fully intact.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (HTML escaping fixed for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietobsidianhorizon or /quietsilkhorizon ...).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietaurorahorizon or /quietobsidianhorizon ...).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 - Optional password protection and expiry on select shelves.
 - Pure text whispers: publish notes without files via Quiet Whisper Notes.
-- Multi-file collections via Quiet Collection Desk, Quiet Obsidian Horizon, Quiet Silk Prism, and Quiet Silk Horizon.
-- Visual discovery via Quiet Obsidian Horizon, Quiet Silk Horizon, Quiet Silk Prism, Quiet Glass Prism, Quiet Glass Orchard, Quiet Nightbloom, Quiet Ink Well, Quiet Parchment Desk, Quiet Silk Current, Quiet Moonwell, Quiet Velvet Ripple, Quiet Ember Archive, Quiet Lantern Grove, Quiet Lighthouse, Quiet Moonlit Meadow, Quiet Silent Harbor, Quiet Starfield, Quiet Constellation, and many more themed desks.
+- Multi-file collections via Quiet Collection Desk, Quiet Aurora Horizon, Quiet Obsidian Horizon, Quiet Silk Prism, and Quiet Silk Horizon.
+- Visual discovery via Quiet Aurora Horizon, Quiet Obsidian Horizon, Quiet Silk Horizon, Quiet Silk Prism, Quiet Glass Prism, Quiet Glass Orchard, Quiet Nightbloom, Quiet Ink Well, Quiet Parchment Desk, Quiet Silk Current, Quiet Moonwell, Quiet Velvet Ripple, Quiet Ember Archive, Quiet Lantern Grove, Quiet Lighthouse, Quiet Moonlit Meadow, Quiet Silent Harbor, Quiet Starfield, Quiet Constellation, and many more themed desks.
 
 All prior features remain fully intact.

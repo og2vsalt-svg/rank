@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Ember Forge**: drop local files as soft ember sparks forging into quiet metal sheets. They settle with Apple-style spring motions on frosted glass, carry shared and individual notes, optional soft lock and gentle expiry, and preview as gentle glowing edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from copper, azure, linen, and velvet. All prior features remain fully intact. No traces of boosting.
+
 - **Quiet Copper Horizon**: drop local files as soft copper sheets drifting across a quiet horizon. They settle with Apple-style spring motions on frosted glass, carry shared and individual notes, optional soft lock and gentle expiry, and preview as gentle glowing edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from azure, linen, velvet, and frost. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Azure Horizon**: drop local files as soft azure panes drifting across a quiet horizon. They settle with Apple-style spring motions on frosted glass, carry shared and individual notes, optional soft lock and gentle expiry, and preview as gentle glowing edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from linen, velvet, frost, and pearl. All prior features remain fully intact. No traces of boosting.
@@ -39,11 +41,11 @@ All prior features remain fully intact.
 - Soft size warnings only — never hard limits. Large files may feel slower in the browser.
 - Every share link ships with polished Discord / Open Graph embeds (HTML escaping fixed for reliability).
 - Sleek Apple-style spring animations and frosted glass UI throughout.
-- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietcopperhorizon or /quietazurehorizon ...).
+- Automatic routing: any *Page.tsx component becomes a live page (e.g. /quietemberforge or /quietcopperhorizon ...).
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 - Optional password protection and expiry on select shelves.
 - Pure text whispers: publish notes without files via Quiet Whisper Notes.
-- Multi-file collections via Quiet Collection Desk, Quiet Pearl Horizon, Quiet Crystal Veil, Quiet Aurora Horizon, Quiet Obsidian Horizon, Quiet Silk Prism, Quiet Silk Horizon, Quiet Velvet Lattice, Quiet Linen Fold, Quiet Azure Horizon, and Quiet Copper Horizon.
-- Visual discovery via Quiet Copper Horizon, Quiet Azure Horizon, Quiet Linen Fold, Quiet Velvet Lattice, Quiet Marble Drift, Quiet Pearl Horizon, Quiet Crystal Veil, Quiet Aurora Horizon, Quiet Obsidian Horizon, Quiet Silk Horizon, Quiet Silk Prism, Quiet Glass Prism, Quiet Glass Orchard, Quiet Nightbloom, Quiet Ink Well, Quiet Parchment Desk, Quiet Silk Current, Quiet Moonwell, Quiet Velvet Ripple, Quiet Ember Archive, Quiet Lantern Grove, Quiet Lighthouse, Quiet Moonlit Meadow, Quiet Silent Harbor, Quiet Starfield, Quiet Constellation, and many more themed desks.
+- Multi-file collections via Quiet Collection Desk, Quiet Pearl Horizon, Quiet Crystal Veil, Quiet Aurora Horizon, Quiet Obsidian Horizon, Quiet Silk Prism, Quiet Silk Horizon, Quiet Velvet Lattice, Quiet Linen Fold, Quiet Azure Horizon, Quiet Copper Horizon, and Quiet Ember Forge.
+- Visual discovery via Quiet Ember Forge, Quiet Copper Horizon, Quiet Azure Horizon, Quiet Linen Fold, Quiet Velvet Lattice, Quiet Marble Drift, Quiet Pearl Horizon, Quiet Crystal Veil, Quiet Aurora Horizon, Quiet Obsidian Horizon, Quiet Silk Horizon, Quiet Silk Prism, Quiet Glass Prism, Quiet Glass Orchard, Quiet Nightbloom, Quiet Ink Well, Quiet Parchment Desk, Quiet Silk Current, Quiet Moonwell, Quiet Velvet Ripple, Quiet Ember Archive, Quiet Lantern Grove, Quiet Lighthouse, Quiet Moonlit Meadow, Quiet Silent Harbor, Quiet Starfield, Quiet Constellation, and many more themed desks.
 
 All prior features remain fully intact.

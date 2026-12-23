@@ -9,6 +9,9 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { to: 'quietprismdrift', label: 'prism drift' },
+    { to: 'quietseahorizon', label: 'sea horizon' },
+    { to: 'quietquillhorizon', label: 'quill horizon' },
     { to: 'quietinkhorizon', label: 'ink horizon' },
     { to: 'quietemberforge', label: 'ember forge' },
     { to: 'quietazurehorizon', label: 'azure horizon' },

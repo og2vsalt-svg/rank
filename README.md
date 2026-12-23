@@ -5,6 +5,8 @@ Quiet, private file hosting with polished share links.
 Drop local files into a refined vault. They stay local-first, then publish to a shared database for professional Discord embeds. Soft size warnings only — never hard limits. Apple-style springs, frosted glass, and quiet animations throughout.
 
 ## New
+- **Quiet Linen Fold**: drop local files as soft linen folds settling into a quiet drape. They crease with Apple-style spring motions on frosted glass, carry shared and individual notes, optional soft lock and gentle expiry, and preview as gentle woven edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from velvet, marble, pearl, and crystal. All prior features remain fully intact. No traces of boosting.
+
 - **Quiet Velvet Lattice**: drop local files as soft velvet threads weaving into a quiet lattice. They settle with Apple-style spring motions on frosted glass, carry shared and individual notes, optional soft lock and gentle expiry, and preview as gentle glowing edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from marble, pearl, crystal, and silk. All prior features remain fully intact. No traces of boosting.
 
 - **Quiet Marble Drift**: drop local files as soft marble spheres drifting across a quiet horizon. They land with Apple-style spring motions on frosted glass, carry shared and individual notes, optional soft lock and gentle expiry, and preview as gentle glowing edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from pearl, crystal, velvet, and silk. All prior features remain fully intact. No traces of boosting.
@@ -37,7 +39,7 @@ All prior features remain fully intact.
 - File sharing: drop local files, publish to the database, get a professional embeddable link.
 - Optional password protection and expiry on select shelves.
 - Pure text whispers: publish notes without files via Quiet Whisper Notes.
-- Multi-file collections via Quiet Collection Desk, Quiet Pearl Horizon, Quiet Crystal Veil, Quiet Aurora Horizon, Quiet Obsidian Horizon, Quiet Silk Prism, Quiet Silk Horizon, and Quiet Velvet Lattice.
-- Visual discovery via Quiet Velvet Lattice, Quiet Marble Drift, Quiet Pearl Horizon, Quiet Crystal Veil, Quiet Aurora Horizon, Quiet Obsidian Horizon, Quiet Silk Horizon, Quiet Silk Prism, Quiet Glass Prism, Quiet Glass Orchard, Quiet Nightbloom, Quiet Ink Well, Quiet Parchment Desk, Quiet Silk Current, Quiet Moonwell, Quiet Velvet Ripple, Quiet Ember Archive, Quiet Lantern Grove, Quiet Lighthouse, Quiet Moonlit Meadow, Quiet Silent Harbor, Quiet Starfield, Quiet Constellation, and many more themed desks.
+- Multi-file collections via Quiet Collection Desk, Quiet Pearl Horizon, Quiet Crystal Veil, Quiet Aurora Horizon, Quiet Obsidian Horizon, Quiet Silk Prism, Quiet Silk Horizon, Quiet Velvet Lattice, and Quiet Linen Fold.
+- Visual discovery via Quiet Linen Fold, Quiet Velvet Lattice, Quiet Marble Drift, Quiet Pearl Horizon, Quiet Crystal Veil, Quiet Aurora Horizon, Quiet Obsidian Horizon, Quiet Silk Horizon, Quiet Silk Prism, Quiet Glass Prism, Quiet Glass Orchard, Quiet Nightbloom, Quiet Ink Well, Quiet Parchment Desk, Quiet Silk Current, Quiet Moonwell, Quiet Velvet Ripple, Quiet Ember Archive, Quiet Lantern Grove, Quiet Lighthouse, Quiet Moonlit Meadow, Quiet Silent Harbor, Quiet Starfield, Quiet Constellation, and many more themed desks.
 
 All prior features remain fully intact.

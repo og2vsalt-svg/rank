@@ -60,8 +60,14 @@ export default function PrismHarborPage() {
     }
     // publish the first as representative share with caption of the harbor
     const main = selected[0];
-    const blob = await main.blob?.() || new Blob();
-    const file = new File([blob], main.name, { type: main.type });
+    let file: File;
+    if (main.url?.startsWith('data:')) {
+      const res = await fetch(main.url);
+      const blob = await res.blob();
+      file = new File([blob], main.name, { type: main.type });
+    } else {
+      file = new File([], main.name, { type: main.type });
+    }
     const res = await publishLocalFile(file, {
       caption: note || `Prism Harbor berth · ${selected.length} pieces`,
       color: berths[0].color,

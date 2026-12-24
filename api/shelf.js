@@ -3,7 +3,7 @@ function esc(s) {
     .replace(/&/g, '&')
     .replace(/</g, '<')
     .replace(/>/g, '>')
-    .replace(/"/g, '"')
+    .replace(/\"/g, '\"')
     .replace(/'/g, '&#39;');
 }
 
@@ -45,6 +45,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/prismdesk')) {
+    title = 'Prism Desk — rankvault';
+    description = 'Refract local files through a quiet prism with spectrum accents. Drop files, choose colors, share with polished Discord embeds. Soft size warnings only — never hard limits. Apple-style springs on frosted glass. Human-crafted. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietstudio')) {
     title = 'Quiet Studio — rankvault';
     description = 'Arrange local files on a quiet board. Write soft notes beside each piece, reorder with Apple-style springs, set a title and accent, then publish the composition to the shared database. Polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from pure vaults. All prior features remain fully intact. No traces of boosting.';

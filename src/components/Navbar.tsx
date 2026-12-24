@@ -26,6 +26,12 @@ export default function Navbar() {
             Lumen
           </button>
           <button
+            onClick={() => navigate('prismforge')}
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
+          >
+            Prism
+          </button>
+          <button
             onClick={() => navigate('share')}
             className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
           >

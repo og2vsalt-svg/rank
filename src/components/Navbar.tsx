@@ -20,6 +20,12 @@ export default function Navbar() {
         </button>
         <nav className="flex items-center gap-1 text-[13px]">
           <button
+            onClick={() => navigate('quietharbor')}
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
+          >
+            Harbor
+          </button>
+          <button
             onClick={() => navigate('lumendrop')}
             className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
           >
@@ -38,12 +44,6 @@ export default function Navbar() {
             Shares
           </button>
           <button
-            onClick={() => navigate('prismharbor')}
-            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
-          >
-            Harbor
-          </button>
-          <button
             onClick={() => navigate('horizonloom')}
             className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
           >
@@ -54,12 +54,6 @@ export default function Navbar() {
             className="px-3 py-1.5 rounded-full bg-[#0A84FF] text-white font-medium"
           >
             Pulse
-          </button>
-          <button
-            onClick={() => navigate('quietstudio')}
-            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
-          >
-            Studio
           </button>
         </nav>
       </div>

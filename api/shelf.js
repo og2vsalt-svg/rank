@@ -33,6 +33,9 @@ export default async function handler(req, res) {
   } else if (path.includes('spectrumdesk')) {
     title = 'Spectrum Desk — rankvault';
     description = 'Arrange local drops along a living spectrum of light. Soft Apple-style springs on frosted glass. Polished Discord embeds.';
+  } else if (path.includes('silksequence')) {
+    title = 'Silk Sequence — rankvault';
+    description = 'Smooth ordered multi-file drops. Drop local files in sequence with staggered Apple-style springs. Soft size warnings only — never hard limits. Every link ships with a polished Discord embed. Human-crafted.';
   }
   // other paths keep the default refined description
 

@@ -23,6 +23,14 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('silkdrop')}
+            className="px-8 py-3.5 bg-[#C4B5FD] text-black rounded-full text-sm font-medium"
+          >
+            Silk Drop
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate('velvetdrop')}
             className="px-8 py-3.5 bg-[#BF5AF2] text-white rounded-full text-sm font-medium"
           >

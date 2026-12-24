@@ -9,10 +9,10 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase + Vercel B
 ## Features
 - Local vault with IndexedDB
 - Public shares with Discord-friendly OG embeds (via /api/shelf for bots)
-- Many specialized pages (drop zones, galleries, notes, horizons, lumens, etc.)
+- Many specialized pages (drop zones, galleries, notes, horizons, lumens, Quiet Studio boards, etc.)
 - Apple-inspired animations and UI with spring motions and frosted glass
 - No file size caps, only performance notes for large drops
 - File sharing uploads local files to the Supabase public_shares table and storage
-- Continuous addition of refined desks while preserving all prior features
+- Continuous addition of refined desks (including Quiet Studio for arranging boards) while preserving all prior features
 
 Deployed on Vercel. Human-crafted, no traces of boosting.

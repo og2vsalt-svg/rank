@@ -32,16 +32,16 @@ export default function Navbar() {
             Local
           </button>
           <button
-            onClick={() => navigate('quietlumendrop')}
+            onClick={() => navigate('pulsedesk')}
             className="px-3 py-1.5 rounded-full bg-[#0A84FF] text-white font-medium"
           >
-            Lumen
+            Pulse
           </button>
           <button
-            onClick={() => navigate('quietvelvethorizon')}
+            onClick={() => navigate('quietstudio')}
             className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
           >
-            Velvet
+            Studio
           </button>
         </nav>
       </div>

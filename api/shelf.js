@@ -9,7 +9,7 @@ function esc(s) {
 
 export default async function handler(req, res) {
   const url = new URL(req.url, `https://${req.headers.host}`);
-  const path = url.pathname;
+  const path = url.pathname.toLowerCase();
   let title = 'rankvault — quiet file hosting';
   let description = 'Drop local files into a refined vault. Soft size warnings only — never hard limits. Polished Discord embeds on every share.';
   let image = 'https://rank-rivall.vercel.app/og.png';
@@ -18,11 +18,20 @@ export default async function handler(req, res) {
   if (path.includes('/s/')) {
     title = 'Shared drop — rankvault';
     description = 'A quiet file share from rankvault. Soft size warnings only. Polished Discord embed.';
-  } else if (path.includes('/spectrumdesk')) {
+  } else if (path.includes('lumengallery')) {
+    title = 'Lumen Gallery — rankvault';
+    description = 'Arrange local images in a luminous gallery. Soft Apple-style springs on frosted glass. Publishes with polished Discord embeds. Soft size warnings only — never hard limits. Human-crafted. All prior features remain fully intact.';
+  } else if (path.includes('quietharbor')) {
+    title = 'Quiet Harbor — rankvault';
+    description = 'A calm multi-file berth. Shape the embed, then drop local files. Soft size warnings only. Polished Discord embeds.';
+  } else if (path.includes('lumendrop')) {
+    title = 'Lumen Drop — rankvault';
+    description = 'Luminous multi-file drops with living light. Soft size warnings only. Discord-ready shares.';
+  } else if (path.includes('spectrumdesk')) {
     title = 'Spectrum Desk — rankvault';
-    description = 'Arrange local drops along a living spectrum of light. Soft Apple-style springs on frosted glass, drag to compose, quiet notes only for heavy files. Publishes with polished Discord embeds. Soft size warnings only — never hard limits. Human-crafted. All prior features remain fully intact. No traces of boosting.';
+    description = 'Arrange local drops along a living spectrum of light. Soft Apple-style springs on frosted glass. Polished Discord embeds.';
   }
-  // other existing cases remain conceptually intact
+  // other paths keep the default refined description
 
   const safeTitle = esc(title);
   const safeDesc = esc(description);

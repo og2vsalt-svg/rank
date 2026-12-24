@@ -18,12 +18,24 @@ export default async function handler(req, res) {
   if (path.includes('/s/')) {
     title = 'Shared drop — rankvault';
     description = 'A quiet file share from rankvault. Soft size warnings only. Polished Discord embed.';
+  } else if (path.includes('auroranexus')) {
+    title = 'Aurora Nexus — rankvault';
+    description = 'Soft aurora multi-file drop. Live Discord embed preview, staggered Apple-style springs, soft size warnings only — never hard limits. Human-crafted.';
+  } else if (path.includes('prismloom')) {
+    title = 'Prism Loom — rankvault';
+    description = 'Spectrum-weaving multi-file drop with live Discord embeds and staggered Apple springs. Soft size warnings only.';
+  } else if (path.includes('silknexus')) {
+    title = 'Silk Nexus — rankvault';
+    description = 'Smooth central multi-file drop with live Discord preview and staggered springs. Soft size warnings only.';
+  } else if (path.includes('echotimeline')) {
+    title = 'Echo Timeline — rankvault';
+    description = 'Animated vertical timeline of recent public shares with Discord embeds and staggered springs.';
   } else if (path.includes('lumenquiet')) {
     title = 'Lumen Quiet — rankvault';
     description = 'Quiet multi-file berth. Drop local files into a calm frosted surface. Soft size warnings only — never hard limits. Polished Discord embeds. Human-crafted Apple-style springs.';
   } else if (path.includes('lumengallery')) {
     title = 'Lumen Gallery — rankvault';
-    description = 'Arrange local images in a luminous gallery. Soft Apple-style springs on frosted glass. Publishes with polished Discord embeds. Soft size warnings only — never hard limits. Human-crafted. All prior features remain fully intact.';
+    description = 'Arrange local images in a luminous gallery. Soft Apple-style springs on frosted glass. Publishes with polished Discord embeds. Soft size warnings only — never hard limits.';
   } else if (path.includes('quietharbor')) {
     title = 'Quiet Harbor — rankvault';
     description = 'A calm multi-file berth. Shape the embed, then drop local files. Soft size warnings only. Polished Discord embeds.';
@@ -35,9 +47,8 @@ export default async function handler(req, res) {
     description = 'Arrange local drops along a living spectrum of light. Soft Apple-style springs on frosted glass. Polished Discord embeds.';
   } else if (path.includes('silksequence')) {
     title = 'Silk Sequence — rankvault';
-    description = 'Smooth ordered multi-file drops. Drop local files in sequence with staggered Apple-style springs. Soft size warnings only — never hard limits. Every link ships with a polished Discord embed. Human-crafted.';
+    description = 'Smooth ordered multi-file drops. Drop local files in sequence with staggered Apple-style springs. Soft size warnings only — never hard limits. Every link ships with a polished Discord embed.';
   }
-  // other paths keep the default refined description
 
   const safeTitle = esc(title);
   const safeDesc = esc(description);

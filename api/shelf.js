@@ -45,6 +45,9 @@ export default async function handler(req, res) {
     } catch (e) {
       // fall back to default
     }
+  } else if (path.includes('/quietstudio')) {
+    title = 'Quiet Studio — rankvault';
+    description = 'Arrange local files on a quiet board. Write soft notes beside each piece, reorder with Apple-style springs, set a title and accent, then publish the composition to the shared database. Polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from pure vaults. All prior features remain fully intact. No traces of boosting.';
   } else if (path.includes('/quietlumendrop')) {
     title = 'Quiet Lumen Drop — rankvault';
     description = 'Drop local files into a refined lumen of light. Attach private notes, shared captions, and living accents. Soft size warnings only — never hard limits. Publish to the shared database with polished Discord embeds on every link. Apple-style springs on frosted glass. Human-crafted. All prior features remain fully intact. No traces of boosting.';

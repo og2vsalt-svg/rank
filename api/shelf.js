@@ -18,6 +18,9 @@ export default async function handler(req, res) {
   if (path.includes('/s/')) {
     title = 'Shared drop — rankvault';
     description = 'A quiet file share from rankvault. Soft size warnings only. Polished Discord embed.';
+  } else if (path.includes('lumenforge')) {
+    title = 'Lumen Forge — rankvault';
+    description = 'Compose a refined share. Shape title, caption, color, then drop a local file. Live Discord-style preview. Soft size warnings only — never hard limits. Apple-style springs.';
   } else if (path.includes('auroranexus')) {
     title = 'Aurora Nexus — rankvault';
     description = 'Soft aurora multi-file drop. Live Discord embed preview, staggered Apple-style springs, soft size warnings only — never hard limits. Human-crafted.';

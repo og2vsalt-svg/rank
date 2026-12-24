@@ -1,203 +1,117 @@
-import { useState, useCallback, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useVault } from './VaultContext';
 import { useRouter } from './Router';
-import { publishLocalFile, listPublicShares, type CloudMeta } from '../lib/cloudShare';
 
 export default function SpectrumDeskPage() {
+  const { files, addFiles } = useVault();
   const { navigate } = useRouter();
-  const [dragging, setDragging] = useState(false);
-  const [items, setItems] = useState<{ file: File; color: string; note: string }[]>([]);
-  const [sharedCaption, setSharedCaption] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [results, setResults] = useState<{ id: string; embed: string; name: string; warn?: string | null }[]>([]);
-  const [error, setError] = useState('');
-  const [recent, setRecent] = useState<CloudMeta[]>([]);
+  const [spectrumFiles, setSpectrumFiles] = useState(files.filter(f => !f.public).slice(0, 12));
+  const [dragging, setDragging] = useState<string | null>(null);
+  const [hueOffset, setHueOffset] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    listPublicShares(6).then(setRecent).catch(() => {});
+    const id = setInterval(() => setHueOffset(h => (h + 0.3) % 360), 80);
+    return () => clearInterval(id);
   }, []);
 
-  const onDrop = useCallback((e: React.DragEvent) => {
+  const handleDrop = async (e: React.DragEvent) => {
     e.preventDefault();
-    setDragging(false);
-    const dropped = Array.from(e.dataTransfer.files);
-    if (dropped.length) {
-      setItems((prev) => [
-        ...prev,
-        ...dropped.map((file) => ({ file, color: '#0A84FF', note: '' })),
-      ].slice(0, 16));
-    }
-  }, []);
-
-  const addFiles = (list: FileList | null) => {
-    if (!list) return;
-    const next = Array.from(list);
-    setItems((prev) => [
-      ...prev,
-      ...next.map((file) => ({ file, color: '#0A84FF', note: '' })),
-    ].slice(0, 16));
-  };
-
-  const updateItem = (index: number, patch: Partial<{ color: string; note: string }>) => {
-    setItems((prev) => prev.map((it, i) => (i === index ? { ...it, ...patch } : it)));
-  };
-
-  const publish = async () => {
-    if (!items.length) return;
-    setBusy(true);
-    setError('');
-    setResults([]);
-    const outs: typeof results = [];
-    for (const item of items) {
-      const caption = [sharedCaption.trim(), item.note.trim()].filter(Boolean).join(' · ');
-      const res = await publishLocalFile(item.file, {
-        caption: caption || undefined,
-        color: item.color,
-        cardTitle: item.file.name,
-      });
-      if (res.ok && res.id && res.embed) {
-        outs.push({ id: res.id, embed: res.embed, name: item.file.name, warn: res.warn });
-      } else {
-        setError(res.error || `could not publish ${item.file.name}`);
-        break;
+    if (e.dataTransfer.files?.length) {
+      const res = await addFiles(e.dataTransfer.files, 'spectrum');
+      if (res.ok && res.ids) {
+        setTimeout(() => setSpectrumFiles(prev => [...prev, ...files.filter(f => res.ids!.includes(f.id))]), 100);
       }
     }
-    setResults(outs);
-    setBusy(false);
-    if (outs.length) {
-      listPublicShares(6).then(setRecent).catch(() => {});
-    }
   };
 
-  const hasLarge = items.some((it) => it.file.size > 40 * 1024 * 1024);
+  const getHue = (i: number, type: string) => {
+    const base = type.startsWith('image') ? 200 : type.startsWith('video') ? 280 : type.startsWith('audio') ? 40 : 120;
+    return (base + i * 18 + hueOffset) % 360;
+  };
 
   return (
-    <div className="min-h-screen pt-28 px-5 pb-20 max-w-2xl mx-auto">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ type: 'spring', stiffness: 110, damping: 22 }}
-        className="space-y-10"
-      >
-        <div className="text-center">
-          <p className="text-xs tracking-widest text-[#0A84FF] uppercase">spectrum desk</p>
-          <h1 className="text-5xl font-semibold tracking-tight text-white mt-1 leading-none">Per-file accents.</h1>
-          <p className="text-neutral-400 mt-3 text-sm max-w-md mx-auto">Drop local files, give each its own color and quiet note. Shared caption optional. Soft size warnings only. Every link ships with polished Discord embeds.</p>
-        </div>
+    <div className="min-h-screen mesh text-white">
+      <div className="max-w-5xl mx-auto px-6 pt-24 pb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: 'spring', stiffness: 90, damping: 18 }}
+          className="mb-10 text-center"
+        >
+          <p className="text-xs tracking-[0.2em] text-[#0A84FF] uppercase mb-3">spectrum desk</p>
+          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight">Light through the vault</h1>
+          <p className="mt-3 text-neutral-400 max-w-lg mx-auto leading-relaxed">
+            Arrange drops along a living spectrum. Soft springs, frosted glass, no hard limits — only a quiet note when something is heavy.
+          </p>
+        </motion.div>
 
-        <div
-          onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
-          onDragLeave={() => setDragging(false)}
-          onDrop={onDrop}
+        <motion.div
+          ref={containerRef}
+          onDragOver={e => e.preventDefault()}
+          onDrop={handleDrop}
           onClick={() => inputRef.current?.click()}
-          className={`glass rounded-[2.5rem] p-16 text-center border-2 border-dashed cursor-pointer transition-all duration-300 ${dragging ? 'border-[#0A84FF] bg-white/10 scale-[1.01]' : 'border-white/15 hover:border-white/30'}`}
+          className="glass rounded-[2.5rem] p-8 md:p-12 min-h-[420px] relative overflow-hidden cursor-pointer border border-white/10"
+          whileHover={{ scale: 1.005 }}
+          transition={{ type: 'spring', stiffness: 200, damping: 25 }}
         >
-          <input
-            ref={inputRef}
-            type="file"
-            multiple
-            className="hidden"
-            onChange={(e) => addFiles(e.target.files)}
-          />
-          <p className="text-neutral-200 text-base">{items.length ? `${items.length} file${items.length > 1 ? 's' : ''} ready` : 'Drop files or click to choose'}</p>
-        </div>
+          <input ref={inputRef} type="file" multiple hidden onChange={e => e.target.files && addFiles(e.target.files, 'spectrum')} />
+          <div className="absolute inset-0 opacity-40 pointer-events-none"
+               style={{
+                 background: `linear-gradient(135deg, hsl(${hueOffset} 70% 50% / 0.15), transparent 40%, hsl(${(hueOffset+120)%360} 60% 40% / 0.12))`
+               }} />
 
-        {items.length > 0 && (
-          <div className="space-y-3">
-            {items.map((it, i) => (
-              <div key={i} className="glass rounded-2xl p-4 flex flex-col sm:flex-row gap-3 items-start sm:items-center">
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm text-white truncate">{it.file.name}</p>
-                  <p className="text-xs text-neutral-500">{(it.file.size / 1024 / 1024).toFixed(1)} MB</p>
-                </div>
-                <input
-                  value={it.note}
-                  onChange={(e) => updateItem(i, { note: e.target.value })}
-                  placeholder="Quiet note"
-                  className="glass rounded-xl px-3 py-2 text-xs text-white outline-none placeholder:text-neutral-600 flex-1"
-                />
-                <div className="flex items-center gap-2">
-                  <input
-                    type="color"
-                    value={it.color}
-                    onChange={(e) => updateItem(i, { color: e.target.value })}
-                    className="w-8 h-8 rounded-full border-0 cursor-pointer"
-                  />
-                </div>
-              </div>
-            ))}
+          <div className="relative flex flex-wrap gap-4 justify-center items-end min-h-[340px]">
+            <AnimatePresence>
+              {spectrumFiles.map((f, i) => {
+                const hue = getHue(i, f.type);
+                return (
+                  <motion.div
+                    key={f.id}
+                    layout
+                    initial={{ opacity: 0, y: 40, scale: 0.85 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.8 }}
+                    transition={{ type: 'spring', stiffness: 140, damping: 18, delay: i * 0.03 }}
+                    drag
+                    dragConstraints={containerRef}
+                    onDragStart={() => setDragging(f.id)}
+                    onDragEnd={() => setDragging(null)}
+                    className={`glass rounded-2xl p-4 w-36 text-center cursor-grab active:cursor-grabbing ${dragging === f.id ? 'z-20 shadow-2xl' : ''}`}
+                    style={{
+                      background: `linear-gradient(180deg, hsla(${hue}, 70%, 55%, 0.25), rgba(255,255,255,0.04))`,
+                      borderColor: `hsla(${hue}, 80%, 60%, 0.35)`
+                    }}
+                  >
+                    <div className="w-10 h-10 mx-auto mb-2 rounded-full" style={{ background: `hsl(${hue} 80% 60%)` }} />
+                    <p className="text-xs font-medium truncate">{f.name}</p>
+                    <p className="text-[10px] text-neutral-500 mt-1">{(f.size / 1024 / 1024).toFixed(1)} MB</p>
+                  </motion.div>
+                );
+              })}
+            </AnimatePresence>
           </div>
-        )}
 
-        {hasLarge && (
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-amber-400/90 text-xs text-center">
-            Some files are large — uploading may feel slow. No hard limits.
-          </motion.p>
-        )}
-
-        <input
-          value={sharedCaption}
-          onChange={(e) => setSharedCaption(e.target.value)}
-          placeholder="Shared caption for all Discord cards (optional)"
-          className="glass rounded-2xl px-4 py-3 text-sm text-white outline-none placeholder:text-neutral-600 w-full"
-        />
-
-        <motion.button
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          disabled={!items.length || busy}
-          onClick={publish}
-          className="w-full py-4 bg-[#0A84FF] text-white rounded-full text-sm font-medium disabled:opacity-40 transition-opacity"
-        >
-          {busy ? 'Publishing quietly…' : 'Publish spectrum shares'}
-        </motion.button>
-
-        <AnimatePresence>
-          {error && (
-            <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="text-red-400 text-sm text-center">{error}</motion.p>
-          )}
-          {results.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="space-y-3"
-            >
-              <p className="text-xs text-neutral-500 text-center">Discord-ready links</p>
-              {results.map((r) => (
-                <div key={r.id} className="glass rounded-3xl p-4 space-y-2">
-                  <p className="text-xs text-neutral-400">{r.name}</p>
-                  <p className="text-sm text-white break-all">{r.embed}</p>
-                  {r.warn && <p className="text-xs text-amber-400">{r.warn}</p>}
-                  <div className="flex gap-2">
-                    <button onClick={() => navigator.clipboard.writeText(r.embed)} className="flex-1 py-2 glass rounded-full text-xs">Copy</button>
-                    <button onClick={() => navigate('share', r.id)} className="flex-1 py-2 bg-white/10 rounded-full text-xs">Open</button>
-                  </div>
-                </div>
-              ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {recent.length > 0 && (
-          <div className="pt-8">
-            <p className="text-xs tracking-widest text-neutral-500 uppercase mb-4">Recent quiet arrivals</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {recent.map((s) => (
-                <motion.button
-                  key={s.id}
-                  whileHover={{ y: -2 }}
-                  onClick={() => navigate('share', s.id)}
-                  className="glass rounded-2xl p-4 text-left"
-                >
-                  <p className="text-sm text-white truncate">{s.name}</p>
-                  <p className="text-xs text-neutral-500 mt-1">{s.caption || 'shared quietly'}</p>
-                </motion.button>
-              ))}
+          {spectrumFiles.length === 0 && (
+            <div className="absolute inset-0 grid place-items-center text-neutral-500 text-sm">
+              drop files or click to begin the spectrum
             </div>
-          </div>
-        )}
-      </motion.div>
+          )}
+        </motion.div>
+
+        <div className="mt-8 flex justify-center gap-3">
+          <motion.button
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            onClick={() => navigate('')}
+            className="px-6 py-2.5 glass rounded-full text-sm"
+          >
+            back to vault
+          </motion.button>
+        </div>
+      </div>
     </div>
   );
 }

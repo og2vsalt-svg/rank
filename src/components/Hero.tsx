@@ -23,26 +23,34 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('pulsedesk')}
+            onClick={() => navigate('auroravault')}
             className="px-8 py-3.5 bg-[#0A84FF] text-white rounded-full text-sm font-medium"
           >
-            Open Pulse Desk
+            Aurora Vault
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('pulsedesk')}
+            className="px-8 py-3.5 bg-[#E8DCC8] text-black rounded-full text-sm font-medium"
+          >
+            Pulse Desk
           </motion.button>
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate('horizonloom')}
-            className="px-8 py-3.5 bg-[#E8DCC8] text-black rounded-full text-sm font-medium"
+            className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
           >
             Horizon Loom
           </motion.button>
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('prismdesk')}
+            onClick={() => navigate('prismharbor')}
             className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
           >
-            Prism Desk
+            Prism Harbor
           </motion.button>
           <motion.button
             whileHover={{ scale: 1.02 }}
@@ -51,14 +59,6 @@ export default function Hero() {
             className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
           >
             Quiet Studio
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('spectrumdesk')}
-            className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
-          >
-            Spectrum Desk
           </motion.button>
           <motion.button
             whileHover={{ scale: 1.02 }}

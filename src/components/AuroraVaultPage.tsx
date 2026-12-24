@@ -1,104 +1,141 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from './Navbar';
-import { publishLocalFile, shareUrls } from '../lib/cloudShare';
-import { useRouter } from './Router';
+import { useVault } from './VaultContext';
+import { publishLocalFile } from '../lib/cloudShare';
+
+function pretty(n: number) {
+  if (n < 1024) return n + ' B';
+  if (n < 1024 * 1024) return Math.round(n / 1024) + ' KB';
+  return (n / (1024 * 1024)).toFixed(1) + ' MB';
+}
 
 export default function AuroraVaultPage() {
-  const { navigate } = useRouter();
-  const [files, setFiles] = useState<File[]>([]);
-  const [caption, setCaption] = useState('');
-  const [accent, setAccent] = useState('#BF5AF2');
-  const [status, setStatus] = useState<'idle' | 'uploading' | 'done'>('idle');
-  const [links, setLinks] = useState<string[]>([]);
-  const [warn, setWarn] = useState<string | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const { files, addFiles } = useVault();
+  const [dragging, setDragging] = useState(false);
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [note, setNote] = useState('');
+  const [warn, setWarn] = useState('');
 
-  const onFiles = useCallback((list: FileList | File[]) => {
-    const arr = Array.from(list);
-    setFiles(arr);
-    const large = arr.some(f => f.size > 40 * 1024 * 1024);
-    setWarn(large ? 'Large files may feel slow. No hard limits.' : null);
-  }, []);
+  const recent = useMemo(() => [...files].slice(-24).reverse(), [files]);
 
-  const publish = async () => {
-    if (!files.length) return;
-    setStatus('uploading');
-    const results: string[] = [];
-    for (const file of files) {
-      const res = await publishLocalFile(file, {
-        caption: caption.trim() || file.name,
-        color: accent,
-        cardTitle: file.name,
-        meta: { desk: 'auroravault' },
-      });
-      if (res.ok && res.id) results.push(shareUrls(res.id).app);
+  const onDrop = useCallback(async (e: React.DragEvent) => {
+    e.preventDefault();
+    setDragging(false);
+    const list = e.dataTransfer.files;
+    if (!list?.length) return;
+    const big = [...list].some(f => f.size > 50 * 1024 * 1024);
+    setWarn(big ? 'large drop — may take a moment. no hard limit, just patience.' : '');
+    await addFiles(list, 'aurora');
+  }, [addFiles]);
+
+  const shareOne = async (file: any) => {
+    setBusyId(file.id);
+    setWarn('');
+    let blobFile: File;
+    if (file.url?.startsWith('data:')) {
+      const res = await fetch(file.url);
+      const blob = await res.blob();
+      blobFile = new File([blob], file.name, { type: file.type });
+    } else {
+      blobFile = new File([], file.name, { type: file.type });
     }
-    setLinks(results);
-    setStatus('done');
+    const res = await publishLocalFile(blobFile, {
+      caption: note || `Aurora drop · ${file.name}`,
+      color: '#0A84FF',
+      cardTitle: 'Aurora Vault',
+      meta: { aurora: true },
+    });
+    if (res.ok && res.embed) {
+      try { await navigator.clipboard.writeText(res.embed); } catch {}
+      setWarn('shared. polished Discord embed link copied.');
+    } else {
+      setWarn(res.error || 'share failed.');
+    }
+    setBusyId(null);
   };
 
   return (
-    <div className="mesh min-h-screen">
+    <div
+      className="mesh min-h-screen"
+      onDragOver={e => { e.preventDefault(); setDragging(true); }}
+      onDragLeave={() => setDragging(false)}
+      onDrop={onDrop}
+    >
       <Navbar />
-      <div className="pt-28 pb-24 px-5 max-w-xl mx-auto">
+      <div className="pt-28 pb-32 px-5 max-w-4xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 36 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 75, damping: 20 }}
-          className="glass rounded-[40px] p-10 border border-white/5 backdrop-blur-2xl"
+          transition={{ type: 'spring', stiffness: 90, damping: 22 }}
         >
-          <p className="text-[13px] font-medium tracking-[0.2em] text-[#BF5AF2] mb-3 uppercase">Aurora Vault</p>
-          <h1 className="text-4xl font-semibold tracking-tight mb-4 text-white">Files under northern light.</h1>
-          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Multi-file drop with shared note and aurora accent. Soft size warnings only. Discord embeds on every link. Quiet Apple springs.
+          <p className="text-[#0A84FF] text-sm tracking-widest uppercase mb-3">aurora vault</p>
+          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white mb-3">Soft light on your drops.</h1>
+          <p className="text-neutral-400 text-base mb-10 max-w-lg leading-relaxed">
+            A quiet timeline of local files. Drop anything. Share with refined Discord embeds. Soft size notes only — never hard limits.
           </p>
 
           <div
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={(e) => { e.preventDefault(); if (e.dataTransfer.files.length) onFiles(e.dataTransfer.files); }}
-            onClick={() => inputRef.current?.click()}
-            className="border border-dashed border-white/15 rounded-[28px] p-12 text-center mb-6 cursor-pointer hover:border-[#BF5AF2]/40 bg-black/10"
+            className={`mb-10 rounded-3xl border-2 border-dashed p-12 text-center transition-all duration-300 ${
+              dragging ? 'border-[#0A84FF] bg-white/8 scale-[1.01]' : 'border-white/12'
+            }`}
           >
-            <p className="text-neutral-200">{files.length ? `${files.length} file${files.length > 1 ? 's' : ''}` : 'Drop here'}</p>
-            <input ref={inputRef} type="file" multiple className="hidden" onChange={(e) => e.target.files && onFiles(e.target.files)} />
+            <p className="text-sm text-neutral-300">Drop files to light the vault</p>
           </div>
 
-          {warn && <p className="text-[13px] text-amber-300/90 mb-4 text-center">{warn}</p>}
-
-          <textarea
-            value={caption}
-            onChange={(e) => setCaption(e.target.value)}
-            placeholder="Shared horizon note"
-            rows={2}
-            className="w-full bg-black/20 border border-white/10 rounded-2xl px-5 py-4 text-[15px] text-white placeholder:text-neutral-500 mb-4 focus:outline-none focus:border-[#BF5AF2]/40 resize-none"
-          />
-
-          <div className="flex items-center gap-3 mb-6">
-            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-12 h-12 rounded-xl border border-white/10 cursor-pointer" />
-            <span className="text-sm text-neutral-400">Aurora accent</span>
+          <div className="mb-8">
+            <input
+              value={note}
+              onChange={e => setNote(e.target.value)}
+              placeholder="optional caption for embeds"
+              className="w-full bg-black/40 border border-white/10 rounded-2xl px-4 py-3 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#0A84FF]/50 transition"
+            />
           </div>
 
-          <motion.button
-            whileTap={{ scale: 0.97 }}
-            whileHover={{ scale: 1.01 }}
-            onClick={publish}
-            disabled={!files.length || status === 'uploading'}
-            className="w-full rounded-2xl py-4 text-[15.5px] font-medium text-white disabled:opacity-40 bg-gradient-to-b from-[#BF5AF2] to-[#5E5CE6]"
-          >
-            {status === 'uploading' ? 'Glowing…' : status === 'done' ? 'Settled' : 'Share under aurora'}
-          </motion.button>
-
-          <AnimatePresence>
-            {links.length > 0 && (
-              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-6 space-y-1">
-                <p className="text-xs text-neutral-500 text-center mb-2">Discord embeds ready</p>
-                {links.map((l, i) => (
-                  <button key={i} onClick={() => navigate('share', l.split('/').pop() || '')} className="block text-sm text-[#BF5AF2] hover:underline">{l}</button>
-                ))}
-              </motion.div>
+          <div className="space-y-3">
+            <AnimatePresence mode="popLayout">
+              {recent.map((f, i) => (
+                <motion.div
+                  key={f.id}
+                  layout
+                  initial={{ opacity: 0, y: 12, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ type: 'spring', stiffness: 300, damping: 28, delay: i * 0.03 }}
+                  className="glass rounded-2xl p-4 flex items-center justify-between group"
+                >
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm text-white truncate font-medium">{f.name}</p>
+                    <p className="text-xs text-neutral-500 mt-0.5">{pretty(f.size)} · {f.type || 'file'}</p>
+                  </div>
+                  <button
+                    disabled={busyId === f.id}
+                    onClick={() => shareOne(f)}
+                    className="ml-4 px-4 py-1.5 rounded-full bg-[#0A84FF]/90 text-white text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity disabled:opacity-40"
+                  >
+                    {busyId === f.id ? 'sharing…' : 'share'}
+                  </button>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+            {!recent.length && (
+              <p className="text-center text-sm text-neutral-600 py-12">vault is quiet — drop something to begin</p>
             )}
-          </AnimatePresence>
+          </div>
+
+          {warn && (
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="mt-6 text-xs text-amber-300/90 text-center"
+            >
+              {warn}
+            </motion.p>
+          )}
+
+          <p className="mt-16 text-center text-xs text-neutral-600">
+            prior desks preserved · Apple-style springs · Discord embeds on every link · no hard limits
+          </p>
         </motion.div>
       </div>
     </div>

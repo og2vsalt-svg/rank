@@ -39,6 +39,14 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('prismdesk')}
+            className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
+          >
+            Prism Desk
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quietstudio')}
             className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
           >

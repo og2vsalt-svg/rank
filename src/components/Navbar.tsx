@@ -32,6 +32,12 @@ export default function Navbar() {
             Loom
           </button>
           <button
+            onClick={() => navigate('prismdesk')}
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
+          >
+            Prism
+          </button>
+          <button
             onClick={() => navigate('pulsedesk')}
             className="px-3 py-1.5 rounded-full bg-[#0A84FF] text-white font-medium"
           >

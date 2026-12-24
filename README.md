@@ -9,7 +9,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase + Vercel B
 ## Features
 - Local vault with IndexedDB
 - Public shares with Discord-friendly OG embeds (via /api/shelf for bots)
-- Many specialized pages (drop zones, galleries, notes, horizons, lumens, Quiet Studio boards, Pulse Desk timelines, Aether Weave threads, LumenWeave soft threads, HorizonJournal entries, Horizon Loom visual weaving, Prism Desk spectrum refractions, Spectrum Desk living light arrangement, Prism Harbor colored berths, Aurora Vault soft timeline, Lumen Drop luminous multi-file drops, Horizon Drop single-file horizon surfaces, Prism Forge spectrum composition boards, Quiet Harbor calm multi-file berths with live embed preview, etc.)
+- Many specialized pages (drop zones, galleries, notes, horizons, lumens, Quiet Studio boards, Pulse Desk timelines, Aether Weave threads, LumenWeave soft threads, HorizonJournal entries, Horizon Loom visual weaving, Prism Desk spectrum refractions, Spectrum Desk living light arrangement, Prism Harbor colored berths, Aurora Vault soft timeline, Lumen Drop luminous multi-file drops, Horizon Drop single-file horizon surfaces, Prism Forge spectrum composition boards, Quiet Harbor calm multi-file berths with live embed preview, Lumen Gallery image gathering, etc.)
 - Apple-inspired animations and UI with spring motions and frosted glass
 - No file size caps, only performance notes for large drops
 - File sharing uploads local files to the Supabase public_shares table and storage

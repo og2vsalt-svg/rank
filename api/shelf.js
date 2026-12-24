@@ -18,6 +18,9 @@ export default async function handler(req, res) {
   if (path.includes('/s/')) {
     title = 'Shared drop — rankvault';
     description = 'A quiet file share from rankvault. Soft size warnings only. Polished Discord embed.';
+  } else if (path.includes('lumenquiet')) {
+    title = 'Lumen Quiet — rankvault';
+    description = 'Quiet multi-file berth. Drop local files into a calm frosted surface. Soft size warnings only — never hard limits. Polished Discord embeds. Human-crafted Apple-style springs.';
   } else if (path.includes('lumengallery')) {
     title = 'Lumen Gallery — rankvault';
     description = 'Arrange local images in a luminous gallery. Soft Apple-style springs on frosted glass. Publishes with polished Discord embeds. Soft size warnings only — never hard limits. Human-crafted. All prior features remain fully intact.';

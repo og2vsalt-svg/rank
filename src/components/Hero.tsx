@@ -63,6 +63,14 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('echotimeline')}
+            className="px-8 py-3.5 bg-[#AF52DE] text-white rounded-full text-sm font-medium"
+          >
+            Echo Timeline
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate('lumendrop')}
             className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
           >

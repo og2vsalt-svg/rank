@@ -1,196 +1,131 @@
-import { useState, useCallback, useRef, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Navbar from './Navbar';
+import { useVault } from './VaultContext';
 import { useRouter } from './Router';
-import { publishLocalFile, listPublicShares, type CloudMeta } from '../lib/cloudShare';
 
 export default function AetherWeavePage() {
+  const { files, addText, addFiles } = useVault();
   const { navigate } = useRouter();
-  const [dragging, setDragging] = useState(false);
-  const [files, setFiles] = useState<File[]>([]);
-  const [caption, setCaption] = useState('');
-  const [accent, setAccent] = useState('#0A84FF');
-  const [busy, setBusy] = useState(false);
-  const [results, setResults] = useState<{ id: string; embed: string; name: string; warn?: string | null }[]>([]);
-  const [error, setError] = useState('');
-  const [recent, setRecent] = useState<CloudMeta[]>([]);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const [note, setNote] = useState('');
+  const [title, setTitle] = useState('');
+  const [warn, setWarn] = useState('');
 
-  useEffect(() => {
-    listPublicShares(6).then(setRecent).catch(() => {});
-  }, []);
+  const weaveItems = useMemo(() => {
+    return [...files]
+      .filter((f) => f.folder === 'weave' || f.tags?.includes('weave'))
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+      .slice(0, 24);
+  }, [files]);
 
-  const onDrop = useCallback((e: React.DragEvent) => {
+  const dropNote = async () => {
+    if (!note.trim()) return;
+    const name = title.trim() || 'weave-note.txt';
+    const res = await addText(name, note, 'weave');
+    if (res.warn) setWarn(res.warn);
+    setNote('');
+    setTitle('');
+  };
+
+  const onDrop = async (e: React.DragEvent) => {
     e.preventDefault();
-    setDragging(false);
-    const dropped = Array.from(e.dataTransfer.files);
-    if (dropped.length) setFiles((prev) => [...prev, ...dropped].slice(0, 12));
-  }, []);
-
-  const addFiles = (list: FileList | null) => {
-    if (!list) return;
-    const next = Array.from(list);
-    setFiles((prev) => [...prev, ...next].slice(0, 12));
+    const list = e.dataTransfer.files;
+    if (!list?.length) return;
+    const res = await addFiles(list, 'weave');
+    if (res.warn) setWarn(res.warn);
   };
-
-  const publish = async () => {
-    if (!files.length) return;
-    setBusy(true);
-    setError('');
-    setResults([]);
-    const outs: typeof results = [];
-    for (const file of files) {
-      const res = await publishLocalFile(file, {
-        caption: caption.trim() || undefined,
-        color: accent,
-        cardTitle: file.name,
-      });
-      if (res.ok && res.id && res.embed) {
-        outs.push({ id: res.id, embed: res.embed, name: file.name, warn: res.warn });
-      } else {
-        setError(res.error || `could not publish ${file.name}`);
-        break;
-      }
-    }
-    setResults(outs);
-    setBusy(false);
-    if (outs.length) {
-      listPublicShares(6).then(setRecent).catch(() => {});
-    }
-  };
-
-  const hasLarge = files.some((f) => f.size > 40 * 1024 * 1024);
 
   return (
-    <div className="min-h-screen pt-28 px-5 pb-20 max-w-3xl mx-auto">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ type: 'spring', stiffness: 110, damping: 22 }}
-        className="space-y-10"
-      >
-        <div className="text-center">
-          <p className="text-xs tracking-widest text-[#0A84FF] uppercase">aether weave</p>
-          <h1 className="text-5xl font-semibold tracking-tight text-white mt-2 leading-none">Weave files into a quiet ribbon.</h1>
-          <p className="text-neutral-400 mt-4 text-sm max-w-md mx-auto">Drop local files. They settle with staggered springs along a living weave. Shared caption and accent. Soft size warnings only. Every link ships with a polished Discord embed. Apple-style springs on frosted glass.</p>
-        </div>
+    <div className="mesh min-h-screen" onDragOver={(e) => e.preventDefault()} onDrop={onDrop}>
+      <Navbar />
+      <div className="pt-28 pb-24 px-5 max-w-3xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: 'spring', stiffness: 90, damping: 18 }}
+          className="mb-10 text-center"
+        >
+          <p className="text-[13px] text-[#0A84FF] tracking-wide mb-2">Aether Weave</p>
+          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white">Quiet threads.</h1>
+          <p className="text-neutral-400 mt-2 max-w-md mx-auto">
+            Drop notes or files into a soft timeline. No size caps — only a gentle note if things feel slow. Every link still carries polished Discord embeds.
+          </p>
+        </motion.div>
 
         <motion.div
-          onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
-          onDragLeave={() => setDragging(false)}
-          onDrop={onDrop}
-          onClick={() => inputRef.current?.click()}
-          animate={dragging ? { scale: 1.015, borderColor: accent } : { scale: 1 }}
-          transition={{ type: 'spring', stiffness: 220, damping: 20 }}
-          className="relative glass rounded-[2.5rem] p-16 text-center border-2 border-dashed cursor-pointer overflow-hidden"
-          style={{ borderColor: dragging ? accent : 'rgba(255,255,255,0.12)' }}
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: 'spring', stiffness: 100, damping: 20, delay: 0.1 }}
+          className="glass rounded-[42px] p-6 md:p-8 mb-10 border border-white/5"
         >
           <input
-            ref={inputRef}
-            type="file"
-            multiple
-            className="hidden"
-            onChange={(e) => addFiles(e.target.files)}
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="Thread title (optional)"
+            className="w-full bg-transparent text-white placeholder:text-neutral-500 text-lg font-medium mb-3 focus:outline-none"
           />
-          <div className="absolute inset-0 opacity-30 pointer-events-none" style={{ background: `radial-gradient(ellipse at 50% 80%, ${accent}33, transparent 60%)` }} />
-          <p className="relative text-neutral-100 text-lg">{files.length ? `${files.length} file${files.length > 1 ? 's' : ''} in the weave` : 'Drop files into the weave'}</p>
-          {files.length > 0 && (
-            <div className="relative mt-8 flex flex-wrap justify-center gap-2 max-w-lg mx-auto">
-              {files.slice(0, 8).map((f, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ y: 12, opacity: 0, rotate: -2 }}
-                  animate={{ y: 0, opacity: 1, rotate: (i % 2 === 0 ? 1 : -1) * 0.5 }}
-                  transition={{ type: 'spring', stiffness: 180, damping: 16, delay: i * 0.04 }}
-                  className="glass px-3 py-1.5 rounded-full text-xs text-neutral-300"
-                >
-                  {f.name.length > 18 ? f.name.slice(0, 16) + '…' : f.name}
-                </motion.div>
-              ))}
-              {files.length > 8 && <span className="text-xs text-neutral-500 self-center">+{files.length - 8}</span>}
-            </div>
+          <textarea
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+            placeholder="Weave a quiet note…"
+            rows={4}
+            className="w-full bg-transparent text-neutral-300 placeholder:text-neutral-600 resize-none focus:outline-none text-sm leading-relaxed"
+          />
+          <div className="flex justify-end pt-3">
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={dropNote}
+              className="px-6 py-2.5 bg-[#0A84FF] text-white rounded-full text-sm font-medium"
+            >
+              Drop thread
+            </motion.button>
+          </div>
+          {warn && (
+            <p className="text-xs text-amber-400/80 mt-3 text-center">{warn}</p>
           )}
         </motion.div>
 
-        {hasLarge && (
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-amber-400/90 text-xs text-center">
-            Large files detected — the upload may feel slow. No hard limits applied.
-          </motion.p>
-        )}
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <input
-            value={caption}
-            onChange={(e) => setCaption(e.target.value)}
-            placeholder="Shared weave caption for Discord cards"
-            className="glass rounded-2xl px-5 py-4 text-sm text-white outline-none placeholder:text-neutral-600"
-          />
-          <div className="flex items-center gap-4 glass rounded-2xl px-5 py-4">
-            <span className="text-xs text-neutral-500">Accent</span>
-            <input
-              type="color"
-              value={accent}
-              onChange={(e) => setAccent(e.target.value)}
-              className="w-9 h-9 rounded-full border-0 cursor-pointer"
-            />
-            <span className="text-xs text-neutral-400 font-mono">{accent}</span>
-          </div>
-        </div>
-
-        <motion.button
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          disabled={!files.length || busy}
-          onClick={publish}
-          className="w-full py-4 bg-[#0A84FF] text-white rounded-full text-sm font-medium disabled:opacity-40 transition-opacity"
-        >
-          {busy ? 'Weaving quietly…' : 'Publish the weave'}
-        </motion.button>
-
-        <AnimatePresence>
-          {error && (
-            <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="text-red-400 text-sm text-center">{error}</motion.p>
-          )}
-          {results.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="space-y-3"
-            >
-              <p className="text-xs text-neutral-500 text-center tracking-wider">Discord-ready weave links</p>
-              {results.map((r) => (
-                <div key={r.id} className="glass rounded-2xl p-4 space-y-2">
-                  <p className="text-xs text-neutral-400">{r.name}</p>
-                  <p className="text-sm text-white break-all font-mono">{r.embed}</p>
-                  {r.warn && <p className="text-xs text-amber-400">{r.warn}</p>}
-                  <div className="flex gap-2">
-                    <button onClick={() => navigator.clipboard.writeText(r.embed)} className="flex-1 py-2 glass rounded-full text-xs">Copy</button>
-                    <button onClick={() => navigate('share', r.id)} className="flex-1 py-2 bg-white/10 rounded-full text-xs">Open</button>
+        <div className="space-y-4">
+          <AnimatePresence>
+            {weaveItems.map((item, i) => (
+              <motion.div
+                key={item.id}
+                layout
+                initial={{ opacity: 0, y: 20, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ type: 'spring', stiffness: 160, damping: 22, delay: i * 0.03 }}
+                className="glass rounded-3xl p-5 border border-white/5"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-white truncate">{item.name}</p>
+                    <p className="text-xs text-neutral-500 mt-0.5">
+                      {new Date(item.createdAt).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                      {item.size ? ` · ${(item.size / 1024 / 1024).toFixed(1)} MB` : ''}
+                    </p>
                   </div>
+                  {item.public && (
+                    <button
+                      onClick={() => navigate('share', item.id)}
+                      className="text-xs text-[#0A84FF] shrink-0"
+                    >
+                      view
+                    </button>
+                  )}
                 </div>
-              ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {recent.length > 0 && (
-          <div className="pt-8">
-            <p className="text-xs tracking-widest text-neutral-500 uppercase mb-4">Recent weaves</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {recent.map((s) => (
-                <motion.button
-                  key={s.id}
-                  whileHover={{ y: -3 }}
-                  onClick={() => navigate('share', s.id)}
-                  className="glass rounded-2xl p-4 text-left"
-                >
-                  <p className="text-sm text-white truncate">{s.name}</p>
-                  <p className="text-xs text-neutral-500 mt-1">{s.caption || 'woven share'}</p>
-                </motion.button>
-              ))}
+                {item.note && <p className="text-sm text-neutral-400 mt-3 leading-relaxed">{item.note}</p>}
+              </motion.div>
+            ))}
+          </AnimatePresence>
+          {weaveItems.length === 0 && (
+            <div className="text-center text-neutral-500 py-12 text-sm">
+              No threads yet. Drop a note or file above — they land softly in the weave.
             </div>
-          </div>
-        )}
-      </motion.div>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

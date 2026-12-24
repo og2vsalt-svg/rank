@@ -23,8 +23,16 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('lumendrop')}
+            onClick={() => navigate('quietharbor')}
             className="px-8 py-3.5 bg-[#0A84FF] text-white rounded-full text-sm font-medium"
+          >
+            Quiet Harbor
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('lumendrop')}
+            className="px-8 py-3.5 bg-[#FF9500] text-black rounded-full text-sm font-medium"
           >
             Lumen Drop
           </motion.button>
@@ -32,7 +40,7 @@ export default function Hero() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate('horizondrop')}
-            className="px-8 py-3.5 bg-[#FF9500] text-black rounded-full text-sm font-medium"
+            className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
           >
             Horizon Drop
           </motion.button>
@@ -43,22 +51,6 @@ export default function Hero() {
             className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
           >
             Aurora Vault
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('pulsedesk')}
-            className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
-          >
-            Pulse Desk
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('prismharbor')}
-            className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
-          >
-            Prism Harbor
           </motion.button>
           <motion.button
             whileHover={{ scale: 1.02 }}

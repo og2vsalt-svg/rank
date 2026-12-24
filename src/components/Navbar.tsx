@@ -20,6 +20,12 @@ export default function Navbar() {
         </button>
         <nav className="flex items-center gap-1 text-[13px]">
           <button
+            onClick={() => navigate('lumendrop')}
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
+          >
+            Lumen
+          </button>
+          <button
             onClick={() => navigate('share')}
             className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
           >
@@ -36,12 +42,6 @@ export default function Navbar() {
             className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
           >
             Loom
-          </button>
-          <button
-            onClick={() => navigate('prismdesk')}
-            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
-          >
-            Prism
           </button>
           <button
             onClick={() => navigate('pulsedesk')}

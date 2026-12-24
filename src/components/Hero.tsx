@@ -23,18 +23,18 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietlumendrop')}
+            onClick={() => navigate('quietstudio')}
             className="px-8 py-3.5 bg-[#0A84FF] text-white rounded-full text-sm font-medium"
           >
-            Open Lumen Drop
+            Open Quiet Studio
           </motion.button>
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietlinenhorizon')}
+            onClick={() => navigate('quietlumendrop')}
             className="px-8 py-3.5 bg-[#E8DCC8] text-black rounded-full text-sm font-medium"
           >
-            Open Linen Horizon
+            Open Lumen Drop
           </motion.button>
           <motion.button
             whileHover={{ scale: 1.02 }}

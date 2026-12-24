@@ -18,8 +18,8 @@ const features = [
     desc: 'Spring animations, frosted glass, subtle drifts. Human-crafted, never generic.',
   },
   {
-    title: 'Pulse Desk',
-    desc: 'Drop files into a soft timeline. Add notes beside each pulse. Publish the sequence with polished embeds.',
+    title: 'Nexus Desk',
+    desc: 'Multi-file drops with individual notes, staggered springs, and live Discord-ready links. Soft warnings only.',
   },
   {
     title: 'Many quiet desks',

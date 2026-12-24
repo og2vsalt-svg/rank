@@ -32,6 +32,12 @@ export default function Navbar() {
             Velvet
           </button>
           <button
+            onClick={() => navigate('nexusdesk')}
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
+          >
+            Nexus
+          </button>
+          <button
             onClick={() => navigate('lumengallery')}
             className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
           >
@@ -48,12 +54,6 @@ export default function Navbar() {
             className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
           >
             Echo
-          </button>
-          <button
-            onClick={() => navigate('lumendrop')}
-            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
-          >
-            Lumen
           </button>
           <button
             onClick={() => navigate('share')}

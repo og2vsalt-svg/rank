@@ -18,6 +18,10 @@ const features = [
     desc: 'Spring animations, frosted glass, subtle drifts. Human-crafted, never generic.',
   },
   {
+    title: 'Pulse Desk',
+    desc: 'Drop files into a soft timeline. Add notes beside each pulse. Publish the sequence with polished embeds.',
+  },
+  {
     title: 'Many quiet desks',
     desc: 'Pearl horizons, crystal veils, aurora curtains, silk ribbons, amber drops, prisms, and more. Each a different experience. All prior features remain fully intact.',
   },

@@ -23,6 +23,22 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('prismsequence')}
+            className="px-8 py-3.5 bg-gradient-to-r from-[#BF5AF2] to-[#5AC8FA] text-white rounded-full text-sm font-medium"
+          >
+            Prism Sequence
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('lumenthread')}
+            className="px-8 py-3.5 bg-[#5E5CE6] text-white rounded-full text-sm font-medium"
+          >
+            Lumen Thread
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate('prismsilk')}
             className="px-8 py-3.5 bg-gradient-to-r from-[#BF5AF2] to-[#5AC8FA] text-white rounded-full text-sm font-medium"
           >

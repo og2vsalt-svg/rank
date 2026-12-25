@@ -23,6 +23,14 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('auroracascade')}
+            className="px-8 py-3.5 bg-gradient-to-r from-[#64D2FF] to-[#5AC8FA] text-black rounded-full text-sm font-medium"
+          >
+            Aurora Cascade
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate('horizonvelvet')}
             className="px-8 py-3.5 bg-gradient-to-r from-[#BF5AF2] to-[#AF52DE] text-white rounded-full text-sm font-medium"
           >

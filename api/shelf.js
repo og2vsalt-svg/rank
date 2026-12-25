@@ -66,6 +66,9 @@ export default async function handler(req, res) {
   } else if (path.includes('silksequence')) {
     title = 'Silk Sequence — rankvault';
     description = 'Smooth ordered multi-file drops. Drop local files in sequence with staggered Apple-style springs. Soft size warnings only — never hard limits. Every link ships with a polished Discord embed.';
+  } else if (path.includes('echohaven')) {
+    title = 'Echo Haven — rankvault';
+    description = 'Echoing multi-file haven. Shared caption, accent color, staggered Apple springs, polished Discord embeds on every thread. Soft size warnings only — never hard limits. Human-crafted.';
   }
 
   const safeTitle = esc(title);

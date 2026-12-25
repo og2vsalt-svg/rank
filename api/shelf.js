@@ -18,6 +18,9 @@ export default async function handler(req, res) {
   if (path.includes('/s/')) {
     title = 'Shared drop — rankvault';
     description = 'A quiet file share from rankvault. Soft size warnings only. Polished Discord embed.';
+  } else if (path.includes('prismsilk')) {
+    title = 'Prism Silk — rankvault';
+    description = 'Silk-soft prism multi-file drop. Shared title and caption, per-file silk notes, staggered Apple-style springs, polished Discord embeds. Soft size warnings only — never hard limits. Human-crafted.';
   } else if (path.includes('aetherhorizonloom')) {
     title = 'Aether Horizon Loom — rankvault';
     description = 'Refined multi-file horizon weaving. Shared title and thread, per-file strands, staggered Apple-style springs, polished Discord embeds. Soft size warnings only — never hard limits. Human-crafted.';

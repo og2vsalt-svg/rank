@@ -23,6 +23,14 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('prismsilk')}
+            className="px-8 py-3.5 bg-gradient-to-r from-[#BF5AF2] to-[#5AC8FA] text-white rounded-full text-sm font-medium"
+          >
+            Prism Silk
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate('aethersilknexus')}
             className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
           >

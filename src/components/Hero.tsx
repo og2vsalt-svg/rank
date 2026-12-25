@@ -23,6 +23,14 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('echohaven')}
+            className="px-8 py-3.5 bg-gradient-to-r from-[#5AC8FA] to-[#0A84FF] text-white rounded-full text-sm font-medium"
+          >
+            Echo Haven
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate('prismlumen')}
             className="px-8 py-3.5 bg-gradient-to-r from-[#BF5AF2] to-[#5AC8FA] text-white rounded-full text-sm font-medium"
           >

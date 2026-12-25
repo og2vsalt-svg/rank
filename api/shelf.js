@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/\"/g, '&quot;')
+    .replace(/&/g, '&')
+    .replace(/</g, '<')
+    .replace(/>/g, '>')
+    .replace(/\"/g, '"')
     .replace(/'/g, '&#39;');
 }
 
@@ -18,6 +18,9 @@ export default async function handler(req, res) {
   if (path.includes('/s/')) {
     title = 'Shared drop — rankvault';
     description = 'A quiet file share from rankvault. Soft size warnings only. Polished Discord embed.';
+  } else if (path.includes('nimbussilk')) {
+    title = 'Nimbus Silk — rankvault';
+    description = 'Soft silk nest for multi-file drops. Free reorder, shared title and caption, per-file silk threads, staggered Apple springs, polished Discord embeds. Soft size warnings only — never hard limits. Human-crafted.';
   } else if (path.includes('lumenprismdesk')) {
     title = 'Lumen Prism Desk — rankvault';
     description = 'Living spectrum multi-file drop. Per-file colors, shared title and notes, staggered Apple-style springs, polished Discord embeds. Soft size warnings only — never hard limits. Human-crafted.';

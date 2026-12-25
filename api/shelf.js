@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&')
-    .replace(/</g, '<')
-    .replace(/>/g, '>')
-    .replace(/"/g, '"')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\"/g, '&quot;')
     .replace(/'/g, '&#39;');
 }
 
@@ -18,6 +18,9 @@ export default async function handler(req, res) {
   if (path.includes('/s/')) {
     title = 'Shared drop — rankvault';
     description = 'A quiet file share from rankvault. Soft size warnings only. Polished Discord embed.';
+  } else if (path.includes('lumendirect')) {
+    title = 'Lumen Direct — rankvault';
+    description = 'Direct luminous multi-file share. Upload local files to the vault with soft size warnings only — never hard limits. Polished Discord embeds, Apple-style springs. Human-crafted.';
   } else if (path.includes('prismsilk')) {
     title = 'Prism Silk — rankvault';
     description = 'Silk-soft prism multi-file drop. Shared title and caption, per-file silk notes, staggered Apple-style springs, polished Discord embeds. Soft size warnings only — never hard limits. Human-crafted.';

@@ -18,8 +18,8 @@ const features = [
     desc: 'Spring animations, frosted glass, subtle drifts. Human-crafted, never generic.',
   },
   {
-    title: 'Nexus Desk',
-    desc: 'Multi-file drops with individual notes, staggered springs, and live Discord-ready links. Soft warnings only.',
+    title: 'Silk Cascade',
+    desc: 'Cascading multi-file drops with per-file notes, staggered Apple springs, and live Discord-ready links. Soft warnings only.',
   },
   {
     title: 'Many quiet desks',

@@ -18,94 +18,100 @@ export default function Navbar() {
         >
           rank<span className="text-[#0A84FF]">vault</span>
         </button>
-        <nav className="flex items-center gap-1 text-[13px]">
+        <nav className="flex items-center gap-1 text-[13px] overflow-x-auto">
+          <button
+            onClick={() => navigate('silkcascade')}
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
+          >
+            Cascade
+          </button>
           <button
             onClick={() => navigate('lumensilk')}
-            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
           >
             Silk
           </button>
           <button
             onClick={() => navigate('prismsequence')}
-            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
           >
             Sequence
           </button>
           <button
             onClick={() => navigate('lumenthread')}
-            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
           >
             Thread
           </button>
           <button
             onClick={() => navigate('prismecho')}
-            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
           >
             Prism
           </button>
           <button
             onClick={() => navigate('velvetspectrum')}
-            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
           >
             Spectrum
           </button>
           <button
             onClick={() => navigate('lumenforge')}
-            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
           >
             Forge
           </button>
           <button
             onClick={() => navigate('silkdrop')}
-            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
           >
             Drop
           </button>
           <button
             onClick={() => navigate('velvetdrop')}
-            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
           >
             Velvet
           </button>
           <button
             onClick={() => navigate('nexusdesk')}
-            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
           >
             Nexus
           </button>
           <button
             onClick={() => navigate('lumengallery')}
-            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
           >
             Gallery
           </button>
           <button
             onClick={() => navigate('auroraharbor')}
-            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
           >
             Aurora
           </button>
           <button
             onClick={() => navigate('quietharbor')}
-            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
           >
             Harbor
           </button>
           <button
             onClick={() => navigate('echotimeline')}
-            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
           >
             Echo
           </button>
           <button
             onClick={() => navigate('share')}
-            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition"
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
           >
             Shares
           </button>
           <button
             onClick={() => navigate('pulsedesk')}
-            className="px-3 py-1.5 rounded-full bg-[#0A84FF] text-white font-medium"
+            className="px-3 py-1.5 rounded-full bg-[#0A84FF] text-white font-medium whitespace-nowrap"
           >
             Pulse
           </button>

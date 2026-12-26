@@ -26,6 +26,12 @@ export default function Navbar() {
             Desk
           </button>
           <button
+            onClick={() => navigate('horizondesk')}
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
+          >
+            Horizon
+          </button>
+          <button
             onClick={() => navigate('studio')}
             className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
           >

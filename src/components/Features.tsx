@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 const features = [
   {
     title: 'Quiet local vault',
-    desc: 'Files stay in your browser until you choose to publish. Folders, notes, tags, starring — all preserved.',
+    desc: 'Files stay in your browser until you choose to publish. Folders, notes, tags, and starring are preserved.',
   },
   {
     title: 'Soft warnings only',
@@ -18,12 +18,8 @@ const features = [
     desc: 'Spring animations, frosted glass, subtle drifts. Human-crafted, never generic.',
   },
   {
-    title: 'Silk Cascade',
-    desc: 'Cascading multi-file drops with per-file notes, staggered Apple springs, and live Discord-ready links. Soft warnings only.',
-  },
-  {
-    title: 'Many quiet desks',
-    desc: 'Pearl horizons, crystal veils, aurora curtains, silk ribbons, amber drops, prisms, and more. Each a different experience. All prior features remain fully intact.',
+    title: 'Desk, Gallery, Notes',
+    desc: 'Focused tools for multi-file drops, image arrangement, and quiet writing. All prior features remain fully intact.',
   },
   {
     title: 'Public shares',
@@ -42,7 +38,7 @@ export default function Features() {
         className="text-center mb-14"
       >
         <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">Quiet tools for quiet sharing</h2>
-        <p className="text-neutral-400 text-lg max-w-xl mx-auto">Local-first file hosting with professional public links. Soft size warnings only. No traces of anything unnecessary.</p>
+        <p className="text-neutral-400 text-lg max-w-xl mx-auto">Local-first file hosting with professional public links. Soft size warnings only.</p>
       </motion.div>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {features.map((f, i) => (

@@ -9,6 +9,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 ## Features
 - Local vault with IndexedDB
 - Public shares with Discord-friendly embeds
+- **Quiet Thread**: vertical multi-file thread with shared title, per-item notes, staggered Apple springs, live Discord-ready links, soft size warnings only
 - **Silk Collage**: arrange local images into a soft collage with shared title, per-cell notes, staggered Apple springs, live Discord-ready links, soft size warnings only
 - **AetherPrism Desk**: living prism multi-file drop with animated accent, staggered Apple springs, shared caption, per-item notes, soft size warnings only, Discord-ready links
 - **Silk Horizon**: quiet multi-file horizon with shared title/caption, staggered Apple-style springs, live Discord preview, soft size warnings only

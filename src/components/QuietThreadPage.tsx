@@ -1,239 +1,180 @@
-import { useState, useCallback, useRef, useEffect } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Navbar from './Navbar';
+import { publishLocalFile, shareUrls } from '../lib/cloudShare';
 import { useRouter } from './Router';
-import { publishLocalFile, listPublicShares, type CloudMeta } from '../lib/cloudShare';
 
-interface ThreadItem {
-  id: string;
+type ThreadItem = {
   file: File;
+  preview?: string;
+  id: string;
+  status: 'queued' | 'uploading' | 'done' | 'error';
+  link?: string;
+  error?: string;
   note: string;
-}
+};
 
 export default function QuietThreadPage() {
   const { navigate } = useRouter();
   const [items, setItems] = useState<ThreadItem[]>([]);
-  const [sharedTitle, setSharedTitle] = useState('');
+  const [threadTitle, setThreadTitle] = useState('');
   const [accent, setAccent] = useState('#0A84FF');
   const [busy, setBusy] = useState(false);
-  const [results, setResults] = useState<{ id: string; embed: string; name: string; note: string; warn?: string | null }[]>([]);
-  const [error, setError] = useState('');
-  const [recent, setRecent] = useState<CloudMeta[]>([]);
+  const [warn, setWarn] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    listPublicShares(5).then(setRecent).catch(() => {});
-  }, []);
-
   const addFiles = useCallback((list: FileList | File[]) => {
-    const next = Array.from(list).map((file) => ({
-      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    const arr = Array.from(list);
+    const total = arr.reduce((s, f) => s + f.size, 0);
+    setWarn(total > 48_000_000 ? 'Large thread — may feel slower while mapping. No hard limits.' : null);
+    const next: ThreadItem[] = arr.map((file) => ({
       file,
+      id: Math.random().toString(36).slice(2, 10),
+      status: 'queued',
       note: '',
+      preview: file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined,
     }));
-    setItems((prev) => [...prev, ...next].slice(0, 16));
+    setItems((p) => [...p, ...next]);
   }, []);
-
-  const onDrop = useCallback((e: React.DragEvent) => {
-    e.preventDefault();
-    const dropped = Array.from(e.dataTransfer.files);
-    if (dropped.length) addFiles(dropped);
-  }, [addFiles]);
-
-  const move = (index: number, dir: -1 | 1) => {
-    setItems((prev) => {
-      const next = [...prev];
-      const target = index + dir;
-      if (target < 0 || target >= next.length) return next;
-      [next[index], next[target]] = [next[target], next[index]];
-      return next;
-    });
-  };
-
-  const updateNote = (id: string, note: string) => {
-    setItems((prev) => prev.map((it) => (it.id === id ? { ...it, note } : it)));
-  };
-
-  const remove = (id: string) => setItems((prev) => prev.filter((it) => it.id !== id));
 
   const publish = async () => {
-    if (!items.length) return;
+    if (!items.length || busy) return;
     setBusy(true);
-    setError('');
-    setResults([]);
-    const outs: typeof results = [];
     for (const item of items) {
-      const res = await publishLocalFile(item.file, {
-        caption: item.note.trim() || sharedTitle.trim() || undefined,
-        color: accent,
-        cardTitle: item.file.name,
-        meta: { thread: true, sharedTitle: sharedTitle.trim() || null },
-      });
-      if (res.ok && res.id && res.embed) {
-        outs.push({
-          id: res.id,
-          embed: res.embed,
-          name: item.file.name,
-          note: item.note,
-          warn: res.warn,
+      if (item.status === 'done') continue;
+      setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'uploading' } : i));
+      try {
+        const caption = [threadTitle.trim(), item.note.trim()].filter(Boolean).join(' · ') || item.file.name;
+        const res = await publishLocalFile(item.file, {
+          caption,
+          color: accent,
+          cardTitle: item.file.name,
+          meta: { desk: 'quietthread', threadTitle: threadTitle.trim() || null },
         });
-      } else {
-        setError(res.error || `could not publish ${item.file.name}`);
-        break;
+        const link = res.ok && res.id ? shareUrls(res.id).app : undefined;
+        setItems((p) => p.map((i) =>
+          i.id === item.id
+            ? { ...i, status: res.ok ? 'done' : 'error', link, error: res.error }
+            : i
+        ));
+      } catch (e: any) {
+        setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'error', error: e.message } : i));
       }
     }
-    setResults(outs);
     setBusy(false);
-    if (outs.length) listPublicShares(5).then(setRecent).catch(() => {});
   };
 
-  const hasLarge = items.some((it) => it.file.size > 40 * 1024 * 1024);
-
   return (
-    <div className="min-h-screen pt-28 px-5 pb-20 max-w-2xl mx-auto">
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ type: 'spring', stiffness: 100, damping: 20 }}
-        className="space-y-10"
-      >
-        <div className="text-center">
-          <p className="text-xs tracking-widest text-[#0A84FF] uppercase">quiet thread</p>
-          <h1 className="text-5xl font-semibold tracking-tight text-white mt-1 leading-none">Living sequence.</h1>
-          <p className="text-neutral-400 mt-3 text-sm max-w-md mx-auto">Drop local files into a vertical thread. Attach a quiet note to each step. Soft size warnings only. Every resulting link ships with a polished Discord embed.</p>
-        </div>
-
-        <div
-          onDragOver={(e) => e.preventDefault()}
-          onDrop={onDrop}
-          onClick={() => inputRef.current?.click()}
-          className="glass rounded-[2.5rem] p-12 text-center border-2 border-dashed border-white/15 hover:border-white/30 cursor-pointer transition-colors duration-300"
+    <div className="mesh min-h-screen">
+      <Navbar />
+      <div className="pt-28 pb-24 px-5 max-w-2xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: 'spring', stiffness: 90, damping: 22 }}
+          className="glass rounded-[40px] p-8 md:p-12 border border-white/5 relative overflow-hidden"
         >
-          <input
-            ref={inputRef}
-            type="file"
-            multiple
-            className="hidden"
-            onChange={(e) => e.target.files && addFiles(e.target.files)}
+          <div
+            className="absolute -top-24 -left-24 w-80 h-80 rounded-full blur-3xl pointer-events-none"
+            style={{ background: `${accent}18` }}
           />
-          <p className="text-neutral-200 text-base">{items.length ? `${items.length} step${items.length > 1 ? 's' : ''} in the thread` : 'Drop files or click to begin the thread'}</p>
-        </div>
+          <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Thread</p>
+          <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Thread drop.</h1>
+          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
+            Drop local files into a quiet vertical thread. Shared title, per-item notes, staggered Apple springs, live soft glows. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted.
+          </p>
 
-        {hasLarge && (
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-amber-400/90 text-xs text-center">
-            Some files are large — uploading may feel slow. No hard limits.
-          </motion.p>
-        )}
-
-        <AnimatePresence>
-          {items.length > 0 && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4">
-              {items.map((item, index) => (
-                <motion.div
-                  key={item.id}
-                  layout
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  transition={{ type: 'spring', stiffness: 140, damping: 22 }}
-                  className="glass rounded-3xl p-4 flex gap-4 items-start"
-                >
-                  <div className="flex flex-col items-center gap-1 pt-1">
-                    <span className="text-xs text-neutral-500 font-medium">{index + 1}</span>
-                    <div className="w-px h-8 bg-white/10" />
-                  </div>
-                  <div className="flex-1 space-y-2">
-                    <div className="flex items-center justify-between">
-                      <p className="text-sm text-white truncate">{item.file.name}</p>
-                      <span className="text-xs text-neutral-500">{(item.file.size / 1024 / 1024).toFixed(1)} MB</span>
-                    </div>
-                    <input
-                      value={item.note}
-                      onChange={(e) => updateNote(item.id, e.target.value)}
-                      placeholder="Quiet note for this step"
-                      className="w-full bg-white/5 rounded-2xl px-3 py-2 text-sm text-white outline-none placeholder:text-neutral-600"
-                    />
-                    <div className="flex gap-2 text-xs">
-                      <button onClick={() => move(index, -1)} disabled={index === 0} className="px-3 py-1 glass rounded-full disabled:opacity-30">Up</button>
-                      <button onClick={() => move(index, 1)} disabled={index === items.length - 1} className="px-3 py-1 glass rounded-full disabled:opacity-30">Down</button>
-                      <button onClick={() => remove(item.id)} className="px-3 py-1 text-neutral-500 hover:text-white">Remove</button>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <input
-            value={sharedTitle}
-            onChange={(e) => setSharedTitle(e.target.value)}
-            placeholder="Shared thread title (optional)"
-            className="glass rounded-2xl px-4 py-3 text-sm text-white outline-none placeholder:text-neutral-600"
-          />
-          <div className="flex items-center gap-3 glass rounded-2xl px-4 py-3">
-            <span className="text-xs text-neutral-500">Accent</span>
+          <div
+            onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('ring-2'); }}
+            onDragLeave={(e) => e.currentTarget.classList.remove('ring-2')}
+            onDrop={(e) => {
+              e.preventDefault();
+              e.currentTarget.classList.remove('ring-2');
+              if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+            }}
+            onClick={() => inputRef.current?.click()}
+            className="border-2 border-dashed border-white/10 rounded-3xl p-16 text-center mb-7 cursor-pointer hover:border-white/20 transition bg-black/20"
+            style={{ ['--tw-ring-color' as any]: accent }}
+          >
+            <p className="text-neutral-300 text-[15px]">Drop files into the thread</p>
+            <p className="text-neutral-500 text-sm mt-1">or click to choose</p>
             <input
-              type="color"
-              value={accent}
-              onChange={(e) => setAccent(e.target.value)}
-              className="w-8 h-8 rounded-full border-0 cursor-pointer"
+              ref={inputRef}
+              type="file"
+              multiple
+              className="hidden"
+              onChange={(e) => e.target.files && addFiles(e.target.files)}
             />
-            <span className="text-xs text-neutral-400">{accent}</span>
           </div>
-        </div>
 
-        <motion.button
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          disabled={!items.length || busy}
-          onClick={publish}
-          className="w-full py-4 bg-[#0A84FF] text-white rounded-full text-sm font-medium disabled:opacity-40 transition-opacity"
-        >
-          {busy ? 'Weaving the thread…' : 'Publish sequence'}
-        </motion.button>
+          <input
+            value={threadTitle}
+            onChange={(e) => setThreadTitle(e.target.value)}
+            placeholder="Optional thread title"
+            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-5 focus:outline-none focus:border-white/20 transition"
+          />
 
-        <AnimatePresence>
-          {error && (
-            <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="text-red-400 text-sm text-center">{error}</motion.p>
-          )}
-          {results.length > 0 && (
-            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="space-y-3">
-              <p className="text-xs text-neutral-500 text-center">Discord-ready sequence links</p>
-              {results.map((r) => (
-                <div key={r.id} className="glass rounded-3xl p-4 space-y-2">
-                  <p className="text-xs text-neutral-400">{r.name}{r.note ? ` — ${r.note}` : ''}</p>
-                  <p className="text-sm text-white break-all">{r.embed}</p>
-                  {r.warn && <p className="text-xs text-amber-400">{r.warn}</p>}
-                  <div className="flex gap-2">
-                    <button onClick={() => navigator.clipboard.writeText(r.embed)} className="flex-1 py-2 glass rounded-full text-xs">Copy</button>
-                    <button onClick={() => navigate('share', r.id)} className="flex-1 py-2 bg-white/10 rounded-full text-xs">Open</button>
+          <div className="flex items-center gap-3 mb-6">
+            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-full cursor-pointer border-0" />
+            <span className="text-[13px] text-neutral-500">Accent</span>
+          </div>
+
+          {warn && <p className="text-[13px] text-amber-300/80 mb-5">{warn}</p>}
+
+          <AnimatePresence>
+            {items.map((item, idx) => (
+              <motion.div
+                key={item.id}
+                layout
+                initial={{ opacity: 0, y: 16, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ type: 'spring', stiffness: 210, damping: 24, delay: idx * 0.035 }}
+                className="glass rounded-2xl p-4 flex flex-col gap-3 mb-3 border border-white/5"
+              >
+                <div className="flex items-center gap-4">
+                  {item.preview ? (
+                    <img src={item.preview} alt="" className="w-14 h-14 rounded-xl object-cover" />
+                  ) : (
+                    <div className="w-14 h-14 rounded-xl bg-white/5 grid place-items-center text-[11px] text-neutral-500">file</div>
+                  )}
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-medium truncate text-white">{item.file.name}</p>
+                    <p className="text-xs text-neutral-500">{(item.file.size / 1024 / 1024).toFixed(1)} MB · {item.status}</p>
+                    {item.link && (
+                      <button onClick={() => navigate('share', item.link!.split('/').pop() || '')} className="text-xs truncate block mt-0.5 text-left" style={{ color: accent }}>{item.link}</button>
+                    )}
+                    {item.error && <p className="text-xs text-red-400 mt-0.5">{item.error}</p>}
                   </div>
+                  <button
+                    onClick={() => setItems((p) => p.filter((i) => i.id !== item.id))}
+                    className="text-xs text-neutral-500 hover:text-white px-2"
+                  >
+                    remove
+                  </button>
                 </div>
-              ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
+                <input
+                  value={item.note}
+                  onChange={(e) => setItems((p) => p.map((i) => i.id === item.id ? { ...i, note: e.target.value } : i))}
+                  placeholder="Optional note for this step"
+                  className="w-full bg-black/20 border border-white/5 rounded-xl px-3 py-2 text-xs text-white placeholder:text-neutral-600 focus:outline-none focus:border-white/20"
+                />
+              </motion.div>
+            ))}
+          </AnimatePresence>
 
-        {recent.length > 0 && (
-          <div className="pt-8">
-            <p className="text-xs tracking-widest text-neutral-500 uppercase mb-4">Recent quiet arrivals</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {recent.map((s) => (
-                <motion.button
-                  key={s.id}
-                  whileHover={{ y: -2 }}
-                  onClick={() => navigate('share', s.id)}
-                  className="glass rounded-2xl p-4 text-left"
-                >
-                  <p className="text-sm text-white truncate">{s.name}</p>
-                  <p className="text-xs text-neutral-500 mt-1">{s.caption || 'shared quietly'}</p>
-                </motion.button>
-              ))}
-            </div>
-          </div>
-        )}
-      </motion.div>
+          <motion.button
+            whileTap={{ scale: 0.986 }}
+            whileHover={{ scale: 1.004 }}
+            onClick={publish}
+            disabled={busy || !items.length}
+            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl mt-2"
+            style={{ background: accent }}
+          >
+            {busy ? 'Threading…' : items.length ? `Thread ${items.length} file${items.length === 1 ? '' : 's'}` : 'Drop a file first'}
+          </motion.button>
+        </motion.div>
+      </div>
     </div>
   );
 }

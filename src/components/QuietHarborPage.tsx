@@ -1,142 +1,174 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Navbar from './Navbar';
 import { publishLocalFile, shareUrls } from '../lib/cloudShare';
-import { useRouter } from './Router';
+
+function pretty(n: number) {
+  if (n < 1024) return n + ' B';
+  if (n < 1024 * 1024) return Math.max(1, Math.round(n / 1024)) + ' KB';
+  if (n < 1024 * 1024 * 1024) return (n / (1024 * 1024)).toFixed(1) + ' MB';
+  return (n / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
+}
+
+const ACCENTS = ['#0A84FF', '#30D158', '#FF9F0A', '#BF5AF2', '#FF375F', '#64D2FF'];
 
 export default function QuietHarborPage() {
-  const { navigate } = useRouter();
-  const [dragging, setDragging] = useState(false);
-  const [uploading, setUploading] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [title, setTitle] = useState('Quiet Harbor');
-  const [caption, setCaption] = useState('shared from the quiet harbor');
-  const [color, setColor] = useState('#0A84FF');
-  const [results, setResults] = useState<any[]>([]);
-  const [error, setError] = useState<string | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const [files, setFiles] = useState<File[]>([]);
+  const [caption, setCaption] = useState('');
+  const [accent, setAccent] = useState(ACCENTS[0]);
+  const [busy, setBusy] = useState(false);
+  const [warn, setWarn] = useState('');
+  const [links, setLinks] = useState<{ id: string; name: string; embed: string }[]>([]);
+  const [copied, setCopied] = useState('');
 
-  const handleFiles = useCallback(async (files: FileList | File[]) => {
-    const list = Array.from(files);
-    if (!list.length) return;
-    setUploading(true);
-    setError(null);
-    setResults([]);
-    setProgress(0);
+  const onFiles = (list: FileList | null) => {
+    if (!list?.length) return;
+    const next = [...files, ...Array.from(list)];
+    setFiles(next);
+    const big = next.some((f) => f.size > 40 * 1024 * 1024);
+    setWarn(big ? 'large drop — the browser may feel slow while it encodes and sends. no hard limit.' : '');
+  };
 
-    const newResults: any[] = [];
-    for (let i = 0; i < list.length; i++) {
-      const file = list[i];
-      setProgress(Math.round(((i + 0.3) / list.length) * 100));
-      try {
-        const pub = await publishLocalFile(file, {
-          caption,
-          cardTitle: title || file.name,
-          color,
+  const remove = (i: number) => setFiles(files.filter((_, idx) => idx !== i));
+
+  const publish = async () => {
+    if (!files.length || busy) return;
+    setBusy(true);
+    setLinks([]);
+    try {
+      const results = [];
+      for (const file of files) {
+        const res = await publishLocalFile(file, {
+          caption: caption || undefined,
+          color: accent,
+          cardTitle: file.name,
+          meta: { source: 'quietharbor', accent },
         });
-        if (pub.ok && pub.id) {
-          const urls = shareUrls(pub.id);
-          newResults.push({
-            name: file.name,
-            id: pub.id,
-            url: urls.embed,
-            size: file.size,
-            warn: pub.warn,
-          });
-        } else {
-          setError(pub.error || 'one file could not be harbored');
+        if (res.ok && res.id) {
+          const urls = shareUrls(res.id);
+          results.push({ id: res.id, name: file.name, embed: urls.embed });
         }
-      } catch (e: any) {
-        setError(e?.message || 'upload interrupted');
       }
-      setProgress(Math.round(((i + 1) / list.length) * 100));
+      setLinks(results);
+      setFiles([]);
+      setCaption('');
+    } finally {
+      setBusy(false);
     }
-    setResults(newResults);
-    setUploading(false);
-  }, [title, caption, color]);
+  };
 
-  const onDrop = useCallback((e: React.DragEvent) => {
-    e.preventDefault();
-    setDragging(false);
-    if (e.dataTransfer.files) handleFiles(e.dataTransfer.files);
-  }, [handleFiles]);
-
-  const prettySize = (n: number) => {
-    if (n < 1024) return n + ' B';
-    if (n < 1048576) return Math.round(n / 1024) + ' KB';
-    return (n / 1048576).toFixed(1) + ' MB';
+  const copy = async (url: string) => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(url);
+      setTimeout(() => setCopied(''), 1600);
+    } catch {}
   };
 
   return (
-    <div className="min-h-screen bg-[#050506] text-[#f5f5f7]">
-      <div className="max-w-5xl mx-auto px-6 py-16">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 90, damping: 18 }} className="text-center mb-12">
-          <p className="text-[#0A84FF] text-sm tracking-wide mb-3">quiet harbor</p>
-          <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-4 leading-[1.02]">a calm place<br />for every file.</h1>
-          <p className="text-neutral-400 text-lg max-w-2xl mx-auto">Shape the embed title, caption, and accent, then drop local files. Each becomes a permanent Discord-ready link. Soft size warnings only — nothing is refused.</p>
-        </motion.div>
-
-        <div className="grid md:grid-cols-2 gap-6 mb-10">
-          <div className="glass rounded-3xl p-6 space-y-4">
-            <label className="block text-xs text-neutral-500">embed title</label>
-            <input value={title} onChange={e => setTitle(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-sm outline-none focus:border-[#0A84FF]/50" />
-            <label className="block text-xs text-neutral-500">caption</label>
-            <textarea value={caption} onChange={e => setCaption(e.target.value)} rows={3} className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-sm outline-none focus:border-[#0A84FF]/50 resize-none" />
-            <label className="block text-xs text-neutral-500">accent</label>
-            <input type="color" value={color} onChange={e => setColor(e.target.value)} className="w-full h-12 rounded-2xl cursor-pointer bg-transparent border border-white/10" />
-          </div>
-          <div className="glass rounded-3xl p-6">
-            <p className="text-xs text-neutral-500 mb-3">live embed preview</p>
-            <div className="border-l-4 rounded-2xl p-4 bg-black/40" style={{ borderColor: color }}>
-              <p className="font-medium text-sm" style={{ color }}>{title || 'Quiet Harbor'}</p>
-              <p className="text-neutral-400 text-xs mt-1 leading-relaxed">{caption || 'shared from the quiet harbor'}</p>
-              <p className="text-[10px] text-neutral-600 mt-3">rankvault · Discord-ready</p>
-            </div>
-          </div>
-        </div>
-
+    <div className="mesh min-h-screen">
+      <Navbar />
+      <div className="pt-28 pb-24 px-5 max-w-4xl mx-auto">
         <motion.div
-          onDrop={onDrop}
-          onDragOver={e => { e.preventDefault(); setDragging(true); }}
-          onDragLeave={() => setDragging(false)}
-          animate={{ scale: dragging ? 1.012 : 1, borderColor: dragging ? color : 'rgba(255,255,255,0.08)' }}
-          transition={{ type: 'spring', stiffness: 240, damping: 26 }}
-          className="relative border-2 border-dashed rounded-3xl p-16 text-center bg-white/[0.025] backdrop-blur-2xl cursor-pointer mb-10"
-          onClick={() => inputRef.current?.click()}
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: 'spring', stiffness: 90, damping: 20 }}
         >
-          <input ref={inputRef} type="file" multiple className="hidden" onChange={e => e.target.files && handleFiles(e.target.files)} />
-          {uploading ? (
-            <div className="space-y-5">
-              <div className="w-16 h-16 mx-auto rounded-full border-2 border-white/20 animate-spin" style={{ borderTopColor: color }} />
-              <p className="text-sm text-neutral-300">harboring… {progress}%</p>
-            </div>
-          ) : (
-            <>
-              <p className="text-2xl font-medium mb-2">Drop files into the harbor</p>
-              <p className="text-sm text-neutral-500">or click to browse. Large files may feel slow in the browser — nothing is blocked.</p>
-            </>
-          )}
-        </motion.div>
+          <p className="text-[#0A84FF] text-sm font-medium mb-2 tracking-wide">quiet harbor</p>
+          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight mb-3">drop, accent, share.</h1>
+          <p className="text-neutral-400 text-base mb-8 max-w-xl leading-relaxed">
+            A refined surface for local files. Soft size notes only. Every link ships with a polished Discord embed.
+          </p>
 
-        {error && <p className="text-center text-sm text-red-400 mb-6">{error}</p>}
+          <motion.label
+            whileHover={{ y: -2 }}
+            className="block cursor-pointer rounded-[28px] glass p-10 mb-6 border border-dashed border-white/15 hover:border-[#0A84FF]/40 transition"
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => { e.preventDefault(); onFiles(e.dataTransfer.files); }}
+          >
+            <input type="file" multiple className="hidden" onChange={(e) => onFiles(e.target.files)} disabled={busy} />
+            <p className="text-white font-medium text-lg">{files.length ? `${files.length} file${files.length > 1 ? 's' : ''} ready` : 'drop files here'}</p>
+            <p className="text-sm text-neutral-500 mt-2">lands in the public shares table. Discord unfurls cleanly.</p>
+          </motion.label>
 
-        <AnimatePresence>
-          {results.length > 0 && (
-            <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="grid sm:grid-cols-2 gap-4">
-              {results.map((r, i) => (
-                <motion.div key={r.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }} className="glass rounded-2xl p-5 flex flex-col gap-3">
-                  <div>
-                    <p className="text-sm font-medium truncate">{r.name}</p>
-                    <p className="text-xs text-neutral-500">{prettySize(r.size)}</p>
-                    {r.warn && <p className="text-xs text-amber-400 mt-1">{r.warn}</p>}
+          {warn && <p className="text-sm text-amber-300/90 mb-4">{warn}</p>}
+
+          {files.length > 0 && (
+            <div className="space-y-2 mb-6">
+              {files.map((f, i) => (
+                <div key={i} className="flex items-center justify-between rounded-2xl glass px-4 py-3 text-sm">
+                  <span className="truncate text-white">{f.name}</span>
+                  <div className="flex items-center gap-3 shrink-0">
+                    <span className="text-neutral-500 text-xs">{pretty(f.size)}</span>
+                    <button onClick={() => remove(i)} className="text-neutral-400 hover:text-white text-xs">remove</button>
                   </div>
-                  <button onClick={() => navigator.clipboard.writeText(r.url)} className="self-start px-4 py-2 rounded-full text-xs font-medium text-white" style={{ background: color }}>copy share link</button>
-                </motion.div>
+                </div>
               ))}
-            </motion.div>
+            </div>
           )}
-        </AnimatePresence>
 
-        <button onClick={() => navigate('home')} className="mt-12 text-sm text-neutral-500 hover:text-white transition">← back home</button>
+          <div className="mb-6">
+            <label className="text-xs text-neutral-500 mb-2 block">caption (optional)</label>
+            <input
+              value={caption}
+              onChange={(e) => setCaption(e.target.value)}
+              placeholder="a quiet note for the share"
+              className="w-full rounded-2xl glass px-4 py-3 text-sm text-white placeholder:text-neutral-600 outline-none focus:ring-1 focus:ring-[#0A84FF]/40"
+            />
+          </div>
+
+          <div className="mb-8">
+            <label className="text-xs text-neutral-500 mb-3 block">accent</label>
+            <div className="flex gap-2">
+              {ACCENTS.map((c) => (
+                <button
+                  key={c}
+                  onClick={() => setAccent(c)}
+                  className={`w-8 h-8 rounded-full transition ${accent === c ? 'ring-2 ring-white/60 ring-offset-2 ring-offset-[#0b0b0d]' : 'opacity-70 hover:opacity-100'}`}
+                  style={{ background: c }}
+                />
+              ))}
+            </div>
+          </div>
+
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={publish}
+            disabled={!files.length || busy}
+            className="w-full sm:w-auto px-8 py-3.5 bg-[#0A84FF] text-white rounded-full text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            {busy ? 'publishing…' : 'publish shares'}
+          </motion.button>
+
+          <AnimatePresence>
+            {links.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mt-10 space-y-3"
+              >
+                <h2 className="text-lg font-medium">discord-ready links</h2>
+                {links.map((l) => (
+                  <div key={l.id} className="rounded-2xl glass p-4 flex items-center justify-between gap-4">
+                    <div className="min-w-0">
+                      <p className="text-sm text-white truncate">{l.name}</p>
+                      <p className="text-xs text-[#0A84FF] truncate mt-0.5">{l.embed}</p>
+                    </div>
+                    <button
+                      onClick={() => copy(l.embed)}
+                      className="shrink-0 text-xs px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 transition"
+                    >
+                      {copied === l.embed ? 'copied' : 'copy'}
+                    </button>
+                  </div>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          <p className="mt-16 text-center text-xs text-neutral-600">prior desks and surfaces remain exactly as they were.</p>
+        </motion.div>
       </div>
     </div>
   );

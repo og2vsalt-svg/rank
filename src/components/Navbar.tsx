@@ -20,8 +20,14 @@ export default function Navbar() {
         </button>
         <nav className="flex items-center gap-1 text-[13px] overflow-x-auto">
           <button
-            onClick={() => navigate('silkshare')}
+            onClick={() => navigate('quietharbor')}
             className="px-3 py-1.5 rounded-full bg-[#0A84FF]/15 text-[#0A84FF] hover:bg-[#0A84FF]/25 transition whitespace-nowrap font-medium"
+          >
+            Harbor
+          </button>
+          <button
+            onClick={() => navigate('silkshare')}
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
           >
             Silk
           </button>

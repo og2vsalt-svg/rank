@@ -18,12 +18,24 @@ export default function Navbar() {
         >
           rank<span className="text-[#0A84FF]">vault</span>
         </button>
-        <nav className="flex items-center gap-1 text-[13px]">
+        <nav className="flex items-center gap-1 text-[13px] overflow-x-auto">
           <button
             onClick={() => navigate('desk')}
             className="px-3 py-1.5 rounded-full bg-[#0A84FF]/15 text-[#0A84FF] hover:bg-[#0A84FF]/25 transition whitespace-nowrap font-medium"
           >
             Desk
+          </button>
+          <button
+            onClick={() => navigate('studio')}
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
+          >
+            Studio
+          </button>
+          <button
+            onClick={() => navigate('forge')}
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
+          >
+            Forge
           </button>
           <button
             onClick={() => navigate('gallery')}

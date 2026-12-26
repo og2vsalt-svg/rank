@@ -16,6 +16,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - Gallery: image-focused drops
 - Notes: quiet text composer
 - Timeline: activity view
+- Pulse: live animated board of recent public arrivals with Apple-style springs
 - Aether Whisper Board: public short notes stored quietly in Supabase with accent colors and Apple-style springs
 - Apple-inspired animations and frosted glass UI
 - No file size caps, only performance notes for large drops

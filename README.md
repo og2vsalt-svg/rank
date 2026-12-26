@@ -18,6 +18,8 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - Timeline: activity view
 - Pulse: live animated board of recent public arrivals with Apple-style springs
 - Aether Whisper Board: public short notes stored quietly in Supabase with accent colors and Apple-style springs
+- Nexus: centered file hosting surface — drop, publish to the database, copy a Discord-ready link
+- Quiet Note: compose and publish text notes as polished shares
 - Apple-inspired animations and frosted glass UI
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features

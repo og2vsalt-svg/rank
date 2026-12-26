@@ -26,6 +26,12 @@ export default function Navbar() {
             Harbor
           </button>
           <button
+            onClick={() => navigate('horizoncanvas')}
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
+          >
+            Canvas
+          </button>
+          <button
             onClick={() => navigate('silkshare')}
             className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
           >

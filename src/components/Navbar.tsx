@@ -20,8 +20,14 @@ export default function Navbar() {
         </button>
         <nav className="flex items-center gap-1 text-[13px] overflow-x-auto">
           <button
-            onClick={() => navigate('silkharborprism')}
+            onClick={() => navigate('silkhorizon')}
             className="px-3 py-1.5 rounded-full bg-[#0A84FF]/15 text-[#0A84FF] hover:bg-[#0A84FF]/25 transition whitespace-nowrap font-medium"
+          >
+            Horizon
+          </button>
+          <button
+            onClick={() => navigate('silkharborprism')}
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
           >
             Prism
           </button>
@@ -83,7 +89,7 @@ export default function Navbar() {
             onClick={() => navigate('horizondesk')}
             className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
           >
-            Horizon
+            Horizon Desk
           </button>
           <button
             onClick={() => navigate('studio')}

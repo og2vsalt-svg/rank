@@ -9,6 +9,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 ## Features
 - Local vault with IndexedDB
 - Public shares with Discord-friendly embeds
+- **Silk Horizon**: quiet multi-file horizon with shared title/caption, staggered Apple-style springs, live Discord preview, soft size warnings only
 - **Silk Harbor Prism**: refined multi-file drop with shared title, accent colors, staggered Apple springs, live Discord preview, soft size warnings only
 - **Planting**: refined multi-file drop with shared title/note, individual captions, staggered Apple-style springs, live Discord preview, soft size warnings only
 - **Horizon Canvas**: files rise on a shared horizon with staggered Apple-style springs, shared title/caption/accent, live Discord preview, soft size warnings only

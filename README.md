@@ -9,6 +9,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 ## Features
 - Local vault with IndexedDB
 - Public shares with Discord-friendly embeds
+- **Planting**: refined multi-file drop with shared title/note, individual captions, staggered Apple-style springs, live Discord preview, soft size warnings only
 - **Horizon Canvas**: files rise on a shared horizon with staggered Apple-style springs, shared title/caption/accent, live Discord preview, soft size warnings only
 - **Haven Desk**: refined multi-file drop with live Discord preview, accent colors, captions, staggered Apple-style springs, and soft size notes only
 - Quiet Harbor: refined multi-file drops with accent colors, captions, live Discord-ready links, and soft size notes only

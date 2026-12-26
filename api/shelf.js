@@ -3,7 +3,7 @@ function esc(s) {
     .replace(/&/g, '&')
     .replace(/</g, '<')
     .replace(/>/g, '>')
-    .replace(/\"/g, '"')
+    .replace(/"/g, '"')
     .replace(/'/g, '&#39;');
 }
 
@@ -18,6 +18,12 @@ export default async function handler(req, res) {
   if (path.includes('/s/')) {
     title = 'Shared drop — rankvault';
     description = 'A quiet file share from rankvault. Soft size warnings only. Polished Discord embed.';
+  } else if (path.includes('nexus')) {
+    title = 'Nexus — rankvault';
+    description = 'Centered file hosting. Drop local files, publish to the database, copy a Discord-ready link. Soft size warnings only — never hard limits. Human-crafted Apple-style springs.';
+  } else if (path.includes('quietnote')) {
+    title = 'Quiet Note — rankvault';
+    description = 'Compose a quiet note and publish it as a Discord-ready share. Soft guidance only. Apple-style springs. Human-crafted.';
   } else if (path.includes('aetherwhisperboard')) {
     title = 'Aether Whisper Board — rankvault';
     description = 'Quiet public short notes stored in the database. Soft character guidance only — never hard limits. Sleek Apple-style animations. Human-crafted.';

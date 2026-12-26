@@ -38,6 +38,12 @@ export default function Navbar() {
             Notes
           </button>
           <button
+            onClick={() => navigate('timeline')}
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
+          >
+            Timeline
+          </button>
+          <button
             onClick={() => navigate('share')}
             className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
           >

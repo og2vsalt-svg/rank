@@ -10,6 +10,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - Local vault with IndexedDB
 - Public shares with Discord-friendly embeds
 - Desk: multi-file drop with reorder, notes, and live preview
+- HorizonDesk: files rise on a shared horizon with accent colors, live progress, and soft warnings
 - Studio: embed preview and crafting
 - Forge: focused single-file shares
 - Gallery: image-focused drops
@@ -20,4 +21,4 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features
 
-Deployed on Vercel. Human-crafted.
+Deployed on Vercel. Human-crafted. No boosting.

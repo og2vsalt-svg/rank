@@ -4,14 +4,17 @@ Quiet, refined file hosting. Drop local files. Soft size warnings only — never
 
 Every share link ships with polished Discord embeds.
 
-Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase.
+Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
 ## Features
 - Local vault with IndexedDB
 - Public shares with Discord-friendly embeds
 - Desk: multi-file drop with reorder, notes, and live preview
+- Studio: embed preview and crafting
+- Forge: focused single-file shares
 - Gallery: image-focused drops
 - Notes: quiet text composer
+- Timeline: activity view
 - Apple-inspired animations and frosted glass UI
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features

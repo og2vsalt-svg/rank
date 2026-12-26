@@ -26,6 +26,12 @@ export default function Navbar() {
             Nexus
           </button>
           <button
+            onClick={() => navigate('lumendesk')}
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
+          >
+            Lumen
+          </button>
+          <button
             onClick={() => navigate('desk')}
             className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
           >

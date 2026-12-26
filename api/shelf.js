@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/\"/g, '&quot;')
+    .replace(/&/g, '&')
+    .replace(/</g, '<')
+    .replace(/>/g, '>')
+    .replace(/\"/g, '"')
     .replace(/'/g, '&#39;');
 }
 
@@ -18,6 +18,9 @@ export default async function handler(req, res) {
   if (path.includes('/s/')) {
     title = 'Shared drop — rankvault';
     description = 'A quiet file share from rankvault. Soft size warnings only. Polished Discord embed.';
+  } else if (path.includes('aetherwhisperboard')) {
+    title = 'Aether Whisper Board — rankvault';
+    description = 'Quiet public short notes stored in the database. Soft character guidance only — never hard limits. Sleek Apple-style animations. Human-crafted.';
   } else if (path.includes('applevaultdesk')) {
     title = 'Apple Vault Desk — rankvault';
     description = 'Refined multi-file drop. Free reorder, shared title and caption, per-file notes, accent color, live Discord-style preview, staggered Apple springs. Soft size warnings only — never hard limits. Human-crafted.';

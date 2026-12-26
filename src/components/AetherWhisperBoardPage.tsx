@@ -17,32 +17,22 @@ export default function AetherWhisperBoardPage() {
   const [posting, setPosting] = useState(false);
   const [note, setNote] = useState('');
 
-  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || 'https://tqfocdktvjuwoiyfgesb.supabase.co';
-  const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
-
   useEffect(() => {
     fetchWhispers();
   }, []);
 
   async function fetchWhispers() {
-    if (!supabaseKey) {
-      setNote('Supabase key missing — whispers will appear once configured.');
-      return;
-    }
     try {
-      const res = await fetch(`${supabaseUrl}/rest/v1/whispers?select=*&order=created_at.desc&limit=32`, {
-        headers: {
-          apikey: supabaseKey,
-          Authorization: `Bearer ${supabaseKey}`,
-        },
-      });
+      const res = await fetch('/api/whisper');
       if (res.ok) {
         const data = await res.json();
-        setWhispers(data || []);
+        setWhispers(Array.isArray(data) ? data : []);
+      } else {
+        setNote('Could not load whispers.');
       }
     } catch (e) {
       console.error(e);
-      setNote('Could not load whispers.');
+      setNote('Network quiet for a moment.');
     }
   }
 
@@ -56,21 +46,12 @@ export default function AetherWhisperBoardPage() {
       setNote('Soft note: keep under 280 characters for best performance.');
       return;
     }
-    if (!supabaseKey) {
-      setNote('Configuration needed for posting.');
-      return;
-    }
     setPosting(true);
     setNote('');
     try {
-      const res = await fetch(`${supabaseUrl}/rest/v1/whispers`, {
+      const res = await fetch('/api/whisper', {
         method: 'POST',
-        headers: {
-          apikey: supabaseKey,
-          Authorization: `Bearer ${supabaseKey}`,
-          'Content-Type': 'application/json',
-          Prefer: 'return=minimal',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ body: trimmed, accent }),
       });
       if (res.ok) {
@@ -78,7 +59,8 @@ export default function AetherWhisperBoardPage() {
         setNote('Whisper placed quietly.');
         fetchWhispers();
       } else {
-        setNote('Could not place whisper.');
+        const err = await res.json().catch(() => ({}));
+        setNote(err.error || 'Could not place whisper.');
       }
     } catch {
       setNote('Network quiet for a moment.');
@@ -163,7 +145,7 @@ export default function AetherWhisperBoardPage() {
                 </motion.div>
               ))}
             </AnimatePresence>
-            {whispers.length === 0 && !note.includes('missing') && (
+            {whispers.length === 0 && (
               <p className="text-center text-neutral-600 text-sm py-12">No whispers yet. Place the first quiet voice.</p>
             )}
           </div>

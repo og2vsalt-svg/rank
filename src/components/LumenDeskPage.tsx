@@ -17,13 +17,13 @@ export default function LumenDeskPage() {
     e.preventDefault();
     setDragging(false);
     const dropped = Array.from(e.dataTransfer.files);
-    if (dropped.length) setFiles(prev => [...prev, ...dropped].slice(0, 12));
+    if (dropped.length) setFiles(prev => [...prev, ...dropped]);
   }, []);
 
   const onChoose = (e: React.ChangeEvent<HTMLInputElement>) => {
     const list = e.target.files;
     if (!list?.length) return;
-    setFiles(prev => [...prev, ...Array.from(list)].slice(0, 12));
+    setFiles(prev => [...prev, ...Array.from(list)]);
   };
 
   const shareAll = async () => {
@@ -47,6 +47,8 @@ export default function LumenDeskPage() {
   };
 
   const large = files.filter(f => f.size > 40 * 1024 * 1024).length;
+  const totalSize = files.reduce((s, f) => s + f.size, 0);
+  const sizeWarn = totalSize > 48_000_000 ? 'Large batch — may feel slower while mapping. No hard limits.' : null;
 
   return (
     <div className="min-h-screen pt-28 px-5 pb-20 max-w-2xl mx-auto">
@@ -70,11 +72,11 @@ export default function LumenDeskPage() {
           className={`glass rounded-[2rem] p-12 text-center border-2 border-dashed cursor-pointer transition-colors ${dragging ? 'border-[#0A84FF] bg-white/8' : 'border-white/12'}`}
         >
           <input ref={inputRef} type="file" multiple className="hidden" onChange={onChoose} />
-          <p className="text-neutral-300 text-sm">{files.length ? `${files.length} file(s) ready` : 'Drop files or click to choose (up to 12)'}</p>
+          <p className="text-neutral-300 text-sm">{files.length ? `${files.length} file(s) ready` : 'Drop files or click to choose'}</p>
         </div>
 
-        {large > 0 && (
-          <p className="text-amber-400/90 text-xs text-center">{large} large file(s) — may feel slow while uploading. No hard limit.</p>
+        {(large > 0 || sizeWarn) && (
+          <p className="text-amber-400/90 text-xs text-center">{sizeWarn || `${large} large file(s) — may feel slow while uploading. No hard limit.`}</p>
         )}
 
         {files.length > 0 && (

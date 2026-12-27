@@ -7,6 +7,7 @@ Every share link ships with polished Discord embeds.
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
 ## Features
+- **Silk Canvas**: refined multi-file canvas with living accent, staggered Apple springs, per-item notes, image previews in a soft grid, live Discord-ready links, soft size warnings only, quiet recent board — distinct spatial arrangement
 - **Lumen Silk Vault**: refined silk-lumen multi-file vault with living accent, staggered Apple springs, soft size warnings only, Discord-ready links, and quiet recent board
 - **Quiet Prism Board**: refined live board of recent public shares with staggered Apple springs, living accent, soft presence only — distinct from Pulse, quiet recent arrivals with Discord-ready links
 - **Silk Atlas**: refined atlas-style file hosting with living cards, shared title, per-item notes, staggered Apple springs, live Discord-ready links, soft size warnings only, quiet recent charts

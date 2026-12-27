@@ -7,6 +7,7 @@ Every share link ships with polished Discord embeds.
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
 ## Features
+- **Silk Folio**: curated multi-file collections with shared title and caption, living accent, per-item notes, staggered Apple springs, live Discord-ready links, soft size warnings only, quiet recent board
 - **Quiet Echo**: pure text-note desk. Compose a short echo with living accent, publish as Discord-ready share, Apple springs, soft notes only
 - **Silk Atelier**: refined multi-file drop with shared title, living accent, per-item notes, image previews, staggered Apple springs, live Discord-ready links, soft size warnings only
 - **Aether Quiet Lumen**: refined multi-file lumen drift with shared title, living accent, per-item notes, staggered Apple springs, live Discord-ready links, soft size warnings only, quiet recent board

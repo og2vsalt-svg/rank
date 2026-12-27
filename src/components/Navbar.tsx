@@ -20,6 +20,12 @@ export default function Navbar() {
         </button>
         <nav className="flex items-center gap-1 text-[13px] overflow-x-auto">
           <button
+            onClick={() => navigate('silkfolio')}
+            className="px-3 py-1.5 rounded-full bg-[#AF52DE]/15 text-[#AF52DE] hover:bg-[#AF52DE]/25 transition whitespace-nowrap font-medium"
+          >
+            Folio
+          </button>
+          <button
             onClick={() => navigate('quietecho')}
             className="px-3 py-1.5 rounded-full bg-[#64D2FF]/15 text-[#64D2FF] hover:bg-[#64D2FF]/25 transition whitespace-nowrap font-medium"
           >

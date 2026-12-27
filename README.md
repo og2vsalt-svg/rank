@@ -7,6 +7,7 @@ Every share link ships with polished Discord embeds.
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
 ## Features
+- **Quiet Prism Board**: refined live board of recent public shares with staggered Apple springs, living accent, soft presence only — distinct from Pulse, quiet recent arrivals with Discord-ready links
 - **Silk Atlas**: refined atlas-style file hosting with living cards, shared title, per-item notes, staggered Apple springs, live Discord-ready links, soft size warnings only, quiet recent charts
 - **Lumen Relay**: sequential multi-file relay with shared pulse note, living accent, per-item captions, staggered Apple springs, live Discord-ready links, soft size warnings only, quiet recent board — distinct sequential flow
 - **Link Garden**: curated multi-link shelves with shared title, living accent, per-link notes, staggered Apple springs, live Discord-ready HTML shares, soft notes only — distinct from file vaults

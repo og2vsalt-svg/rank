@@ -100,7 +100,7 @@ export default function QuietAuroraDriftPage() {
         >
           <p className="text-[#64D2FF] text-sm tracking-wide mb-3">quiet aurora drift</p>
           <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-5 leading-[1.02]">files that drift<br />through quiet aurora.</h1>
-          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Name the drift, shape the embed caption and accent, then drop local files. They settle as soft drifting aurora bands with gentle color shifts and staggered Apple-style springs on frosted glass. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting.</p>
+          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Name the drift, shape the embed caption and accent, then drop local files. They settle as soft drifting aurora bands with gentle color shifts and staggered Apple-style springs on frosted glass. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, </p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-8 mb-10">

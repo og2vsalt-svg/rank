@@ -87,7 +87,7 @@ export default function QuietJournalPage() {
           <p className="text-[13px] font-medium tracking-wide text-[#FF9F0A] mb-2">Quiet Journal</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Pages that hold still.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Write a quiet entry. Optionally drop local files to bind alongside the words. Soft Apple-style springs settle everything into place. Publish to the database for polished Discord embeds on every link. Soft size warnings only. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Write a quiet entry. Optionally drop local files to bind alongside the words. Soft Apple-style springs settle everything into place. Publish to the database for polished Discord embeds on every link. Soft size warnings only. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div className="space-y-4 mb-6">

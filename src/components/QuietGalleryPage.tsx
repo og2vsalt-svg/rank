@@ -76,7 +76,7 @@ export default function QuietGalleryPage() {
           <p className="text-[13px] font-medium tracking-wide text-[#30D158] mb-2">Quiet Gallery</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">A living wall of quiet pieces.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files into a refined gallery. Images settle into a soft masonry wall with Apple-style springs. Add captions to each piece and a shared note. Every link arrives with a polished Discord embed. Soft size warnings only. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a refined gallery. Images settle into a soft masonry wall with Apple-style springs. Add captions to each piece and a shared note. Every link arrives with a polished Discord embed. Soft size warnings only. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

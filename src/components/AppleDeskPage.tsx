@@ -79,7 +79,7 @@ export default function AppleDeskPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Apple Desk</p>
           <h1 className="text-[28px] font-semibold tracking-tight mb-3">Notes and files, quietly.</h1>
           <p className="text-neutral-400 text-[14px] leading-relaxed mb-6">
-            A still desk. Write a short note or drop a local file. Notes settle into the whispers table. Files upload to storage and public_shares. Every share link carries a professional Discord embed. Soft spring animations, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain. No traces of boosting.
+            A still desk. Write a short note or drop a local file. Notes settle into the whispers table. Files upload to storage and public_shares. Every share link carries a professional Discord embed. Soft spring animations, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain.
           </p>
 
           <textarea

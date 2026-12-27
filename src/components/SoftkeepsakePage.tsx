@@ -115,7 +115,7 @@ export default function SoftkeepsakePage() {
         >
           <p className="text-[11px] tracking-[0.22em] uppercase mb-3" style={{ color: glowColor }}>softkeepsake</p>
           <h1 className="text-4xl font-semibold tracking-tight">softkeepsake</h1>
-          <p className="text-neutral-400 mt-3 max-w-2xl">A quiet keepsake chest for what you carry. Drop one or many local files with a shared title, caption, personal dedication, and soft violet accent. Glass cards float and settle with spring motion on deep navy. Lands in storage and public_shares. Discord unfurls a polished card on every link. Large drops warned, never refused. All prior desks remain fully intact. No traces of boosting.</p>
+          <p className="text-neutral-400 mt-3 max-w-2xl">A quiet keepsake chest for what you carry. Drop one or many local files with a shared title, caption, personal dedication, and soft violet accent. Glass cards float and settle with spring motion on deep navy. Lands in storage and public_shares. Discord unfurls a polished card on every link. Large drops warned, never refused. All prior desks remain fully intact.</p>
           {focus ? (
             <motion.article
               initial={{ opacity: 0, scale: 0.98 }}

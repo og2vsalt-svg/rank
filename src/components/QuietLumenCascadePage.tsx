@@ -80,7 +80,7 @@ export default function QuietLumenCascadePage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Lumen Cascade</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Files as cascading light particles.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files into a quiet lumen cascade. They fall as soft light particles that gently settle and drift into a quiet veil with staggered Apple-style springs on frosted glass. Shared cascade note, per-particle notes, live image previews, warm gold accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a quiet lumen cascade. They fall as soft light particles that gently settle and drift into a quiet veil with staggered Apple-style springs on frosted glass. Shared cascade note, per-particle notes, live image previews, warm gold accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact.
           </p>
 
           <div

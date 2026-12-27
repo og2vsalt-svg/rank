@@ -32,7 +32,7 @@ export default function PublicgalleryPage() {
           <p className="text-[12px] uppercase tracking-[0.18em] text-white/40">publicgallery</p>
           <h1 className="mt-2 text-[36px] font-semibold tracking-[-0.045em]">recent public shares</h1>
           <p className="mt-3 text-[15.5px] leading-relaxed text-white/65">
-            A quiet look at files recently shared into the public_shares table. Different from the local vault — these live in the database and storage. Spring motion, glass surfaces, polished Discord embeds on every link. Large files warned only. Prior desks remain fully functional. No traces of boosting.
+            A quiet look at files recently shared into the public_shares table. Different from the local vault — these live in the database and storage. Spring motion, glass surfaces, polished Discord embeds on every link. Large files warned only. Prior desks remain fully functional.
           </p>
         </motion.div>
 

@@ -167,7 +167,7 @@ export default function QuietLumenGrovePage() {
           </div>
 
           <p className="mt-16 text-center text-xs text-neutral-600">
-            local-first · {pretty(usedBytes)} used · soft warnings only · all prior features remain fully intact · no traces of boosting
+            local-first · {pretty(usedBytes)} used · soft warnings only · all prior features remain fully intact
           </p>
         </motion.div>
       </div>

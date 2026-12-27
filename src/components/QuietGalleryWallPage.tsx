@@ -32,7 +32,7 @@ export default function QuietGalleryWallPage() {
           <p className="text-[13px] font-medium tracking-wide text-[#BF5AF2] mb-2">Quiet Gallery Wall</p>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white mb-3">A living wall of shares.</h1>
           <p className="text-neutral-400 text-[15.5px] max-w-xl mx-auto leading-relaxed">
-            Immersive staggered wall of public shares. Search and open any. Soft Apple-style springs, frosted glass, live image previews where available. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from a pure file vault. All prior features remain fully intact. No traces of boosting.
+            Immersive staggered wall of public shares. Search and open any. Soft Apple-style springs, frosted glass, live image previews where available. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from a pure file vault. All prior features remain fully intact.
           </p>
         </motion.div>
 

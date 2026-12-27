@@ -81,7 +81,7 @@ export default function QuietNadirPage() {
           transition={{ delay: 0.1 }}
           className="text-neutral-400 mb-10"
         >
-          Drop local files. They settle downward into the quiet depth as still frosted glass stones with gentle spring motion. Individual notes or a shared caption. Batch-publish to the database with polished Discord embeds. Soft size warnings only. No hard limits. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+          Drop local files. They settle downward into the quiet depth as still frosted glass stones with gentle spring motion. Individual notes or a shared caption. Batch-publish to the database with polished Discord embeds. Soft size warnings only. No hard limits. Human-crafted Apple-style pacing. All prior desks remain fully intact.
         </motion.p>
 
         <motion.div

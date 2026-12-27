@@ -94,7 +94,7 @@ export default function SoftQuietOrbitPage() {
             set files into a quiet orbit
           </h1>
           <p className="text-neutral-400 text-sm leading-relaxed mb-10 relative">
-            Drop local files as soft glass orbs that drift in orbital paths. Each can carry its own quiet note or share a collective caption and accent. Orbs settle and circle with spring motion. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drop local files as soft glass orbs that drift in orbital paths. Each can carry its own quiet note or share a collective caption and accent. Orbs settle and circle with spring motion. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
 
           <div

@@ -113,7 +113,7 @@ export default function AuroraNexusPage() {
           </h1>
           <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">
             Multi-file drop with a live Discord embed preview. Staggered Apple-style springs on frosted glass.
-            Soft size warnings only — nothing is blocked. Human-crafted, no boosting.
+            Soft size warnings only — nothing is blocked. Human-crafted, 
           </p>
         </motion.div>
 

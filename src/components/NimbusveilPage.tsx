@@ -96,7 +96,7 @@ export default function NimbusveilPage() {
           <p className="text-[12px] uppercase tracking-[0.18em] text-white/40">nimbusveil</p>
           <h1 className="mt-2 text-[36px] font-semibold tracking-[-0.045em]">float what you carry behind a soft veil of glass</h1>
           <p className="mt-3 text-[15.5px] leading-relaxed text-white/65">
-            Living nimbus of glass orbs that drift and breathe with spring motion. Drop local files with a shared note and accent. They enter storage and the public_shares table. Recent public drops settle into the veil. Every share link unfurls a polished Discord card. Large batches warned only for possible slowness. No hard limits. All prior desks remain fully intact. No traces of boosting.
+            Living nimbus of glass orbs that drift and breathe with spring motion. Drop local files with a shared note and accent. They enter storage and the public_shares table. Recent public drops settle into the veil. Every share link unfurls a polished Discord card. Large batches warned only for possible slowness. No hard limits. All prior desks remain fully intact.
           </p>
         </motion.div>
 

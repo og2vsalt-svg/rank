@@ -59,7 +59,7 @@ export default function SoftGlintPage() {
           <p className="text-[12px] uppercase tracking-[0.2em] text-white/40">softglint</p>
           <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.04em]">catch a glint. share the light.</h1>
           <p className="mt-3 text-[15.5px] leading-relaxed text-white/65">
-            Drop one or many local files. They land in storage and public_shares with a soft shimmering accent. Every share link unfurls a polished Discord card. Large drops receive only a gentle warning of possible slowness — never refused. All prior desks remain fully intact. No traces of boosting.
+            Drop one or many local files. They land in storage and public_shares with a soft shimmering accent. Every share link unfurls a polished Discord card. Large drops receive only a gentle warning of possible slowness — never refused. All prior desks remain fully intact.
           </p>
         </motion.div>
 

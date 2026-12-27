@@ -79,7 +79,7 @@ export default function SoftVaultPage() {
           <p className="text-[13px] font-medium tracking-[0.22em] uppercase mb-3" style={{ color: accent }}>Soft Vault</p>
           <h1 className="text-[44px] sm:text-[52px] font-semibold tracking-tight leading-tight mb-4">A quiet place for what you carry.</h1>
           <p className="text-neutral-400 text-[17px] leading-relaxed max-w-2xl mx-auto">
-            Drop local files into a refined vault. They land in storage and the public_shares table with your note and accent. Recent public drops settle as soft glass cards that lift with spring motion. Every share link unfurls a polished Discord card. Large batches warned only for possible slowness — never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drop local files into a refined vault. They land in storage and the public_shares table with your note and accent. Recent public drops settle as soft glass cards that lift with spring motion. Every share link unfurls a polished Discord card. Large batches warned only for possible slowness — never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
         </motion.div>
 

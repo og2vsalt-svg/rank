@@ -96,7 +96,7 @@ export default function SoftCurrentDeskPage() {
             let it flow.<br />carry what you want.
           </h1>
           <p className="text-neutral-400 text-sm leading-relaxed mb-10">
-            Drop one or many local files. Give each its own quiet note or share a current caption. Soft glass tiles drift with spring motion. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness — never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drop one or many local files. Give each its own quiet note or share a current caption. Soft glass tiles drift with spring motion. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness — never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
 
           <div

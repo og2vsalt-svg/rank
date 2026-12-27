@@ -84,7 +84,7 @@ export default function SoftLumenHaloPage() {
             arrange what you carry in a quiet halo.
           </h1>
           <p className="text-neutral-400 text-sm leading-relaxed mb-8">
-            Drop several local files. Give each its own quiet note. Soft glass cards orbit with spring motion. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness — never refused. All prior desks remain fully intact. No traces of boosting.
+            Drop several local files. Give each its own quiet note. Soft glass cards orbit with spring motion. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness — never refused. All prior desks remain fully intact.
           </p>
 
           <div

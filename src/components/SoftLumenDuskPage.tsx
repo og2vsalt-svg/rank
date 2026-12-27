@@ -109,7 +109,7 @@ export default function SoftLumenDuskPage() {
           <p className="text-xs uppercase tracking-[0.2em] text-white/50 mb-2">softlumendusk</p>
           <h1 className="text-3xl font-semibold tracking-tight mb-2">files settle under a quiet dusk light</h1>
           <p className="text-sm text-neutral-400 leading-relaxed mb-6">
-            Drop one or many local files with a shared title, caption, and accent light. Soft fading glows breathe and settle across frosted glass with spring motion. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Drop one or many local files with a shared title, caption, and accent light. Soft fading glows breathe and settle across frosted glass with spring motion. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <label className="block mb-4">

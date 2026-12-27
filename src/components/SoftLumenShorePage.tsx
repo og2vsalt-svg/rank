@@ -104,7 +104,7 @@ export default function SoftLumenShorePage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Soft Lumen Shore</p>
           <h1 className="text-[28px] font-semibold tracking-tight mb-3">Files settle like light on water.</h1>
           <p className="text-neutral-400 text-[14px] leading-relaxed mb-6">
-            A quiet shore. Drop one or many local files with a shared title and caption. Each card floats gently with spring motion on frosted glass, accented by soft waves. Files upload to storage and the public_shares table. Share links unfurl with polished Discord embeds. Large files receive only a gentle warning of slowness. All prior desks remain fully intact. No traces of boosting.
+            A quiet shore. Drop one or many local files with a shared title and caption. Each card floats gently with spring motion on frosted glass, accented by soft waves. Files upload to storage and the public_shares table. Share links unfurl with polished Discord embeds. Large files receive only a gentle warning of slowness. All prior desks remain fully intact.
           </p>
 
           <input

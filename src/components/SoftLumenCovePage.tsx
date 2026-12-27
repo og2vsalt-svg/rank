@@ -55,7 +55,7 @@ export default function SoftLumenCovePage() {
           <p className="text-[12px] uppercase tracking-[0.18em] text-white/40">softlumencove</p>
           <h1 className="mt-2 text-[36px] font-semibold tracking-[-0.045em] leading-tight">quiet cove of shared light</h1>
           <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-white/55">
-            A sheltered cove where soft light gathers around what you set down. Drop local files or leave a quiet note. Each settles into storage and the public_shares table with polished Discord embeds on every link. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            A sheltered cove where soft light gathers around what you set down. Drop local files or leave a quiet note. Each settles into storage and the public_shares table with polished Discord embeds on every link. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
         </motion.div>
 

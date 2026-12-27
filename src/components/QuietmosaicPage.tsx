@@ -83,7 +83,7 @@ export default function QuietmosaicPage() {
           <p className="text-[12px] uppercase tracking-[0.16em] text-white/45">quietmosaic</p>
           <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.04em]">soft overlapping mosaic tiles</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-white/60">
-            Quiet floating tiles that gently drift and overlap with your accent color. Multi-file drop with a shared note. Each file lands in storage and the public_shares table. Professional Discord embeds on every share link. Large files warned, never refused. Prior features preserved. No traces of boosting.
+            Quiet floating tiles that gently drift and overlap with your accent color. Multi-file drop with a shared note. Each file lands in storage and the public_shares table. Professional Discord embeds on every share link. Large files warned, never refused. Prior features preserved.
           </p>
         </motion.div>
 

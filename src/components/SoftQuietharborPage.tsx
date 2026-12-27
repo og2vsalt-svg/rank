@@ -94,7 +94,7 @@ export default function SoftQuietharborPage() {
           <p className="text-[12px] uppercase tracking-[0.16em] text-white/45">soft quiet harbor</p>
           <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.04em]">moor what you carry in the quiet harbor</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-white/60">
-            Multi-file local upload where soft floating buoys drift and settle with spring motion on frosted glass. Shared note and accent. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Multi-file local upload where soft floating buoys drift and settle with spring motion on frosted glass. Shared note and accent. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
         </motion.div>
 

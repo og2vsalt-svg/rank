@@ -91,7 +91,7 @@ export default function CentralVaultPage() {
         >
           <p className="text-[#0A84FF] text-sm tracking-wide mb-3">central vault</p>
           <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-5 leading-[1.02]">the quiet center<br />for every file.</h1>
-          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Drop anything. Local files upload straight to the share database and become permanent, Discord-ready links with polished embeds. Soft size warnings only — no hard limits, no boosting. Apple-style springs on frosted glass throughout.</p>
+          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Drop anything. Local files upload straight to the share database and become permanent, Discord-ready links with polished embeds. Soft size warnings only — no hard limits,  Apple-style springs on frosted glass throughout.</p>
         </motion.div>
 
         <motion.div

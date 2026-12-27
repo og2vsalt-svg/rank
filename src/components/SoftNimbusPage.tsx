@@ -54,7 +54,7 @@ export default function SoftNimbusPage() {
           <p className="text-[12px] uppercase tracking-[0.2em] text-white/40">softnimbus</p>
           <h1 className="mt-2 text-[40px] font-semibold tracking-[-0.05em] leading-none">quiet nimbus of shared light</h1>
           <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-white/60">
-            Soft floating orbs of public shares that gently drift and breathe in your accent color, like a quiet nimbus gathering what you set down. Multi-file drop with shared note. Spring motion, glass surfaces, polished Discord embeds on every link. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved. No traces of boosting.
+            Soft floating orbs of public shares that gently drift and breathe in your accent color, like a quiet nimbus gathering what you set down. Multi-file drop with shared note. Spring motion, glass surfaces, polished Discord embeds on every link. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved.
           </p>
         </motion.div>
 

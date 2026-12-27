@@ -67,7 +67,7 @@ export default function SoftQuietLumenPage() {
           <p className="text-[#FFD60A] text-sm font-medium mb-2 tracking-wide">soft quiet lumen</p>
           <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight mb-3 leading-tight">let files glow into place.</h1>
           <p className="text-neutral-400 text-sm mb-8 leading-relaxed">
-            Drop local files into a soft lumen of light. Shared caption and warm accent. Soft pulsing glow and spring motion on frosted glass. Each file lands in storage and public_shares. Every link unfurls a polished Discord embed. Large drops gently warned about possible slowness, never refused. All prior desks remain fully intact. No traces of boosting.
+            Drop local files into a soft lumen of light. Shared caption and warm accent. Soft pulsing glow and spring motion on frosted glass. Each file lands in storage and public_shares. Every link unfurls a polished Discord embed. Large drops gently warned about possible slowness, never refused. All prior desks remain fully intact.
           </p>
 
           <div

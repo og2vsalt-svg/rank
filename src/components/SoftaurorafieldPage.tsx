@@ -110,7 +110,7 @@ export default function SoftaurorafieldPage() {
         >
           <p className="text-[11px] tracking-[0.22em] uppercase text-[#7dd3fc] mb-3">aurora field</p>
           <h1 className="text-4xl font-semibold tracking-tight">softaurorafield</h1>
-          <p className="text-neutral-400 mt-3 max-w-xl">A quiet aurora field for what you carry. Drop a local file with a title, caption, and accent. Soft light ribbons drift, pulse, and settle with spring motion on deep navy glass. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. All prior desks remain fully intact. No traces of boosting.</p>
+          <p className="text-neutral-400 mt-3 max-w-xl">A quiet aurora field for what you carry. Drop a local file with a title, caption, and accent. Soft light ribbons drift, pulse, and settle with spring motion on deep navy glass. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. All prior desks remain fully intact.</p>
           {focus ? (
             <motion.article
               initial={{ opacity: 0, y: 12 }}

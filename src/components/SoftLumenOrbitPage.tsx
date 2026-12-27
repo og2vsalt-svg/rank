@@ -79,7 +79,7 @@ export default function SoftLumenOrbitPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Soft Lumen Orbit</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-3">Orbits of shared light.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8">
-            Soft orbs of your accent gently orbit a quiet center. Drop local files or leave a note — they upload to storage and public_shares. Every share link carries a polished Discord embed. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Soft orbs of your accent gently orbit a quiet center. Drop local files or leave a note — they upload to storage and public_shares. Every share link carries a polished Discord embed. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <textarea

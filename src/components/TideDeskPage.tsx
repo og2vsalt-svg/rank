@@ -79,7 +79,7 @@ export default function TideDeskPage() {
           <p className="text-[13px] font-medium tracking-[0.22em] uppercase mb-3" style={{ color: accent }}>Tide Desk</p>
           <h1 className="text-[44px] sm:text-[52px] font-semibold tracking-tight leading-tight mb-4">Let the quiet tide carry what you hold.</h1>
           <p className="text-neutral-400 text-[17px] leading-relaxed max-w-2xl mx-auto">
-            Drop local files onto a still shore. They settle as glass cards that rise and fall with gentle spring motion, like a quiet tide in your accent. Shared note. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops warned, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drop local files onto a still shore. They settle as glass cards that rise and fall with gentle spring motion, like a quiet tide in your accent. Shared note. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops warned, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
         </motion.div>
 

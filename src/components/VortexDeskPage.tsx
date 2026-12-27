@@ -80,7 +80,7 @@ export default function VortexDeskPage() {
           <p className="text-sm mb-2 tracking-wide" style={{ color: accent }}>vortexdesk</p>
           <h1 className="text-3xl font-semibold mb-3 tracking-tight">a living spiral of what you carry.</h1>
           <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-            Drop local files. They arrange as floating glass orbs in a gentle vortex with spring motion. Shared note and accent tint every share. Every share link unfurls a polished Discord card. Large batches warned only for possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drop local files. They arrange as floating glass orbs in a gentle vortex with spring motion. Shared note and accent tint every share. Every share link unfurls a polished Discord card. Large batches warned only for possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
           <div className="flex items-center gap-3 mb-4">
             <label className="text-xs text-neutral-500">accent</label>

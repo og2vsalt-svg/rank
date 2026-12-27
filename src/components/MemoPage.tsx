@@ -91,7 +91,7 @@ export default function MemoPage() {
           <p className="mt-3 text-[15.5px] leading-relaxed text-white/65">
             Record a memo right in the browser. When you stop, it becomes a file that lands in storage and the public_shares table.
             The link unfurls a polished Discord card. Soft warning only if the recording runs long. No hard limits.
-            Prior desks stay intact. No traces of boosting.
+            Prior desks stay intact.
           </p>
         </motion.div>
 

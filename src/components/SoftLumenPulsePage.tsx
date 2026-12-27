@@ -82,7 +82,7 @@ export default function SoftLumenPulsePage() {
           <p className="text-[13px] font-medium tracking-[0.2em] uppercase mb-2" style={{ color: accent }}>Soft Lumen Pulse</p>
           <h1 className="text-[40px] font-semibold tracking-tight text-white mb-3">Let it pulse with what you carry.</h1>
           <p className="text-neutral-400 text-[16px] leading-relaxed max-w-xl mx-auto">
-            Drop local files into a living pulse of soft glass. They rise and breathe with spring motion in your accent. Shared note. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops warned, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drop local files into a living pulse of soft glass. They rise and breathe with spring motion in your accent. Shared note. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops warned, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
         </motion.div>
 

@@ -65,7 +65,7 @@ export default function SoftGlassRiverPage() {
             let it flow down the quiet river.
           </h1>
           <p className="text-neutral-400 text-lg max-w-2xl mb-10 leading-relaxed">
-            Drop local files into a living river of glass. Soft tiles drift downstream with spring motion in your accent. Each lands in the database with a polished Discord embed. Large drops gently warned about possible slowness, never refused. All prior desks remain fully intact. No traces of boosting.
+            Drop local files into a living river of glass. Soft tiles drift downstream with spring motion in your accent. Each lands in the database with a polished Discord embed. Large drops gently warned about possible slowness, never refused. All prior desks remain fully intact.
           </p>
         </motion.div>
 

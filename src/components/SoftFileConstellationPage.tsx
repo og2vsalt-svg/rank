@@ -89,7 +89,7 @@ export default function SoftFileConstellationPage() {
             form a quiet constellation of files
           </h1>
           <p className="text-neutral-400 text-sm leading-relaxed mb-10">
-            Drop several local files. Each can carry its own quiet note, or share a collective caption. Soft glass panels rise with spring motion. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drop several local files. Each can carry its own quiet note, or share a collective caption. Soft glass panels rise with spring motion. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
 
           <div

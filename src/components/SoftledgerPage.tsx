@@ -115,7 +115,7 @@ export default function SoftledgerPage() {
           <p className="text-[12px] uppercase tracking-[0.16em] text-white/45">softledger</p>
           <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.04em]">quiet ledger of light for what you keep</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-white/60">
-            Write a note first, optionally attach files. Soft vertical columns of light that gently rise and settle in your color, spring motion, glass surfaces. Notes and files land in storage and the public_shares table. Professional Discord embeds on every link. Large files warned, never refused. Prior features preserved. No traces of boosting.
+            Write a note first, optionally attach files. Soft vertical columns of light that gently rise and settle in your color, spring motion, glass surfaces. Notes and files land in storage and the public_shares table. Professional Discord embeds on every link. Large files warned, never refused. Prior features preserved.
           </p>
         </motion.div>
 

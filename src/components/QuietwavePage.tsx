@@ -92,7 +92,7 @@ export default function QuietwavePage() {
           <p className="text-[12px] uppercase tracking-[0.18em] text-white/40">quietwave</p>
           <h1 className="mt-2 text-[36px] font-semibold tracking-[-0.045em]">quiet rising waves for what you carry</h1>
           <p className="mt-3 text-[15.5px] leading-relaxed text-white/65">
-            Soft layered waves that gently rise and fall at the base with your accent color. Multi-file drop, shared note, spring-loaded glass surfaces. Every file lands in storage and the public_shares table. Professional Discord embeds on every link. Large batches only warned for possible slowness. No hard limits. Prior desks preserved. No traces of boosting.
+            Soft layered waves that gently rise and fall at the base with your accent color. Multi-file drop, shared note, spring-loaded glass surfaces. Every file lands in storage and the public_shares table. Professional Discord embeds on every link. Large batches only warned for possible slowness. No hard limits. Prior desks preserved.
           </p>
         </motion.div>
 

@@ -68,7 +68,7 @@ export default function AetherLumenDeskPage() {
           <p className="text-[13px] font-medium tracking-wide text-[#BF5AF2] mb-2 relative">Aether Lumen Desk</p>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-3 text-white relative">Quiet lumen desk.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8 relative">
-            Drop local files onto a quiet lumen desk. Shared caption and accent. Soft glowing light settles each file with spring motion on frosted glass. Soft size warnings only. Polished Discord embeds on every link. Human-crafted Apple-style spring animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files onto a quiet lumen desk. Shared caption and accent. Soft glowing light settles each file with spring motion on frosted glass. Soft size warnings only. Polished Discord embeds on every link. Human-crafted Apple-style spring animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

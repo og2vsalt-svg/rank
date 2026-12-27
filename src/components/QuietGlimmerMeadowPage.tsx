@@ -78,7 +78,7 @@ export default function QuietGlimmerMeadowPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Glimmer Meadow</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Files as soft glowing petals.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files into a quiet glimmer meadow. They settle as soft glowing petals that gently drift and catch warm light with staggered Apple-style springs on frosted glass. Shared meadow note, per-petal notes, live image previews, warm gold accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a quiet glimmer meadow. They settle as soft glowing petals that gently drift and catch warm light with staggered Apple-style springs on frosted glass. Shared meadow note, per-petal notes, live image previews, warm gold accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact.
           </p>
 
           <div

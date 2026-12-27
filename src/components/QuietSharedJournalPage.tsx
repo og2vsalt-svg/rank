@@ -98,7 +98,7 @@ export default function QuietSharedJournalPage() {
           transition={{ delay: 0.1 }}
           className="text-neutral-400 mb-10"
         >
-          Dated quiet entries that live in the browser and can be published as one share. Optional file attachment on the latest entry. Spring-animated frosted glass, polished Discord embeds. Soft size warnings only. No hard limits. All prior desks remain fully intact. No traces of boosting.
+          Dated quiet entries that live in the browser and can be published as one share. Optional file attachment on the latest entry. Spring-animated frosted glass, polished Discord embeds. Soft size warnings only. No hard limits. All prior desks remain fully intact.
         </motion.p>
 
         <motion.div layout className="glass rounded-3xl p-6 mb-6" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>

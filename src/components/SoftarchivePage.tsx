@@ -68,7 +68,7 @@ export default function SoftarchivePage() {
           <p className="text-[12px] uppercase tracking-[0.16em] text-white/45">softarchive</p>
           <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.04em]">a quiet archive of what has been shared</h1>
           <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-white/60">
-            Search the public record or drop local files into the archive. Soft layered bands of light that gently drift and settle in your color, like quiet shelves of a still library. Spring motion, glass surfaces, polished Discord embeds on every link. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved. No traces of boosting.
+            Search the public record or drop local files into the archive. Soft layered bands of light that gently drift and settle in your color, like quiet shelves of a still library. Spring motion, glass surfaces, polished Discord embeds on every link. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved.
           </p>
         </motion.div>
 

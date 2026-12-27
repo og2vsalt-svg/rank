@@ -100,7 +100,7 @@ export default function QuietEchoWeavePage() {
         >
           <p className="text-[#5AC8FA] text-sm tracking-wide mb-3">quiet echo weave</p>
           <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-5 leading-[1.02]">files that weave<br />through quiet echoes.</h1>
-          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Name the weave, shape the embed caption and accent, then drop local files. They settle as floating cards on a soft horizontal timeline with gentle connecting threads. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting.</p>
+          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Name the weave, shape the embed caption and accent, then drop local files. They settle as floating cards on a soft horizontal timeline with gentle connecting threads. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, </p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-8 mb-10">

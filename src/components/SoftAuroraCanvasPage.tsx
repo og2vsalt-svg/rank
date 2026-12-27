@@ -77,7 +77,7 @@ export default function SoftAuroraCanvasPage() {
           <p className="text-[12px] uppercase tracking-[0.18em] mb-2" style={{ color: accent }}>soft aurora canvas</p>
           <h1 className="text-3xl font-semibold mb-3 tracking-tight">quiet aurora bands for what you carry.</h1>
           <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-            Multi-file drop with a shared note and soft accent. Gentle flowing bands of aurora light that undulate and settle in your color. Spring motion, glass surfaces, polished Discord embeds on every link. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved. No traces of boosting.
+            Multi-file drop with a shared note and soft accent. Gentle flowing bands of aurora light that undulate and settle in your color. Spring motion, glass surfaces, polished Discord embeds on every link. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved.
           </p>
           <div className="flex gap-3 mb-4">
             <input type="color" value={accent} onChange={e => setAccent(e.target.value)} className="w-12 h-10 rounded-xl border border-white/10 bg-transparent cursor-pointer" />

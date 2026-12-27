@@ -85,7 +85,7 @@ export default function QuietFadePage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Quiet Fade</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-2">A share that gently fades.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8">
-            Drop a local file or write a quiet note. Choose how many hours it lives, then publish to the database. Every link unfurls a polished Discord embed. Soft size warnings only. No hard limits. Human-crafted Apple-style spring motion on frosted glass. All prior desks remain fully intact. No traces of boosting.
+            Drop a local file or write a quiet note. Choose how many hours it lives, then publish to the database. Every link unfurls a polished Discord embed. Soft size warnings only. No hard limits. Human-crafted Apple-style spring motion on frosted glass. All prior desks remain fully intact.
           </p>
 
           <input

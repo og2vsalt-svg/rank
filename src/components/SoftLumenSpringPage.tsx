@@ -87,7 +87,7 @@ export default function SoftLumenSpringPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Soft Lumen Spring</p>
           <h1 className="text-[28px] font-semibold tracking-tight mb-3 text-white">A flowing spring for what you carry.</h1>
           <p className="text-neutral-400 text-[14px] leading-relaxed mb-6">
-            Drop one or many local files with a shared note and accent. Soft streams of light rise and settle with spring motion on deep navy glass. Recent public drops surface as quiet cards along the banks. Lands in storage and public_shares. Discord unfurls a polished card on every link. Large drops warned, never refused. All prior desks remain fully intact. No traces of boosting.
+            Drop one or many local files with a shared note and accent. Soft streams of light rise and settle with spring motion on deep navy glass. Recent public drops surface as quiet cards along the banks. Lands in storage and public_shares. Discord unfurls a polished card on every link. Large drops warned, never refused. All prior desks remain fully intact.
           </p>
 
           <textarea

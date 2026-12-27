@@ -67,7 +67,7 @@ export default function SoftLumenNestPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Soft Lumen Nest</p>
           <h1 className="text-[34px] font-semibold tracking-tight mb-3">A quiet nest for shared light.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-7">
-            Soft floating cards that gently breathe and settle around a still center. Drop local files; each lands in storage and the public_shares table. Share links carry polished Discord embeds. Spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Soft floating cards that gently breathe and settle around a still center. Drop local files; each lands in storage and the public_shares table. Share links carry polished Discord embeds. Spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <div

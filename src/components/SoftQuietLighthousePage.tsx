@@ -70,7 +70,7 @@ export default function SoftQuietLighthousePage() {
           <p className="text-sm mb-2 tracking-wide" style={{ color: accent }}>soft quiet lighthouse</p>
           <h1 className="text-3xl font-semibold mb-3 tracking-tight">guide what you carry into quiet light.</h1>
           <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-            Drop local files as quiet signals. Each becomes a beam that sweeps gently with spring motion. Optional shared note and accent. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drop local files as quiet signals. Each becomes a beam that sweeps gently with spring motion. Optional shared note and accent. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
           <div className="flex items-center gap-3 mb-4">
             <label className="text-xs text-neutral-500">accent</label>

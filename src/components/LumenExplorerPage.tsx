@@ -66,7 +66,7 @@ export default function LumenExplorerPage() {
           <p className="text-[#0A84FF] text-sm tracking-wide mb-3">lumen explorer</p>
           <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-4 leading-[1.02]">browse the living shares.</h1>
           <p className="text-neutral-400 text-lg leading-relaxed max-w-2xl mx-auto">
-            A quiet explorer of recent public shares from the database. Search, filter by type, copy Discord-ready links. Soft size notes only — no hard limits, no boosting. Apple-style springs on frosted glass.
+            A quiet explorer of recent public shares from the database. Search, filter by type, copy Discord-ready links. Soft size notes only — no hard limits,  Apple-style springs on frosted glass.
           </p>
         </motion.div>
 

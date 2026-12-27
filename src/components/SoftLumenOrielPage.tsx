@@ -115,7 +115,7 @@ export default function SoftLumenOrielPage() {
         >
           <p className="text-[11px] tracking-[0.22em] uppercase mb-3" style={{ color: glowColor }}>soft lumen oriel</p>
           <h1 className="text-4xl font-semibold tracking-tight">softlumenoriel</h1>
-          <p className="text-neutral-400 mt-3 max-w-2xl">A quiet oriel of soft light for what you carry. Drop one or many local files with a shared title, caption, and soft violet accent. Glass panes float and settle with spring motion on deep navy, like light gathering in a bay window. Lands in storage and public_shares. Discord unfurls a polished card on every link. Large drops warned, never refused. All prior desks remain fully intact. No traces of boosting.</p>
+          <p className="text-neutral-400 mt-3 max-w-2xl">A quiet oriel of soft light for what you carry. Drop one or many local files with a shared title, caption, and soft violet accent. Glass panes float and settle with spring motion on deep navy, like light gathering in a bay window. Lands in storage and public_shares. Discord unfurls a polished card on every link. Large drops warned, never refused. All prior desks remain fully intact.</p>
           {focus ? (
             <motion.article
               initial={{ opacity: 0, scale: 0.96, y: 12 }}

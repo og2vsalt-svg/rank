@@ -73,7 +73,7 @@ export default function VelvetDriftPage() {
           <p className="text-[#BF5AF2] text-sm tracking-wide mb-3">velvet drift</p>
           <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-4 leading-[1.02]">soft files<br />in gentle drift.</h1>
           <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">
-            Shape a shared title, caption, and accent. Drop local files. They upload to the share database and settle into a living drift with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.
+            Shape a shared title, caption, and accent. Drop local files. They upload to the share database and settle into a living drift with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits,  Prior desks remain untouched.
           </p>
         </motion.div>
 

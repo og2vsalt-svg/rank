@@ -105,7 +105,7 @@ export default function QuietcascadePage() {
           <p className="text-[12px] uppercase tracking-[0.16em] text-white/45">quietcascade</p>
           <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.04em]">quiet cascading ribbons of light for what you carry</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-white/60">
-            Multi-file drop with a shared note and accent color. Soft vertical ribbons of light that gently cascade downward, breathe, and fade in your color, like a quiet waterfall of light. Spring motion, glass surfaces, polished Discord embeds. Each file lands in storage and the public_shares table. Large files warned for possible slowness, never refused. Prior features and desks preserved. No traces of boosting.
+            Multi-file drop with a shared note and accent color. Soft vertical ribbons of light that gently cascade downward, breathe, and fade in your color, like a quiet waterfall of light. Spring motion, glass surfaces, polished Discord embeds. Each file lands in storage and the public_shares table. Large files warned for possible slowness, never refused. Prior features and desks preserved.
           </p>
         </motion.div>
 

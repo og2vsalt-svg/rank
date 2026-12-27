@@ -72,7 +72,7 @@ export default function HelixDeskPage() {
           <p className="text-[13px] font-medium tracking-[0.2em] uppercase mb-2" style={{ color: accent }}>Helix Desk</p>
           <h1 className="text-[40px] font-semibold tracking-tight text-white mb-3">Wind what you carry.</h1>
           <p className="text-neutral-400 text-[16px] leading-relaxed max-w-xl mx-auto">
-            Drop one or many local files with a shared note and accent. They enter storage and the public_shares table. Recent public drops settle into a living helix of glass orbs that spiral with spring motion. Every share link unfurls a polished Discord card. Large batches warned only for possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drop one or many local files with a shared note and accent. They enter storage and the public_shares table. Recent public drops settle into a living helix of glass orbs that spiral with spring motion. Every share link unfurls a polished Discord card. Large batches warned only for possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
         </motion.div>
 

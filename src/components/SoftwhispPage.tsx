@@ -86,7 +86,7 @@ export default function SoftwhispPage() {
           <p className="text-[12px] uppercase tracking-[0.16em] text-white/45">softwhisp</p>
           <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.04em]">soft whispering light particles</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-white/60">
-            Gentle drifting light points that whisper across the field with your accent color. Multi-file drop with a shared note, spring motion, glass surfaces, polished Discord embeds on every link. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved. No traces of boosting.
+            Gentle drifting light points that whisper across the field with your accent color. Multi-file drop with a shared note, spring motion, glass surfaces, polished Discord embeds on every link. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved.
           </p>
         </motion.div>
 

@@ -86,7 +86,7 @@ export default function QuietSilentGrovePage() {
           <p className="text-[13px] font-medium tracking-wide text-[#A7F3D0] mb-2">Quiet Silent Grove</p>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white mb-3">Files grow as quiet trees in a silent grove.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed max-w-2xl mx-auto">
-            Drop local files as soft trees rising in a quiet grove. They settle with Apple-style springs on frosted glass, carry individual notes, and show live image previews as gentle foliage. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from blooms, embers, prisms, and pure vaults. All prior features remain fully intact. No traces of boosting.
+            Drop local files as soft trees rising in a quiet grove. They settle with Apple-style springs on frosted glass, carry individual notes, and show live image previews as gentle foliage. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from blooms, embers, prisms, and pure vaults. All prior features remain fully intact.
           </p>
         </motion.div>
 

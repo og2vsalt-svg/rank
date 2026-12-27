@@ -55,7 +55,7 @@ export default function SoftRibbonPage() {
           <p className="text-[12px] uppercase tracking-[0.18em] text-white/40">softribbon</p>
           <h1 className="mt-2 text-[36px] font-semibold tracking-[-0.045em] leading-tight">quiet ribbon of shared light</h1>
           <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-white/55">
-            A still vertical ribbon of public shares. Drop local files to let them settle into storage and the public_shares table. Soft spring motion, glass surfaces, polished Discord embeds on every link. Large files warned, never refused. Prior features preserved. No traces of boosting.
+            A still vertical ribbon of public shares. Drop local files to let them settle into storage and the public_shares table. Soft spring motion, glass surfaces, polished Discord embeds on every link. Large files warned, never refused. Prior features preserved.
           </p>
         </motion.div>
 

@@ -79,7 +79,7 @@ export default function QuietAetherDeskPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Aether Desk</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">An ethereal desk for quiet files.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files onto a soft aether desk. Each settles with Apple-style springs into frosted glass cards. Shared note, per-file quiet notes, living accent. Soft size warnings only. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files onto a soft aether desk. Each settles with Apple-style springs into frosted glass cards. Shared note, per-file quiet notes, living accent. Soft size warnings only. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

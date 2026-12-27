@@ -80,7 +80,7 @@ export default function ChronicleDeskPage() {
           <p className="text-[13px] font-medium tracking-[0.2em] uppercase mb-2" style={{ color: accent }}>Chronicle Desk</p>
           <h1 className="text-[40px] font-semibold tracking-tight text-white mb-3">Record what you carry.</h1>
           <p className="text-neutral-400 text-[16px] leading-relaxed max-w-xl mx-auto">
-            Drop local files onto a quiet timeline. Shared notes and accents. Entries expand with spring motion. Every share link unfurls a polished Discord card. Large batches warned only for possible slowness, never refused. Glass surfaces, human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drop local files onto a quiet timeline. Shared notes and accents. Entries expand with spring motion. Every share link unfurls a polished Discord card. Large batches warned only for possible slowness, never refused. Glass surfaces, human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
         </motion.div>
 

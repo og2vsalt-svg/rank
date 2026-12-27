@@ -98,7 +98,7 @@ export default function SoftLumenJournalPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>softlumenjournal</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-3">A quiet journal of shared light.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8">
-            Leave dated entries with notes and optional local files. Each settles into the journal in your accent color, like quiet pages finding their place. Files (or note-only entries) upload to storage and public_shares. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Leave dated entries with notes and optional local files. Each settles into the journal in your accent color, like quiet pages finding their place. Files (or note-only entries) upload to storage and public_shares. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <textarea

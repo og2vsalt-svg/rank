@@ -125,7 +125,7 @@ export default function SoftquietNotePage() {
           </p>
           <h1 className="text-3xl font-semibold mb-3 tracking-tight">write quietly, attach what you carry.</h1>
           <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-            Compose a note and optionally attach local files. Everything settles under soft glass with gentle spring motion. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. All prior desks remain fully intact. No traces of boosting.
+            Compose a note and optionally attach local files. Everything settles under soft glass with gentle spring motion. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. All prior desks remain fully intact.
           </p>
 
           <input

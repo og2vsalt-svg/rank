@@ -94,7 +94,7 @@ export default function SoftQuietGalleryPage() {
             A still gallery of shared light.
           </h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8 max-w-2xl">
-            Drop multiple local files or leave a quiet note. Soft mosaic cards settle in your accent color, like light finding place in still glass. Each upload lands in storage and public_shares. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Drop multiple local files or leave a quiet note. Soft mosaic cards settle in your accent color, like light finding place in still glass. Each upload lands in storage and public_shares. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <div

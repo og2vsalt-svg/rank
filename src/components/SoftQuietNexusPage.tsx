@@ -84,7 +84,7 @@ export default function SoftQuietNexusPage() {
             Gather around the quiet nexus.
           </h1>
           <p className="text-neutral-400 text-[17px] leading-relaxed max-w-2xl mx-auto">
-            Drop local files into a soft orbital field. Each becomes a glass orb that drifts around a quiet center with spring motion. Optional shared note and accent. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drop local files into a soft orbital field. Each becomes a glass orb that drifts around a quiet center with spring motion. Optional shared note and accent. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
         </motion.div>
 

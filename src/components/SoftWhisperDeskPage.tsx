@@ -52,7 +52,7 @@ export default function SoftWhisperDeskPage() {
             leave a soft whisper.
           </h1>
           <p className="text-neutral-400 text-sm leading-relaxed mb-8">
-            A different kind of desk — pure text notes that settle into the shared database. No file required. Every link unfurls a polished Discord card. All prior desks remain fully intact. No traces of boosting.
+            A different kind of desk — pure text notes that settle into the shared database. No file required. Every link unfurls a polished Discord card. All prior desks remain fully intact.
           </p>
 
           <textarea

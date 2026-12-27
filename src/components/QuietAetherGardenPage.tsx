@@ -79,7 +79,7 @@ export default function QuietAetherGardenPage() {
           <p className="text-[13px] font-medium tracking-wide text-[#34C759] mb-2 relative">Quiet Aether Garden</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white relative">Aether garden.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8 relative">
-            Drop local files into a refined aether garden. They bloom as soft petals with staggered Apple-style springs on frosted glass. Shared garden name, per-petal notes, live previews, gentle bloom pulses. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a refined aether garden. They bloom as soft petals with staggered Apple-style springs on frosted glass. Shared garden name, per-petal notes, live previews, gentle bloom pulses. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

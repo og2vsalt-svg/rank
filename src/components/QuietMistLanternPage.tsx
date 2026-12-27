@@ -86,7 +86,7 @@ export default function QuietMistLanternPage() {
           <p className="text-[13px] font-medium tracking-wide text-[#A5B4FC] mb-2">Quiet Mist Lantern</p>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white mb-3">Files float as quiet lanterns in a misty meadow.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed max-w-2xl mx-auto">
-            Drop local files as soft floating lanterns drifting through a quiet misty meadow. They settle with Apple-style springs on frosted glass, carry individual notes, and show live image previews as gentle glows. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from groves, embers, prisms, and pure vaults. All prior features remain fully intact. No traces of boosting.
+            Drop local files as soft floating lanterns drifting through a quiet misty meadow. They settle with Apple-style springs on frosted glass, carry individual notes, and show live image previews as gentle glows. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from groves, embers, prisms, and pure vaults. All prior features remain fully intact.
           </p>
         </motion.div>
 

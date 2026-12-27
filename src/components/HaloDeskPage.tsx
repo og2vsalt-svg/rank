@@ -72,7 +72,7 @@ export default function HaloDeskPage() {
           <p className="text-[13px] font-medium tracking-[0.22em] uppercase mb-2" style={{ color: accent }}>Halo Desk</p>
           <h1 className="text-[42px] font-semibold tracking-tight text-white mb-3">Let it rest in the light.</h1>
           <p className="text-neutral-400 text-[16px] leading-relaxed max-w-2xl mx-auto">
-            Drop one or many local files with a shared note and accent. They enter storage and public_shares. Recent public drops settle into a soft halo of glass that drifts and glows with spring motion. Every share link unfurls a polished Discord card. Large batches warned only for possible slowness. No hard limits. All prior desks remain fully intact. No traces of boosting.
+            Drop one or many local files with a shared note and accent. They enter storage and public_shares. Recent public drops settle into a soft halo of glass that drifts and glows with spring motion. Every share link unfurls a polished Discord card. Large batches warned only for possible slowness. No hard limits. All prior desks remain fully intact.
           </p>
         </motion.div>
 

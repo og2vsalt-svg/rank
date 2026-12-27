@@ -79,7 +79,7 @@ export default function QuietPearlMistPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Pearl Mist</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Luminous pearl cascade.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files into a refined pearl mist. They settle as soft luminous pearl orbs that gently float and cascade through soft mist with staggered Apple-style springs on frosted glass. Shared mist title, per-pearl notes, live image previews, warm pearl accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a refined pearl mist. They settle as soft luminous pearl orbs that gently float and cascade through soft mist with staggered Apple-style springs on frosted glass. Shared mist title, per-pearl notes, live image previews, warm pearl accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

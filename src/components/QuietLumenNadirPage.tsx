@@ -68,7 +68,7 @@ export default function QuietLumenNadirPage() {
           <p className="text-[13px] font-medium tracking-wide text-[#64D2FF] mb-2">Quiet Lumen Nadir</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Quiet lowest light.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files. They settle into a quiet nadir of frosted cards with soft descending springs. Shared title, caption, cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files. They settle into a quiet nadir of frosted cards with soft descending springs. Shared title, caption, cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

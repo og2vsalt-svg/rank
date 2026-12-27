@@ -78,7 +78,7 @@ export default function SoftQuietLatticePage() {
           <p className="text-[#5AC8FA] text-sm font-medium mb-2 tracking-wide">soft quiet lattice</p>
           <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight mb-3 leading-tight">pieces interlock into a quiet lattice.</h1>
           <p className="text-neutral-400 text-sm mb-8 leading-relaxed">
-            Drop local files into a soft quiet lattice. Each can carry its own quiet note or share a caption. Subtle grid motion and staggered springs on frosted tiles. Every piece lands in storage and public_shares. Every link unfurls a polished Discord embed. Large pieces gently warned about possible slowness, never refused. All prior desks remain fully intact. No traces of boosting.
+            Drop local files into a soft quiet lattice. Each can carry its own quiet note or share a caption. Subtle grid motion and staggered springs on frosted tiles. Every piece lands in storage and public_shares. Every link unfurls a polished Discord embed. Large pieces gently warned about possible slowness, never refused. All prior desks remain fully intact.
           </p>
 
           <div

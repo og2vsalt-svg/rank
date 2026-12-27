@@ -95,7 +95,7 @@ export default function LumenGalleryPage() {
         >
           <p className="text-[#0A84FF] text-sm tracking-wide mb-3">lumen gallery</p>
           <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-5 leading-[1.02]">gather light.<br />every image finds its place.</h1>
-          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Shape the Discord embed title, caption, and accent with live preview, then drop local images. They settle into a living gallery with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Human-crafted frosted glass.</p>
+          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Shape the Discord embed title, caption, and accent with live preview, then drop local images. They settle into a living gallery with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits,  Human-crafted frosted glass.</p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-8 mb-10">

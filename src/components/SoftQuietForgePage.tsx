@@ -91,7 +91,7 @@ export default function SoftQuietForgePage() {
             forge what you carry<br />into quiet metal.
           </h1>
           <p className="text-neutral-400 text-sm leading-relaxed mb-10 relative z-10">
-            Multi-file local upload where each file is heated and settled into the forge. Individual quiet notes or a shared caption and warm accent. Soft glass surfaces with gentle heat glow and spring motion. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Multi-file local upload where each file is heated and settled into the forge. Individual quiet notes or a shared caption and warm accent. Soft glass surfaces with gentle heat glow and spring motion. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
 
           <div

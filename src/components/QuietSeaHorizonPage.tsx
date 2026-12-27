@@ -87,7 +87,7 @@ export default function QuietSeaHorizonPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Sea Horizon</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Currents settle on the tide.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files as quiet currents drifting onto a calm sea horizon. They land with Apple-style spring motions on frosted glass, carry shared tides, individual currents, optional soft lock and gentle expiry, and preview as gentle glowing edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from quill, ink, ember, and azure. All prior features remain fully intact. No traces of boosting.
+            Drop local files as quiet currents drifting onto a calm sea horizon. They land with Apple-style spring motions on frosted glass, carry shared tides, individual currents, optional soft lock and gentle expiry, and preview as gentle glowing edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from quill, ink, ember, and azure. All prior features remain fully intact.
           </p>
 
           <div

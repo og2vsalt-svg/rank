@@ -79,7 +79,7 @@ export default function QuietMoonlightDeskPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Moonlight Desk</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Soft moonlight drops.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files onto a quiet moonlight desk. They settle as soft glowing cards under gentle silver light that you can reorder freely with staggered Apple-style springs on frosted glass. Shared moonlight note, per-card whispers, live image previews, soft silver accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault and other desks. All prior features remain fully intact. No traces of boosting.
+            Drop local files onto a quiet moonlight desk. They settle as soft glowing cards under gentle silver light that you can reorder freely with staggered Apple-style springs on frosted glass. Shared moonlight note, per-card whispers, live image previews, soft silver accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault and other desks. All prior features remain fully intact.
           </p>
 
           <div

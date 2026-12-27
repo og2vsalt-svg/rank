@@ -90,7 +90,7 @@ export default function SoftLumenIndexPage() {
           <p className="text-[12px] font-medium tracking-widest uppercase mb-2" style={{ color: accent }}>Soft Lumen Index</p>
           <h1 className="text-[32px] font-semibold tracking-tight leading-tight mb-4">A still index of shared light.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8">
-            Search the public record or drop local files into the index. Soft cards settle in your accent color. Files upload to storage and public_shares. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Search the public record or drop local files into the index. Soft cards settle in your accent color. Files upload to storage and public_shares. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <input

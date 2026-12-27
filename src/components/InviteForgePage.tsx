@@ -92,7 +92,7 @@ export default function InviteForgePage() {
         >
           <p className="text-[#0A84FF] text-sm tracking-wide mb-3">invite forge</p>
           <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-4 leading-[1.02]">shape an invite.<br />share the moment.</h1>
-          <p className="text-neutral-400 text-lg max-w-xl mx-auto leading-relaxed">Compose a quiet invitation. Add date, place, note, and optional local file. Publish a permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Apple-style springs on frosted glass.</p>
+          <p className="text-neutral-400 text-lg max-w-xl mx-auto leading-relaxed">Compose a quiet invitation. Add date, place, note, and optional local file. Publish a permanent Discord-ready link. Soft size warnings only — no hard limits,  Apple-style springs on frosted glass.</p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-8">

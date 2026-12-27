@@ -49,7 +49,7 @@ export default function QuietBrookPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Quiet Brook</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-2">Leaves drift on the brook.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8">
-            Drop local files. They drift and settle as soft green leaves on frosted glass with gentle spring flow. Shared caption. Batch-publish to the database. Every link unfurls a polished Discord embed. Soft size warnings only. No hard limits. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drop local files. They drift and settle as soft green leaves on frosted glass with gentle spring flow. Shared caption. Batch-publish to the database. Every link unfurls a polished Discord embed. Soft size warnings only. No hard limits. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
 
           <div

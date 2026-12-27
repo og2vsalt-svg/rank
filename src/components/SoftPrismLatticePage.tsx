@@ -67,7 +67,7 @@ export default function SoftPrismLatticePage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Soft Prism Lattice</p>
           <h1 className="text-[32px] md:text-[40px] font-semibold tracking-tight mb-4 leading-tight">A living lattice of refracted light.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8 max-w-2xl">
-            Drop one or many local files. They land in storage and the public_shares table with a shared note and accent. Recent public drops settle into a responsive lattice of glass tiles that lift with spring motion on hover. Every share link unfurls a polished Discord card. Large batches warned only for possible slowness. No hard limits. All prior desks remain fully intact. No traces of boosting.
+            Drop one or many local files. They land in storage and the public_shares table with a shared note and accent. Recent public drops settle into a responsive lattice of glass tiles that lift with spring motion on hover. Every share link unfurls a polished Discord card. Large batches warned only for possible slowness. No hard limits. All prior desks remain fully intact.
           </p>
 
           <textarea

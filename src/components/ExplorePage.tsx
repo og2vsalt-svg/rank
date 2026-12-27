@@ -43,7 +43,7 @@ export default function ExplorePage() {
           <p className="text-[#0A84FF] text-sm font-medium tracking-wide mb-2">explore</p>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white mb-3">Discover public shares.</h1>
           <p className="text-neutral-400 text-base max-w-2xl mb-8 leading-relaxed">
-            A calm visual explorer for everything shared publicly. Search, filter by type, sort by recent, size, or views. Soft size warnings only elsewhere. Polished Discord embeds on every link. Apple-style springs on frosted glass. Human-crafted. All prior desks remain fully intact. No boosting.
+            A calm visual explorer for everything shared publicly. Search, filter by type, sort by recent, size, or views. Soft size warnings only elsewhere. Polished Discord embeds on every link. Apple-style springs on frosted glass. Human-crafted. All prior desks remain fully intact. .
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 mb-6">

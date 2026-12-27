@@ -54,7 +54,7 @@ export default function QuietFogPage() {
           <p className="text-[12px] uppercase tracking-[0.2em] text-white/40">quietfog</p>
           <h1 className="mt-2 text-[40px] font-semibold tracking-[-0.05em] leading-none">quiet fog of shared light</h1>
           <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-white/60">
-            Soft layers of public shares that gently drift and settle like quiet fog in your accent color. Multi-file drop with shared note. Spring motion, glass surfaces, polished Discord embeds on every link. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved. No traces of boosting.
+            Soft layers of public shares that gently drift and settle like quiet fog in your accent color. Multi-file drop with shared note. Spring motion, glass surfaces, polished Discord embeds on every link. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved.
           </p>
         </motion.div>
 

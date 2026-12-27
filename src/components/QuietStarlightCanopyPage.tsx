@@ -89,7 +89,7 @@ export default function QuietStarlightCanopyPage() {
           <p className="text-[13px] font-medium tracking-wide text-[#AF52DE] mb-2 relative">Quiet Starlight Canopy</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white relative">Starlight canopy.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8 relative">
-            Drop local files into a refined starlight canopy. They rise as soft floating stars with staggered Apple-style springs on frosted glass. Shared canopy name, per-star notes and destinations, live previews, gentle starlight twinkle. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a refined starlight canopy. They rise as soft floating stars with staggered Apple-style springs on frosted glass. Shared canopy name, per-star notes and destinations, live previews, gentle starlight twinkle. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

@@ -84,7 +84,7 @@ export default function SoftLumenHarborPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>softlumenharbor</p>
           <h1 className="text-[28px] font-semibold tracking-tight mb-3">A quiet harbor of shared light.</h1>
           <p className="text-neutral-400 text-[14px] leading-relaxed mb-6">
-            Soft waves of your accent gently rise and settle while files find their berth. Drop local files or leave a note. Each lands in storage and the public_shares table. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Soft waves of your accent gently rise and settle while files find their berth. Drop local files or leave a note. Each lands in storage and the public_shares table. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <label className="block mb-4">

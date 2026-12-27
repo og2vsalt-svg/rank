@@ -78,7 +78,7 @@ export default function QuietLumenVaultPage() {
             A still place<br />for what you carry.
           </h1>
           <p className="text-neutral-400 text-[16.5px] leading-relaxed max-w-xl mx-auto">
-            Drop local files into a quiet luminous vault. Soft glass cards rise with spring motion. Shared notes and your accent travel with every link. Every share unfurls a polished Discord card. Large drops gently warned about possible slowness — never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drop local files into a quiet luminous vault. Soft glass cards rise with spring motion. Shared notes and your accent travel with every link. Every share unfurls a polished Discord card. Large drops gently warned about possible slowness — never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
         </motion.div>
 

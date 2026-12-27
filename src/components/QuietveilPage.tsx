@@ -49,7 +49,7 @@ export default function QuietveilPage() {
           <p className="text-[12px] uppercase tracking-[0.18em] text-white/40">quietveil</p>
           <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.04em]">veil what you carry.</h1>
           <p className="mt-3 text-[15.5px] leading-relaxed text-white/65">
-            Drop one or many local files behind a soft veil of glass. They enter storage and public_shares. Every share link unfurls a polished Discord card. Large batches warned only for possible slowness. No hard limits. All prior desks remain fully intact. No traces of boosting.
+            Drop one or many local files behind a soft veil of glass. They enter storage and public_shares. Every share link unfurls a polished Discord card. Large batches warned only for possible slowness. No hard limits. All prior desks remain fully intact.
           </p>
         </motion.div>
 

@@ -83,7 +83,7 @@ export default function SoftPrismDeskPage() {
           <p className="text-[12px] uppercase tracking-[0.18em] text-white/40">softprismdesk</p>
           <h1 className="mt-2 text-[36px] font-semibold tracking-tight text-white">Light refracts across what you carry.</h1>
           <p className="mt-4 text-[15px] leading-relaxed text-white/60">
-            Drop one or many local files with a shared title and caption. A soft rotating prism refracts your accent color across frosted glass with spring motion. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Drop one or many local files with a shared title and caption. A soft rotating prism refracts your accent color across frosted glass with spring motion. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
         </motion.div>
 

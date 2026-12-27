@@ -87,7 +87,7 @@ export default function QuietStarlightHorizonPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Starlight Horizon</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Motes settle on the quiet horizon.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files as quiet starlight motes drifting into a quiet horizon. They land with Apple-style spring motions on frosted glass, carry shared starlight, individual rays, optional soft lock and gentle expiry, and preview as gentle glowing edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from prism, sea, quill, and ink. All prior features remain fully intact. No traces of boosting.
+            Drop local files as quiet starlight motes drifting into a quiet horizon. They land with Apple-style spring motions on frosted glass, carry shared starlight, individual rays, optional soft lock and gentle expiry, and preview as gentle glowing edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from prism, sea, quill, and ink. All prior features remain fully intact.
           </p>
 
           <div

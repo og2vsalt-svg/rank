@@ -79,7 +79,7 @@ export default function QuietParchmentDeskPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Parchment Desk</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Ink on quiet paper.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files as soft handwritten notes settling onto aged parchment. They land with gentle Apple-style springs on frosted glass, carry individual notes, and show live previews as faint watermarks. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from silk currents, moonwells, velvet ripples, and pure vaults. All prior features remain fully intact. No traces of boosting.
+            Drop local files as soft handwritten notes settling onto aged parchment. They land with gentle Apple-style springs on frosted glass, carry individual notes, and show live previews as faint watermarks. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from silk currents, moonwells, velvet ripples, and pure vaults. All prior features remain fully intact.
           </p>
 
           <div

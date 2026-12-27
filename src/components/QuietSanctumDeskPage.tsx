@@ -78,7 +78,7 @@ export default function QuietSanctumDeskPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Sanctum Desk</p>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-4 text-white leading-tight">A calm sanctum for local files.</h1>
           <p className="text-neutral-400 text-[16px] leading-relaxed mb-10">
-            Drop files into the quiet sanctum. They settle with soft staggered Apple-style springs on frosted glass. Shared sanctum title, per-item notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop files into the quiet sanctum. They settle with soft staggered Apple-style springs on frosted glass. Shared sanctum title, per-item notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

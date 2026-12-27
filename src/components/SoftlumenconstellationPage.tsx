@@ -118,7 +118,7 @@ export default function SoftlumenconstellationPage() {
           <p className="text-[12px] uppercase tracking-[0.16em] text-white/45">softlumenconstellation</p>
           <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.04em]">a quiet constellation of shared light</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-white/60">
-            Soft stars that gently pulse and connect in your accent, like quiet light finding its pattern across still night. Multi-file drop or quiet note. Files (or note-as-text) upload to storage and the public_shares table. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Soft stars that gently pulse and connect in your accent, like quiet light finding its pattern across still night. Multi-file drop or quiet note. Files (or note-as-text) upload to storage and the public_shares table. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
         </motion.div>
 

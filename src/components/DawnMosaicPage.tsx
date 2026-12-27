@@ -125,7 +125,7 @@ export default function DawnMosaicPage() {
         >
           <p className="text-[#FF9500] text-sm tracking-wide mb-3">dawn mosaic</p>
           <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-5 leading-[1.02]">weave light.<br />one quiet mosaic.</h1>
-          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Drop images. They settle into a living grid with staggered springs. Weave them into a single composite, shape the Discord embed, and publish a permanent polished link. Soft size warnings only — no hard limits, no boosting. Human-crafted frosted glass.</p>
+          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Drop images. They settle into a living grid with staggered springs. Weave them into a single composite, shape the Discord embed, and publish a permanent polished link. Soft size warnings only — no hard limits,  Human-crafted frosted glass.</p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-8 mb-10">

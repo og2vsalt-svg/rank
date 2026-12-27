@@ -97,7 +97,7 @@ export default function SoftlumenpoolPage() {
           <p className="text-[12px] uppercase tracking-[0.16em] text-white/45">softlumenpool</p>
           <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.04em]">quiet still pool of floating light</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-white/60">
-            Soft orbs that gently bob and drift across a still pool in your accent color. Multi-file drop with shared note and optional hours until the light fades. Spring motion, glass surfaces, polished Discord embeds on every link. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved. No traces of boosting.
+            Soft orbs that gently bob and drift across a still pool in your accent color. Multi-file drop with shared note and optional hours until the light fades. Spring motion, glass surfaces, polished Discord embeds on every link. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved.
           </p>
         </motion.div>
 

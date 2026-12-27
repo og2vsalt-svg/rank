@@ -83,7 +83,7 @@ export default function SoftLumenDawnPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Soft Lumen Dawn</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-3 text-white">Files rest at the quiet dawn.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8">
-            Drop one or many local files. Share a title and caption. Soft beams of light rise and breathe in your accent color, like the first glow of day settling across quiet water. Files land in storage and the public_shares table. Every link carries a professional Discord embed. Large files receive only a gentle warning of slowness. All prior desks remain fully intact. No traces of boosting.
+            Drop one or many local files. Share a title and caption. Soft beams of light rise and breathe in your accent color, like the first glow of day settling across quiet water. Files land in storage and the public_shares table. Every link carries a professional Discord embed. Large files receive only a gentle warning of slowness. All prior desks remain fully intact.
           </p>
 
           <div className="space-y-4 mb-6">

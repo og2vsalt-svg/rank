@@ -74,7 +74,7 @@ export default function QuietRiverDeskPage() {
           <p className="text-[13px] font-medium tracking-wide text-[#5AC8FA] mb-2">Quiet River Desk</p>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white mb-3">Let files flow.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed">
-            Drop local files into a quiet river. They settle in sequence with soft Apple-style springs on frosted glass. Add notes, publish each or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from vaults, walls, and collections. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a quiet river. They settle in sequence with soft Apple-style springs on frosted glass. Add notes, publish each or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from vaults, walls, and collections. All prior features remain fully intact.
           </p>
         </motion.div>
 

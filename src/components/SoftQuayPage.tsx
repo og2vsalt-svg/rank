@@ -114,7 +114,7 @@ export default function SoftQuayPage() {
           <p className="text-[11px] tracking-[0.24em] uppercase mb-3" style={{ color }}>quiet quay</p>
           <h1 className="text-4xl font-semibold tracking-tight">softquay</h1>
           <p className="text-neutral-400 mt-3 max-w-xl leading-relaxed">
-            A still quay where files dock. Drop one or many local files with a shared quay name, caption, and accent light. Each settles along the waterline with spring motion and a gentle ripple. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            A still quay where files dock. Drop one or many local files with a shared quay name, caption, and accent light. Each settles along the waterline with spring motion and a gentle ripple. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
           {focus ? (
             <motion.article

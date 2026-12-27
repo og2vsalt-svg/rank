@@ -62,7 +62,7 @@ export default function QuietNotesBoardPage() {
             leave a note in the quiet.
           </h1>
           <p className="text-neutral-400 text-lg max-w-2xl mb-10 leading-relaxed">
-            A different kind of desk — short public notes instead of file vaults. Each note lands as a small text share in the database with a polished Discord card. All prior desks remain fully intact. No traces of boosting.
+            A different kind of desk — short public notes instead of file vaults. Each note lands as a small text share in the database with a polished Discord card. All prior desks remain fully intact.
           </p>
         </motion.div>
 

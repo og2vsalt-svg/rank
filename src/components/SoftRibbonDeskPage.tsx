@@ -97,7 +97,7 @@ export default function SoftRibbonDeskPage() {
           <p className="text-[12px] uppercase tracking-[0.16em] text-white/45">softribbondesk</p>
           <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.04em]">soft ribbons of light for what you carry</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-white/60">
-            Drop files or leave a note. Soft ribbons of light drift and settle with spring motion across the desk in your accent color. Each item lands in storage and the public_shares table. Professional Discord embeds on every link. Large files receive only a gentle slowness warning — never refused. All prior desks remain fully intact. No traces of boosting.
+            Drop files or leave a note. Soft ribbons of light drift and settle with spring motion across the desk in your accent color. Each item lands in storage and the public_shares table. Professional Discord embeds on every link. Large files receive only a gentle slowness warning — never refused. All prior desks remain fully intact.
           </p>
         </motion.div>
 

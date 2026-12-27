@@ -73,7 +73,7 @@ export default function QuietVelvetRipplePage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Velvet Ripple</p>
           <h1 className="text-[34px] font-semibold tracking-tight text-white mb-3">Ripples in quiet velvet.</h1>
           <p className="text-neutral-400 text-[15px] max-w-lg mx-auto leading-relaxed">
-            Drop local files as soft ripples expanding across quiet velvet. They spread with gentle Apple-style springs on frosted glass, carry individual notes, and glow with live previews. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from silk, embers, lanterns, and pure vaults. All prior features remain fully intact. No traces of boosting.
+            Drop local files as soft ripples expanding across quiet velvet. They spread with gentle Apple-style springs on frosted glass, carry individual notes, and glow with live previews. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from silk, embers, lanterns, and pure vaults. All prior features remain fully intact.
           </p>
         </motion.div>
 

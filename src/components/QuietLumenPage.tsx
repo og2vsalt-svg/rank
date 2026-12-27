@@ -70,7 +70,7 @@ export default function QuietLumenPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Quiet Lumen</p>
           <h1 className="text-[40px] font-semibold tracking-tight mb-3">Let them glow.</h1>
           <p className="text-neutral-400 text-[16px] leading-relaxed mb-8 max-w-2xl">
-            Drop local files. They settle as soft glowing orbs of frosted glass with gentle spring light. Shared caption, warm accent. Batch-publish to the database. Every link unfurls a polished Discord embed. Soft size warnings only. No hard limits. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drop local files. They settle as soft glowing orbs of frosted glass with gentle spring light. Shared caption, warm accent. Batch-publish to the database. Every link unfurls a polished Discord embed. Soft size warnings only. No hard limits. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
 
           <div

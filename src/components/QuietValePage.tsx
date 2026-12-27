@@ -71,7 +71,7 @@ export default function QuietValePage() {
           <p className="text-[#5AC8FA] text-sm font-medium tracking-wide mb-3">quiet vale</p>
           <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-white mb-4">soft glass vale</h1>
           <p className="text-neutral-400 text-lg max-w-xl mx-auto">
-            Drop local files. They settle into a soft vale of frosted glass with gentle spring motion. Individual notes or a shared caption. Batch-publish to the database with polished Discord embeds. Soft size warnings only. No hard limits. All prior desks remain fully intact. No traces of boosting.
+            Drop local files. They settle into a soft vale of frosted glass with gentle spring motion. Individual notes or a shared caption. Batch-publish to the database with polished Discord embeds. Soft size warnings only. No hard limits. All prior desks remain fully intact.
           </p>
         </motion.div>
 

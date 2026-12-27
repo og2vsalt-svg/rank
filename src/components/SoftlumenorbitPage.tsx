@@ -104,7 +104,7 @@ export default function SoftlumenorbitPage() {
           <p className="text-[12px] uppercase tracking-[0.16em] text-white/45">softlumenorbit</p>
           <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.04em]">quiet orbiting light for shared things</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-white/60">
-            Multi-file drop with shared note, accent color, and optional expiration. Soft orbs that gently circle and breathe in your color, like quiet light finding a still path. Spring motion, frosted glass. Each file lands in storage and the public_shares table. Professional Discord embeds on every link. Large files receive only a gentle slowness warning — never refused. All prior desks remain intact. No traces of boosting.
+            Multi-file drop with shared note, accent color, and optional expiration. Soft orbs that gently circle and breathe in your color, like quiet light finding a still path. Spring motion, frosted glass. Each file lands in storage and the public_shares table. Professional Discord embeds on every link. Large files receive only a gentle slowness warning — never refused. All prior desks remain intact.
           </p>
         </motion.div>
 

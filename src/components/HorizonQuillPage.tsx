@@ -65,7 +65,7 @@ export default function HorizonQuillPage() {
         >
           <p className="text-[#0A84FF] text-sm tracking-wide mb-3">horizon quill</p>
           <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-4 leading-[1.02]">write in light.<br />share with quiet precision.</h1>
-          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">A refined writing surface. Shape the Discord embed, write freely, optionally attach a local file. Soft size warnings only — no hard limits, no boosting. Apple-style springs on frosted glass. Prior desks remain untouched.</p>
+          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">A refined writing surface. Shape the Discord embed, write freely, optionally attach a local file. Soft size warnings only — no hard limits,  Apple-style springs on frosted glass. Prior desks remain untouched.</p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-8 mb-10">

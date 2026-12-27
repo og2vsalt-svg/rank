@@ -137,7 +137,7 @@ export default function SoftLumenPorticoPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>softlumenportico</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-4">A quiet portico of arched light.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8 max-w-2xl">
-            Soft arches of light gently curve and settle while files find shelter beneath the portico. Drop local files or leave a quiet note. Each lands in storage and the public_shares table. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Soft arches of light gently curve and settle while files find shelter beneath the portico. Drop local files or leave a quiet note. Each lands in storage and the public_shares table. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <input

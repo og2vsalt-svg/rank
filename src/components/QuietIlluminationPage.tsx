@@ -135,7 +135,7 @@ export default function QuietIlluminationPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Illumination</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Light the chapters.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Compose a living illumination. Write chapters and attach local files as quiet lights to each. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted Apple-style spring animations on frosted glass. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Compose a living illumination. Write chapters and attach local files as quiet lights to each. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted Apple-style spring animations on frosted glass. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <input

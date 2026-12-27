@@ -73,7 +73,7 @@ export default function PrismNotebookPage() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 90, damping: 18 }} className="mb-10">
           <p className="text-[#0A84FF] text-sm tracking-wide mb-2">prism notebook</p>
           <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight mb-3">a quiet sequence of thoughts.</h1>
-          <p className="text-neutral-400 leading-relaxed">Add entries, optionally attach local files (they upload to the share database), then publish the whole notebook as one permanent Discord-ready markdown link. Soft size warnings only — no hard limits, no boosting. Apple-style springs on frosted glass. Prior desks remain untouched.</p>
+          <p className="text-neutral-400 leading-relaxed">Add entries, optionally attach local files (they upload to the share database), then publish the whole notebook as one permanent Discord-ready markdown link. Soft size warnings only — no hard limits,  Apple-style springs on frosted glass. Prior desks remain untouched.</p>
         </motion.div>
 
         <div className="glass rounded-3xl p-6 mb-8 space-y-4">

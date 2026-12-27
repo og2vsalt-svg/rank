@@ -220,7 +220,7 @@ export default function SoftconstellationPage() {
         )}
 
         <div className="text-center text-xs text-neutral-500">
-          all prior desks remain fully intact. no traces of boosting.
+          all prior desks remain fully intact.
         </div>
       </main>
     </div>

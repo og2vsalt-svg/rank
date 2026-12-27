@@ -127,7 +127,7 @@ export default function OrionPage() {
           </p>
           <h1 className="text-3xl font-semibold mb-3 tracking-tight">chart what you carry among the stars.</h1>
           <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-            Drop one or more local files. Each becomes a star in the public share table with your dedication and accent. Share links carry polished Discord embeds. Large files are warned, never refused. Prior features preserved. No traces of boosting.
+            Drop one or more local files. Each becomes a star in the public share table with your dedication and accent. Share links carry polished Discord embeds. Large files are warned, never refused. Prior features preserved.
           </p>
 
           <div className="flex items-center gap-3 mb-4">

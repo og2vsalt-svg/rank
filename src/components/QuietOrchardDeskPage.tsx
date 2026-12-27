@@ -87,7 +87,7 @@ export default function QuietOrchardDeskPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Orchard Desk</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Plant files as living trees.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files into a quiet orchard. They take root as soft growing trees with staggered Apple-style springs while gentle bloom glows pulse. Shared orchard log, per-tree notes, live previews, adjustable bloom. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a quiet orchard. They take root as soft growing trees with staggered Apple-style springs while gentle bloom glows pulse. Shared orchard log, per-tree notes, live previews, adjustable bloom. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

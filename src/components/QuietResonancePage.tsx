@@ -213,7 +213,7 @@ export default function QuietResonancePage() {
                 </div>
               </div>
             </motion.div>
-            <p className="text-xs text-neutral-500">Each published link carries polished Open Graph / Discord embeds automatically. Sequence is the heart. All prior features remain fully intact. No traces of boosting.</p>
+            <p className="text-xs text-neutral-500">Each published link carries polished Open Graph / Discord embeds automatically. Sequence is the heart. All prior features remain fully intact.</p>
           </div>
         </div>
 

@@ -86,7 +86,7 @@ export default function SoftMoonwellPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Soft Moonwell</p>
           <h1 className="text-[28px] font-semibold tracking-tight mb-3">A still well of shared light.</h1>
           <p className="text-neutral-400 text-[14px] leading-relaxed mb-6">
-            Drop a local file or leave a quiet note. Soft ripples of your accent color gently expand and settle, like moonlight finding still water. Files upload to storage and public_shares. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Drop a local file or leave a quiet note. Soft ripples of your accent color gently expand and settle, like moonlight finding still water. Files upload to storage and public_shares. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <textarea

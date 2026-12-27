@@ -98,7 +98,7 @@ export default function SoftEmberPage() {
           <p className="text-xs uppercase tracking-[0.2em] text-[#0A84FF] mb-2 relative">softember</p>
           <h1 className="text-3xl font-semibold tracking-tight mb-3 relative">quiet rising embers for what you carry</h1>
           <p className="text-sm text-neutral-400 leading-relaxed relative">
-            Multi-file drop with shared note and accent color. Soft embers of light that gently rise, fade, and breathe in your color, like a quiet hearth settling into still night. Spring motion, glass surfaces, polished Discord embeds. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved. No traces of boosting.
+            Multi-file drop with shared note and accent color. Soft embers of light that gently rise, fade, and breathe in your color, like a quiet hearth settling into still night. Spring motion, glass surfaces, polished Discord embeds. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved.
           </p>
         </motion.div>
 

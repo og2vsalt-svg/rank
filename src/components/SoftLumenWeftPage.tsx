@@ -77,7 +77,7 @@ export default function SoftLumenWeftPage() {
             Drop local files as threads. Each carries its own quiet note, or shares the warp caption.
             Soft glass ribbons settle and interweave with spring motion. Lands in storage and public_shares.
             Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused.
-            Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
 
           <label className="block mb-4">

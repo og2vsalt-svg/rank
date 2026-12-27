@@ -118,7 +118,7 @@ export default function AetherCanvasPage() {
           <p className="text-[#0A84FF] text-sm tracking-wide mb-3">aether canvas</p>
           <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-5 leading-[1.02]">leave a quiet mark.</h1>
           <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">
-            Draw freely. The canvas exports as a PNG and uploads to the share database as a permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Apple-style springs on frosted glass.
+            Draw freely. The canvas exports as a PNG and uploads to the share database as a permanent Discord-ready link. Soft size warnings only — no hard limits,  Apple-style springs on frosted glass.
           </p>
         </motion.div>
 

@@ -119,7 +119,7 @@ export default function LinkGardenPage() {
           <p className="text-[#0A84FF] text-sm tracking-wide mb-3">link garden</p>
           <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-5 leading-[1.02]">cultivate links.</h1>
           <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">
-            Gather links with notes under a shared title and living accent. Publish a refined HTML garden as a Discord-ready share. Soft size warnings only — no hard limits, no boosting. Apple-style springs on frosted glass.
+            Gather links with notes under a shared title and living accent. Publish a refined HTML garden as a Discord-ready share. Soft size warnings only — no hard limits,  Apple-style springs on frosted glass.
           </p>
         </motion.div>
 

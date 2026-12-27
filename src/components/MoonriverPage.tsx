@@ -116,7 +116,7 @@ export default function MoonriverPage() {
           <p className="text-[12px] uppercase tracking-[0.18em] text-white/40">moonriver</p>
           <h1 className="mt-2 text-[32px] font-semibold tracking-[-0.035em]">soft moonlit flowing rivers</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-white/55">
-            Quiet rivers of moonlit light flowing under scattered star glints that breathe with your accent. Multi-file drop with a shared note. Human-crafted Apple-style spring animations and glass surfaces. Each file lands in storage and the public_shares table. Professional Discord embeds on every share link. Large files only warned for possible slowness. No hard limits. Prior features preserved. No traces of boosting.
+            Quiet rivers of moonlit light flowing under scattered star glints that breathe with your accent. Multi-file drop with a shared note. Human-crafted Apple-style spring animations and glass surfaces. Each file lands in storage and the public_shares table. Professional Discord embeds on every share link. Large files only warned for possible slowness. No hard limits. Prior features preserved.
           </p>
         </motion.div>
 

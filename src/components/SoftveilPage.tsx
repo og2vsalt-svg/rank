@@ -110,7 +110,7 @@ export default function SoftveilPage() {
         >
           <p className="text-[11px] tracking-[0.22em] uppercase text-[#AF52DE] mb-3">translucent veil</p>
           <h1 className="text-4xl font-semibold tracking-tight">softveil</h1>
-          <p className="text-neutral-400 mt-3 max-w-xl">A translucent veil of light for what you carry. Drop a local file with a title, caption, and soft accent. Drifting curtains of light breathe and settle with spring motion on frosted glass. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. All prior desks remain fully intact. No traces of boosting.</p>
+          <p className="text-neutral-400 mt-3 max-w-xl">A translucent veil of light for what you carry. Drop a local file with a title, caption, and soft accent. Drifting curtains of light breathe and settle with spring motion on frosted glass. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. All prior desks remain fully intact.</p>
           {focus ? (
             <motion.article
               initial={{ opacity: 0, y: 12 }}

@@ -82,7 +82,7 @@ export default function QuietNightbloomPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Nightbloom</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Flowers opening in the dark.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files as soft night-blooming flowers unfurling in a quiet garden. They open with gentle Apple-style spring motions on frosted glass, carry individual notes, and show live previews as soft petal centers. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from auroras, harbors, and pure vaults. All prior features remain fully intact. No traces of boosting.
+            Drop local files as soft night-blooming flowers unfurling in a quiet garden. They open with gentle Apple-style spring motions on frosted glass, carry individual notes, and show live previews as soft petal centers. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from auroras, harbors, and pure vaults. All prior features remain fully intact.
           </p>
 
           <div

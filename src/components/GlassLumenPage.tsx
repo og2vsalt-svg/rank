@@ -69,7 +69,7 @@ export default function GlassLumenPage() {
           <p className="text-[13px] font-medium tracking-[0.2em] uppercase mb-2" style={{ color: accent }}>Glass Lumen</p>
           <h1 className="text-[38px] font-semibold tracking-tight text-white mb-3">Frosted light for what you carry.</h1>
           <p className="text-neutral-400 text-[16px] leading-relaxed max-w-xl mx-auto">
-            Drop a local file with a quiet note and accent. It lands in storage and public_shares. Recent shares form a living gallery of frosted glass that lifts with spring motion on hover. Every link unfurls a polished Discord card. Large files warned only for possible slowness. No hard limits. All prior desks remain fully intact. No traces of boosting.
+            Drop a local file with a quiet note and accent. It lands in storage and public_shares. Recent shares form a living gallery of frosted glass that lifts with spring motion on hover. Every link unfurls a polished Discord card. Large files warned only for possible slowness. No hard limits. All prior desks remain fully intact.
           </p>
         </motion.div>
 

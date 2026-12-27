@@ -68,7 +68,7 @@ export default function SoftGrokVaultPage() {
           <p className="text-xs uppercase tracking-[0.2em] text-[#0A84FF] mb-2 relative">softgrokvault</p>
           <h1 className="text-3xl font-semibold tracking-tight mb-3 relative">quiet vault for what you keep</h1>
           <p className="text-sm text-neutral-400 leading-relaxed relative">
-            Drop files into a soft vault. Gentle light breathes from the center with spring motion on frosted glass. Each file lands in storage and the public_shares table. Large files warned, never refused. Professional Discord embeds on every share link. Prior features preserved. No traces of boosting.
+            Drop files into a soft vault. Gentle light breathes from the center with spring motion on frosted glass. Each file lands in storage and the public_shares table. Large files warned, never refused. Professional Discord embeds on every share link. Prior features preserved.
           </p>
         </motion.div>
 

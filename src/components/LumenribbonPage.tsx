@@ -93,7 +93,7 @@ export default function LumenribbonPage() {
           <p className="text-[12px] uppercase tracking-[0.16em] text-white/45">lumenribbon</p>
           <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.04em]">soft flowing ribbons for what you carry</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-white/60">
-            Multi-file drop with shared note and accent. Gentle undulating ribbons of light that flow and shimmer with your color, spring motion, glass surfaces. Each file lands in storage and the public_shares table. Professional Discord embeds on every link. Large files warned, never refused. All prior desks remain intact. No traces of boosting.
+            Multi-file drop with shared note and accent. Gentle undulating ribbons of light that flow and shimmer with your color, spring motion, glass surfaces. Each file lands in storage and the public_shares table. Professional Discord embeds on every link. Large files warned, never refused. All prior desks remain intact.
           </p>
         </motion.div>
 

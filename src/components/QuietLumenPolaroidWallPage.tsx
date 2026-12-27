@@ -89,7 +89,7 @@ export default function QuietLumenPolaroidWallPage() {
           </p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3">A wall of quiet polaroids.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Recent public shares settle into a free-form wall of slightly rotated polaroid cards with soft Apple-style springs. Drop local files to pin them instantly as previews, then publish. Shared note, cool accent, soft size warnings only — never hard limits. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Recent public shares settle into a free-form wall of slightly rotated polaroid cards with soft Apple-style springs. Drop local files to pin them instantly as previews, then publish. Shared note, cool accent, soft size warnings only — never hard limits. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

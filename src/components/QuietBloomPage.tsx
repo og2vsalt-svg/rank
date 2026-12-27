@@ -111,7 +111,7 @@ export default function QuietBloomPage() {
           <p className="text-[12px] uppercase tracking-[0.18em] text-white/40">quietbloom</p>
           <h1 className="mt-2 text-[36px] font-semibold tracking-[-0.045em]">soft blooming light</h1>
           <p className="mt-3 text-[15.5px] leading-relaxed text-white/65">
-            Gentle light blooms that open, breathe, and fade with your accent color. Multi-file drop, shared note, spring-loaded glass surfaces. Every file lands in storage and the public_shares table. Professional Discord embeds on every link. Large batches only warned for possible slowness. No hard limits. Prior desks preserved. No traces of boosting.
+            Gentle light blooms that open, breathe, and fade with your accent color. Multi-file drop, shared note, spring-loaded glass surfaces. Every file lands in storage and the public_shares table. Professional Discord embeds on every link. Large batches only warned for possible slowness. No hard limits. Prior desks preserved.
           </p>
         </motion.div>
 

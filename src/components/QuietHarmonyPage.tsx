@@ -74,7 +74,7 @@ export default function QuietHarmonyPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Quiet Harmony</p>
           <h1 className="text-[40px] font-semibold tracking-tight mb-3">Find the quiet balance.</h1>
           <p className="text-neutral-400 text-[16px] leading-relaxed mb-8 max-w-2xl">
-            Pair a local file with its own quiet note, or share one caption across them. They settle side by side in frosted glass with gentle spring motion. Batch-publish to the database. Every link unfurls a polished Discord embed. Soft size warnings only. No hard limits. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Pair a local file with its own quiet note, or share one caption across them. They settle side by side in frosted glass with gentle spring motion. Batch-publish to the database. Every link unfurls a polished Discord embed. Soft size warnings only. No hard limits. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
 
           <div

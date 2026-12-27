@@ -92,7 +92,7 @@ export default function QuietLumenArborPage() {
         >
           <h1 className="text-5xl font-light tracking-tight mb-4">Quiet Lumen Arbor</h1>
           <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">
-            Drop local files into a quiet lumen arbor. They settle as soft growing trees that gently rise and catch warm light with staggered Apple-style springs on frosted glass. Shared arbor note, per-tree whispers, live image previews, soft green accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a quiet lumen arbor. They settle as soft growing trees that gently rise and catch warm light with staggered Apple-style springs on frosted glass. Shared arbor note, per-tree whispers, live image previews, soft green accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact.
           </p>
         </motion.div>
 

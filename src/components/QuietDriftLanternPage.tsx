@@ -96,7 +96,7 @@ export default function QuietDriftLanternPage() {
           <p className="text-[13px] font-medium tracking-wide text-[#FFD60A] mb-2">Quiet Drift Lantern</p>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white mb-3">Lanterns drift quietly.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed max-w-2xl mx-auto">
-            Drop local files as drifting lanterns. They float gently with soft glow and Apple-style springs on frosted glass, carry individual notes, and show live image previews. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from mosaics, streams, and pure vaults. All prior features remain fully intact. No traces of boosting.
+            Drop local files as drifting lanterns. They float gently with soft glow and Apple-style springs on frosted glass, carry individual notes, and show live image previews. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from mosaics, streams, and pure vaults. All prior features remain fully intact.
           </p>
         </motion.div>
 

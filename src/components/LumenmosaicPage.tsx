@@ -72,7 +72,7 @@ export default function LumenmosaicPage() {
         >
           <p className="text-[11px] tracking-[0.22em] uppercase mb-3" style={{ color }}>lumenmosaic</p>
           <h1 className="text-4xl font-semibold tracking-tight">lumenmosaic</h1>
-          <p className="text-neutral-400 mt-3 max-w-2xl">A living mosaic of light for what you carry. Drop local files — images settle into a responsive lattice of glass tiles that lift with spring motion on hover. Shared note and accent ride every card. Lands in storage and public_shares. Discord unfurls a polished card on every /s link. Large batches warned only for possible slowness. No hard limits. All prior desks remain fully intact. No traces of boosting.</p>
+          <p className="text-neutral-400 mt-3 max-w-2xl">A living mosaic of light for what you carry. Drop local files — images settle into a responsive lattice of glass tiles that lift with spring motion on hover. Shared note and accent ride every card. Lands in storage and public_shares. Discord unfurls a polished card on every /s link. Large batches warned only for possible slowness. No hard limits. All prior desks remain fully intact.</p>
 
           <label className="glass mt-8 block cursor-pointer rounded-[28px] p-10 text-center transition hover:bg-white/[0.03]">
             <input className="hidden" type="file" multiple accept="image/*,video/*,application/pdf" onChange={(e) => setFiles(Array.from(e.target.files || []))} />

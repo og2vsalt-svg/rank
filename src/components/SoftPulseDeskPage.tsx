@@ -72,7 +72,7 @@ export default function SoftPulseDeskPage() {
           <p className="text-[13px] font-medium tracking-[0.2em] uppercase mb-2" style={{ color: accent }}>Soft Pulse Desk</p>
           <h1 className="text-[40px] font-semibold tracking-tight text-white mb-3">Let it breathe.</h1>
           <p className="text-neutral-400 text-[16px] leading-relaxed max-w-xl mx-auto">
-            Drop local files into a quiet pulse field. They settle as breathing glass orbs that expand and contract with spring motion. Shared notes and accents. Every share link unfurls a polished Discord card. Large batches warned only for possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drop local files into a quiet pulse field. They settle as breathing glass orbs that expand and contract with spring motion. Shared notes and accents. Every share link unfurls a polished Discord card. Large batches warned only for possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
         </motion.div>
 

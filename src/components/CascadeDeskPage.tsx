@@ -91,7 +91,7 @@ export default function CascadeDeskPage() {
         >
           <p className="text-[#AF52DE] text-sm tracking-wide mb-3">cascade desk</p>
           <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-5 leading-[1.02]">files that fall<br />in quiet sequence.</h1>
-          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Drop multiple local files. They cascade into permanent Discord-ready shares, each with polished embeds and staggered Apple-style springs. Soft size warnings only — no hard limits, no boosting. Frosted glass throughout.</p>
+          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Drop multiple local files. They cascade into permanent Discord-ready shares, each with polished embeds and staggered Apple-style springs. Soft size warnings only — no hard limits,  Frosted glass throughout.</p>
         </motion.div>
 
         <motion.div

@@ -78,7 +78,7 @@ export default function QuietSilkGalleryPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Silk Gallery</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Draped quiet panels.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files into a refined silk gallery. They settle as soft draping panels with staggered Apple-style springs on frosted glass. Shared gallery caption, per-panel notes, live previews, gentle silk sheen pulses. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a refined silk gallery. They settle as soft draping panels with staggered Apple-style springs on frosted glass. Shared gallery caption, per-panel notes, live previews, gentle silk sheen pulses. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

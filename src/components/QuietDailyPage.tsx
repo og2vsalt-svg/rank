@@ -80,7 +80,7 @@ export default function QuietDailyPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Quiet Daily</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-2">A still entry for the day.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8">
-            Date a quiet note or attach a local file. It settles into the database with a polished Discord embed. Soft size warnings only. No hard limits. Apple-style springs and frosted glass. Prior desks remain fully intact. No traces of boosting.
+            Date a quiet note or attach a local file. It settles into the database with a polished Discord embed. Soft size warnings only. No hard limits. Apple-style springs and frosted glass. Prior desks remain fully intact.
           </p>
 
           <input

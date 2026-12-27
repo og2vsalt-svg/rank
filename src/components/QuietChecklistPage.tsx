@@ -70,7 +70,7 @@ export default function QuietChecklistPage() {
         >
           <p className="text-[#0A84FF] text-sm tracking-wide mb-3">quiet checklist</p>
           <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-4 leading-[1.02]">list the quiet things.<br />share the path.</h1>
-          <p className="text-neutral-400 text-lg max-w-xl mx-auto leading-relaxed">Build a living checklist. Add items, mark them done, add a note. Publish the whole list as a permanent Discord-ready markdown share. Soft warnings only — no hard limits, no boosting. Apple-style springs on frosted glass.</p>
+          <p className="text-neutral-400 text-lg max-w-xl mx-auto leading-relaxed">Build a living checklist. Add items, mark them done, add a note. Publish the whole list as a permanent Discord-ready markdown share. Soft warnings only — no hard limits,  Apple-style springs on frosted glass.</p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-8">

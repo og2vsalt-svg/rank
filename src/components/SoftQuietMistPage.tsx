@@ -91,7 +91,7 @@ export default function SoftQuietMistPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Soft Quiet Mist</p>
           <h1 className="text-[28px] font-semibold tracking-tight mb-3 text-white">Let it settle in the mist.</h1>
           <p className="text-neutral-400 text-[14px] leading-relaxed mb-6">
-            Drop one or many local files with a shared note. Soft mist particles drift and fade with spring motion on deep navy glass. Lands in storage and public_shares. Every share link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drop one or many local files with a shared note. Soft mist particles drift and fade with spring motion on deep navy glass. Lands in storage and public_shares. Every share link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
 
           <textarea

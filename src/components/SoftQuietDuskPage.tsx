@@ -86,7 +86,7 @@ export default function SoftQuietDuskPage() {
             let what you carry<br />fade into quiet dusk.
           </h1>
           <p className="text-neutral-400 text-sm leading-relaxed mb-10">
-            Multi-file local upload where each file settles as soft dusk light. Individual quiet notes or a shared caption and dusk accent. Glass surfaces catch the last light with spring motion. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Multi-file local upload where each file settles as soft dusk light. Individual quiet notes or a shared caption and dusk accent. Glass surfaces catch the last light with spring motion. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
 
           <div

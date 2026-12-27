@@ -82,7 +82,7 @@ export default function QuietAetherHarborPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Aether Harbor</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3">Dock files in ethereal calm.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files into a quiet aether harbor. Each docks with soft Apple-style springs into frosted glass berths. Shared harbor name, per-file quiet berth notes. Soft size warnings only — never hard limits. Every share link ships with a polished Discord embed. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a quiet aether harbor. Each docks with soft Apple-style springs into frosted glass berths. Shared harbor name, per-file quiet berth notes. Soft size warnings only — never hard limits. Every share link ships with a polished Discord embed. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

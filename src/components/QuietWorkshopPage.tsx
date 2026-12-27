@@ -106,7 +106,7 @@ export default function QuietWorkshopPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Workshop</p>
           <h1 className="text-[34px] font-semibold tracking-tight mb-4">A still bench for shared work.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8 max-w-2xl">
-            A quiet workshop desk. Drop local files with a shared note and warm accent. Soft cards settle on the bench in your color, like careful work finding its place. Files upload to storage and public_shares. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            A quiet workshop desk. Drop local files with a shared note and warm accent. Soft cards settle on the bench in your color, like careful work finding its place. Files upload to storage and public_shares. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <input

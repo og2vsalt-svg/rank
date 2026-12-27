@@ -48,7 +48,7 @@ export default function AppleNoteDeskPage() {
         >
           <p className="text-[13px] text-[#0A84FF] mb-2">apple note desk</p>
           <h1 className="text-4xl font-semibold tracking-tight text-white mb-3">Drop a note. Let it travel.</h1>
-          <p className="text-neutral-400 text-sm mb-8 leading-relaxed">A quiet desk for pure text. It publishes to the share database with polished Discord embeds. Soft size warnings only. Prior features stay intact. No boosting.</p>
+          <p className="text-neutral-400 text-sm mb-8 leading-relaxed">A quiet desk for pure text. It publishes to the share database with polished Discord embeds. Soft size warnings only. Prior features stay intact. .</p>
 
           <input
             value={title}

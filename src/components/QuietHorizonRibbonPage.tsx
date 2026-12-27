@@ -78,7 +78,7 @@ export default function QuietHorizonRibbonPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Horizon Ribbon</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Horizon ribbon.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files into a refined horizon ribbon. They settle as soft undulating panels that gently wave and breathe with staggered Apple-style springs on frosted glass. Shared ribbon title, per-panel notes, live image previews, cool slate accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a refined horizon ribbon. They settle as soft undulating panels that gently wave and breathe with staggered Apple-style springs on frosted glass. Shared ribbon title, per-panel notes, live image previews, cool slate accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

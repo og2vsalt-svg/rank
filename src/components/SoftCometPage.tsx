@@ -95,7 +95,7 @@ export default function SoftCometPage() {
           <p className="text-[12px] uppercase tracking-[0.18em] text-white/40">softcomet</p>
           <h1 className="mt-2 text-[36px] font-semibold tracking-[-0.045em]">drifting comet tails for what you carry</h1>
           <p className="mt-3 text-[15.5px] leading-relaxed text-white/65">
-            Soft trailing streaks of light that drift across the space and fade, in your accent color. Multi-file drop with a shared note. Spring motion, glass surfaces. Every file lands in storage and the public_shares table. Professional Discord embeds on every link. Large batches only warned for possible slowness. No hard limits. Prior desks preserved. No traces of boosting.
+            Soft trailing streaks of light that drift across the space and fade, in your accent color. Multi-file drop with a shared note. Spring motion, glass surfaces. Every file lands in storage and the public_shares table. Professional Discord embeds on every link. Large batches only warned for possible slowness. No hard limits. Prior desks preserved.
           </p>
         </motion.div>
 

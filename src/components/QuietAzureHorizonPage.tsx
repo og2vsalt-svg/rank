@@ -85,7 +85,7 @@ export default function QuietAzureHorizonPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Azure Horizon</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Azure panes drift.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files as soft azure panes drifting across a quiet horizon. They settle with Apple-style spring motions on frosted glass, carry shared and individual notes, optional soft lock and gentle expiry, and preview as gentle glowing edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from linen, velvet, frost, and pearl. All prior features remain fully intact. No traces of boosting.
+            Drop local files as soft azure panes drifting across a quiet horizon. They settle with Apple-style spring motions on frosted glass, carry shared and individual notes, optional soft lock and gentle expiry, and preview as gentle glowing edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from linen, velvet, frost, and pearl. All prior features remain fully intact.
           </p>
 
           <div

@@ -80,7 +80,7 @@ export default function QuietLumenCurrentPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Lumen Current</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Files in a quiet current.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-6">
-            Drop local files. They settle into a living current of frosted glass cards you can gently drag with soft Apple-style springs. Shared title, per-card quiet notes, cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files. They settle into a living current of frosted glass cards you can gently drag with soft Apple-style springs. Shared title, per-card quiet notes, cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 mb-6">

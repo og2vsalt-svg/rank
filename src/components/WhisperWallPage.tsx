@@ -53,7 +53,7 @@ export default function WhisperWallPage() {
           <p className="text-[12px] uppercase tracking-[0.18em] text-white/40">wall</p>
           <h1 className="mt-2 text-[32px] font-semibold tracking-[-0.035em]">whisper wall</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-white/55">
-            Leave a short public note. 280 characters. Files still live on the other desks. Spring motion, glass surfaces. Discord embeds on share links. Large drops warned elsewhere. Prior features preserved. No traces of boosting.
+            Leave a short public note. 280 characters. Files still live on the other desks. Spring motion, glass surfaces. Discord embeds on share links. Large drops warned elsewhere. Prior features preserved.
           </p>
         </motion.div>
 

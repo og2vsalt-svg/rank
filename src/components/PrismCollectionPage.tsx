@@ -99,7 +99,7 @@ export default function PrismCollectionPage() {
         >
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-4">Prism Collection</h1>
           <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">
-            Shape a shared title, caption, and accent, then drop one or many local files. They settle into a living collection with staggered Apple-style springs. One master link for the set, plus individual Discord-ready links. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.
+            Shape a shared title, caption, and accent, then drop one or many local files. They settle into a living collection with staggered Apple-style springs. One master link for the set, plus individual Discord-ready links. Soft size warnings only — no hard limits,  Prior desks remain untouched.
           </p>
         </motion.div>
 

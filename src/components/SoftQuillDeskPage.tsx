@@ -84,7 +84,7 @@ export default function SoftQuillDeskPage() {
           <p className="text-sm mb-2 tracking-wide" style={{ color: accent }}>soft quill desk</p>
           <h1 className="text-3xl font-semibold mb-3 tracking-tight">a quiet desk for notes and what you carry.</h1>
           <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-            Write a note, give it a title, optionally attach a local file. It settles into storage and the public_shares table with your accent. Every share link unfurls a polished Discord card. Large files receive only a gentle warning of possible slowness. No hard limits. All prior desks remain fully intact. No traces of boosting.
+            Write a note, give it a title, optionally attach a local file. It settles into storage and the public_shares table with your accent. Every share link unfurls a polished Discord card. Large files receive only a gentle warning of possible slowness. No hard limits. All prior desks remain fully intact.
           </p>
           <div className="flex items-center gap-3 mb-4">
             <label className="text-xs text-neutral-500">accent</label>

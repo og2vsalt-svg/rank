@@ -63,7 +63,7 @@ export default function SoftNebulaSharePage() {
           <p className="text-[12px] uppercase tracking-[0.2em] text-white/40">softnebulashare</p>
           <h1 className="mt-2 text-[40px] font-semibold tracking-[-0.045em] leading-none">a quiet nebula.</h1>
           <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-white/60">
-            Drop one or many local files with a shared note and accent. Soft clouds of light drift and settle with spring motion on deep navy glass. Recent public drops surface as quiet cards that gather in the nebula. Lands in storage and public_shares. Discord unfurls a polished card on every link. Large drops warned, never refused. All prior desks remain fully intact. No traces of boosting.
+            Drop one or many local files with a shared note and accent. Soft clouds of light drift and settle with spring motion on deep navy glass. Recent public drops surface as quiet cards that gather in the nebula. Lands in storage and public_shares. Discord unfurls a polished card on every link. Large drops warned, never refused. All prior desks remain fully intact.
           </p>
         </motion.div>
 

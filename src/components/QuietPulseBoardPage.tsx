@@ -80,7 +80,7 @@ export default function QuietPulseBoardPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Pulse Board</p>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-3 text-white">Cards pulse softly.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8 max-w-2xl">
-            Drop local files onto a quiet pulse board. Cards gently pulse with Apple-style springs on frosted glass. Shared pulse note, per-card notes, live image previews, warm red accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact. No traces of boosting.
+            Drop local files onto a quiet pulse board. Cards gently pulse with Apple-style springs on frosted glass. Shared pulse note, per-card notes, live image previews, warm red accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact.
           </p>
 
           <div

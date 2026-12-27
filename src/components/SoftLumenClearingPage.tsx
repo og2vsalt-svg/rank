@@ -69,7 +69,7 @@ export default function SoftLumenClearingPage() {
           <p className="text-[#0A84FF] text-sm mb-2 tracking-wide">soft lumen clearing</p>
           <h1 className="text-3xl font-semibold mb-3 tracking-tight">an open clearing of shared light</h1>
           <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-            Soft light opens across the clearing. Drop several local files or leave a quiet note. Each file settles in the open and lands in storage plus the share table. Share links unfurl with polished Discord cards. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Soft light opens across the clearing. Drop several local files or leave a quiet note. Each file settles in the open and lands in storage plus the share table. Share links unfurl with polished Discord cards. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
           <input
             value={title}

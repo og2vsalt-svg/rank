@@ -89,7 +89,7 @@ export default function SoftLumenHavenPage() {
           </p>
           <h1 className="text-3xl font-semibold mb-3 tracking-tight">a quiet haven of shared light.</h1>
           <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-            Drop one or more local files into the haven. Each settles gently into storage and the public shares table with your note and accent, like soft light finding a still place to rest. Share links carry polished Discord embeds. Large files receive only a gentle warning of slowness. Soft spring animations, frosted glass surfaces. All prior desks and features remain intact. No traces of boosting.
+            Drop one or more local files into the haven. Each settles gently into storage and the public shares table with your note and accent, like soft light finding a still place to rest. Share links carry polished Discord embeds. Large files receive only a gentle warning of slowness. Soft spring animations, frosted glass surfaces. All prior desks and features remain intact.
           </p>
 
           <div className="flex items-center gap-3 mb-4">

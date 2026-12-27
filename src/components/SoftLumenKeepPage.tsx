@@ -103,7 +103,7 @@ export default function SoftLumenKeepPage() {
           </p>
           <h1 className="text-3xl font-semibold mb-3 tracking-tight">a quiet keep for what you carry.</h1>
           <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-            Drop one or more local files into the keep. Soft light gathers around them with spring motion on deep navy glass. Each lands in storage and the public share table with your note and accent. Every link unfurls a polished Discord card. Large drops warned, never refused. All prior desks remain fully intact. No traces of boosting.
+            Drop one or more local files into the keep. Soft light gathers around them with spring motion on deep navy glass. Each lands in storage and the public share table with your note and accent. Every link unfurls a polished Discord card. Large drops warned, never refused. All prior desks remain fully intact.
           </p>
 
           <div className="flex items-center gap-3 mb-4">

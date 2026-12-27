@@ -62,7 +62,7 @@ export default function QuietHaloPage() {
           <p className="text-[13px] font-medium tracking-[0.2em] uppercase" style={{ color: accent }}>Quiet Halo</p>
           <h1 className="text-[40px] font-semibold tracking-tight mt-2 mb-4">Arrange what you carry in light.</h1>
           <p className="text-neutral-400 text-[15px] max-w-lg mx-auto leading-relaxed">
-            Drop local files. They settle into a soft orbiting halo of glass. Give each a quiet note. Shares land in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned, never refused. Human-crafted Apple-style spring motion. All prior desks remain fully intact. No traces of boosting.
+            Drop local files. They settle into a soft orbiting halo of glass. Give each a quiet note. Shares land in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned, never refused. Human-crafted Apple-style spring motion. All prior desks remain fully intact.
           </p>
         </motion.div>
 

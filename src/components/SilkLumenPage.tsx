@@ -49,7 +49,7 @@ export default function SilkLumenPage() {
         <motion.div initial={{opacity:0, y:16}} animate={{opacity:1, y:0}} transition={{type:'spring', stiffness:100, damping:20}} className="text-center mb-12">
           <p className="text-[#FF9500] text-sm mb-2">silk lumen</p>
           <h1 className="text-5xl font-semibold tracking-tight mb-3">soft light. lasting shares.</h1>
-          <p className="text-neutral-400 max-w-xl mx-auto">Drop local files under one title and accent. They settle with Apple springs. Each link is Discord-ready. Soft warnings only. No limits. No boosting.</p>
+          <p className="text-neutral-400 max-w-xl mx-auto">Drop local files under one title and accent. They settle with Apple springs. Each link is Discord-ready. Soft warnings only. No limits. .</p>
         </motion.div>
 
         <div className="space-y-6 max-w-md mx-auto">

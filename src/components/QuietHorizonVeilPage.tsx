@@ -103,7 +103,7 @@ export default function QuietHorizonVeilPage() {
             Horizon layers softly.
           </h1>
           <p className="text-neutral-400 mt-3 max-w-xl mx-auto leading-relaxed">
-            Drop local files. They settle as soft layered horizon veils that gently stack and breathe with staggered Apple-style springs on frosted glass. Shared horizon title, per-layer notes, live image previews, warm amber accent. Soft size warnings only. Every link ships with a polished Discord embed. All prior desks remain fully intact. No traces of boosting.
+            Drop local files. They settle as soft layered horizon veils that gently stack and breathe with staggered Apple-style springs on frosted glass. Shared horizon title, per-layer notes, live image previews, warm amber accent. Soft size warnings only. Every link ships with a polished Discord embed. All prior desks remain fully intact.
           </p>
         </motion.div>
 

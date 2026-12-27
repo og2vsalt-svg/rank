@@ -110,7 +110,7 @@ export default function SoftquietisletPage() {
         >
           <p className="text-[11px] tracking-[0.22em] uppercase text-[#0A84FF] mb-3">quiet islet</p>
           <h1 className="text-4xl font-semibold tracking-tight">softquietislet</h1>
-          <p className="text-neutral-400 mt-3 max-w-xl">A quiet islet of still water for what you carry. Drop a local file with a title, caption, and cool accent. Soft floating cards settle with spring motion on frosted glass, like light on calm water. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. All prior desks remain fully intact. No traces of boosting.</p>
+          <p className="text-neutral-400 mt-3 max-w-xl">A quiet islet of still water for what you carry. Drop a local file with a title, caption, and cool accent. Soft floating cards settle with spring motion on frosted glass, like light on calm water. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. All prior desks remain fully intact.</p>
           {focus ? (
             <motion.article
               initial={{ opacity: 0, y: 12, scale: 0.98 }}

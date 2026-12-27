@@ -56,7 +56,7 @@ export default function LumenEchoPage() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 90, damping: 18 }} className="text-center mb-12">
           <p className="text-[#AF52DE] text-sm tracking-wide mb-2">lumen echo</p>
           <h1 className="text-5xl font-semibold tracking-tight mb-4">leave a quiet mark.</h1>
-          <p className="text-neutral-400 max-w-xl mx-auto leading-relaxed">Drop a local file or write a note. It settles into a living echo with Apple-style springs and becomes a permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.</p>
+          <p className="text-neutral-400 max-w-xl mx-auto leading-relaxed">Drop a local file or write a note. It settles into a living echo with Apple-style springs and becomes a permanent Discord-ready link. Soft size warnings only — no hard limits,  Prior desks remain untouched.</p>
         </motion.div>
 
         <div className="flex items-center gap-3 max-w-lg mx-auto mb-8">

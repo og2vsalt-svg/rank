@@ -70,7 +70,7 @@ export default function SoftLumenSanctumPage() {
           <p className="text-[#AF52DE] text-sm mb-2 tracking-wide font-medium">softlumensanctum</p>
           <h1 className="text-3xl md:text-4xl font-semibold mb-3 tracking-tight">a quiet sanctum of shared light</h1>
           <p className="text-neutral-400 text-sm mb-7 leading-relaxed">
-            Soft light gathers in a still sanctum around multi-file drops or a quiet note. Each file settles into storage and the public_shares table. Share links unfurl with polished Discord cards. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Soft light gathers in a still sanctum around multi-file drops or a quiet note. Each file settles into storage and the public_shares table. Share links unfurl with polished Discord cards. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
           <input
             value={title}

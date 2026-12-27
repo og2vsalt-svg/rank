@@ -78,7 +78,7 @@ export default function QuietPolaroidPage() {
           <p className="text-[13px] font-medium tracking-wide text-[#FF9500] mb-2">Quiet Polaroid</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Instant quiet frames.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files onto a desk of polaroid frames. Each tilts gently into place with Apple-style springs. Scribble a note on the white border, share one album title, then publish. Every resulting link ships with a polished Discord embed. Soft size warnings only. All prior features remain fully intact. No traces of boosting.
+            Drop local files onto a desk of polaroid frames. Each tilts gently into place with Apple-style springs. Scribble a note on the white border, share one album title, then publish. Every resulting link ships with a polished Discord embed. Soft size warnings only. All prior features remain fully intact.
           </p>
 
           <div

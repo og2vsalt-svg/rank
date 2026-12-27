@@ -82,7 +82,7 @@ export default function QuietSilentHarborPage() {
           <p className="text-[13px] font-medium tracking-wide text-[#5AC8FA] mb-2">Quiet Silent Harbor</p>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white mb-3">Files rest in a still harbor.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed max-w-2xl mx-auto">
-            Drop local files as quiet vessels in a silent harbor. They bob gently with Apple-style spring physics on frosted glass, carry individual notes, and show live image previews as soft reflections. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from glass orchards, lumen pools, and pure vaults. All prior features remain fully intact. No traces of boosting.
+            Drop local files as quiet vessels in a silent harbor. They bob gently with Apple-style spring physics on frosted glass, carry individual notes, and show live image previews as soft reflections. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from glass orchards, lumen pools, and pure vaults. All prior features remain fully intact.
           </p>
         </motion.div>
 

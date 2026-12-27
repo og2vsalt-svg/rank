@@ -85,7 +85,7 @@ export default function SoftStillCovePage() {
             <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Soft Still Cove</p>
             <h1 className="text-[32px] font-semibold tracking-tight mb-3 leading-tight">A quiet place for what arrives.</h1>
             <p className="text-neutral-400 text-[15px] leading-relaxed mb-8">
-              Drop one or many local files into the still cove. Share a title, caption, and accent light. Gentle waves of light breathe and settle with spring motion on frosted glass. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+              Drop one or many local files into the still cove. Share a title, caption, and accent light. Gentle waves of light breathe and settle with spring motion on frosted glass. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. Prior desks remain intact.
             </p>
 
             <div className="grid gap-4 mb-6">

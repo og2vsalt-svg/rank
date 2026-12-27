@@ -59,7 +59,7 @@ export default function QuietFlowPage() {
           <p className="text-sm tracking-wide mb-2" style={{ color: accent }}>quiet flow</p>
           <h1 className="text-4xl font-semibold tracking-tight text-white mb-3">files settle in a soft flowing current.</h1>
           <p className="text-neutral-400 text-sm leading-relaxed">
-            Drop local files. They drift into place with staggered spring motion on frosted glass. Shared note and accent color. Batch-publish to the database. Every link unfurls a polished Discord embed. Soft size warnings only. No hard limits. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drop local files. They drift into place with staggered spring motion on frosted glass. Shared note and accent color. Batch-publish to the database. Every link unfurls a polished Discord embed. Soft size warnings only. No hard limits. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
         </motion.div>
 

@@ -102,7 +102,7 @@ export default function QuietLumenDriftPage() {
             Files drift quietly.
           </h1>
           <p className="text-neutral-400 mt-3 max-w-xl mx-auto leading-relaxed">
-            Drop local files. They settle into a living drift of frosted glass cards that gently float with soft Apple-style springs. Shared title, per-file quiet notes, live image previews, cool accent. Soft size warnings only. Every link ships with a polished Discord embed. All prior desks remain fully intact. No traces of boosting.
+            Drop local files. They settle into a living drift of frosted glass cards that gently float with soft Apple-style springs. Shared title, per-file quiet notes, live image previews, cool accent. Soft size warnings only. Every link ships with a polished Discord embed. All prior desks remain fully intact.
           </p>
         </motion.div>
 

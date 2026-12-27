@@ -90,7 +90,7 @@ export default function SoftquirePage() {
         >
           <p className="text-[11px] tracking-[0.22em] uppercase text-neutral-500 mb-3">soft gathering</p>
           <h1 className="text-4xl font-semibold tracking-tight">softquire</h1>
-          <p className="text-neutral-400 mt-3 max-w-xl">Gather local files under one soft title and note. Each settles into frosted glass with spring motion. Lands in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.</p>
+          <p className="text-neutral-400 mt-3 max-w-xl">Gather local files under one soft title and note. Each settles into frosted glass with spring motion. Lands in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. Prior desks remain intact.</p>
           {focus ? (
             <motion.article
               initial={{ opacity: 0, y: 12 }}

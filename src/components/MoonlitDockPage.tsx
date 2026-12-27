@@ -83,7 +83,7 @@ export default function MoonlitDockPage() {
           <p className="text-[13px] font-medium tracking-[0.2em] uppercase mb-2" style={{ color: accent }}>Moonlit Dock</p>
           <h1 className="text-[40px] font-semibold tracking-tight text-white mb-3">Dock what you carry under the quiet moon.</h1>
           <p className="text-neutral-400 text-[16px] leading-relaxed max-w-xl mx-auto">
-            Drag local files onto the soft glass. Optional shared note. They dock in storage and public_shares. Recent docks float as glowing cards with spring motion under moonlight. Every share link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drag local files onto the soft glass. Optional shared note. They dock in storage and public_shares. Recent docks float as glowing cards with spring motion under moonlight. Every share link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
         </motion.div>
 

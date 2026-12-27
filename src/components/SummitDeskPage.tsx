@@ -90,7 +90,7 @@ export default function SummitDeskPage() {
           <p className="text-[12px] tracking-[0.22em] uppercase text-white/30">elevated summit</p>
           <h1 className="mt-2 text-5xl font-semibold tracking-tight">SummitDesk</h1>
           <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/50">
-            Drop one or many local files at the summit. They settle into storage and the public_shares table with your accent color. Every share link unfurls a polished Discord card. Large drops or batches are gently warned about possible slowness, never refused. Spring motion, glass surfaces, human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drop one or many local files at the summit. They settle into storage and the public_shares table with your accent color. Every share link unfurls a polished Discord card. Large drops or batches are gently warned about possible slowness, never refused. Spring motion, glass surfaces, human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
 
           <div className="mt-10 space-y-5">

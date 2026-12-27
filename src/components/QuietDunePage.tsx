@@ -73,7 +73,7 @@ export default function QuietDunePage() {
           <p className="text-[13px] font-medium tracking-wide text-[#FFD60A] mb-2">Quiet Dune</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Files settling into dunes.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files. Each settles into a soft layered dune with gentle Apple-style springs. Scribble a note on each. Share a dune caption. Every link arrives with a polished Discord embed. Soft size warnings only. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files. Each settles into a soft layered dune with gentle Apple-style springs. Scribble a note on each. Share a dune caption. Every link arrives with a polished Discord embed. Soft size warnings only. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

@@ -109,7 +109,7 @@ export default function ResonancePage() {
         >
           <p className="text-[11px] tracking-[0.22em] uppercase text-[#64d2ff] mb-3">resonant share</p>
           <h1 className="text-4xl font-semibold tracking-tight">resonance</h1>
-          <p className="text-neutral-400 mt-3 max-w-xl">Drop a note, a file, or both. It resonates in the public_shares table with soft spring motion and frosted glass. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.</p>
+          <p className="text-neutral-400 mt-3 max-w-xl">Drop a note, a file, or both. It resonates in the public_shares table with soft spring motion and frosted glass. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. Prior desks remain intact.</p>
           {focus ? (
             <motion.article
               initial={{ opacity: 0, y: 12 }}

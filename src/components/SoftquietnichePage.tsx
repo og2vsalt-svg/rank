@@ -110,7 +110,7 @@ export default function SoftquietnichePage() {
         >
           <p className="text-[11px] tracking-[0.22em] uppercase text-[#30D158] mb-3">quiet niche</p>
           <h1 className="text-4xl font-semibold tracking-tight">softquietniche</h1>
-          <p className="text-neutral-400 mt-3 max-w-xl">A quiet niche of still light for what you carry. Drop a local file with a title, caption, and cool green accent. Soft cards settle deeper into the recess with spring motion on frosted glass, like light gathering in a still alcove. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. All prior desks remain fully intact. No traces of boosting.</p>
+          <p className="text-neutral-400 mt-3 max-w-xl">A quiet niche of still light for what you carry. Drop a local file with a title, caption, and cool green accent. Soft cards settle deeper into the recess with spring motion on frosted glass, like light gathering in a still alcove. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. All prior desks remain fully intact.</p>
           {focus ? (
             <motion.article
               initial={{ opacity: 0, y: 12 }}

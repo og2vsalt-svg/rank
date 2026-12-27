@@ -80,7 +80,7 @@ export default function QuietEclipsePage() {
             transition={{ delay: 0.18 }}
             className="text-neutral-400 mb-8 max-w-2xl"
           >
-            Let files pass through the quiet shadow. Drop local files. They settle as soft occluded glass orbs with gentle spring motion on frosted glass, revealing as the shadow lifts. Shared caption and warm accent. Batch-publish to the database. Every link unfurls a polished Discord embed. Soft size warnings only. No hard limits. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Let files pass through the quiet shadow. Drop local files. They settle as soft occluded glass orbs with gentle spring motion on frosted glass, revealing as the shadow lifts. Shared caption and warm accent. Batch-publish to the database. Every link unfurls a polished Discord embed. Soft size warnings only. No hard limits. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </motion.p>
 
           <div className="grid md:grid-cols-2 gap-8">

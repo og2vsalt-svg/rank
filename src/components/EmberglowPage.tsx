@@ -121,7 +121,7 @@ export default function EmberglowPage() {
           </p>
           <h1 className="text-3xl font-semibold mb-3 tracking-tight relative z-10">warm light that rises.</h1>
           <p className="text-neutral-400 text-sm mb-6 leading-relaxed relative z-10">
-            Drop files with individual notes or a shared glow. Rising embers follow your accent. Each lands in storage and the public share table. Share links carry polished Discord embeds. Large files are warned, never refused. Different from a plain vault. Prior features preserved. No traces of boosting.
+            Drop files with individual notes or a shared glow. Rising embers follow your accent. Each lands in storage and the public share table. Share links carry polished Discord embeds. Large files are warned, never refused. Different from a plain vault. Prior features preserved.
           </p>
 
           <div className="flex items-center gap-3 mb-4 relative z-10">

@@ -84,7 +84,7 @@ export default function SoftStudioPage() {
           <p className="mt-4 text-[15.5px] leading-relaxed text-white/65 max-w-xl">
             Drop one or many local files. Give each a quiet caption. They land in storage and the public_shares table.
             Every link unfurls a polished Discord card. Soft warning only if a drop may feel slow. No hard limits.
-            Prior desks remain fully intact. No traces of boosting.
+            Prior desks remain fully intact.
           </p>
         </motion.div>
 

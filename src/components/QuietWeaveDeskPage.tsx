@@ -78,7 +78,7 @@ export default function QuietWeaveDeskPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Weave Desk</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Interlace local files into a quiet shared weave.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop files onto the weave. They settle into a living interlocking grid with staggered Apple-style springs on frosted glass. Shared weave title, per-item notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop files onto the weave. They settle into a living interlocking grid with staggered Apple-style springs on frosted glass. Shared weave title, per-item notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

@@ -71,7 +71,7 @@ export default function QuietDawnPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Quiet Dawn</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-2">A soft rising drop.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8 relative">
-            Choose one local file. It rises into a warm frosted card with live preview when possible. Shared caption and accent. Publishes to the database. Every link unfurls a polished Discord embed. Soft size warnings only. No hard limits. Human-crafted Apple-style spring motion. All prior desks remain fully intact. No traces of boosting.
+            Choose one local file. It rises into a warm frosted card with live preview when possible. Shared caption and accent. Publishes to the database. Every link unfurls a polished Discord embed. Soft size warnings only. No hard limits. Human-crafted Apple-style spring motion. All prior desks remain fully intact.
           </p>
 
           <label className="block rounded-3xl border border-dashed border-white/15 bg-black/20 p-10 text-center cursor-pointer hover:border-white/25 transition mb-6 relative">

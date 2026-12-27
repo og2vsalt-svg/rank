@@ -89,7 +89,7 @@ export default function SoftLumenStillPage() {
           </p>
           <h1 className="text-3xl font-semibold mb-3 tracking-tight">a quiet still field of shared light.</h1>
           <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-            Drop one or more local files into the still field. Soft cards settle into the field in your color, like light resting on still ground. Each file uploads to storage and the public_shares table with your shared note and accent. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Drop one or more local files into the still field. Soft cards settle into the field in your color, like light resting on still ground. Each file uploads to storage and the public_shares table with your shared note and accent. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <div className="flex items-center gap-3 mb-4">

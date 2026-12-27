@@ -92,7 +92,7 @@ export default function QuietEchoChamberPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Echo Chamber</p>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-3 text-white">Files echo softly.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8 max-w-2xl">
-            Drop local files into a quiet echo chamber. They settle with staggered Apple-style springs on frosted glass, each echoing the last. Shared chamber note, per-echo notes, live image previews, deep violet accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a quiet echo chamber. They settle with staggered Apple-style springs on frosted glass, each echoing the last. Shared chamber note, per-echo notes, live image previews, deep violet accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact.
           </p>
 
           <div

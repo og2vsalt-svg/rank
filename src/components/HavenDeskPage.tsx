@@ -79,7 +79,7 @@ export default function HavenDeskPage() {
         >
           <p className="text-[#0A84FF] text-sm tracking-wide mb-3">haven desk</p>
           <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-5 leading-[1.02]">a quiet haven<br />for your files.</h1>
-          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Drop local files into a refined desk. Shape the Discord embed title, caption, and accent with live preview. Files settle with staggered Apple-style springs. Soft size warnings only — never hard limits. No boosting. Human-crafted frosted glass.</p>
+          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Drop local files into a refined desk. Shape the Discord embed title, caption, and accent with live preview. Files settle with staggered Apple-style springs. Soft size warnings only — never hard limits. . Human-crafted frosted glass.</p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-8 mb-10">

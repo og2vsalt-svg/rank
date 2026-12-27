@@ -96,7 +96,7 @@ export default function SoftQuietPrismPage() {
         >
           <p className="text-[11px] tracking-[0.22em] uppercase text-[#5AC8FA] mb-3">spectral share</p>
           <h1 className="text-4xl font-semibold tracking-tight">softquietprism</h1>
-          <p className="text-neutral-400 mt-3 max-w-xl">Let files pass through a quiet prism. Light splits into soft spectral beams that settle with spring motion on frosted glass. Multi-file local upload, shared note and accent. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.</p>
+          <p className="text-neutral-400 mt-3 max-w-xl">Let files pass through a quiet prism. Light splits into soft spectral beams that settle with spring motion on frosted glass. Multi-file local upload, shared note and accent. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.</p>
           {focus ? (
             <motion.article
               initial={{ opacity: 0, y: 12 }}

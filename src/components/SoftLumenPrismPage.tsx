@@ -59,7 +59,7 @@ export default function SoftLumenPrismPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>softlumenprism</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-3">A quiet prism of shared light.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8">
-            Drop multiple local files. They settle into a refracting prism in your accent color, like light finding facets in still glass. Each uploads to storage and the public_shares table. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Drop multiple local files. They settle into a refracting prism in your accent color, like light finding facets in still glass. Each uploads to storage and the public_shares table. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <div

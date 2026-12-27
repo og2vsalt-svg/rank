@@ -75,7 +75,7 @@ export default function QuietHorizonBoardPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Quiet Horizon Board</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-3">A still horizon of shared things.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-6">
-            Pin local files to a quiet horizontal board. Each lands in storage and the public_shares table. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain. No traces of boosting.
+            Pin local files to a quiet horizontal board. Each lands in storage and the public_shares table. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain.
           </p>
 
           <div

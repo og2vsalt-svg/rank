@@ -83,7 +83,7 @@ export default function QuietJournalForgePage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Journal Forge</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Living journal.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Write a multi-section journal. Attach local files to each section. They publish to the shared database with polished Discord embeds. Soft size warnings only — never hard limits. Apple-style springs throughout. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Write a multi-section journal. Attach local files to each section. They publish to the shared database with polished Discord embeds. Soft size warnings only — never hard limits. Apple-style springs throughout. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <input

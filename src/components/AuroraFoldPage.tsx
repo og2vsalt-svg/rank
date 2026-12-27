@@ -72,7 +72,7 @@ export default function AuroraFoldPage() {
           <p className="text-[13px] font-medium tracking-[0.2em] uppercase mb-2" style={{ color: accent }}>Aurora Fold</p>
           <h1 className="text-[40px] font-semibold tracking-tight text-white mb-3">Fold the light you carry.</h1>
           <p className="text-neutral-400 text-[16px] leading-relaxed max-w-xl mx-auto">
-            Drop one or many local files with a shared note and accent. They enter storage and public_shares. Recent public drops settle into a living aurora of glass that folds and unfolds with spring motion on hover. Every share link unfurls a polished Discord card. Large batches warned only for possible slowness. No hard limits. All prior desks remain fully intact. No traces of boosting.
+            Drop one or many local files with a shared note and accent. They enter storage and public_shares. Recent public drops settle into a living aurora of glass that folds and unfolds with spring motion on hover. Every share link unfurls a polished Discord card. Large batches warned only for possible slowness. No hard limits. All prior desks remain fully intact.
           </p>
         </motion.div>
 

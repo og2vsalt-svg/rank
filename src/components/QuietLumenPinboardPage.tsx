@@ -86,7 +86,7 @@ export default function QuietLumenPinboardPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Lumen Pinboard</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3">Pin public shares freely.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Recent public shares settle into a free-form pinboard of frosted glass cards you can gently drag. Drop local files to pin them instantly (preview) then publish. Shared note, cool accent, soft size warnings only — never hard limits. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Recent public shares settle into a free-form pinboard of frosted glass cards you can gently drag. Drop local files to pin them instantly (preview) then publish. Shared note, cool accent, soft size warnings only — never hard limits. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

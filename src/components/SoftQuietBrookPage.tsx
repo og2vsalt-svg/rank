@@ -67,7 +67,7 @@ export default function SoftQuietBrookPage() {
           <p className="text-[#64D2FF] text-sm font-medium mb-2 tracking-wide">soft quiet brook</p>
           <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight mb-3 leading-tight">let files flow gently downstream.</h1>
           <p className="text-neutral-400 text-sm mb-8 leading-relaxed">
-            Drop local files into a soft quiet brook. Shared caption and cool accent. Soft flowing light and spring motion on frosted glass. Each file lands in storage and public_shares. Every link unfurls a polished Discord embed. Large drops gently warned about possible slowness, never refused. All prior desks remain fully intact. No traces of boosting.
+            Drop local files into a soft quiet brook. Shared caption and cool accent. Soft flowing light and spring motion on frosted glass. Each file lands in storage and public_shares. Every link unfurls a polished Discord embed. Large drops gently warned about possible slowness, never refused. All prior desks remain fully intact.
           </p>
 
           <div

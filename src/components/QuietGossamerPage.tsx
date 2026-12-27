@@ -71,7 +71,7 @@ export default function QuietGossamerPage() {
           <p className="text-[#A8C5D1] text-sm font-medium tracking-wide mb-3">quiet gossamer</p>
           <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-white mb-4">delicate floating threads</h1>
           <p className="text-neutral-400 text-lg max-w-xl mx-auto">
-            Drop local files. They settle as fine gossamer threads of frosted glass with gentle floating spring motion. Individual notes or a shared caption. Batch-publish to the database with polished Discord embeds. Soft size warnings only. No hard limits. All prior desks remain fully intact. No traces of boosting.
+            Drop local files. They settle as fine gossamer threads of frosted glass with gentle floating spring motion. Individual notes or a shared caption. Batch-publish to the database with polished Discord embeds. Soft size warnings only. No hard limits. All prior desks remain fully intact.
           </p>
         </motion.div>
 

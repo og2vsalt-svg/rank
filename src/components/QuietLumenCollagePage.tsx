@@ -98,7 +98,7 @@ export default function QuietLumenCollagePage() {
         >
           <p className="text-[#5AC8FA] text-sm tracking-wide mb-3">quiet lumen collage</p>
           <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-4 leading-[1.02]">a living<br />horizontal collage.</h1>
-          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Drop local files. They settle side-by-side into frosted cards you can gently scroll. Shared title at the heart, quiet per-file notes, cool accent. Soft size warnings only. Polished Discord embeds on every link. Human-crafted Apple-style springs. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.</p>
+          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Drop local files. They settle side-by-side into frosted cards you can gently scroll. Shared title at the heart, quiet per-file notes, cool accent. Soft size warnings only. Polished Discord embeds on every link. Human-crafted Apple-style springs. Different from the pure file vault. All prior features remain fully intact.</p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-8 mb-10">

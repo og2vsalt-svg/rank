@@ -97,7 +97,7 @@ export default function SoftcurrentPage() {
           <p className="text-[12px] uppercase tracking-[0.18em] text-white/40">softcurrent</p>
           <h1 className="mt-2 text-[36px] font-semibold tracking-[-0.045em]">quiet flowing currents for what you carry</h1>
           <p className="mt-3 text-[15.5px] leading-relaxed text-white/65">
-            Soft horizontal streams of light that drift across with your accent color. Multi-file drop, shared note, spring-loaded glass surfaces. Every file lands in storage and the public_shares table. Professional Discord embeds on every link. Large batches only warned for possible slowness. No hard limits. Prior desks preserved. No traces of boosting.
+            Soft horizontal streams of light that drift across with your accent color. Multi-file drop, shared note, spring-loaded glass surfaces. Every file lands in storage and the public_shares table. Professional Discord embeds on every link. Large batches only warned for possible slowness. No hard limits. Prior desks preserved.
           </p>
         </motion.div>
 

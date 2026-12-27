@@ -98,7 +98,7 @@ export default function QuietLinenWeavePage() {
         >
           <p className="text-[#C7A27C] text-sm tracking-wide mb-3">quiet linen weave</p>
           <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-5 leading-[1.02]">woven quietly.<br />every thread holds a file.</h1>
-          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Drop local files into a refined linen weave. They settle as soft woven panels that gently breathe and connect with staggered Apple-style springs on frosted glass. Shared weave title, per-panel notes, live image previews, warm linen accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.</p>
+          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Drop local files into a refined linen weave. They settle as soft woven panels that gently breathe and connect with staggered Apple-style springs on frosted glass. Shared weave title, per-panel notes, live image previews, warm linen accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact.</p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-8 mb-10">

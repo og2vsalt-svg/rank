@@ -53,7 +53,7 @@ export default function SilkNestPage() {
           <p className="text-[12px] uppercase tracking-[0.18em] text-white/40">silk nest</p>
           <h1 className="mt-2 text-[32px] font-semibold tracking-[-0.035em]">a silk nest of files</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-white/55">
-            Gather local files into a soft silk nest. Shared title, living accent, per-item notes, staggered Apple-style springs. Each piece publishes with a polished Discord embed. Soft size warnings only. All prior features preserved. No traces of boosting.
+            Gather local files into a soft silk nest. Shared title, living accent, per-item notes, staggered Apple-style springs. Each piece publishes with a polished Discord embed. Soft size warnings only. All prior features preserved.
           </p>
         </motion.div>
 

@@ -110,7 +110,7 @@ export default function SoftglimmerPage() {
         >
           <p className="text-[11px] tracking-[0.22em] uppercase text-[#5AC8FA] mb-3">quiet glimmer</p>
           <h1 className="text-4xl font-semibold tracking-tight">softglimmer</h1>
-          <p className="text-neutral-400 mt-3 max-w-xl">A soft glimmer of light for what you carry. Drop a local file with a title, caption, and cool accent. Tiny particles twinkle and breathe with spring motion on frosted glass. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. All prior desks remain fully intact. No traces of boosting.</p>
+          <p className="text-neutral-400 mt-3 max-w-xl">A soft glimmer of light for what you carry. Drop a local file with a title, caption, and cool accent. Tiny particles twinkle and breathe with spring motion on frosted glass. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. All prior desks remain fully intact.</p>
           {focus ? (
             <motion.article
               initial={{ opacity: 0, y: 12 }}

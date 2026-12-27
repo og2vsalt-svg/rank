@@ -113,7 +113,7 @@ export default function SilkBundlePage() {
         >
           <p className="text-[#AF52DE] text-sm tracking-wide mb-3">silk bundle</p>
           <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-5 leading-[1.02]">gather files<br />into one living share.</h1>
-          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Shape a title, caption, and accent. Drop local files. Each settles with Apple-style springs and becomes its own permanent Discord-ready link. A master bundle markdown is published alongside them. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.</p>
+          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Shape a title, caption, and accent. Drop local files. Each settles with Apple-style springs and becomes its own permanent Discord-ready link. A master bundle markdown is published alongside them. Soft size warnings only — no hard limits,  Prior desks remain untouched.</p>
         </motion.div>
 
         <div className="grid md:grid-cols-3 gap-4 mb-10 max-w-3xl mx-auto">

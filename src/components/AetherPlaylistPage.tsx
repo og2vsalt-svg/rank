@@ -70,7 +70,7 @@ export default function AetherPlaylistPage() {
         >
           <p className="text-[#5E5CE6] text-sm tracking-wide mb-3">aether playlist</p>
           <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-4 leading-[1.02]">a living sequence.</h1>
-          <p className="text-neutral-400 text-lg leading-relaxed">Drop audio, video, or images. They settle into a quiet playlist under a shared title and accent. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Apple-style springs on frosted glass.</p>
+          <p className="text-neutral-400 text-lg leading-relaxed">Drop audio, video, or images. They settle into a quiet playlist under a shared title and accent. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits,  Apple-style springs on frosted glass.</p>
         </motion.div>
 
         <motion.div

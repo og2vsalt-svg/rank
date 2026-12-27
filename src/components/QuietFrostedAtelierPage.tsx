@@ -78,7 +78,7 @@ export default function QuietFrostedAtelierPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Frosted Atelier</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Layered quiet frames.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files into a refined frosted atelier. They settle as soft layered frames with staggered Apple-style springs on frosted glass. Shared atelier caption, per-item notes, live previews, gentle frost glow pulses. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a refined frosted atelier. They settle as soft layered frames with staggered Apple-style springs on frosted glass. Shared atelier caption, per-item notes, live previews, gentle frost glow pulses. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

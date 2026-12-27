@@ -61,7 +61,7 @@ export default function SoftLumenNookPage() {
             A still corner for one thing.
           </h1>
           <p className="text-neutral-400 text-[14.5px] leading-relaxed mb-7">
-            Drop a single local file into this quiet nook. Add a short note if you like. It settles into storage and public_shares. The share link carries a polished Discord embed. Soft spring motion, frosted glass, warm light. Large files receive only a gentle warning of slowness. All prior desks remain fully intact. No traces of boosting.
+            Drop a single local file into this quiet nook. Add a short note if you like. It settles into storage and public_shares. The share link carries a polished Discord embed. Soft spring motion, frosted glass, warm light. Large files receive only a gentle warning of slowness. All prior desks remain fully intact.
           </p>
 
           <textarea

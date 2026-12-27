@@ -88,7 +88,7 @@ export default function SoftConstellationDeskPage() {
             drop several files. form a quiet constellation.
           </h1>
           <p className="text-neutral-400 text-sm leading-relaxed mb-8">
-            Multi-file local upload. Each star can carry its own quiet note, or share one collective caption. Everything lands in the database with polished Discord embeds on every link. Large drops gently warned about possible slowness — never refused. Soft glass surfaces and spring-driven motion. All prior desks remain fully intact. No traces of boosting.
+            Multi-file local upload. Each star can carry its own quiet note, or share one collective caption. Everything lands in the database with polished Discord embeds on every link. Large drops gently warned about possible slowness — never refused. Soft glass surfaces and spring-driven motion. All prior desks remain fully intact.
           </p>
 
           <div

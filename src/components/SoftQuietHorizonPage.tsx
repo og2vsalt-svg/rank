@@ -68,7 +68,7 @@ export default function SoftQuietHorizonPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Soft Quiet Horizon</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-3">Files settle along the line.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-6">
-            Drop several local files. They share one quiet caption and accent as they upload to storage and public_shares. Each link unfurls a polished Discord embed. Soft drifting lines, spring motion, frosted glass. Large drops gently warned about possible slowness, never refused. All prior desks remain fully intact. No traces of boosting.
+            Drop several local files. They share one quiet caption and accent as they upload to storage and public_shares. Each link unfurls a polished Discord embed. Soft drifting lines, spring motion, frosted glass. Large drops gently warned about possible slowness, never refused. All prior desks remain fully intact.
           </p>
 
           <textarea

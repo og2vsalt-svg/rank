@@ -80,7 +80,7 @@ export default function QuietLumenHorizonPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Lumen Horizon</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Rise to the horizon.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files. They rise as layered frosted glass cards along a quiet horizon. Shared title, per-file notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted Apple-style spring animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files. They rise as layered frosted glass cards along a quiet horizon. Shared title, per-file notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted Apple-style spring animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

@@ -60,7 +60,7 @@ export default function QuietLumenBoardPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Quiet Lumen Board</p>
           <h1 className="text-[30px] font-semibold tracking-tight mb-3">A still board for shared light.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-6">
-            Horizontal pins of public shares. Drop local files to pin them. Each settles into storage and public_shares. Professional Discord embeds on every link. Soft spring animations, glass. Large files warned of slowness, never refused. Prior features preserved. No traces of boosting.
+            Horizontal pins of public shares. Drop local files to pin them. Each settles into storage and public_shares. Professional Discord embeds on every link. Soft spring animations, glass. Large files warned of slowness, never refused. Prior features preserved.
           </p>
 
           <input type="file" multiple onChange={(e) => {

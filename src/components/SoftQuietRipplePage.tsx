@@ -112,7 +112,7 @@ export default function SoftQuietRipplePage() {
             let it ripple outward
           </h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-6">
-            Drop several local files. Each can hold its own quiet note, or share one caption across the ripple. Soft concentric rings expand and settle with spring motion. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drop several local files. Each can hold its own quiet note, or share one caption across the ripple. Soft concentric rings expand and settle with spring motion. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
 
           <label className="block mb-5 cursor-pointer">

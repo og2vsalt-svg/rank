@@ -98,7 +98,7 @@ export default function AuroraCapsulePage() {
         >
           <p className="text-[#5AC8FA] text-sm tracking-wide mb-3">aurora capsule</p>
           <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight mb-4 leading-tight">seal a moment.<br />open later.</h1>
-          <p className="text-neutral-400 text-base max-w-xl mx-auto leading-relaxed">Write a note or attach a local file. Optionally set an unlock time. Shape the Discord embed, then publish. Soft size warnings only — no hard limits, no boosting. Apple-style springs throughout.</p>
+          <p className="text-neutral-400 text-base max-w-xl mx-auto leading-relaxed">Write a note or attach a local file. Optionally set an unlock time. Shape the Discord embed, then publish. Soft size warnings only — no hard limits,  Apple-style springs throughout.</p>
         </motion.div>
 
         <div className="grid md:grid-cols-5 gap-8">

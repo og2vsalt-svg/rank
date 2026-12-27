@@ -73,7 +73,7 @@ export default function QuietKindlingPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Quiet Kindling</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-2">A soft flickering settle.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8 relative">
-            Drop local files. They settle as soft kindling of frosted glass with gentle spring flicker and live previews. Shared caption or per-file notes. Batch-publish to the database. Every link unfurls a polished Discord embed. Soft size warnings only. No hard limits. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drop local files. They settle as soft kindling of frosted glass with gentle spring flicker and live previews. Shared caption or per-file notes. Batch-publish to the database. Every link unfurls a polished Discord embed. Soft size warnings only. No hard limits. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
 
           <label className="block rounded-3xl border border-dashed border-white/15 bg-black/20 p-10 text-center cursor-pointer hover:border-white/25 transition mb-6">

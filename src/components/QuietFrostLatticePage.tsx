@@ -80,7 +80,7 @@ export default function QuietFrostLatticePage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Frost Lattice</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Files as crystalline frost points.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files into a quiet frost lattice. They settle as soft crystalline points that gently interconnect and catch cool light with staggered Apple-style springs on frosted glass. Shared lattice note, per-point notes, live image previews, ice-blue accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a quiet frost lattice. They settle as soft crystalline points that gently interconnect and catch cool light with staggered Apple-style springs on frosted glass. Shared lattice note, per-point notes, live image previews, ice-blue accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact.
           </p>
 
           <div

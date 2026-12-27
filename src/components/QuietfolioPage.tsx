@@ -110,7 +110,7 @@ export default function QuietfolioPage() {
           <p className="text-[12px] uppercase tracking-[0.16em] text-white/45">quietfolio</p>
           <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.04em]">a quiet folio for notes and files</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-white/60">
-            Write a note first, optionally attach files. Soft breathing light fields that gently expand in your color, like pages of a quiet book. Spring motion, glass surfaces, polished Discord embeds. Notes and files land in storage and the public_shares table. Different from a plain vault — the note is the heart. Large files warned, never refused. Prior features preserved. No traces of boosting.
+            Write a note first, optionally attach files. Soft breathing light fields that gently expand in your color, like pages of a quiet book. Spring motion, glass surfaces, polished Discord embeds. Notes and files land in storage and the public_shares table. Different from a plain vault — the note is the heart. Large files warned, never refused. Prior features preserved.
           </p>
         </motion.div>
 

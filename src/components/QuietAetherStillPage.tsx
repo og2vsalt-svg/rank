@@ -80,7 +80,7 @@ export default function QuietAetherStillPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Aether Still</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">A quiet still life of files.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files into a calm centered still. Each settles with staggered Apple-style springs on frosted glass. Shared still title, per-file quiet notes, living accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a calm centered still. Each settles with staggered Apple-style springs on frosted glass. Shared still title, per-file quiet notes, living accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

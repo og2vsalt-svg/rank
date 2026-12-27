@@ -49,7 +49,7 @@ export default function SoftCanvasPage() {
           <p className="text-[13px] font-medium mb-1" style={{ color: accent }}>Soft Canvas</p>
           <h1 className="text-[28px] font-semibold tracking-tight mb-3">Paint with files.</h1>
           <p className="text-neutral-400 text-[14px] mb-6 leading-relaxed">
-            A quiet canvas for local drops. Files upload to storage and public_shares. Share links receive professional Discord embeds. Soft spring animations, glass surfaces. Large files gently warned of slowness. Prior features preserved. No traces of boosting.
+            A quiet canvas for local drops. Files upload to storage and public_shares. Share links receive professional Discord embeds. Soft spring animations, glass surfaces. Large files gently warned of slowness. Prior features preserved.
           </p>
 
           <label className="block border border-dashed border-white/20 rounded-[20px] p-10 text-center cursor-pointer hover:border-white/30 transition mb-5">

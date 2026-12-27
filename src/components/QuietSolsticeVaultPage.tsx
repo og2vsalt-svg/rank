@@ -82,7 +82,7 @@ export default function QuietSolsticeVaultPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Solstice Vault</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Timed sequence drops.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files into a quiet solstice vault. They settle in a soft sequence with staggered Apple-style springs on frosted glass. Shared solstice note, per-file notes, optional password lock, live image previews, warm gold accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault and other desks. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a quiet solstice vault. They settle in a soft sequence with staggered Apple-style springs on frosted glass. Shared solstice note, per-file notes, optional password lock, live image previews, warm gold accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault and other desks. All prior features remain fully intact.
           </p>
 
           <div

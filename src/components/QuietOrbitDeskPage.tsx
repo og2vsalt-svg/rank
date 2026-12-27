@@ -96,7 +96,7 @@ export default function QuietOrbitDeskPage() {
           <p className="text-[13px] font-medium tracking-wide text-[#64D2FF] mb-2">Quiet Orbit Desk</p>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white mb-3">Files circle in quiet orbits.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed max-w-2xl mx-auto">
-            Drop local files as soft orbiting orbs on a quiet desk. They drift in gentle circular paths with soft Apple-style springs on frosted glass, carry individual notes, and show live image previews. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from starfields, canopies, and pure vaults. All prior features remain fully intact. No traces of boosting.
+            Drop local files as soft orbiting orbs on a quiet desk. They drift in gentle circular paths with soft Apple-style springs on frosted glass, carry individual notes, and show live image previews. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from starfields, canopies, and pure vaults. All prior features remain fully intact.
           </p>
         </motion.div>
 

@@ -54,7 +54,7 @@ export default function SoftLumenPage() {
           <p className="text-[12px] uppercase tracking-[0.2em] text-white/40">softlumen</p>
           <h1 className="mt-2 text-[40px] font-semibold tracking-[-0.05em] leading-none">quiet beams of shared light</h1>
           <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-white/60">
-            Soft vertical beams of light that gently rise and breathe with your accent color, gathering public shares like quiet lumen shafts through frosted glass. Multi-file local drop with a shared note. Spring motion throughout. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards on every link. Large files receive only a gentle warning of possible slowness — never refused. Prior desks remain intact. No traces of boosting.
+            Soft vertical beams of light that gently rise and breathe with your accent color, gathering public shares like quiet lumen shafts through frosted glass. Multi-file local drop with a shared note. Spring motion throughout. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards on every link. Large files receive only a gentle warning of possible slowness — never refused. Prior desks remain intact.
           </p>
         </motion.div>
 

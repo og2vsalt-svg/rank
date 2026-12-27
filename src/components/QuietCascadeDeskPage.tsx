@@ -72,7 +72,7 @@ export default function QuietCascadeDeskPage() {
           <p className="text-[13px] font-medium tracking-[0.2em] uppercase mb-2" style={{ color: accent }}>Quiet Cascade Desk</p>
           <h1 className="text-[40px] font-semibold tracking-tight text-white mb-3">Let it cascade quietly.</h1>
           <p className="text-neutral-400 text-[16px] leading-relaxed max-w-xl mx-auto">
-            Drop one or many local files with a shared note and accent. They fall as soft glass cards in a gentle cascade, settling with spring motion. Lands in storage and public_shares. Every share link unfurls a polished Discord card. Large batches warned only for possible slowness. No hard limits. All prior desks remain fully intact. No traces of boosting.
+            Drop one or many local files with a shared note and accent. They fall as soft glass cards in a gentle cascade, settling with spring motion. Lands in storage and public_shares. Every share link unfurls a polished Discord card. Large batches warned only for possible slowness. No hard limits. All prior desks remain fully intact.
           </p>
         </motion.div>
 

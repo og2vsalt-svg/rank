@@ -78,7 +78,7 @@ export default function QuietSilkLoomPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Silk Loom</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Soft silken threads.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files into a quiet silk loom. They settle as soft flowing silk threads that gently undulate and catch cool violet with staggered Apple-style springs on frosted glass. Shared loom note, per-thread notes, live image previews, cool violet accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a quiet silk loom. They settle as soft flowing silk threads that gently undulate and catch cool violet with staggered Apple-style springs on frosted glass. Shared loom note, per-thread notes, live image previews, cool violet accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact.
           </p>
 
           <div

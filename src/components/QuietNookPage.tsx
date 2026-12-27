@@ -101,7 +101,7 @@ export default function QuietNookPage() {
             transition={{ delay: 0.1 }}
             className="text-neutral-400 mb-8 max-w-2xl"
           >
-            Settle into a soft nook. Compose a quiet note or drop a single local file that glows into storage and the public record. Warm accent, live preview. Every link unfurls a polished Discord embed. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Settle into a soft nook. Compose a quiet note or drop a single local file that glows into storage and the public record. Warm accent, live preview. Every link unfurls a polished Discord embed. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </motion.p>
 
           <div className="grid md:grid-cols-2 gap-8">

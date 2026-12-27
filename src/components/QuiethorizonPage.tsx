@@ -91,7 +91,7 @@ export default function QuiethorizonPage() {
           <p className="text-[12px] uppercase tracking-[0.16em] text-white/45">quiethorizon</p>
           <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.04em]">quiet horizon of soft settling light</h1>
           <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-white/60">
-            Drop local files onto a quiet horizon where soft bands of light gently breathe, stretch, and settle in your color, like a still horizon at twilight. Multi-file with shared note and accent. Spring motion, glass surfaces, polished Discord embeds. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior desks remain untouched. No traces of boosting.
+            Drop local files onto a quiet horizon where soft bands of light gently breathe, stretch, and settle in your color, like a still horizon at twilight. Multi-file with shared note and accent. Spring motion, glass surfaces, polished Discord embeds. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior desks remain untouched.
           </p>
         </motion.div>
 

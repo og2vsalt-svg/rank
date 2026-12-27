@@ -94,7 +94,7 @@ export default function SoftQuietAtriumPage() {
             settle under quiet light shafts
           </h1>
           <p className="text-neutral-400 text-sm leading-relaxed mb-10 relative">
-            Drop local files into a quiet atrium. Soft shafts of light descend and settle with spring motion on frosted glass. Each piece can hold its own note or share an atrium caption and accent. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drop local files into a quiet atrium. Soft shafts of light descend and settle with spring motion on frosted glass. Each piece can hold its own note or share an atrium caption and accent. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
 
           <div

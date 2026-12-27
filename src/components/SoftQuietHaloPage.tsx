@@ -56,7 +56,7 @@ export default function SoftQuietHaloPage() {
           <p className="text-sm text-[#0A84FF] mb-2 tracking-wide">soft quiet halo</p>
           <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight mb-3">arrange what you carry in a quiet halo.</h1>
           <p className="text-neutral-400 text-sm leading-relaxed max-w-lg mx-auto">
-            Multi-file local upload. Each file can carry its own quiet note. Soft glass cards rise with spring motion. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Multi-file local upload. Each file can carry its own quiet note. Soft glass cards rise with spring motion. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
         </motion.div>
 

@@ -54,7 +54,7 @@ export default function AetherLedgerPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Aether Ledger</p>
           <h1 className="text-[28px] font-semibold tracking-tight mb-3">Keep a quiet sequence of entries.</h1>
           <p className="text-neutral-400 text-[14px] leading-relaxed mb-6">
-            Build a short ledger of titles and notes. Publish the whole as one clean markdown share. Permanent Discord-ready link. Soft warnings only. No hard limits. Different from pure file vaults. Prior features intact. No traces of boosting.
+            Build a short ledger of titles and notes. Publish the whole as one clean markdown share. Permanent Discord-ready link. Soft warnings only. No hard limits. Different from pure file vaults. Prior features intact.
           </p>
 
           <div className="space-y-4 mb-5">

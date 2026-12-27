@@ -131,7 +131,7 @@ export default function LusterPage() {
           </p>
           <h1 className="text-3xl font-semibold mb-3 tracking-tight">iridescent light on every drop.</h1>
           <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-            Drop one or more local files. Each lands in storage and the public share table with your dedication and accent. Share links carry polished Discord embeds. Large files are warned, never refused. Prior features preserved. No traces of boosting. Shifting particles catch the light.
+            Drop one or more local files. Each lands in storage and the public share table with your dedication and accent. Share links carry polished Discord embeds. Large files are warned, never refused. Prior features preserved. Shifting particles catch the light.
           </p>
 
           <div className="flex items-center gap-3 mb-4">

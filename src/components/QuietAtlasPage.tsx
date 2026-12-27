@@ -44,7 +44,7 @@ export default function QuietAtlasPage() {
           <p className="text-[13px] font-medium tracking-wide text-[#5AC8FA] mb-2">Quiet Atlas</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">A living map of public shares.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed max-w-2xl">
-            Browse recent public files from the quiet database. Soft staggered springs, frosted cards, live previews where available. Search by name or caption. Soft size warnings only. Polished Discord embeds on every link. Human-crafted. Different from a pure file vault. All prior features remain fully intact. No traces of boosting.
+            Browse recent public files from the quiet database. Soft staggered springs, frosted cards, live previews where available. Search by name or caption. Soft size warnings only. Polished Discord embeds on every link. Human-crafted. Different from a pure file vault. All prior features remain fully intact.
           </p>
         </motion.div>
 

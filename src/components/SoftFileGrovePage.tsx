@@ -75,7 +75,7 @@ export default function SoftFileGrovePage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Soft File Grove</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-3 leading-tight">A quiet grove for shared files.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8">
-            Drop local files into the grove. They settle as soft cards that gently breathe in your accent color. Each uploads to storage and the public_shares table. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Drop local files into the grove. They settle as soft cards that gently breathe in your accent color. Each uploads to storage and the public_shares table. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <div

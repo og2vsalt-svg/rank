@@ -88,7 +88,7 @@ export default function SoftlumenveilPage() {
           <p className="text-[12px] uppercase tracking-[0.18em] text-white/40">softlumenveil</p>
           <h1 className="mt-2 text-[36px] font-semibold tracking-[-0.045em]">soft rising lumen veils</h1>
           <p className="mt-3 text-[15.5px] leading-relaxed text-white/65">
-            Quiet horizontal veils of light that rise, breathe, and fade in your accent color. Multi-file drop with a shared note. Spring motion, glass surfaces, polished Discord embeds on every link. Each file lands in Supabase storage and the public_shares table. Large files warned for possible slowness, never refused. All prior desks stay fully functional. No traces of boosting.
+            Quiet horizontal veils of light that rise, breathe, and fade in your accent color. Multi-file drop with a shared note. Spring motion, glass surfaces, polished Discord embeds on every link. Each file lands in Supabase storage and the public_shares table. Large files warned for possible slowness, never refused. All prior desks stay fully functional.
           </p>
         </motion.div>
 

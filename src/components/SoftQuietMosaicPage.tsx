@@ -82,7 +82,7 @@ export default function SoftQuietMosaicPage() {
             arrange a quiet mosaic of files
           </h1>
           <p className="text-neutral-400 text-sm leading-relaxed mb-8">
-            Drop several local files. Each can carry its own quiet note, or share one caption across the mosaic. Soft glass tiles settle with spring motion. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. All prior desks remain fully intact. No traces of boosting.
+            Drop several local files. Each can carry its own quiet note, or share one caption across the mosaic. Soft glass tiles settle with spring motion. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. All prior desks remain fully intact.
           </p>
 
           <div

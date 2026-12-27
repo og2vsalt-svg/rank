@@ -66,7 +66,7 @@ export default function QuietAetherLanternPage() {
         >
           <p className="text-[#FFB86C] text-sm tracking-wide mb-2">quiet aether lantern</p>
           <h1 className="text-3xl font-semibold tracking-tight text-white mb-3">Hanging quiet lights.</h1>
-          <p className="text-neutral-400 text-sm leading-relaxed mb-8">Drop local files into a quiet aether lantern. Each settles as a hanging lantern with soft glow and gentle sway on frosted glass. Shared caption, living warm accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted Apple-style spring animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.</p>
+          <p className="text-neutral-400 text-sm leading-relaxed mb-8">Drop local files into a quiet aether lantern. Each settles as a hanging lantern with soft glow and gentle sway on frosted glass. Shared caption, living warm accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted Apple-style spring animations. Different from the pure file vault. All prior features remain fully intact.</p>
 
           <div
             onClick={() => inputRef.current?.click()}

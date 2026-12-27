@@ -194,7 +194,7 @@ export default function QuietNarrativePage() {
                 )}
               </div>
             </motion.div>
-            <p className="text-xs text-neutral-500">The published link carries polished Open Graph / Discord embeds automatically. Narrative is the heart; the file is optional. All prior features remain fully intact. No traces of boosting.</p>
+            <p className="text-xs text-neutral-500">The published link carries polished Open Graph / Discord embeds automatically. Narrative is the heart; the file is optional. All prior features remain fully intact.</p>
           </div>
         </div>
 

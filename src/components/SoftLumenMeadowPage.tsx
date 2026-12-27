@@ -69,7 +69,7 @@ export default function SoftLumenMeadowPage() {
           <p className="text-[#0A84FF] text-sm mb-2 tracking-wide">soft lumen meadow</p>
           <h1 className="text-3xl font-semibold mb-3 tracking-tight">a soft meadow of shared light</h1>
           <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-            Quiet light settles across a meadow of multi-file drops or a gentle note. Files land in storage and the share table. Share links unfurl with polished Discord cards. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Quiet light settles across a meadow of multi-file drops or a gentle note. Files land in storage and the share table. Share links unfurl with polished Discord cards. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
           <input
             value={title}

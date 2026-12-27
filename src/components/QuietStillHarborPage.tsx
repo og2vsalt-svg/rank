@@ -80,7 +80,7 @@ export default function QuietStillHarborPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Still Harbor</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Boats resting in calm water.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files as soft moored boats resting in a quiet still harbor. They gently rock with Apple-style spring motions on frosted glass, carry individual notes, and show live previews as faint reflections on the water. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from glass orchards, tidepools, aurora veils, and pure vaults. All prior features remain fully intact. No traces of boosting.
+            Drop local files as soft moored boats resting in a quiet still harbor. They gently rock with Apple-style spring motions on frosted glass, carry individual notes, and show live previews as faint reflections on the water. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from glass orchards, tidepools, aurora veils, and pure vaults. All prior features remain fully intact.
           </p>
 
           <div

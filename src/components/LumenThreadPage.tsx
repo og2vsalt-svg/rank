@@ -163,7 +163,7 @@ export default function LumenThreadPage() {
           <p className="text-neutral-400 text-lg max-w-lg mx-auto leading-relaxed">
             Build a quiet sequence. Each entry can hold words and an optional local file. Publish
             the whole thread as one permanent Discord-ready markdown share; every file also gets
-            its own polished embed link. Soft size warnings only — no hard limits, no boosting.
+            its own polished embed link. Soft size warnings only — no hard limits, 
             Apple-style springs on frosted glass. Prior desks remain untouched.
           </p>
         </motion.div>

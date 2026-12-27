@@ -99,7 +99,7 @@ export default function QuietPrismFieldPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Quiet Prism Field</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-3">A still field of prismed light.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-6">
-            Multi-file drop with shared note and accent. Soft cards that refract and settle in the field, catching quiet color shifts like light through still glass. Files upload to storage and public_shares. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Multi-file drop with shared note and accent. Soft cards that refract and settle in the field, catching quiet color shifts like light through still glass. Files upload to storage and public_shares. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <textarea

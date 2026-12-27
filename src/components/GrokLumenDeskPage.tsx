@@ -117,7 +117,7 @@ export default function GrokLumenDeskPage() {
           </p>
           <h1 className="text-3xl font-semibold mb-3 tracking-tight">compose, reorder, share.</h1>
           <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-            Drop local files into a living desk of reorderable frosted glass cards. Drag to arrange the sequence. Shared note, per-card quiet captions, cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a living desk of reorderable frosted glass cards. Drag to arrange the sequence. Shared note, per-card quiet captions, cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div className="flex items-center gap-3 mb-4">

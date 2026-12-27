@@ -152,7 +152,7 @@ export default function SoftQuietDriftPage() {
           <p className="text-[12px] uppercase tracking-[0.18em] text-white/40">softquietdrift</p>
           <h1 className="mt-2 text-[32px] font-semibold tracking-[-0.03em]">quiet drift for what you carry</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-white/55">
-            Drop one or many local files with a shared title, caption, and accent light. Soft lights drift and settle with spring motion on frosted glass. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Drop one or many local files with a shared title, caption, and accent light. Soft lights drift and settle with spring motion on frosted glass. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
         </motion.div>
 

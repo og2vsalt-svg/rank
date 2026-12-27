@@ -64,7 +64,7 @@ export default function QuietconstellationPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1 relative" style={{ color: accent }}>Quiet Constellation</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-2 relative">Soft orbiting lights for what you share.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8 relative">
-            Drop local files. They become quiet stars that gently orbit and breathe in your accent color, settling into storage and the public_shares table. Every share link carries a polished Discord embed. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Drop local files. They become quiet stars that gently orbit and breathe in your accent color, settling into storage and the public_shares table. Every share link carries a polished Discord embed. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <div className="mb-6 relative">

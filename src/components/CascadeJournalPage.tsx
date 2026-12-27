@@ -78,7 +78,7 @@ export default function CascadeJournalPage() {
         >
           <p className="text-[#0A84FF] text-sm tracking-wide mb-3">cascade journal</p>
           <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-4 leading-[1.02]">sequence quiet moments.</h1>
-          <p className="text-neutral-400 text-lg leading-relaxed">Build a living cascade of notes and optional local files. Each step publishes as its own permanent Discord-ready link under a shared title and accent. Soft size warnings only — no hard limits, no boosting. Apple-style springs on frosted glass.</p>
+          <p className="text-neutral-400 text-lg leading-relaxed">Build a living cascade of notes and optional local files. Each step publishes as its own permanent Discord-ready link under a shared title and accent. Soft size warnings only — no hard limits,  Apple-style springs on frosted glass.</p>
         </motion.div>
 
         <div className="space-y-6 mb-10">

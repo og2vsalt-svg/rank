@@ -103,7 +103,7 @@ export default function SoftSecureVaultPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Soft Secure Vault</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-3 leading-tight">A quiet vault with optional lock and fade.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8">
-            Drop local files or leave a note. Optionally set a passcode that gates the share client-side, and an expiry in days. Soft cards settle behind frosted glass in your accent. Files upload to storage and public_shares. Every share link carries a polished Discord embed. Soft spring motion. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Drop local files or leave a note. Optionally set a passcode that gates the share client-side, and an expiry in days. Soft cards settle behind frosted glass in your accent. Files upload to storage and public_shares. Every share link carries a polished Discord embed. Soft spring motion. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <div

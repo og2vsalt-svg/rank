@@ -72,7 +72,7 @@ export default function AuroraWaveDeskPage() {
           <p className="text-[13px] font-medium tracking-[0.2em] uppercase mb-2" style={{ color: accent }}>Aurora Wave Desk</p>
           <h1 className="text-[40px] font-semibold tracking-tight text-white mb-3">Ride the quiet wave.</h1>
           <p className="text-neutral-400 text-[16px] leading-relaxed max-w-xl mx-auto">
-            Drop one or many local files with a shared note and accent. They settle as floating glass cards that undulate gently like aurora waves. Lands in storage and public_shares. Every share link unfurls a polished Discord card. Large batches warned only for possible slowness. No hard limits. All prior desks remain fully intact. No traces of boosting.
+            Drop one or many local files with a shared note and accent. They settle as floating glass cards that undulate gently like aurora waves. Lands in storage and public_shares. Every share link unfurls a polished Discord card. Large batches warned only for possible slowness. No hard limits. All prior desks remain fully intact.
           </p>
         </motion.div>
 

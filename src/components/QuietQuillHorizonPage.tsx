@@ -87,7 +87,7 @@ export default function QuietQuillHorizonPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Quill Horizon</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Strokes settle on vellum.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files as quiet quill strokes settling onto a soft vellum horizon. They land with Apple-style spring motions on frosted glass, carry shared notes, individual verses, optional soft lock and gentle expiry, and preview as gentle glowing edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from ink, ember, copper, and azure. All prior features remain fully intact. No traces of boosting.
+            Drop local files as quiet quill strokes settling onto a soft vellum horizon. They land with Apple-style spring motions on frosted glass, carry shared notes, individual verses, optional soft lock and gentle expiry, and preview as gentle glowing edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from ink, ember, copper, and azure. All prior features remain fully intact.
           </p>
 
           <div

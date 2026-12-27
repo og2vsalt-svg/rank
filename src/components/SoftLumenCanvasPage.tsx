@@ -110,7 +110,7 @@ export default function SoftLumenCanvasPage() {
             A quiet canvas for what you carry.
           </h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8 max-w-3xl">
-            Drop one or many local files. Give the canvas a title and a soft caption. Live previews settle with spring motion on frosted glass. Files upload to storage and the public_shares table. Every share link unfurls with a polished Discord card. Large files receive only a gentle warning of slowness. All prior desks remain fully intact. No traces of boosting.
+            Drop one or many local files. Give the canvas a title and a soft caption. Live previews settle with spring motion on frosted glass. Files upload to storage and the public_shares table. Every share link unfurls with a polished Discord card. Large files receive only a gentle warning of slowness. All prior desks remain fully intact.
           </p>
 
           <div className="grid sm:grid-cols-2 gap-4 mb-6">

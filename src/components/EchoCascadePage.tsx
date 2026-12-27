@@ -67,7 +67,7 @@ export default function EchoCascadePage() {
         >
           <p className="text-[#0A84FF] text-sm tracking-wide mb-3">echo cascade</p>
           <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight mb-4 leading-tight">files cascade.<br />each finds its own echo.</h1>
-          <p className="text-neutral-400 text-base max-w-xl mx-auto leading-relaxed">Shape a shared title, caption, and accent. Drop one or many local files. They settle with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.</p>
+          <p className="text-neutral-400 text-base max-w-xl mx-auto leading-relaxed">Shape a shared title, caption, and accent. Drop one or many local files. They settle with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits,  Prior desks remain untouched.</p>
         </motion.div>
 
         <div className="grid md:grid-cols-5 gap-8">

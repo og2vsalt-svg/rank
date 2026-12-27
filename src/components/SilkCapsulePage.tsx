@@ -67,7 +67,7 @@ export default function SilkCapsulePage() {
         >
           <p className="text-[#FF375F] text-sm tracking-wide mb-3">silk capsule</p>
           <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-4 leading-[1.02]">a softer seal.</h1>
-          <p className="text-neutral-400 text-lg leading-relaxed">Drop a local file, write a quiet note, set an optional unlock hour and passcode, then publish a permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Apple-style springs on frosted glass.</p>
+          <p className="text-neutral-400 text-lg leading-relaxed">Drop a local file, write a quiet note, set an optional unlock hour and passcode, then publish a permanent Discord-ready link. Soft size warnings only — no hard limits,  Apple-style springs on frosted glass.</p>
         </motion.div>
 
         <motion.div

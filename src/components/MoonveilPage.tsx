@@ -87,7 +87,7 @@ export default function MoonveilPage() {
           <p className="text-sm mb-2 tracking-wide" style={{ color: accent }}>moonveil</p>
           <h1 className="text-3xl font-semibold mb-3 tracking-tight">soft veils for what you carry.</h1>
           <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-            Multi-file drop with per-file notes or a shared dedication (note-only works too). Soft drifting moonveils with your accent color, spring motion, glass surfaces, polished Discord embeds. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved. No traces of boosting.
+            Multi-file drop with per-file notes or a shared dedication (note-only works too). Soft drifting moonveils with your accent color, spring motion, glass surfaces, polished Discord embeds. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved.
           </p>
           <div className="flex gap-3 mb-4 items-center">
             <input

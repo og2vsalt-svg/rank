@@ -99,7 +99,7 @@ export default function SoftQuietMeadowPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Soft Quiet Meadow</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-3">Files settle in soft grass.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-6">
-            Drop several local files. They share one quiet caption and accent as they upload to storage and public_shares. Each link unfurls a polished Discord embed. Soft swaying grass, floating seeds, spring motion on frosted glass. Large drops gently warned about possible slowness, never refused. All prior desks remain fully intact. No traces of boosting.
+            Drop several local files. They share one quiet caption and accent as they upload to storage and public_shares. Each link unfurls a polished Discord embed. Soft swaying grass, floating seeds, spring motion on frosted glass. Large drops gently warned about possible slowness, never refused. All prior desks remain fully intact.
           </p>
 
           <textarea

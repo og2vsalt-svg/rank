@@ -77,7 +77,7 @@ export default function QuietLumenWeftPage() {
             <p className="text-xs tracking-widest text-[#BF5AF2] uppercase">quiet lumen weft</p>
             <h1 className="text-5xl md:text-6xl font-semibold tracking-tight text-white mt-2 leading-none">Weave a quiet share.</h1>
             <p className="text-neutral-400 mt-5 text-sm max-w-lg mx-auto leading-relaxed">
-              Drop local files into a living weft of frosted glass threads. They settle with soft Apple-style springs. Shared title, quiet notes, violet accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+              Drop local files into a living weft of frosted glass threads. They settle with soft Apple-style springs. Shared title, quiet notes, violet accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact.
             </p>
           </div>
 

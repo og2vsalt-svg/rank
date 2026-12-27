@@ -110,7 +110,7 @@ export default function SoftbasinPage() {
         >
           <p className="text-[11px] tracking-[0.22em] uppercase text-[#5E5CE6] mb-3">still basin</p>
           <h1 className="text-4xl font-semibold tracking-tight">softbasin</h1>
-          <p className="text-neutral-400 mt-3 max-w-xl">A quiet basin where files settle like stones in still water. Drop a local file with a title, caption, and cool indigo accent. Concentric ripples breathe and settle with spring motion on frosted glass. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. All prior desks remain fully intact. No traces of boosting.</p>
+          <p className="text-neutral-400 mt-3 max-w-xl">A quiet basin where files settle like stones in still water. Drop a local file with a title, caption, and cool indigo accent. Concentric ripples breathe and settle with spring motion on frosted glass. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. All prior desks remain fully intact.</p>
           {focus ? (
             <motion.article
               initial={{ opacity: 0, y: 12 }}

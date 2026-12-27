@@ -110,7 +110,7 @@ export default function SoftauroraPage() {
         >
           <p className="text-[11px] tracking-[0.22em] uppercase text-[#7CFF6B] mb-3">aurora veil</p>
           <h1 className="text-4xl font-semibold tracking-tight">softaurora</h1>
-          <p className="text-neutral-400 mt-3 max-w-xl">A flowing aurora of northern light for what you carry. Drop a local file with a title, caption, and soft accent. Gentle ribbons of color drift and breathe with spring motion on frosted glass. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. All prior desks remain fully intact. No traces of boosting.</p>
+          <p className="text-neutral-400 mt-3 max-w-xl">A flowing aurora of northern light for what you carry. Drop a local file with a title, caption, and soft accent. Gentle ribbons of color drift and breathe with spring motion on frosted glass. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. All prior desks remain fully intact.</p>
           {focus ? (
             <motion.article
               initial={{ opacity: 0, y: 12 }}

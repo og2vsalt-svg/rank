@@ -88,7 +88,7 @@ export default function SoftQuietArchivePage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Soft Quiet Archive</p>
           <h1 className="text-[28px] font-semibold tracking-tight mb-3 text-white">File it quietly.</h1>
           <p className="text-neutral-400 text-[14px] leading-relaxed mb-6">
-            Drop one or many local files with a shared note. Layered cards stack and settle with spring motion on deep glass. Lands in storage and public_shares. Every share link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drop one or many local files with a shared note. Layered cards stack and settle with spring motion on deep glass. Lands in storage and public_shares. Every share link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
 
           <textarea

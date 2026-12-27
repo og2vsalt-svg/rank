@@ -79,7 +79,7 @@ export default function QuietAetherMistPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>QuietAetherMist</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Mist settles.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files into a quiet aether mist. Each drifts into layered frosted glass with staggered Apple-style springs and soft horizontal drift. Shared mist note, per-file quiet whispers, living accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a quiet aether mist. Each drifts into layered frosted glass with staggered Apple-style springs and soft horizontal drift. Shared mist note, per-file quiet whispers, living accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

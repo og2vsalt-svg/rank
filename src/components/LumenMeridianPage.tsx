@@ -68,7 +68,7 @@ export default function LumenMeridianPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Lumen Meridian</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-3">A quiet line of shared light.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8">
-            Drop local files onto the meridian. They settle into storage and the public_shares table with your shared note and accent. Each link carries a professional Discord embed. Soft spring motion, frosted glass surfaces. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Drop local files onto the meridian. They settle into storage and the public_shares table with your shared note and accent. Each link carries a professional Discord embed. Soft spring motion, frosted glass surfaces. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <div

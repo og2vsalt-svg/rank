@@ -94,7 +94,7 @@ export default function SoftlumenfallPage() {
           <p className="text-[12px] uppercase tracking-[0.16em] text-white/45">softlumenfall</p>
           <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.04em]">quiet falling light for what you carry</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-white/60">
-            Multi-file drop with shared note and accent. Soft droplets of light that gently fall, drift, and fade downward in your color, like quiet rain of luminous cinders. Spring motion, glass surfaces, polished Discord embeds. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved. No traces of boosting.
+            Multi-file drop with shared note and accent. Soft droplets of light that gently fall, drift, and fade downward in your color, like quiet rain of luminous cinders. Spring motion, glass surfaces, polished Discord embeds. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved.
           </p>
         </motion.div>
 

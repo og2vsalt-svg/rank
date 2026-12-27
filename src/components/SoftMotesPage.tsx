@@ -92,7 +92,7 @@ export default function SoftMotesPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Soft Motes</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-3 leading-tight">Light motes that gently settle.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8">
-            Drop one or many local files. Leave a shared note. Soft cards of light gently appear as drifting motes that settle in your accent color, like quiet particles of light finding still air. Files upload to storage and public_shares. Every share link carries a polished Discord embed. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Drop one or many local files. Leave a shared note. Soft cards of light gently appear as drifting motes that settle in your accent color, like quiet particles of light finding still air. Files upload to storage and public_shares. Every share link carries a polished Discord embed. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <div

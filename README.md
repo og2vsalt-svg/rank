@@ -54,6 +54,6 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - Quiet Note: compose and publish text notes as polished shares
 - Apple-inspired animations and frosted glass UI
 - No file size caps, only performance notes for large drops
-- Continuous refinement while preserving all prior features
+- Continuous refinement while preserving all prior features. Added Quiet Lumen Share: soft multi-file drops with living accent, staggered Apple springs, live Discord-ready links, soft size warnings only.
 
 Deployed on Vercel. Human-crafted.

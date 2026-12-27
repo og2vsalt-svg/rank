@@ -92,7 +92,7 @@ export default function QuietcurrentPage() {
           <p className="text-[12px] uppercase tracking-[0.16em] text-white/45">quietcurrent</p>
           <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.04em]">soft currents for what you carry</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-white/60">
-            Multi-file drop with shared note and accent. Gentle horizontal currents of light that flow and breathe with your color, spring motion, glass surfaces. Each file uploads to storage and the public_shares table. Professional Discord embeds on every link. Large files receive only a gentle slowness warning — never refused. All prior desks remain intact. No traces of boosting.
+            Multi-file drop with shared note and accent. Gentle horizontal currents of light that flow and breathe with your color, spring motion, glass surfaces. Each file uploads to storage and the public_shares table. Professional Discord embeds on every link. Large files receive only a gentle slowness warning — never refused. All prior desks remain intact.
           </p>
         </motion.div>
 

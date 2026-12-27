@@ -80,7 +80,7 @@ export default function QuietLumenSilkPage() {
           <p className="text-[13px] font-medium tracking-wide text-[#BF5AF2] mb-2">Quiet Lumen Silk</p>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-3 text-white">Files drape into the silk.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8 max-w-2xl">
-            Drop local files into a refined lumen silk. They settle as soft draping panels with staggered Apple-style springs on frosted glass. Shared silk note, per-panel notes, live previews, gentle sheen pulses. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted motion. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a refined lumen silk. They settle as soft draping panels with staggered Apple-style springs on frosted glass. Shared silk note, per-panel notes, live previews, gentle sheen pulses. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted motion. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

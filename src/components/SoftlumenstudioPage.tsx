@@ -108,7 +108,7 @@ export default function SoftlumenstudioPage() {
           <p className="text-[11px] tracking-[0.3em] uppercase text-[#AF52DE]/70 mb-3">softlumenstudio</p>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight">a quiet studio for what you carry.</h1>
           <p className="text-neutral-400 mt-4 max-w-xl text-[15px] leading-relaxed">
-            Drop one local file with a title, caption, and soft violet accent. Glass cards float and settle with spring motion on deep navy. Lands in storage and public_shares. Discord unfurls a polished card on the share link. Large drops warned, never refused. All prior desks remain fully intact. No traces of boosting.
+            Drop one local file with a title, caption, and soft violet accent. Glass cards float and settle with spring motion on deep navy. Lands in storage and public_shares. Discord unfurls a polished card on the share link. Large drops warned, never refused. All prior desks remain fully intact.
           </p>
 
           {focus ? (

@@ -68,7 +68,7 @@ export default function SoftEchoChamberPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Soft Echo Chamber</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-3">Quiet echoing chambers of shared light.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8">
-            Drop local files into the chamber. They settle into storage and the public_shares table with your shared note and accent. Soft cards that gently echo, fade, and breathe in your color, like quiet sounds returning through still air. Each link carries a professional Discord embed. Soft spring motion, frosted glass surfaces. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Drop local files into the chamber. They settle into storage and the public_shares table with your shared note and accent. Soft cards that gently echo, fade, and breathe in your color, like quiet sounds returning through still air. Each link carries a professional Discord embed. Soft spring motion, frosted glass surfaces. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <div

@@ -65,7 +65,7 @@ export default function LumenorbitPage() {
           <p className="text-sm mb-2 tracking-wide" style={{ color: accent }}>lumenorbit</p>
           <h1 className="text-2xl font-semibold mb-3 tracking-tight">orbit what you carry.</h1>
           <p className="text-neutral-500 text-sm mb-6 leading-relaxed">
-            Multi-file drop with a shared note and accent color. Soft orbiting lights that follow your accent, spring motion, glass surfaces, polished Discord embeds. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved. No traces of boosting.
+            Multi-file drop with a shared note and accent color. Soft orbiting lights that follow your accent, spring motion, glass surfaces, polished Discord embeds. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved.
           </p>
           <input
             value={note}

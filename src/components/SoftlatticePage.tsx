@@ -114,7 +114,7 @@ export default function SoftlatticePage() {
           <p className="text-[12px] uppercase tracking-[0.18em] text-white/40">softlattice</p>
           <h1 className="mt-2 text-[36px] font-semibold tracking-[-0.045em]">soft glowing lattice</h1>
           <p className="mt-3 text-[15.5px] leading-relaxed text-white/65">
-            Quiet nodes of light connected by faint lines that pulse with your accent. Multi-file drop with a shared note, spring-loaded glass, and professional Discord embeds on every share. Files land in storage and the public_shares table. Large batches only warned for possible slowness. No hard limits. Prior desks preserved. No traces of boosting.
+            Quiet nodes of light connected by faint lines that pulse with your accent. Multi-file drop with a shared note, spring-loaded glass, and professional Discord embeds on every share. Files land in storage and the public_shares table. Large batches only warned for possible slowness. No hard limits. Prior desks preserved.
           </p>
         </motion.div>
 

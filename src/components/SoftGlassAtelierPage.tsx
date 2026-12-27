@@ -77,7 +77,7 @@ export default function SoftGlassAtelierPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Soft Glass Atelier</p>
           <h1 className="text-[32px] md:text-[36px] font-semibold tracking-tight mb-3">Arrange what you carry.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8 max-w-2xl">
-            Drop one or many local files. Give each a quiet caption. They land in storage and the public_shares table with your accent. Every share link unfurls a polished Discord card. Soft glass tiles settle with spring motion. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drop one or many local files. Give each a quiet caption. They land in storage and the public_shares table with your accent. Every share link unfurls a polished Discord card. Soft glass tiles settle with spring motion. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
 
           <div

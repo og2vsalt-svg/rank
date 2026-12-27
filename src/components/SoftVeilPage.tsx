@@ -72,7 +72,7 @@ export default function SoftVeilPage() {
           <p className="text-[13px] font-medium tracking-[0.08em] mb-2" style={{ color: accent }}>Soft Veil</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-3 text-white">Under a gentle veil.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8">
-            Drop one or many local files with a shared title, caption, and accent light. A soft light veil sweeps across frosted glass with spring motion. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Drop one or many local files with a shared title, caption, and accent light. A soft light veil sweeps across frosted glass with spring motion. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <div

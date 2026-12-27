@@ -84,7 +84,7 @@ export default function QuietLumenHaloPage() {
           <p className="text-[13px] font-medium tracking-wide text-[#0A84FF] mb-2">Quiet Lumen Halo</p>
           <h1 className="text-5xl font-semibold tracking-tight text-white mb-4">{title || 'Quiet Halo'}</h1>
           <p className="text-neutral-400 text-[16px] leading-relaxed max-w-lg mx-auto">
-            Drop local files. They orbit as glowing halos around a quiet center with soft pulsing Apple-style springs. Shared title, per-card notes, cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files. They orbit as glowing halos around a quiet center with soft pulsing Apple-style springs. Shared title, per-card notes, cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact.
           </p>
         </motion.div>
 

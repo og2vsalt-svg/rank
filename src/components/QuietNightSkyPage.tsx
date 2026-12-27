@@ -90,7 +90,7 @@ export default function QuietNightSkyPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Night Sky</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Place files as living stars.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files onto a quiet night sky. They settle as soft stars you can drag into place with staggered Apple-style springs. Shared constellation name, per-star notes, live previews, adjustable glow. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files onto a quiet night sky. They settle as soft stars you can drag into place with staggered Apple-style springs. Shared constellation name, per-star notes, live previews, adjustable glow. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

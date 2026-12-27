@@ -78,7 +78,7 @@ export default function QuietEmberHarborPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Ember Harbor</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Dock your files.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files into a quiet ember harbor. They settle as docked vessels with staggered Apple-style springs and soft rising ember glows on frosted glass. Shared caption, per-item notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a quiet ember harbor. They settle as docked vessels with staggered Apple-style springs and soft rising ember glows on frosted glass. Shared caption, per-item notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

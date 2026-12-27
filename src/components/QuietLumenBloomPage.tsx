@@ -112,7 +112,7 @@ export default function QuietLumenBloomPage() {
             Soft blooms of drops.
           </h1>
           <p className="text-neutral-400 mt-3 max-w-xl mx-auto leading-relaxed">
-            Drop local files. They open into a living bloom of frosted glass petals that gently unfurl with soft Apple-style springs. Shared title at the heart, per-file quiet notes, warm accent. Soft size warnings only. Every link ships with a polished Discord embed. All prior desks remain fully intact. No traces of boosting.
+            Drop local files. They open into a living bloom of frosted glass petals that gently unfurl with soft Apple-style springs. Shared title at the heart, per-file quiet notes, warm accent. Soft size warnings only. Every link ships with a polished Discord embed. All prior desks remain fully intact.
           </p>
         </motion.div>
 

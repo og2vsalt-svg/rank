@@ -96,7 +96,7 @@ export default function VelvetNotePage() {
         >
           <p className="text-[#AF52DE] text-sm tracking-wide mb-3">velvet note</p>
           <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight mb-4 leading-tight">write quietly.<br />share forever.</h1>
-          <p className="text-neutral-400 text-base max-w-xl mx-auto leading-relaxed">A pure text note or a note with an attached file. Shape the Discord embed, then publish. Soft size warnings only — no hard limits, no boosting. Apple-style springs throughout.</p>
+          <p className="text-neutral-400 text-base max-w-xl mx-auto leading-relaxed">A pure text note or a note with an attached file. Shape the Discord embed, then publish. Soft size warnings only — no hard limits,  Apple-style springs throughout.</p>
         </motion.div>
 
         <div className="grid md:grid-cols-5 gap-8">

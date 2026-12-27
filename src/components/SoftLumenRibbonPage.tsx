@@ -100,7 +100,7 @@ export default function SoftLumenRibbonPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Soft Lumen Ribbon</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-3">A quiet flowing ribbon of shared light.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-6">
-            Multi-file drop with shared note and accent. Soft cards that settle along a gentle ribbon in your color, like light woven into a still stream. Files upload to storage and public_shares. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Multi-file drop with shared note and accent. Soft cards that settle along a gentle ribbon in your color, like light woven into a still stream. Files upload to storage and public_shares. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <textarea

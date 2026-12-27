@@ -92,7 +92,7 @@ export default function RiverlightPage() {
           <p className="text-[12px] uppercase tracking-[0.16em] text-white/45">riverlight</p>
           <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.04em]">soft flowing river lights</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-white/60">
-            Gentle horizontal streams of light that flow like a quiet river, carrying your accent color. Multi-file drop with a shared note. Apple-style spring motion and glass surfaces. Each file lands in storage and the public_shares table. Professional Discord embeds on every share link. Large files only warned for possible slowness. No hard limits. Prior features preserved. No traces of boosting.
+            Gentle horizontal streams of light that flow like a quiet river, carrying your accent color. Multi-file drop with a shared note. Apple-style spring motion and glass surfaces. Each file lands in storage and the public_shares table. Professional Discord embeds on every share link. Large files only warned for possible slowness. No hard limits. Prior features preserved.
           </p>
         </motion.div>
 

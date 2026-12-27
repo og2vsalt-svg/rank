@@ -74,7 +74,7 @@ export default function SoftJournalDeskPage() {
           <p className="text-[13px] font-medium tracking-[0.2em] uppercase mb-2" style={{ color: accent }}>Soft Journal Desk</p>
           <h1 className="text-[40px] font-semibold tracking-tight text-white mb-3">Write what you carry.</h1>
           <p className="text-neutral-400 text-[16px] leading-relaxed max-w-xl mx-auto">
-            Leave a quiet note and optionally attach local files. Entries settle as soft glass pages that turn with spring motion. Lands in storage and public_shares. Every share link unfurls a polished Discord card. Large drops gently warned, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Leave a quiet note and optionally attach local files. Entries settle as soft glass pages that turn with spring motion. Lands in storage and public_shares. Every share link unfurls a polished Discord card. Large drops gently warned, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
         </motion.div>
 

@@ -93,7 +93,7 @@ export default function SoftquiethearthPage() {
           <p className="text-[12px] uppercase tracking-[0.18em] text-neutral-500">soft quiet hearth</p>
           <h1 className="mt-2 text-4xl sm:text-5xl font-semibold tracking-tight">Gather around the quiet hearth.</h1>
           <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-neutral-400">
-            Drop local files into a warm hearth of soft glass embers. Each piece can hold its own note or share a hearth caption and accent. They flicker and settle with spring motion on frosted glass. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drop local files into a warm hearth of soft glass embers. Each piece can hold its own note or share a hearth caption and accent. They flicker and settle with spring motion on frosted glass. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
         </motion.div>
 

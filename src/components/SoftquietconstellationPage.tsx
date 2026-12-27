@@ -93,7 +93,7 @@ export default function SoftquietconstellationPage() {
           <p className="text-[12px] uppercase tracking-[0.18em] text-neutral-500">soft quiet constellation</p>
           <h1 className="mt-2 text-4xl sm:text-5xl font-semibold tracking-tight">Connect what you carry among the stars.</h1>
           <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-neutral-400">
-            Drop local files into a quiet constellation. Soft glass stars drift and link with luminous lines that spring into place. Each can hold its own note or share a constellation caption and accent. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style spring motion. All prior desks remain fully intact. No traces of boosting.
+            Drop local files into a quiet constellation. Soft glass stars drift and link with luminous lines that spring into place. Each can hold its own note or share a constellation caption and accent. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style spring motion. All prior desks remain fully intact.
           </p>
         </motion.div>
 

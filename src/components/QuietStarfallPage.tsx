@@ -52,7 +52,7 @@ export default function QuietStarfallPage() {
           <div className="absolute -top-20 -right-20 w-80 h-80 bg-[#5AC8FA]/6 rounded-full blur-3xl pointer-events-none" />
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Starfall</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Files as soft falling stars.</h1>
-          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">Drop local files into a quiet starfall. Soft size warnings only. Polished Discord embeds. All prior features intact. No traces of boosting.</p>
+          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">Drop local files into a quiet starfall. Soft size warnings only. Polished Discord embeds. All prior features intact.</p>
           <div onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('ring-2', 'ring-[#5AC8FA]/30'); }} onDragLeave={(e) => e.currentTarget.classList.remove('ring-2', 'ring-[#5AC8FA]/30')} onDrop={(e) => { e.preventDefault(); e.currentTarget.classList.remove('ring-2', 'ring-[#5AC8FA]/30'); if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files); }} onClick={() => inputRef.current?.click()} className="border-2 border-dashed border-white/10 rounded-3xl p-16 text-center mb-7 cursor-pointer hover:border-[#5AC8FA]/30 transition bg-black/20">
             <p className="text-neutral-300 text-[15px]">Drop files into the starfall</p>
             <input ref={inputRef} type="file" multiple className="hidden" onChange={(e) => e.target.files && addFiles(e.target.files)} />

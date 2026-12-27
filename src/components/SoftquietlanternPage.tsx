@@ -71,7 +71,7 @@ export default function SoftquietlanternPage() {
           <p className="text-sm mb-2 tracking-wide" style={{ color: accent }}>soft quiet lantern</p>
           <h1 className="text-3xl font-semibold mb-3 tracking-tight">light the way. many files.</h1>
           <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-            Drop several local files. Each settles like a glowing lantern into the vault, lit with your warm accent and optional shared note. Links unfurl with polished Discord cards. Soft spring motion on frosted glass. Large files receive only a gentle warning of possible slowness. Never refused. All prior desks remain fully intact. No traces of boosting.
+            Drop several local files. Each settles like a glowing lantern into the vault, lit with your warm accent and optional shared note. Links unfurl with polished Discord cards. Soft spring motion on frosted glass. Large files receive only a gentle warning of possible slowness. Never refused. All prior desks remain fully intact.
           </p>
           <div className="flex items-center gap-3 mb-4">
             <label className="text-xs text-neutral-500">lantern glow</label>

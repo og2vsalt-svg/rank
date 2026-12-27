@@ -98,7 +98,7 @@ export default function NovaPrismPage() {
         >
           <p className="text-[#0A84FF] text-sm tracking-wide mb-3">nova prism</p>
           <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-5 leading-[1.02]">light refracts.<br />files find their spectrum.</h1>
-          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Shape the shared title and caption with live Discord preview. Drop one or many local files. Each settles under its own prism accent with staggered Apple-style springs. Permanent Discord-ready links. Soft size warnings only — no hard limits, no boosting. Human-crafted frosted glass.</p>
+          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Shape the shared title and caption with live Discord preview. Drop one or many local files. Each settles under its own prism accent with staggered Apple-style springs. Permanent Discord-ready links. Soft size warnings only — no hard limits,  Human-crafted frosted glass.</p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-8 mb-10">

@@ -86,7 +86,7 @@ export default function SoftnimbusPage() {
           <p className="text-[12px] uppercase tracking-[0.16em] text-white/45">softnimbus</p>
           <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.04em]">soft nimbus</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-white/60">
-            Soft clouds that gently float and breathe with your accent color. Multi-file drop with a shared note. Each file settles into storage and the public_shares table with spring motion. Professional Discord embeds on every share link. Large files warned only for possible slowness \u2014 never refused. Apple-style glass and pacing. Prior features preserved. No traces of boosting.
+            Soft clouds that gently float and breathe with your accent color. Multi-file drop with a shared note. Each file settles into storage and the public_shares table with spring motion. Professional Discord embeds on every share link. Large files warned only for possible slowness \u2014 never refused. Apple-style glass and pacing. Prior features preserved.
           </p>
         </motion.div>
 

@@ -81,7 +81,7 @@ export default function QuietDropDeskPage() {
           <p className="text-[13px] font-medium tracking-[0.2em] uppercase mb-2" style={{ color: accent }}>Quiet Drop Desk</p>
           <h1 className="text-[40px] font-semibold tracking-tight text-white mb-3">Drop what you carry.</h1>
           <p className="text-neutral-400 text-[16px] leading-relaxed max-w-xl mx-auto">
-            Drag local files onto the glass. Optional shared note. They land in storage and public_shares. Recent drops settle into a soft grid with spring motion. Every share link unfurls a polished Discord card. Large drops gently warned, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drag local files onto the glass. Optional shared note. They land in storage and public_shares. Recent drops settle into a soft grid with spring motion. Every share link unfurls a polished Discord card. Large drops gently warned, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
         </motion.div>
 

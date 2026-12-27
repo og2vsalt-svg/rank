@@ -80,7 +80,7 @@ export default function QuietFrostedCanopyPage() {
           <p className="text-[13px] font-medium tracking-wide text-[#30D158] mb-2">Quiet Frosted Canopy</p>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-3 text-white">Files settle into the canopy.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8 max-w-2xl">
-            Drop local files into a refined frosted canopy. They settle as soft floating leaves with staggered Apple-style springs on frosted glass. Shared canopy note, per-leaf notes, live previews, gentle frost glow pulses. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted motion. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a refined frosted canopy. They settle as soft floating leaves with staggered Apple-style springs on frosted glass. Shared canopy note, per-leaf notes, live previews, gentle frost glow pulses. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted motion. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

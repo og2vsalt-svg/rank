@@ -83,7 +83,7 @@ export default function SoftHarborPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Harbor</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">A quieter drop.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Multi-file local drops with a shared note and accent. Soft progress, spring motion, frosted glass. Files land in storage and public_shares. Every link carries a polished Discord embed. Large files are only warned. All prior desks remain intact. No traces of boosting.
+            Multi-file local drops with a shared note and accent. Soft progress, spring motion, frosted glass. Files land in storage and public_shares. Every link carries a polished Discord embed. Large files are only warned. All prior desks remain intact.
           </p>
 
           <div

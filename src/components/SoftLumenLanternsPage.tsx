@@ -99,7 +99,7 @@ export default function SoftLumenLanternsPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Soft Lumen Lanterns</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-3">A quiet grove of floating lanterns.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-6">
-            Multi-file drop with shared note and warm accent. Soft lanterns that gently rise, breathe, and glow in your color, like quiet light finding still air. Files upload to storage and public_shares. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Multi-file drop with shared note and warm accent. Soft lanterns that gently rise, breathe, and glow in your color, like quiet light finding still air. Files upload to storage and public_shares. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <textarea

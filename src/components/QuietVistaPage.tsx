@@ -57,7 +57,7 @@ export default function QuietVistaPage() {
           <p className="text-sm mb-2 tracking-wide" style={{ color: accent }}>quiet vista</p>
           <h1 className="text-3xl font-semibold mb-3 tracking-tight">a calm vista of what others have shared.</h1>
           <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-            Flowing grid of recent public shares beside a multi-file drop. Files settle into the vista with spring motion on frosted glass. Shared note, cool accent. Batch-publish to the database with polished Discord embeds. Soft size warnings only. No hard limits. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Flowing grid of recent public shares beside a multi-file drop. Files settle into the vista with spring motion on frosted glass. Shared note, cool accent. Batch-publish to the database with polished Discord embeds. Soft size warnings only. No hard limits. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
           <div className="flex gap-3 mb-4">
             <input type="color" value={accent} onChange={e => setAccent(e.target.value)} className="w-12 h-10 rounded-xl border border-white/10 bg-transparent cursor-pointer" />

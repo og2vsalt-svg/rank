@@ -73,7 +73,7 @@ export default function QuietAtriumPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Atrium</p>
           <h1 className="text-[34px] font-semibold tracking-tight leading-tight mb-3">Light gathers here.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8 max-w-2xl">
-            A still atrium for shared light. Browse recent public drops as floating glass cards, or add one of your own. Files land in storage and the public_shares table. Every link carries a professional Discord embed. Soft spring animations, frosted glass, deep navy. Large files receive only a gentle warning of slowness. All prior desks remain fully intact. No traces of boosting.
+            A still atrium for shared light. Browse recent public drops as floating glass cards, or add one of your own. Files land in storage and the public_shares table. Every link carries a professional Discord embed. Soft spring animations, frosted glass, deep navy. Large files receive only a gentle warning of slowness. All prior desks remain fully intact.
           </p>
 
           <div className="grid md:grid-cols-2 gap-4 mb-6">

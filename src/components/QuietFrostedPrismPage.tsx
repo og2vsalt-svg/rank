@@ -103,7 +103,7 @@ export default function QuietFrostedPrismPage() {
             Light refracts quietly.
           </h1>
           <p className="text-neutral-400 mt-3 max-w-xl mx-auto leading-relaxed">
-            Drop local files. They settle as soft frosted prism panels that gently tilt and stack with staggered Apple-style springs on frosted glass. Shared prism title, per-panel notes, live image previews, cool silver-violet accent. Soft size warnings only. Every link ships with a polished Discord embed. All prior desks remain fully intact. No traces of boosting.
+            Drop local files. They settle as soft frosted prism panels that gently tilt and stack with staggered Apple-style springs on frosted glass. Shared prism title, per-panel notes, live image previews, cool silver-violet accent. Soft size warnings only. Every link ships with a polished Discord embed. All prior desks remain fully intact.
           </p>
         </motion.div>
 

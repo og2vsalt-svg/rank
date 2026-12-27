@@ -95,7 +95,7 @@ export default function SoftEchoLedgerPage() {
             leave an echo in the quiet ledger.
           </h1>
           <p className="text-neutral-400 text-lg max-w-2xl mb-10 leading-relaxed">
-            A different kind of desk: chronological notes and optional local files that settle into a living ledger. Soft glass entries rise with spring motion. Each lands in the database with a polished Discord embed. Large drops gently warned about possible slowness, never refused. All prior desks remain fully intact. No traces of boosting.
+            A different kind of desk: chronological notes and optional local files that settle into a living ledger. Soft glass entries rise with spring motion. Each lands in the database with a polished Discord embed. Large drops gently warned about possible slowness, never refused. All prior desks remain fully intact.
           </p>
         </motion.div>
 

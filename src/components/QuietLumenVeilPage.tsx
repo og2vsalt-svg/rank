@@ -75,7 +75,7 @@ export default function QuietLumenVeilPage() {
           <div className="text-center">
             <p className="text-xs tracking-widest text-[#5AC8FA] uppercase">quiet lumen veil</p>
             <h1 className="text-6xl font-semibold tracking-tight text-white mt-2 leading-none">A quiet veil of light.</h1>
-            <p className="text-neutral-400 mt-5 text-sm max-w-lg mx-auto">Drop local files into a living veil of frosted glass panels. They settle with soft Apple-style springs. Shared title, quiet notes, cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.</p>
+            <p className="text-neutral-400 mt-5 text-sm max-w-lg mx-auto">Drop local files into a living veil of frosted glass panels. They settle with soft Apple-style springs. Shared title, quiet notes, cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact.</p>
           </div>
 
           <motion.div

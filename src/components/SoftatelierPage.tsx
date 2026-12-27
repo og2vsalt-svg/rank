@@ -96,7 +96,7 @@ export default function SoftatelierPage() {
         >
           <p className="text-[11px] tracking-[0.22em] uppercase text-[#64D2FF] mb-3">soft workshop</p>
           <h1 className="text-4xl font-semibold tracking-tight">softatelier</h1>
-          <p className="text-neutral-400 mt-3 max-w-xl">A quiet atelier for works in progress. Drop one or many local files with a shared title, caption, and accent light. Each settles into frosted glass with spring motion, as if laid on a soft workbench. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.</p>
+          <p className="text-neutral-400 mt-3 max-w-xl">A quiet atelier for works in progress. Drop one or many local files with a shared title, caption, and accent light. Each settles into frosted glass with spring motion, as if laid on a soft workbench. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. Prior desks remain intact.</p>
           {focus ? (
             <motion.article
               initial={{ opacity: 0, y: 12 }}

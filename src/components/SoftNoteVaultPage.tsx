@@ -89,7 +89,7 @@ export default function SoftNoteVaultPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Soft Note Vault</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-3 leading-tight">A quiet vault for notes and light.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8">
-            Leave a note, attach optional local files. Soft cards settle in your accent. Files (or note-as-text) upload to storage and public_shares. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Leave a note, attach optional local files. Soft cards settle in your accent. Files (or note-as-text) upload to storage and public_shares. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <textarea

@@ -67,7 +67,7 @@ export default function QuietAetherLumenPage() {
           <p className="text-[13px] font-medium tracking-wide text-[#0A84FF] mb-2">Quiet Aether Lumen</p>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-3 text-white">Soft lumen glow.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files into a quiet lumen. Shared caption and accent. Soft glowing light settles each file with spring motion on frosted glass. Soft size warnings only. Polished Discord embeds on every link. Human-crafted Apple-style spring animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a quiet lumen. Shared caption and accent. Soft glowing light settles each file with spring motion on frosted glass. Soft size warnings only. Polished Discord embeds on every link. Human-crafted Apple-style spring animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

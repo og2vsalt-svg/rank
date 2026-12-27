@@ -96,7 +96,7 @@ export default function GlowveilPage() {
           <p className="text-[12px] uppercase tracking-[0.16em] text-white/45">glowveil</p>
           <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.04em]">soft drifting veils for what you carry</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-white/60">
-            Multi-file drop with shared note and accent color. Gentle layered light veils that drift and breathe with your color, spring motion, glass surfaces. Each file lands in storage and the public_shares table. Polished Discord embeds on every link. Large files warned for slowness, never refused. All prior features preserved. No traces of boosting.
+            Multi-file drop with shared note and accent color. Gentle layered light veils that drift and breathe with your color, spring motion, glass surfaces. Each file lands in storage and the public_shares table. Polished Discord embeds on every link. Large files warned for slowness, never refused. All prior features preserved.
           </p>
         </motion.div>
 

@@ -98,7 +98,7 @@ export default function SilkEchoPage() {
         >
           <p className="text-[#AF52DE] text-sm tracking-wide mb-3">silk echo</p>
           <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-5 leading-[1.02]">a quiet echo.<br />files with optional locks.</h1>
-          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Shape the Discord embed title, caption, and accent. Optionally set an expiry or lock password. Drop local files. They settle with staggered Apple-style springs and become permanent Discord-ready links. Soft size warnings only — no hard limits, no boosting. Human-crafted frosted glass.</p>
+          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Shape the Discord embed title, caption, and accent. Optionally set an expiry or lock password. Drop local files. They settle with staggered Apple-style springs and become permanent Discord-ready links. Soft size warnings only — no hard limits,  Human-crafted frosted glass.</p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-8 mb-10">

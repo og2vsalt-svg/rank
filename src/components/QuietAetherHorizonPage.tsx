@@ -78,7 +78,7 @@ export default function QuietAetherHorizonPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>QuietAetherHorizon</p>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-3 text-white">Horizon settles.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8 max-w-2xl">
-            Drop local files along a quiet aether horizon. Each settles into place with staggered Apple-style springs and soft vertical lift. Shared horizon note, per-file quiet notes, living accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files along a quiet aether horizon. Each settles into place with staggered Apple-style springs and soft vertical lift. Shared horizon note, per-file quiet notes, living accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

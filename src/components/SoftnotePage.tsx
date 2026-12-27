@@ -54,7 +54,7 @@ export default function SoftnotePage() {
           <p className="text-[12px] uppercase tracking-[0.18em] text-white/40">softnote</p>
           <h1 className="mt-2 text-[36px] font-semibold tracking-[-0.045em]">soft note</h1>
           <p className="mt-3 text-[15.5px] leading-relaxed text-white/65">
-            A pure text note that travels alone. No file required. Soft pulsing light, spring-loaded glass, and a professional Discord embed on the share link. Lands in the public_shares table. Large notes only warned for possible slowness. No hard limits. Prior desks preserved. No traces of boosting.
+            A pure text note that travels alone. No file required. Soft pulsing light, spring-loaded glass, and a professional Discord embed on the share link. Lands in the public_shares table. Large notes only warned for possible slowness. No hard limits. Prior desks preserved.
           </p>
         </motion.div>
 

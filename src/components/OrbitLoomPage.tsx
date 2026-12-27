@@ -59,7 +59,7 @@ export default function OrbitLoomPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2 relative" style={{ color: accent }}>Orbit Loom</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 relative">Living sequence.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8 relative">
-            Drop local files into a quiet orbit. They settle one after another into the database under a shared title. Each link carries a polished Discord embed. Soft size warnings only. No hard limits. Apple-style springs. All prior features preserved. No traces of boosting.
+            Drop local files into a quiet orbit. They settle one after another into the database under a shared title. Each link carries a polished Discord embed. Soft size warnings only. No hard limits. Apple-style springs. All prior features preserved.
           </p>
 
           <input

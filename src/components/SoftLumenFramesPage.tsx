@@ -80,7 +80,7 @@ export default function SoftLumenFramesPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Soft Lumen Frames</p>
           <h1 className="text-[28px] font-semibold tracking-tight mb-3">Quiet frames for shared light.</h1>
           <p className="text-neutral-400 text-[14px] leading-relaxed mb-6">
-            A still gallery desk. Drop local files or leave a note. Soft framed cards settle in your accent, like quiet light held in glass. Files upload to storage and public_shares. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            A still gallery desk. Drop local files or leave a note. Soft framed cards settle in your accent, like quiet light held in glass. Files upload to storage and public_shares. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <textarea

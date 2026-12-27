@@ -81,7 +81,7 @@ export default function QuietCovePage() {
           <p className="text-[13px] font-medium tracking-wide mb-2 relative" style={{ color: accent }}>Quiet Cove</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 relative">Let files settle into a quiet cove.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-6 relative">
-            Drop local files into a calm cove. They settle at soft depths with gentle wave motion and staggered Apple-style springs. Shared cove note, per-item notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a calm cove. They settle at soft depths with gentle wave motion and staggered Apple-style springs. Shared cove note, per-item notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

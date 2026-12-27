@@ -104,7 +104,7 @@ export default function LumenweavePage() {
           <p className="text-[12px] uppercase tracking-[0.16em] text-white/45">lumenweave</p>
           <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.04em]">soft weaving light threads</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-white/60">
-            Multi-file drop with a shared note and accent color. Gentle horizontal and vertical light threads weave and breathe with your color. Spring motion, glass surfaces, polished Discord embeds. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved. No traces of boosting.
+            Multi-file drop with a shared note and accent color. Gentle horizontal and vertical light threads weave and breathe with your color. Spring motion, glass surfaces, polished Discord embeds. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved.
           </p>
         </motion.div>
 

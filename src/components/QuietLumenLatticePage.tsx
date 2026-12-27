@@ -85,7 +85,7 @@ export default function QuietLumenLatticePage() {
           <p className="text-[13px] font-medium tracking-wide mb-2 relative" style={{ color: accent }}>Quiet Lumen Lattice</p>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-3 text-white relative">Woven light.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-10 max-w-2xl relative">
-            Drop local files. They settle into a quiet lattice of frosted glass nodes, gently springing into place and softly connected by light lines. Shared title, per-node notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted Apple-style spring animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files. They settle into a quiet lattice of frosted glass nodes, gently springing into place and softly connected by light lines. Shared title, per-node notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted Apple-style spring animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

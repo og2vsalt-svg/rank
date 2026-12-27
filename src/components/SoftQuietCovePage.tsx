@@ -66,7 +66,7 @@ export default function SoftQuietCovePage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Soft Quiet Cove</p>
           <h1 className="text-[28px] font-semibold tracking-tight mb-3 text-white">A sheltered place for what you carry.</h1>
           <p className="text-neutral-400 text-[14px] leading-relaxed mb-6">
-            Drop a local file with a quiet note. Soft light gathers in the cove. It lands in storage and public_shares. Every share link unfurls a polished Discord card. Large files receive only a gentle warning of possible slowness. No hard limits. All prior desks remain fully intact. No traces of boosting.
+            Drop a local file with a quiet note. Soft light gathers in the cove. It lands in storage and public_shares. Every share link unfurls a polished Discord card. Large files receive only a gentle warning of possible slowness. No hard limits. All prior desks remain fully intact.
           </p>
 
           <textarea

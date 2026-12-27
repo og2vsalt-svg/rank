@@ -99,7 +99,7 @@ export default function SoftQuietThresholdPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>softquietthreshold</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-3">A quiet threshold of shared light.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8">
-            Cross with a note and an optional local file. Each settles just beyond the edge, cards rising gently with spring motion on frosted glass. Files (or note-only entries) upload to storage and public_shares. Share links carry polished Discord embeds. Large files receive only a gentle warning of slowness. All prior desks remain fully intact. No traces of boosting.
+            Cross with a note and an optional local file. Each settles just beyond the edge, cards rising gently with spring motion on frosted glass. Files (or note-only entries) upload to storage and public_shares. Share links carry polished Discord embeds. Large files receive only a gentle warning of slowness. All prior desks remain fully intact.
           </p>
 
           <textarea

@@ -92,7 +92,7 @@ export default function DawnHarborPage() {
         >
           <p className="text-[#FF9F0A] text-sm tracking-wide mb-3">dawn harbor</p>
           <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-5 leading-[1.02]">first light.<br />files find their berth.</h1>
-          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Shape the Discord embed title, caption, and accent with live preview, then drop local files. They settle into the dawn harbor with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Human-crafted frosted glass.</p>
+          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Shape the Discord embed title, caption, and accent with live preview, then drop local files. They settle into the dawn harbor with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits,  Human-crafted frosted glass.</p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-8 mb-10">

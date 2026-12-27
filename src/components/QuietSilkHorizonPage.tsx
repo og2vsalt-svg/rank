@@ -68,7 +68,7 @@ export default function QuietSilkHorizonPage() {
           <p className="text-[13px] text-[#5AC8FA] mb-2">Quiet Silk Horizon</p>
           <h1 className="text-3xl md:text-4xl font-semibold tracking-tight mb-3 text-white">Horizon light settles.</h1>
           <p className="text-neutral-400 text-sm leading-relaxed mb-6">
-            Drop local files as soft silk ribbons stretching toward a quiet horizon. They land with Apple-style spring motions on frosted glass, carry individual notes, and preview as gentle spectrum edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from pure vaults, prisms, and orchards. All prior features remain fully intact. No traces of boosting.
+            Drop local files as soft silk ribbons stretching toward a quiet horizon. They land with Apple-style spring motions on frosted glass, carry individual notes, and preview as gentle spectrum edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from pure vaults, prisms, and orchards. All prior features remain fully intact.
           </p>
 
           <div

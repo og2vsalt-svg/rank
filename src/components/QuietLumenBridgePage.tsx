@@ -82,7 +82,7 @@ export default function QuietLumenBridgePage() {
           <p className="text-[13px] font-medium tracking-[0.22em] uppercase mb-3" style={{ color: accent }}>Quiet Lumen Bridge</p>
           <h1 className="text-[42px] font-semibold tracking-tight text-white mb-4 leading-tight">Bridge what you carry.</h1>
           <p className="text-neutral-400 text-[16.5px] leading-relaxed max-w-2xl mx-auto">
-            Multi-file local upload where soft glass pillars rise and connect with luminous lines that spring into place. Each file can hold its own quiet note or share a bridge caption and accent. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Multi-file local upload where soft glass pillars rise and connect with luminous lines that spring into place. Each file can hold its own quiet note or share a bridge caption and accent. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
         </motion.div>
 

@@ -48,7 +48,7 @@ export default function QuietNotePage() {
           <p className="text-[12px] uppercase tracking-[0.18em] text-white/40">quiet note</p>
           <h1 className="mt-2 text-[32px] font-semibold tracking-[-0.035em]">a note that travels alone</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-white/55">
-            Write pure text. No file required. It lands in the public_shares table as a shareable note with professional Discord embeds. Soft Apple-style spring motion and glass. Prior features preserved. No traces of boosting.
+            Write pure text. No file required. It lands in the public_shares table as a shareable note with professional Discord embeds. Soft Apple-style spring motion and glass. Prior features preserved.
           </p>
         </motion.div>
 

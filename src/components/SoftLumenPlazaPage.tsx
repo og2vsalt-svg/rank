@@ -70,7 +70,7 @@ export default function SoftLumenPlazaPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Soft Lumen Plaza</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-2">A quiet plaza for shared light.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-7">
-            Drop one or many local files into the open plaza. Give them a shared title, caption, and accent light. Soft cards settle and breathe with spring motion on frosted glass, like light gathering in a still public square. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. All prior desks remain fully intact. No traces of boosting.
+            Drop one or many local files into the open plaza. Give them a shared title, caption, and accent light. Soft cards settle and breathe with spring motion on frosted glass, like light gathering in a still public square. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. All prior desks remain fully intact.
           </p>
 
           <input

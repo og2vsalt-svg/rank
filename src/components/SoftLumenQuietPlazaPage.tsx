@@ -109,7 +109,7 @@ export default function SoftLumenQuietPlazaPage() {
             A still plaza for what you carry.
           </h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8 max-w-3xl">
-            Drop one or many local files with a shared title, caption, and accent light. Soft cards settle and breathe with spring motion on frosted glass. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. All prior desks remain fully intact. No traces of boosting.
+            Drop one or many local files with a shared title, caption, and accent light. Soft cards settle and breathe with spring motion on frosted glass. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. All prior desks remain fully intact.
           </p>
 
           <div className="grid sm:grid-cols-2 gap-4 mb-6">

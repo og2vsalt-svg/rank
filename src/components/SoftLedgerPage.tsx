@@ -95,7 +95,7 @@ export default function SoftLedgerPage() {
           <p className="text-[13px] font-medium tracking-wide" style={{ color: accent }}>Soft Ledger</p>
           <h1 className="text-[36px] font-semibold tracking-tight mt-1">A quiet record of what has been set down.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mt-3 max-w-2xl">
-            Browse the public ledger of shares. Totals, search, recent entries. Drop local files to add new lines. Each lands in storage and the public_shares table with a professional Discord embed. Soft spring animations, frosted glass. Large files warned, never refused. Prior features preserved. No traces of boosting.
+            Browse the public ledger of shares. Totals, search, recent entries. Drop local files to add new lines. Each lands in storage and the public_shares table with a professional Discord embed. Soft spring animations, frosted glass. Large files warned, never refused. Prior features preserved.
           </p>
         </motion.div>
 

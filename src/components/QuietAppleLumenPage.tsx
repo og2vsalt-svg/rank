@@ -47,7 +47,7 @@ export default function QuietAppleLumenPage() {
           <p className="text-[12px] uppercase tracking-[0.2em] text-white/40">quiet apple lumen</p>
           <h1 className="mt-2 text-[40px] font-semibold tracking-[-0.05em] text-white">soft light for what you share</h1>
           <p className="mt-4 text-[16px] leading-relaxed text-white/65">
-            Drop local files into a refined lumen of frosted glass. Gentle spring motion, Apple-style pacing, shared caption. Batch publish to the database. Every link unfurls a polished Discord embed. Large files warned for possible slowness, never refused. All prior desks remain fully intact. No traces of boosting.
+            Drop local files into a refined lumen of frosted glass. Gentle spring motion, Apple-style pacing, shared caption. Batch publish to the database. Every link unfurls a polished Discord embed. Large files warned for possible slowness, never refused. All prior desks remain fully intact.
           </p>
         </motion.div>
 

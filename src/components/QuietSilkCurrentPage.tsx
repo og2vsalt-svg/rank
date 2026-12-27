@@ -78,7 +78,7 @@ export default function QuietSilkCurrentPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Silk Current</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Soft flowing drops.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files as soft silk currents flowing across a calm surface. They drift with gentle Apple-style springs on frosted glass, carry individual notes, and shimmer with live previews. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from moonwells, velvet ripples, embers, and pure vaults. All prior features remain fully intact. No traces of boosting.
+            Drop local files as soft silk currents flowing across a calm surface. They drift with gentle Apple-style springs on frosted glass, carry individual notes, and shimmer with live previews. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from moonwells, velvet ripples, embers, and pure vaults. All prior features remain fully intact.
           </p>
 
           <div

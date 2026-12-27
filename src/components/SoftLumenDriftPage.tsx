@@ -92,7 +92,7 @@ export default function SoftLumenDriftPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Soft Lumen Drift</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-3 leading-tight">Light that drifts and settles.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8">
-            Drop local files or leave a quiet note. Soft cards of light gently drift across the surface and settle in your accent, like cool air moving through still water. Files upload to storage and public_shares. Every share link carries a polished Discord embed. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Drop local files or leave a quiet note. Soft cards of light gently drift across the surface and settle in your accent, like cool air moving through still water. Files upload to storage and public_shares. Every share link carries a polished Discord embed. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <div

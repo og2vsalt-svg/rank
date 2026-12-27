@@ -78,7 +78,7 @@ export default function QuietEmberGrovePage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Ember Grove</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Ember grove.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files into a refined ember grove. They settle as soft glowing embers among gentle trees that pulse and breathe with staggered Apple-style springs on frosted glass. Shared grove title, per-ember notes, live image previews, warm amber accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a refined ember grove. They settle as soft glowing embers among gentle trees that pulse and breathe with staggered Apple-style springs on frosted glass. Shared grove title, per-ember notes, live image previews, warm amber accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

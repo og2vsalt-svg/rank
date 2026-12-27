@@ -79,7 +79,7 @@ export default function QuietnebulaPage() {
           <p className="text-[12px] uppercase tracking-[0.16em] text-white/45">quietnebula</p>
           <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.04em]">quiet drifting nebula for what you carry</h1>
           <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-white/60">
-            Drop local files into a quiet nebula where soft clouds of light gently drift and breathe in your color, like distant stars forming in still space. Multi-file with shared note and accent. Spring motion, glass surfaces, polished Discord embeds. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior desks remain untouched. No traces of boosting.
+            Drop local files into a quiet nebula where soft clouds of light gently drift and breathe in your color, like distant stars forming in still space. Multi-file with shared note and accent. Spring motion, glass surfaces, polished Discord embeds. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior desks remain untouched.
           </p>
         </motion.div>
 

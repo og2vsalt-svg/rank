@@ -92,7 +92,7 @@ export default function QuietPrismAtelierPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Prism Atelier</p>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-3 text-white">Files refract softly.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8 max-w-2xl">
-            Drop local files into a quiet prism atelier. They settle as refractive facets that gently catch and split light with staggered Apple-style springs on frosted glass. Shared atelier note, per-facet notes, live image previews, soft violet accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a quiet prism atelier. They settle as refractive facets that gently catch and split light with staggered Apple-style springs on frosted glass. Shared atelier note, per-facet notes, live image previews, soft violet accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from other desks. All prior features remain fully intact.
           </p>
 
           <div

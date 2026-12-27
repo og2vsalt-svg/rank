@@ -68,7 +68,7 @@ export default function QuietAetherLumenHorizonPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Aether Lumen Horizon</p>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-3 text-white">Light on the horizon.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files into a quiet horizon of soft lumen light. Shared caption and accent. The light settles each file with spring motion on frosted glass, opening to a calm horizon. Soft size warnings only. Polished Discord embeds on every link. Human-crafted Apple-style spring animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a quiet horizon of soft lumen light. Shared caption and accent. The light settles each file with spring motion on frosted glass, opening to a calm horizon. Soft size warnings only. Polished Discord embeds on every link. Human-crafted Apple-style spring animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

@@ -93,7 +93,7 @@ export default function QuietMoonpoolPage() {
           <p className="text-[13px] font-medium tracking-[0.2em] uppercase mb-2" style={{ color: accent }}>Quiet Moonpool</p>
           <h1 className="text-[40px] font-semibold tracking-tight text-white mb-3">Under the silver light.</h1>
           <p className="text-neutral-400 text-[16px] leading-relaxed max-w-xl mx-auto">
-            Drop local files into a quiet moonpool. Soft silver ripples expand on touch. Give each its own quiet caption, or share one. They settle into the database with a polished Discord embed on every link. Soft size warnings only. No hard limits. Apple-style springs on frosted glass. All prior desks remain fully intact. No traces of boosting.
+            Drop local files into a quiet moonpool. Soft silver ripples expand on touch. Give each its own quiet caption, or share one. They settle into the database with a polished Discord embed on every link. Soft size warnings only. No hard limits. Apple-style springs on frosted glass. All prior desks remain fully intact.
           </p>
         </motion.div>
 

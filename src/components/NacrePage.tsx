@@ -132,7 +132,7 @@ export default function NacrePage() {
           </p>
           <h1 className="text-3xl font-semibold mb-3 tracking-tight">layers of quiet light.</h1>
           <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-            Drop one or more local files. Each settles into storage and the public share table with your dedication and soft accent. Share links carry polished Discord embeds. Large files are warned, never refused. Prior features preserved. No traces of boosting. Soft shell layers drift across the page.
+            Drop one or more local files. Each settles into storage and the public share table with your dedication and soft accent. Share links carry polished Discord embeds. Large files are warned, never refused. Prior features preserved. Soft shell layers drift across the page.
           </p>
 
           <div className="flex items-center gap-3 mb-4">

@@ -82,7 +82,7 @@ export default function SoftCollageDeskPage() {
           <p className="text-[13px] font-medium tracking-[0.18em] uppercase mb-2" style={{ color: accent }}>Soft Collage Desk</p>
           <h1 className="text-[42px] font-semibold tracking-tight text-white mb-3">Arrange what you carry.</h1>
           <p className="text-neutral-400 text-[16px] leading-relaxed max-w-2xl mx-auto">
-            Drop several local files. Give each a quiet caption. They settle into storage and public_shares as pieces of a living collage. Soft glass tiles lift and overlap with spring motion in your accent. Every share link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drop several local files. Give each a quiet caption. They settle into storage and public_shares as pieces of a living collage. Soft glass tiles lift and overlap with spring motion in your accent. Every share link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
         </motion.div>
 

@@ -70,7 +70,7 @@ export default function QuasarPage() {
           <p className="text-sm mb-2 tracking-wide" style={{ color: accent }}>quasar</p>
           <h1 className="text-3xl font-semibold mb-3 tracking-tight">a bright core of the share.</h1>
           <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-            Drop several local files. Each becomes its own share in storage and the public table, lit with your quasar accent and optional title. Share links unfurl with polished Discord cards. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Drop several local files. Each becomes its own share in storage and the public table, lit with your quasar accent and optional title. Share links unfurl with polished Discord cards. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
           <div className="flex items-center gap-3 mb-4">
             <label className="text-xs text-neutral-500">accent</label>

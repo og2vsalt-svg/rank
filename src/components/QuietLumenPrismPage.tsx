@@ -79,7 +79,7 @@ export default function QuietLumenPrismPage() {
           <p className="text-[13px] font-medium tracking-wide text-[#5AC8FA] mb-2 relative">Quiet Lumen Prism</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white relative">Lumen prism.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8 relative">
-            Drop local files into a refined lumen prism. They refract as soft facets with staggered Apple-style springs on frosted glass. Shared prism name, per-facet notes, live previews, gentle lumen shifts. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a refined lumen prism. They refract as soft facets with staggered Apple-style springs on frosted glass. Shared prism name, per-facet notes, live previews, gentle lumen shifts. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

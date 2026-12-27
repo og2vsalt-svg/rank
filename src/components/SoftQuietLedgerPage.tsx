@@ -90,7 +90,7 @@ export default function SoftQuietLedgerPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Soft Quiet Ledger</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-3 leading-tight">A still ledger of shared light.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8">
-            Enter notes and optional local files into a chronological ledger. Soft entry cards settle by date in your accent. Files (or note-as-text) upload to storage and public_shares. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Enter notes and optional local files into a chronological ledger. Soft entry cards settle by date in your accent. Files (or note-as-text) upload to storage and public_shares. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <textarea

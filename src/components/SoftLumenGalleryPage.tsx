@@ -75,7 +75,7 @@ export default function SoftLumenGalleryPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Soft Lumen Gallery</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-3">A quiet wall of light.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-6">
-            Drop local images or files. They settle into storage and the public_shares table as soft gallery cards that gently breathe and settle. Share links carry polished Discord embeds. Spring animations, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Drop local images or files. They settle into storage and the public_shares table as soft gallery cards that gently breathe and settle. Share links carry polished Discord embeds. Spring animations, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <div

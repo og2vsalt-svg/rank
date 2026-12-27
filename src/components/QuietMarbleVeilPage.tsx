@@ -87,7 +87,7 @@ export default function QuietMarbleVeilPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Marble Veil</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Stone settles on the soft.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files as quiet marble veils draping onto a calm horizon. They settle with Apple-style spring motions on frosted glass, carry shared veil, individual folds, optional soft lock and gentle expiry, and preview as gentle glowing edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from lumen, mist, and velvet. All prior features remain fully intact. No traces of boosting.
+            Drop local files as quiet marble veils draping onto a calm horizon. They settle with Apple-style spring motions on frosted glass, carry shared veil, individual folds, optional soft lock and gentle expiry, and preview as gentle glowing edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from lumen, mist, and velvet. All prior features remain fully intact.
           </p>
 
           <div

@@ -106,7 +106,7 @@ export default function SoftLumenHorizonPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Soft Lumen Horizon</p>
           <h1 className="text-[34px] font-semibold tracking-tight mb-4">A quiet horizon of shared light.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8 max-w-2xl">
-            Drop local files onto a still horizon. Soft cards rise and settle along the line in your accent color, like light finding the edge of day. Files upload to storage and the public_shares table. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Drop local files onto a still horizon. Soft cards rise and settle along the line in your accent color, like light finding the edge of day. Files upload to storage and the public_shares table. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <input

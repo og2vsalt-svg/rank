@@ -89,7 +89,7 @@ export default function SoftFileHarborPage() {
             harbor what you carry.<br />share only when ready.
           </h1>
           <p className="text-neutral-400 text-sm sm:text-base leading-relaxed mb-10">
-            Multi-file local upload. Each drop can carry its own quiet note or share a collective caption. Soft glass surfaces rise with spring motion. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness — never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Multi-file local upload. Each drop can carry its own quiet note or share a collective caption. Soft glass surfaces rise with spring motion. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness — never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
 
           <div

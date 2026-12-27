@@ -72,7 +72,7 @@ export default function EtherDeskPage() {
           <p className="text-[13px] font-medium tracking-[0.2em] uppercase mb-2" style={{ color: accent }}>Ether Desk</p>
           <h1 className="text-[40px] font-semibold tracking-tight text-white mb-3">Let it drift in the quiet ether.</h1>
           <p className="text-neutral-400 text-[16px] leading-relaxed max-w-xl mx-auto">
-            Drop local files with a shared note and accent. They rise as soft floating orbs that breathe and drift with spring motion. Lands in storage and public_shares. Every share link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drop local files with a shared note and accent. They rise as soft floating orbs that breathe and drift with spring motion. Lands in storage and public_shares. Every share link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
         </motion.div>
 

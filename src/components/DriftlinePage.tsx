@@ -89,7 +89,7 @@ export default function DriftlinePage() {
           <p className="text-sm mb-2 tracking-wide" style={{ color: accent }}>driftline</p>
           <h1 className="text-3xl font-semibold tracking-tight mb-3">soft drifting lines for what you carry.</h1>
           <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-            Drop files under quiet horizontal lines that drift. A shared note travels with each. Spring motion, glass surfaces, your accent color. Every file lands in storage and the public_shares table with a polished Discord embed. Large files warned, never refused. Prior features preserved. No traces of boosting.
+            Drop files under quiet horizontal lines that drift. A shared note travels with each. Spring motion, glass surfaces, your accent color. Every file lands in storage and the public_shares table with a polished Discord embed. Large files warned, never refused. Prior features preserved.
           </p>
 
           <div

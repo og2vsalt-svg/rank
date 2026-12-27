@@ -57,7 +57,7 @@ export default function QuietGlenPage() {
           transition={{ delay: 0.08 }}
           className="text-neutral-400 mb-10 max-w-xl"
         >
-          Drop local files into a quiet glen. They settle as soft floating frosted glass leaves with gentle spring motion. Shared note, cool accent. Batch-publish to the database with polished Discord embeds. Soft size warnings only. No hard limits. All prior desks remain fully intact. No traces of boosting.
+          Drop local files into a quiet glen. They settle as soft floating frosted glass leaves with gentle spring motion. Shared note, cool accent. Batch-publish to the database with polished Discord embeds. Soft size warnings only. No hard limits. All prior desks remain fully intact.
         </motion.p>
 
         <motion.div

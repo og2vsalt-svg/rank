@@ -84,7 +84,7 @@ export default function QuietLumenOrbitDeskPage() {
           <p className="text-[#0A84FF] text-sm font-medium mb-2 tracking-wide">quiet lumen orbit desk</p>
           <h1 className="text-4xl md:text-5xl font-semibold mb-3 tracking-tight">orbiting frosted cards.</h1>
           <p className="text-neutral-400 text-sm mb-8 leading-relaxed max-w-2xl">
-            Drop local files. They settle into a living orbit of frosted glass cards you can gently spin with soft Apple-style springs. Shared title, per-card quiet notes, cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files. They settle into a living orbit of frosted glass cards you can gently spin with soft Apple-style springs. Shared title, per-card quiet notes, cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div className="glass rounded-3xl p-6 mb-8 space-y-4">

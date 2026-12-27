@@ -98,7 +98,7 @@ export default function SoftPrismCovePage() {
           <p className="text-[#BF5AF2] text-sm font-medium mb-2 tracking-wide">soft prism cove</p>
           <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight mb-3">a prismatic cove for what you carry.</h1>
           <p className="text-neutral-400 text-sm mb-8 leading-relaxed">
-            Drop one or many local files with a shared note and accent. Soft prismatic light refracts and settles with spring motion on deep navy glass. Recent public drops surface as quiet cards that catch the light. Lands in storage and public_shares. Discord unfurls a polished card on every link. Large drops warned, never refused. All prior desks remain fully intact. No traces of boosting.
+            Drop one or many local files with a shared note and accent. Soft prismatic light refracts and settles with spring motion on deep navy glass. Recent public drops surface as quiet cards that catch the light. Lands in storage and public_shares. Discord unfurls a polished card on every link. Large drops warned, never refused. All prior desks remain fully intact.
           </p>
 
           <label

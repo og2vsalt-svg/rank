@@ -79,7 +79,7 @@ export default function QuietEmberCascadePage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Ember Cascade</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Let them fall softly.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files as quiet embers. They cascade down and settle with gentle floating springs on frosted glass. Shared cascade note, per-ember notes, live previews, warm ember accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted Apple-style animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files as quiet embers. They cascade down and settle with gentle floating springs on frosted glass. Shared cascade note, per-ember notes, live previews, warm ember accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted Apple-style animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

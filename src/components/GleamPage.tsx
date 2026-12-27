@@ -127,7 +127,7 @@ export default function GleamPage() {
           </p>
           <h1 className="text-3xl font-semibold mb-3 tracking-tight">soft light on every drop.</h1>
           <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-            Drop one or more local files. Each lands in storage and the public share table with your dedication and accent. Share links carry polished Discord embeds. Large files are warned, never refused. Prior features preserved. No traces of boosting. Floating gleams follow your accent.
+            Drop one or more local files. Each lands in storage and the public share table with your dedication and accent. Share links carry polished Discord embeds. Large files are warned, never refused. Prior features preserved. Floating gleams follow your accent.
           </p>
 
           <div className="flex items-center gap-3 mb-4">

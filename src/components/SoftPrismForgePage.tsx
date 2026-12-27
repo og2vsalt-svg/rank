@@ -74,7 +74,7 @@ export default function SoftPrismForgePage() {
           <p className="text-[12px] uppercase tracking-[0.18em] text-white/40">softprismforge</p>
           <h1 className="mt-2 text-[36px] font-semibold tracking-[-0.045em] text-white">a prismatic forge for what you carry</h1>
           <p className="mt-3 max-w-2xl text-[15.5px] leading-relaxed text-white/60">
-            Drop local files into a living prism. Soft spectral light refracts and settles with spring motion on deep navy glass. Search recent shares. Shared note, optional expiration. Every link unfurls a polished Discord card. Large drops warned, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drop local files into a living prism. Soft spectral light refracts and settles with spring motion on deep navy glass. Search recent shares. Shared note, optional expiration. Every link unfurls a polished Discord card. Large drops warned, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
         </motion.div>
 

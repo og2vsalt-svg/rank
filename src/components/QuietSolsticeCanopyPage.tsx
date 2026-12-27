@@ -98,7 +98,7 @@ export default function QuietSolsticeCanopyPage() {
           <p className="text-[13px] font-medium tracking-wide text-[#FFD60A] mb-2">Quiet Solstice Canopy</p>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white mb-3">Orbs float beneath the canopy.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed max-w-2xl mx-auto">
-            Drop local files as glowing orbs under a quiet solstice canopy. They float gently with soft Apple-style springs on frosted glass, carry individual notes, and show live image previews. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from lunar, aurora, and pure vaults. All prior features remain fully intact. No traces of boosting.
+            Drop local files as glowing orbs under a quiet solstice canopy. They float gently with soft Apple-style springs on frosted glass, carry individual notes, and show live image previews. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from lunar, aurora, and pure vaults. All prior features remain fully intact.
           </p>
         </motion.div>
 

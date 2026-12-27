@@ -127,7 +127,7 @@ export default function QuietObservatoryPage() {
           </div>
         )}
 
-        <p className="text-center text-xs text-neutral-600 mt-16">All prior features remain fully intact. No traces of boosting.</p>
+        <p className="text-center text-xs text-neutral-600 mt-16">All prior features remain fully intact.</p>
       </div>
     </div>
   );

@@ -100,7 +100,7 @@ export default function QuietLumenRibbonPage() {
             Flowing ribbons of drops.
           </h1>
           <p className="text-neutral-400 mt-3 max-w-xl mx-auto leading-relaxed">
-            Drop local files. They settle into living ribbons of frosted glass with soft descending Apple-style springs. Shared title, per-file quiet notes, warm accent. Soft size warnings only. Every link ships with a polished Discord embed. All prior desks remain fully intact. No traces of boosting.
+            Drop local files. They settle into living ribbons of frosted glass with soft descending Apple-style springs. Shared title, per-file quiet notes, warm accent. Soft size warnings only. Every link ships with a polished Discord embed. All prior desks remain fully intact.
           </p>
         </motion.div>
 

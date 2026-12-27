@@ -102,7 +102,7 @@ export default function QuietStarfieldPage() {
           <p className="text-[13px] font-medium tracking-wide text-[#A78BFA] mb-2">Quiet Starfield</p>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white mb-3">Stars drift across the quiet field.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed max-w-2xl mx-auto">
-            Drop local files as twinkling stars in a quiet night field. They drift gently with soft Apple-style springs on frosted glass, carry individual notes, and show live image previews as soft glows. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from canopies, veils, and pure vaults. All prior features remain fully intact. No traces of boosting.
+            Drop local files as twinkling stars in a quiet night field. They drift gently with soft Apple-style springs on frosted glass, carry individual notes, and show live image previews as soft glows. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from canopies, veils, and pure vaults. All prior features remain fully intact.
           </p>
         </motion.div>
 

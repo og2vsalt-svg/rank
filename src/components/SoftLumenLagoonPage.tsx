@@ -108,7 +108,7 @@ export default function SoftLumenLagoonPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Soft Lumen Lagoon</p>
           <h1 className="text-[28px] font-semibold tracking-tight mb-3">Files settle like still water.</h1>
           <p className="text-neutral-400 text-[14px] leading-relaxed mb-6">
-            A quiet lagoon. Drop one or many local files with a shared title and caption. Soft reflections breathe and cards float with spring motion on frosted glass. Files upload to storage and the public_shares table. Share links unfurl with polished Discord embeds. Large files receive only a gentle warning of slowness. All prior desks remain fully intact. No traces of boosting.
+            A quiet lagoon. Drop one or many local files with a shared title and caption. Soft reflections breathe and cards float with spring motion on frosted glass. Files upload to storage and the public_shares table. Share links unfurl with polished Discord embeds. Large files receive only a gentle warning of slowness. All prior desks remain fully intact.
           </p>
 
           <input

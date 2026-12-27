@@ -97,7 +97,7 @@ export default function SoftLumenCollagePage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Soft Lumen Collage</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-3 leading-tight">A quiet collage of shared light.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8">
-            Drop images or any local files. Soft previews settle into a flowing masonry of light. Leave a shared note. Files upload to storage and public_shares. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Drop images or any local files. Soft previews settle into a flowing masonry of light. Leave a shared note. Files upload to storage and public_shares. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <div

@@ -70,7 +70,7 @@ export default function SoftLumenIslePage() {
           <p className="text-sm mb-2 tracking-wide" style={{ color: accent }}>softlumenisle</p>
           <h1 className="text-3xl font-semibold mb-3 tracking-tight">a quiet isle for what you carry</h1>
           <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-            Drop one or many local files. Soft tides of light wash across the glass and settle with spring motion on deep navy. Shared note and accent color. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops warned, never refused. All prior desks remain fully intact. No traces of boosting.
+            Drop one or many local files. Soft tides of light wash across the glass and settle with spring motion on deep navy. Shared note and accent color. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops warned, never refused. All prior desks remain fully intact.
           </p>
           <div className="flex items-center gap-3 mb-4">
             <label className="text-xs text-neutral-500">accent</label>

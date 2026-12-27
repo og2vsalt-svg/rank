@@ -92,7 +92,7 @@ export default function SoftAuroraVeilPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Soft Aurora Veil</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-3 leading-tight">Flowing veils of shared light.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8">
-            Drop one or many local files. Leave a shared note. Soft flowing cards that gently undulate and settle in your accent color, like quiet aurora veils drifting across still night. Files upload to storage and public_shares. Every share link carries a polished Discord embed. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Drop one or many local files. Leave a shared note. Soft flowing cards that gently undulate and settle in your accent color, like quiet aurora veils drifting across still night. Files upload to storage and public_shares. Every share link carries a polished Discord embed. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
 
           <div

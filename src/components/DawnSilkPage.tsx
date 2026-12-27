@@ -67,7 +67,7 @@ export default function DawnSilkPage() {
         >
           <p className="text-[#0A84FF] text-sm tracking-wide mb-3">dawn silk</p>
           <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-4 leading-[1.02]">settle into silk.</h1>
-          <p className="text-neutral-400 text-lg leading-relaxed">Shape a shared title, caption, and accent with live Discord preview. Drop one or many local files. They settle with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.</p>
+          <p className="text-neutral-400 text-lg leading-relaxed">Shape a shared title, caption, and accent with live Discord preview. Drop one or many local files. They settle with staggered Apple-style springs. Each becomes its own permanent Discord-ready link. Soft size warnings only — no hard limits,  Prior desks remain untouched.</p>
         </motion.div>
 
         <motion.div

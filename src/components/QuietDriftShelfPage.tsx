@@ -79,7 +79,7 @@ export default function QuietDriftShelfPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Drift Shelf</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Drifting card drops.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files onto a quiet drift shelf. They settle as floating cards you can reorder freely with soft Apple-style springs on frosted glass. Shared shelf note, per-card notes, live image previews, cool cyan accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files onto a quiet drift shelf. They settle as floating cards you can reorder freely with soft Apple-style springs on frosted glass. Shared shelf note, per-card notes, live image previews, cool cyan accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

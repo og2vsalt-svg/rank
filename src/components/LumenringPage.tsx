@@ -103,7 +103,7 @@ export default function LumenringPage() {
           </p>
           <h1 className="text-3xl font-semibold mb-3 tracking-tight">a quiet glowing ring of shared light.</h1>
           <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-            Drop local files into the ring. Each lands in storage and the public share table with your note and accent color. Soft spring motion, glass surfaces, polished Discord embeds on every link. Large files warned, never refused. Prior features preserved. No traces of boosting.
+            Drop local files into the ring. Each lands in storage and the public share table with your note and accent color. Soft spring motion, glass surfaces, polished Discord embeds on every link. Large files warned, never refused. Prior features preserved.
           </p>
 
           <div className="flex items-center gap-3 mb-4">

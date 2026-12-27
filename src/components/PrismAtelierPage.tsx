@@ -100,7 +100,7 @@ export default function PrismAtelierPage() {
         >
           <p className="text-[#0A84FF] text-sm tracking-wide mb-3">prism atelier</p>
           <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-4 leading-[1.02]">layer a quiet studio.</h1>
-          <p className="text-neutral-400 text-lg leading-relaxed">Gather notes and local files into layered pieces under one title, caption, and accent. They settle with staggered Apple-style springs. Each becomes its own permanent Discord-ready link, plus a clean overview. Soft size warnings only — no hard limits, no boosting.</p>
+          <p className="text-neutral-400 text-lg leading-relaxed">Gather notes and local files into layered pieces under one title, caption, and accent. They settle with staggered Apple-style springs. Each becomes its own permanent Discord-ready link, plus a clean overview. Soft size warnings only — no hard limits, </p>
         </motion.div>
 
         <motion.div

@@ -110,7 +110,7 @@ export default function SoftlumenhavenPage() {
         >
           <p className="text-[11px] tracking-[0.22em] uppercase text-[#FF9F0A] mb-3">quiet haven</p>
           <h1 className="text-4xl font-semibold tracking-tight">softlumenhaven</h1>
-          <p className="text-neutral-400 mt-3 max-w-xl">A warm haven where files settle like lanterns at dusk. Drop a local file with a title, caption, and amber accent. Soft glowing orbs float and breathe with spring motion on frosted glass. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. All prior desks remain fully intact. No traces of boosting.</p>
+          <p className="text-neutral-400 mt-3 max-w-xl">A warm haven where files settle like lanterns at dusk. Drop a local file with a title, caption, and amber accent. Soft glowing orbs float and breathe with spring motion on frosted glass. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Large files receive only a gentle warning of slowness. All prior desks remain fully intact.</p>
           {focus ? (
             <motion.article
               initial={{ opacity: 0, y: 12 }}

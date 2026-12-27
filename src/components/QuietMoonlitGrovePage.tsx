@@ -103,7 +103,7 @@ export default function QuietMoonlitGrovePage() {
             Orbs float softly.
           </h1>
           <p className="text-neutral-400 mt-3 max-w-xl mx-auto leading-relaxed">
-            Drop local files. They settle as soft glowing orbs floating in a moonlit grove with gentle drift and staggered Apple-style springs on frosted glass. Shared grove title, per-orb notes, live image previews, cool cyan accent. Soft size warnings only. Every link ships with a polished Discord embed. All prior desks remain fully intact. No traces of boosting.
+            Drop local files. They settle as soft glowing orbs floating in a moonlit grove with gentle drift and staggered Apple-style springs on frosted glass. Shared grove title, per-orb notes, live image previews, cool cyan accent. Soft size warnings only. Every link ships with a polished Discord embed. All prior desks remain fully intact.
           </p>
         </motion.div>
 

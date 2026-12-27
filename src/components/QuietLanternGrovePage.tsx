@@ -62,7 +62,7 @@ export default function QuietLanternGrovePage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Lantern Grove</p>
           <h1 className="text-[34px] font-semibold tracking-tight text-white mb-3">Lanterns of shared light.</h1>
           <p className="text-neutral-400 text-[15px] max-w-lg mx-auto leading-relaxed">
-            Drop local files as quiet paper lanterns drifting through a still grove. They float with gentle Apple-style springs on frosted glass, carry individual notes, and glow with live previews. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from lighthouses, meadows, and pure vaults. All prior features remain fully intact. No traces of boosting.
+            Drop local files as quiet paper lanterns drifting through a still grove. They float with gentle Apple-style springs on frosted glass, carry individual notes, and glow with live previews. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from lighthouses, meadows, and pure vaults. All prior features remain fully intact.
           </p>
         </motion.div>
 

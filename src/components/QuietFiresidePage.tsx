@@ -115,7 +115,7 @@ export default function QuietFiresidePage() {
             transition={{ delay: 0.12 }}
             className="text-neutral-400 mb-8 max-w-2xl"
           >
-            Gather around the fireside. Drop local files or compose a quiet note that glows into the hearth. Shared caption, warm flickering accent. Publish each to the database with polished Discord embeds. Soft size warnings only — large files may slow the browser, never refused. Human-crafted Apple-style spring motion. All prior desks remain fully intact. No traces of boosting.
+            Gather around the fireside. Drop local files or compose a quiet note that glows into the hearth. Shared caption, warm flickering accent. Publish each to the database with polished Discord embeds. Soft size warnings only — large files may slow the browser, never refused. Human-crafted Apple-style spring motion. All prior desks remain fully intact.
           </motion.p>
 
           <div className="grid md:grid-cols-2 gap-8">

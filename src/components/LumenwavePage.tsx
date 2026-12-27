@@ -66,7 +66,7 @@ export default function LumenwavePage() {
           <p className="text-neutral-400 text-sm mb-2 tracking-wide relative">lumenwave</p>
           <h1 className="text-2xl font-semibold mb-3 tracking-tight relative">soft waves for what you carry.</h1>
           <p className="text-neutral-500 text-sm mb-6 leading-relaxed relative">
-            Multi-file drop with a shared note and accent color. Gentle animated light waves that swell with your color, spring motion, glass surfaces, polished Discord embeds. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved. No traces of boosting.
+            Multi-file drop with a shared note and accent color. Gentle animated light waves that swell with your color, spring motion, glass surfaces, polished Discord embeds. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved.
           </p>
           <div className="flex gap-3 mb-4 relative">
             <input

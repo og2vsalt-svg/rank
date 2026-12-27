@@ -81,7 +81,7 @@ export default function QuietAetherAtelierPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>QuietAetherAtelier</p>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-3 text-white">Atelier composes.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8 max-w-2xl">
-            Drop local files into a refined aether atelier. Arrange them as frosted glass cards that spring into place with Apple-style depth. Add shared notes, per-file whispers, optional expirations, living accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a refined aether atelier. Arrange them as frosted glass cards that spring into place with Apple-style depth. Add shared notes, per-file whispers, optional expirations, living accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

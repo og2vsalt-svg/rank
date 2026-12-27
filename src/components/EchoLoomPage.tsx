@@ -99,7 +99,7 @@ export default function EchoLoomPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Echo Loom</p>
           <h1 className="text-[28px] font-semibold tracking-tight mb-3">Sound and quiet notes, woven.</h1>
           <p className="text-neutral-400 text-[14px] leading-relaxed mb-6">
-            Drop an audio file or write a short note. Audio plays with a soft living waveform. Everything publishes as a permanent Discord-ready share. Soft size warnings only. Apple-style springs. No boosting.
+            Drop an audio file or write a short note. Audio plays with a soft living waveform. Everything publishes as a permanent Discord-ready share. Soft size warnings only. Apple-style springs. .
           </p>
 
           <textarea

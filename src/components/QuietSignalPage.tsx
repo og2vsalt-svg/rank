@@ -63,7 +63,7 @@ export default function QuietSignalPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Quiet Signal</p>
           <h1 className="text-[28px] font-semibold tracking-tight text-white mb-3">Send a soft pulse.</h1>
           <p className="text-neutral-400 text-[14px] leading-relaxed mb-6">
-            Drop a local file or write a brief signal. Soft pulsing beacon animations with Apple springs. Uploads to the public shares database. Every link gets a professional Discord embed. Soft size warnings only — no hard limits. All prior features remain. No traces of boosting.
+            Drop a local file or write a brief signal. Soft pulsing beacon animations with Apple springs. Uploads to the public shares database. Every link gets a professional Discord embed. Soft size warnings only — no hard limits. All prior features remain.
           </p>
 
           <input

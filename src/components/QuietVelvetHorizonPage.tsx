@@ -87,7 +87,7 @@ export default function QuietVelvetHorizonPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Velvet Horizon</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Folds settle on the soft.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files as quiet velvet folds draping onto a calm horizon. They settle with Apple-style spring motions on frosted glass, carry shared velvet, individual folds, optional soft lock and gentle expiry, and preview as gentle glowing edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from solace, aurora, and starlight. All prior features remain fully intact. No traces of boosting.
+            Drop local files as quiet velvet folds draping onto a calm horizon. They settle with Apple-style spring motions on frosted glass, carry shared velvet, individual folds, optional soft lock and gentle expiry, and preview as gentle glowing edges. Publish to the shared database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Human-crafted. Different from solace, aurora, and starlight. All prior features remain fully intact.
           </p>
 
           <div

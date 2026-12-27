@@ -90,7 +90,7 @@ export default function QuiethearthPage() {
           <p className="text-[12px] uppercase tracking-[0.16em] text-white/45">quiethearth</p>
           <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.04em]">quiet hearth of shared light</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-white/60">
-            Multi-file drop with shared note and warm accent. Soft embers of light that gently rise, pulse, and settle in your color, like a quiet hearth keeping watch over what you set down. Spring motion, glass surfaces, polished Discord embeds on every link. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved. No traces of boosting.
+            Multi-file drop with shared note and warm accent. Soft embers of light that gently rise, pulse, and settle in your color, like a quiet hearth keeping watch over what you set down. Spring motion, glass surfaces, polished Discord embeds on every link. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved.
           </p>
         </motion.div>
 

@@ -89,7 +89,7 @@ export default function LumenHorizonPage() {
           <p className="text-[#0A84FF] text-sm tracking-wide mb-3">lumen horizon</p>
           <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-4 leading-[1.02]">a living horizon.<br />moments that settle.</h1>
           <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">
-            Shape a shared title, caption, and accent. Drop local files. They settle into a quiet horizontal field with Apple-style springs. Publish each as its own permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Prior desks remain untouched.
+            Shape a shared title, caption, and accent. Drop local files. They settle into a quiet horizontal field with Apple-style springs. Publish each as its own permanent Discord-ready link. Soft size warnings only — no hard limits,  Prior desks remain untouched.
           </p>
         </motion.div>
 

@@ -75,7 +75,7 @@ export default function SoftQuietPathPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Soft Quiet Path</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-3">Walk the quiet path.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-6">
-            Drop one or many local files. They settle along a soft path of glass. Optional shared note and accent. Each lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style spring motion. All prior desks remain fully intact. No traces of boosting.
+            Drop one or many local files. They settle along a soft path of glass. Optional shared note and accent. Each lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style spring motion. All prior desks remain fully intact.
           </p>
 
           <label className="block mb-4">

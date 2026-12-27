@@ -92,7 +92,7 @@ export default function AuroraDriftPage() {
             Drop one or many local files with a shared note. They enter storage and the public_shares table.
             Recent drops settle into a living aurora of glass that drifts and glows with spring motion.
             Every share link unfurls a polished Discord card. Large batches warned only for possible slowness.
-            No hard limits. All prior desks remain fully intact. No traces of boosting.
+            No hard limits. All prior desks remain fully intact.
           </p>
         </motion.div>
 

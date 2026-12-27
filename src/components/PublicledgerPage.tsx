@@ -54,7 +54,7 @@ export default function PublicledgerPage() {
           <p className="text-[12px] uppercase tracking-[0.18em] text-white/40">publicledger</p>
           <h1 className="mt-2 text-[36px] font-semibold tracking-[-0.045em]">public ledger of shares</h1>
           <p className="mt-3 text-[15.5px] leading-relaxed text-white/65">
-            Browse recent public drops already filed. Leave a pure text note that travels alone — no file required. Lands in the public_shares table with polished Discord embeds. Soft Apple-style spring motion and glass surfaces. Large notes warned only for possible slowness. No hard limits. Prior desks preserved. No traces of boosting.
+            Browse recent public drops already filed. Leave a pure text note that travels alone — no file required. Lands in the public_shares table with polished Discord embeds. Soft Apple-style spring motion and glass surfaces. Large notes warned only for possible slowness. No hard limits. Prior desks preserved.
           </p>
         </motion.div>
 

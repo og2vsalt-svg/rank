@@ -95,7 +95,7 @@ export default function QuietEstuaryPage() {
           <p className="text-[12px] uppercase tracking-[0.16em] text-white/45">quietestuary</p>
           <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.04em]">quiet meeting of currents for what you carry</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-white/60">
-            Multi-file drop with shared note and accent color. Soft overlapping pools of light that gently expand, breathe, and settle in your color, like quiet waters meeting in a still estuary. Spring motion, glass surfaces, polished Discord embeds. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved. No traces of boosting.
+            Multi-file drop with shared note and accent color. Soft overlapping pools of light that gently expand, breathe, and settle in your color, like quiet waters meeting in a still estuary. Spring motion, glass surfaces, polished Discord embeds. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved.
           </p>
         </motion.div>
 

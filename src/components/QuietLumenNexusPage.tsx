@@ -78,7 +78,7 @@ export default function QuietLumenNexusPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Lumen Nexus</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Interconnected drops.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files into a living nexus. They settle as connected nodes of frosted glass that gently spring into place. Shared title, per-file quiet notes, live image previews, cool accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted Apple-style spring animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a living nexus. They settle as connected nodes of frosted glass that gently spring into place. Shared title, per-file quiet notes, live image previews, cool accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted Apple-style spring animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

@@ -127,7 +127,7 @@ export default function QuietLumenMosaicPage() {
           </p>
           <h1 className="text-3xl md:text-4xl font-semibold mb-3 tracking-tight">settle into a living mosaic.</h1>
           <p className="text-neutral-400 text-sm mb-8 leading-relaxed max-w-2xl">
-            Drop local files. They settle into a free-form mosaic of frosted glass cards with soft Apple-style springs. Drag to rearrange. Shared note, per-card captions, cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files. They settle into a free-form mosaic of frosted glass cards with soft Apple-style springs. Drag to rearrange. Shared note, per-card captions, cool accent. Soft size warnings only. Polished Discord embeds on every link. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div className="flex items-center gap-3 mb-5">

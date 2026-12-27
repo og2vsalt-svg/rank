@@ -72,7 +72,7 @@ export default function SoftCascadePage() {
           <p className="text-[13px] font-medium tracking-[0.2em] uppercase mb-2" style={{ color: accent }}>Soft Cascade</p>
           <h1 className="text-[40px] font-semibold tracking-tight text-white mb-3">Let it cascade.</h1>
           <p className="text-neutral-400 text-[16px] leading-relaxed max-w-xl mx-auto">
-            Drop one or many local files with a shared note and accent. They enter storage and public_shares. Recent public drops settle into a living cascade of glass that flows downward with spring motion. Every share link unfurls a polished Discord card. Large batches warned only for possible slowness. No hard limits. All prior desks remain fully intact. No traces of boosting.
+            Drop one or many local files with a shared note and accent. They enter storage and public_shares. Recent public drops settle into a living cascade of glass that flows downward with spring motion. Every share link unfurls a polished Discord card. Large batches warned only for possible slowness. No hard limits. All prior desks remain fully intact.
           </p>
         </motion.div>
 

@@ -78,7 +78,7 @@ export default function SoftQuietHearthPage() {
             gather around the quiet hearth
           </h1>
           <p className="text-neutral-400 text-sm leading-relaxed mb-8">
-            Drop several local files. They settle like quiet logs around a shared caption and warm accent. Each lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Soft glass, spring motion. All prior desks remain fully intact. No traces of boosting.
+            Drop several local files. They settle like quiet logs around a shared caption and warm accent. Each lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Soft glass, spring motion. All prior desks remain fully intact.
           </p>
 
           <div

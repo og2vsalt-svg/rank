@@ -92,7 +92,7 @@ export default function DawnNotePage() {
         >
           <p className="text-[#FF9F0A] text-sm tracking-wide mb-3">dawn note</p>
           <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight mb-4 leading-[1.05]">a quiet thought.<br />shared with first light.</h1>
-          <p className="text-neutral-400 text-base max-w-xl mx-auto leading-relaxed">Write a note, optionally attach a local file, shape the Discord embed, then publish. It lands in the share database as a permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Apple-style springs on frosted glass.</p>
+          <p className="text-neutral-400 text-base max-w-xl mx-auto leading-relaxed">Write a note, optionally attach a local file, shape the Discord embed, then publish. It lands in the share database as a permanent Discord-ready link. Soft size warnings only — no hard limits,  Apple-style springs on frosted glass.</p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-6 mb-8">

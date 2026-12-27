@@ -86,7 +86,7 @@ export default function QuietLumenPoolPage() {
           <p className="text-[13px] font-medium tracking-wide text-[#64D2FF] mb-2">Quiet Lumen Pool</p>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white mb-3">Files float as soft luminous orbs.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed max-w-2xl mx-auto">
-            Drop local files as quiet luminous orbs on a still luminous pool. They settle with gentle Apple-style springs and soft ripples on frosted glass, carry individual notes, and show live image previews as gentle glows. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from amber drops, linen ribbons, and pure vaults. All prior features remain fully intact. No traces of boosting.
+            Drop local files as quiet luminous orbs on a still luminous pool. They settle with gentle Apple-style springs and soft ripples on frosted glass, carry individual notes, and show live image previews as gentle glows. Publish one or all to the shared database. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from amber drops, linen ribbons, and pure vaults. All prior features remain fully intact.
           </p>
         </motion.div>
 

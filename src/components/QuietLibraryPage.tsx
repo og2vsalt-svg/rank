@@ -41,7 +41,7 @@ export default function QuietLibraryPage() {
           <p className="text-[13px] font-medium tracking-wide text-[#5AC8FA] mb-2">Quiet Library</p>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white mb-3">Browse the quiet shelves.</h1>
           <p className="text-neutral-400 text-[15.5px] max-w-xl mx-auto leading-relaxed">
-            A living library of public shares. Search, filter, and open any link. Soft Apple-style springs, frosted glass, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from a pure file vault. All prior features remain fully intact. No traces of boosting.
+            A living library of public shares. Search, filter, and open any link. Soft Apple-style springs, frosted glass, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted. Different from a pure file vault. All prior features remain fully intact.
           </p>
         </motion.div>
 

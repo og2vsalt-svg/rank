@@ -107,7 +107,7 @@ export default function GlowPage() {
         >
           <p className="text-[11px] tracking-[0.22em] uppercase mb-3" style={{ color: glowColor }}>glow</p>
           <h1 className="text-4xl font-semibold tracking-tight">glow</h1>
-          <p className="text-neutral-400 mt-3 max-w-xl">A soft glowing desk for one local file. Drop it with a title, a short caption, and an accent. Soft glass cards settle with spring motion and a gentle radial glow on deep navy. Lands in storage and public_shares. Discord unfurls a polished card. Large drops warned, never refused. All prior desks remain fully intact. No traces of boosting.</p>
+          <p className="text-neutral-400 mt-3 max-w-xl">A soft glowing desk for one local file. Drop it with a title, a short caption, and an accent. Soft glass cards settle with spring motion and a gentle radial glow on deep navy. Lands in storage and public_shares. Discord unfurls a polished card. Large drops warned, never refused. All prior desks remain fully intact.</p>
           {focus ? (
             <motion.article
               initial={{ opacity: 0, scale: 0.98 }}

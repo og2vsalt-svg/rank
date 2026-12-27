@@ -78,7 +78,7 @@ export default function QuietSolaceDeskPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Solace Desk</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Settle files in quiet solace.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files into a quiet solace desk. They settle as calm records with staggered Apple-style springs and soft green glows on frosted glass. Shared caption, per-item notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a quiet solace desk. They settle as calm records with staggered Apple-style springs and soft green glows on frosted glass. Shared caption, per-item notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

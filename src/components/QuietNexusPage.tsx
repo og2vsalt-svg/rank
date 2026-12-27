@@ -84,7 +84,7 @@ export default function QuietNexusPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2 relative" style={{ color: accent }}>Quiet Nexus</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 relative">Centralize your files in a quiet nexus.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-6 relative">
-            Drop local files into a refined central nexus. Group them softly, add notes, and publish with staggered Apple-style springs on frosted glass. Shared caption, per-item notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a refined central nexus. Group them softly, add notes, and publish with staggered Apple-style springs on frosted glass. Shared caption, per-item notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

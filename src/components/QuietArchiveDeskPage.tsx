@@ -78,7 +78,7 @@ export default function QuietArchiveDeskPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Archive Desk</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">File for the long quiet.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files into a quiet archive desk. They settle as cataloged records with staggered Apple-style springs on frosted glass. Shared caption, per-item archive notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a quiet archive desk. They settle as cataloged records with staggered Apple-style springs on frosted glass. Shared caption, per-item archive notes, live previews. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

@@ -79,7 +79,7 @@ export default function QuietHorizonNebulaPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Horizon Nebula</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Horizon light drops.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files onto a quiet horizon nebula. They settle as soft drifting light bands along the horizon that gently expand and catch deep blue with staggered Apple-style springs on frosted glass. Shared horizon note, per-band notes, live image previews, deep blue accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files onto a quiet horizon nebula. They settle as soft drifting light bands along the horizon that gently expand and catch deep blue with staggered Apple-style springs on frosted glass. Shared horizon note, per-band notes, live image previews, deep blue accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

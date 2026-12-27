@@ -80,7 +80,7 @@ export default function QuietAetherAuroraPage() {
           </div>
           <p className="text-[#5AC8FA] text-sm tracking-wide mb-2 relative">quiet aether aurora</p>
           <h1 className="text-3xl font-semibold tracking-tight text-white mb-3 relative">Flowing bands.</h1>
-          <p className="text-neutral-400 text-sm leading-relaxed mb-8 relative">Drop local files into quiet aurora ribbons. Each settles with staggered Apple-style springs while soft color bands drift across frosted glass. Shared caption, living accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.</p>
+          <p className="text-neutral-400 text-sm leading-relaxed mb-8 relative">Drop local files into quiet aurora ribbons. Each settles with staggered Apple-style springs while soft color bands drift across frosted glass. Shared caption, living accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact.</p>
 
           <div
             onClick={() => inputRef.current?.click()}

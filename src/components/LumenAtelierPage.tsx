@@ -94,7 +94,7 @@ export default function LumenAtelierPage() {
         >
           <p className="text-[#0A84FF] text-sm tracking-wide mb-3">lumen atelier</p>
           <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight mb-5 leading-[1.02]">shape the light.<br />share the work.</h1>
-          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Craft a quiet title, caption, and accent, then drop local files. Each settles with Apple-style springs into a permanent Discord-ready link. Soft size warnings only — no hard limits, no boosting. Frosted glass throughout.</p>
+          <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">Craft a quiet title, caption, and accent, then drop local files. Each settles with Apple-style springs into a permanent Discord-ready link. Soft size warnings only — no hard limits,  Frosted glass throughout.</p>
         </motion.div>
 
         <motion.div

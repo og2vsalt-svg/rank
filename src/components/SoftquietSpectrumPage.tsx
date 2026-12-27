@@ -114,7 +114,7 @@ export default function SoftquietSpectrumPage() {
           </p>
           <h1 className="text-3xl font-semibold mb-3 tracking-tight">let light split across what you carry.</h1>
           <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-            Drop one or more local files into the spectrum. Soft spectral bands drift and settle with spring motion on frosted glass. Each lands in storage and the public share table with your note and accent. Links carry polished Discord embeds. Large files are warned, never refused. All prior desks remain fully intact. No traces of boosting.
+            Drop one or more local files into the spectrum. Soft spectral bands drift and settle with spring motion on frosted glass. Each lands in storage and the public share table with your note and accent. Links carry polished Discord embeds. Large files are warned, never refused. All prior desks remain fully intact.
           </p>
 
           <div className="flex items-center gap-3 mb-4">

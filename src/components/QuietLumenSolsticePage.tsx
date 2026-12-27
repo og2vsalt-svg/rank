@@ -78,7 +78,7 @@ export default function QuietLumenSolsticePage() {
             <p className="text-neutral-400 mt-5 text-sm max-w-lg mx-auto">
               Drop local files. They settle into a living solstice horizon of shifting light bars that gently expand with soft Apple-style springs.
               Shared title, quiet notes, warm accent. Soft size warnings only. Polished Discord embeds on every link.
-              Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+              Different from the pure file vault. All prior features remain fully intact.
             </p>
           </div>
 

@@ -71,7 +71,7 @@ export default function SoftLumenVistaPage() {
           <p className="text-sm mb-2 tracking-wide" style={{ color: accent }}>softlumenvista</p>
           <h1 className="text-3xl font-semibold mb-3 tracking-tight">a quiet vista of shared light</h1>
           <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-            Drop local files or write a note. Each becomes its own share under a soft vista, tinted with your chosen accent. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact. No traces of boosting.
+            Drop local files or write a note. Each becomes its own share under a soft vista, tinted with your chosen accent. Files land in storage and the public_shares table. Share links unfurl with polished Discord cards. Soft spring motion, frosted glass. Large files receive only a gentle warning of slowness. Prior desks remain intact.
           </p>
           <div className="flex gap-3 mb-3">
             <input

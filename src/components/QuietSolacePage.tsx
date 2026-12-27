@@ -80,7 +80,7 @@ export default function QuietSolacePage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Solace</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3">A quiet place to leave things.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files into a calm harbor of frosted glass. Optional soft expiration. Shared caption and living accent. They settle into the database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Gentle Apple-style spring motion. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a calm harbor of frosted glass. Optional soft expiration. Shared caption and living accent. They settle into the database with polished Discord embeds on every link. Soft size warnings only — never hard limits. Gentle Apple-style spring motion. All prior features remain fully intact.
           </p>
 
           <div

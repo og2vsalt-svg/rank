@@ -82,7 +82,7 @@ export default function HorizonDeskPage() {
             files rise<br />on the horizon.
           </h1>
           <p className="text-neutral-400 text-lg max-w-2xl mx-auto leading-relaxed">
-            Drop local files. They lift like quiet suns along a shared horizon line, each with its own accent. Lands in storage and the public_shares table. Every link carries a polished Discord embed. Soft size warnings only — no hard limits, no boosting. Prior desks remain fully intact.
+            Drop local files. They lift like quiet suns along a shared horizon line, each with its own accent. Lands in storage and the public_shares table. Every link carries a polished Discord embed. Soft size warnings only — no hard limits,  Prior desks remain fully intact.
           </p>
         </motion.div>
 

@@ -63,7 +63,7 @@ export default function SoftAtelierPage() {
           <p className="text-[13px] font-medium tracking-wide mb-1" style={{ color: accent }}>Soft Atelier</p>
           <h1 className="text-[32px] font-semibold tracking-tight mb-2">A quiet studio for what you carry.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8">
-            Drop local files. They settle into storage and the public_shares table with a shared note and your accent. Every link carries a polished Discord embed. Soft spring motion, frosted glass. Large files warned gently, never refused. Prior desks remain intact. No traces of boosting.
+            Drop local files. They settle into storage and the public_shares table with a shared note and your accent. Every link carries a polished Discord embed. Soft spring motion, frosted glass. Large files warned gently, never refused. Prior desks remain intact.
           </p>
 
           <div className="mb-6">

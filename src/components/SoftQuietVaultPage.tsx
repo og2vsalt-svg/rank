@@ -63,7 +63,7 @@ export default function SoftQuietVaultPage() {
             Drop files. Share quietly.
           </h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8">
-            Multi-file local upload. Each file lands in storage and the public_shares table. Shared caption and accent. Every link unfurls a polished Discord embed. Soft spring motion on frosted glass. Large drops gently warned about possible slowness, never refused. All prior desks remain fully intact. No traces of boosting.
+            Multi-file local upload. Each file lands in storage and the public_shares table. Shared caption and accent. Every link unfurls a polished Discord embed. Soft spring motion on frosted glass. Large drops gently warned about possible slowness, never refused. All prior desks remain fully intact.
           </p>
 
           <label className="block mb-6">

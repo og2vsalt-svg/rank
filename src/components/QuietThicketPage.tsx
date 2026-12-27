@@ -88,7 +88,7 @@ export default function QuietThicketPage() {
           <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Quiet Thicket</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Rise files as dense undergrowth.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop local files into a quiet thicket. They rise as layered stems in soft undergrowth with staggered Apple-style springs and gentle growth pulses. Shared thicket name, per-stem notes, live previews, height variation. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact. No traces of boosting.
+            Drop local files into a quiet thicket. They rise as layered stems in soft undergrowth with staggered Apple-style springs and gentle growth pulses. Shared thicket name, per-stem notes, live previews, height variation. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted animations. Different from the pure file vault. All prior features remain fully intact.
           </p>
 
           <div

@@ -84,7 +84,7 @@ export default function SoftNexusPage() {
           <p className="text-[#0A84FF] text-sm font-medium tracking-wide mb-2">soft nexus</p>
           <h1 className="text-4xl font-semibold tracking-tight mb-3">gather. title. share.</h1>
           <p className="text-neutral-400 text-base leading-relaxed mb-10">
-            Drop several local files. They settle under one quiet title and caption with a shared accent. Each becomes its own permanent Discord-ready link. Soft size warnings only — nothing is blocked. Apple-style springs on frosted glass. Prior desks remain fully intact. No traces of boosting.
+            Drop several local files. They settle under one quiet title and caption with a shared accent. Each becomes its own permanent Discord-ready link. Soft size warnings only — nothing is blocked. Apple-style springs on frosted glass. Prior desks remain fully intact.
           </p>
         </motion.div>
 

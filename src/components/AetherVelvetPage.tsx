@@ -52,7 +52,7 @@ export default function AetherVelvetPage() {
           <p className="text-[12px] uppercase tracking-[0.18em] text-white/40">aether velvet</p>
           <h1 className="mt-2 text-[32px] font-semibold tracking-[-0.035em]">an aether velvet of files</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-white/55">
-            Drop files into a soft aether velvet. Shared title, per-item notes, staggered Apple-style springs. Each piece publishes with a polished Discord embed. Soft size warnings only. All prior features preserved. No traces of boosting.
+            Drop files into a soft aether velvet. Shared title, per-item notes, staggered Apple-style springs. Each piece publishes with a polished Discord embed. Soft size warnings only. All prior features preserved.
           </p>
         </motion.div>
 

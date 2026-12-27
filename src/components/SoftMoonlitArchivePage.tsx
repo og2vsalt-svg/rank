@@ -95,7 +95,7 @@ export default function SoftMoonlitArchivePage() {
             float what you carry under quiet moonlight
           </h1>
           <p className="text-neutral-400 text-sm leading-relaxed mb-10 relative">
-            Drop local files as lunar orbs. Each may hold its own quiet note or share one archive caption. Soft glass spheres drift and float gently with spring motion. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact. No traces of boosting.
+            Drop local files as lunar orbs. Each may hold its own quiet note or share one archive caption. Soft glass spheres drift and float gently with spring motion. Lands in storage and public_shares. Every link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
           </p>
 
           <div

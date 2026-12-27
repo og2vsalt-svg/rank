@@ -79,7 +79,7 @@ export default function SoftLumenChamberPage() {
           <p className="text-[12px] font-medium tracking-widest uppercase mb-2" style={{ color: accent }}>Soft Lumen Chamber</p>
           <h1 className="text-[32px] font-semibold tracking-tight leading-tight mb-4">A quiet chamber for shared light.</h1>
           <p className="text-neutral-400 text-[15px] leading-relaxed mb-8">
-            Drop local files or leave a note. They settle into storage and public_shares. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files warned of slowness, never refused. Prior desks remain intact. No traces of boosting.
+            Drop local files or leave a note. They settle into storage and public_shares. Share links carry polished Discord embeds. Soft spring motion, frosted glass. Large files warned of slowness, never refused. Prior desks remain intact.
           </p>
 
           <div className="border-2 border-dashed border-white/10 rounded-[24px] p-8 mb-6 text-center hover:border-white/20 transition">

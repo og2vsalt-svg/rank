@@ -97,7 +97,7 @@ export default function QuietlanternPage() {
           <p className="text-[12px] uppercase tracking-[0.18em] text-white/40">quietlantern</p>
           <h1 className="mt-2 text-[36px] font-semibold tracking-[-0.045em]">quiet rising lanterns</h1>
           <p className="mt-3 text-[15.5px] leading-relaxed text-white/65">
-            Soft glowing orbs that gently rise, pulse, and fade in your color, like quiet lanterns floating upward through still night air and disappearing into the dark. Multi-file drop, shared note, spring-loaded glass surfaces. Every file lands in storage and the public_shares table. Professional Discord embeds on every link. Large batches only warned for possible slowness. No hard limits. Prior desks preserved. No traces of boosting.
+            Soft glowing orbs that gently rise, pulse, and fade in your color, like quiet lanterns floating upward through still night air and disappearing into the dark. Multi-file drop, shared note, spring-loaded glass surfaces. Every file lands in storage and the public_shares table. Professional Discord embeds on every link. Large batches only warned for possible slowness. No hard limits. Prior desks preserved.
           </p>
         </motion.div>
 

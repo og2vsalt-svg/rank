@@ -7,6 +7,7 @@ Every share link ships with polished Discord embeds.
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
 ## Features
+- **Quiet Cascade**: staggered multi-file cascade with shared title, per-item notes, living accent, Apple springs, soft size warnings only, live Discord-ready links
 - Local vault with IndexedDB
 - Public shares with Discord-friendly embeds
 - **SilkJournal**: persistent local notebook. Write pages that stay in your browser until you publish them as Discord-ready shares. Soft notes only.

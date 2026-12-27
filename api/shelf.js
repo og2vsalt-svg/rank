@@ -19,6 +19,10 @@ export default async function handler(req, res) {
   if (path.includes('/s/')) {
     title = 'Shared drop — rankvault';
     description = 'A quiet file share from rankvault. Soft size warnings only. Polished Discord embed.';
+  } else if (path.includes('lumensilkvault')) {
+    title = 'Lumen Silk Vault — rankvault';
+    description = 'Refined silk-lumen multi-file vault. Living accent, staggered Apple springs, soft size warnings only, Discord-ready links. Human-crafted.';
+    theme = '#64D2FF';
   } else if (path.includes('lumenrelay')) {
     title = 'Lumen Relay — rankvault';
     description = 'Sequential multi-file relay. Shared pulse note, living accent, staggered Apple springs, live Discord-ready links. Soft size warnings only — never hard limits. Human-crafted.';

@@ -9,6 +9,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 ## Features
 - Local vault with IndexedDB
 - Public shares with Discord-friendly embeds
+- **Lumen Nest**: soft multi-file nest with shared title/caption, living accent, per-item notes, staggered Apple springs, live Discord-ready links, soft size warnings only, quiet recent board
 - **Quiet Vault**: central file hosting surface — drop local files, soft size warnings only, staggered Apple springs, living accent, live Discord-ready links, and a quiet board of recent public arrivals
 - **Silk Whisper**: quiet multi-file drops with per-item whispers, staggered Apple springs, living accent, soft size warnings only, live Discord-ready links
 - **Quiet Orbit**: soft multi-file orbit with shared title, living accent, per-item notes, staggered Apple springs, live Discord-ready links, soft size warnings only

@@ -1,192 +1,215 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Navbar from './Navbar';
+import { publishLocalFile, shareUrls, listPublicShares, type CloudMeta } from '../lib/cloudShare';
 import { useRouter } from './Router';
-import { publishLocalFile, listPublicShares, type CloudMeta } from '../lib/cloudShare';
+
+type Item = {
+  file: File;
+  preview?: string;
+  id: string;
+  status: 'queued' | 'uploading' | 'done' | 'error';
+  link?: string;
+  error?: string;
+  note: string;
+};
 
 export default function LumenNestPage() {
   const { navigate } = useRouter();
-  const [dragging, setDragging] = useState(false);
-  const [files, setFiles] = useState<File[]>([]);
+  const [items, setItems] = useState<Item[]>([]);
+  const [title, setTitle] = useState('');
   const [caption, setCaption] = useState('');
-  const [accent, setAccent] = useState('#0A84FF');
+  const [color, setColor] = useState('#64D2FF');
   const [busy, setBusy] = useState(false);
-  const [results, setResults] = useState<{ id: string; embed: string; name: string; warn?: string | null }[]>([]);
-  const [error, setError] = useState('');
+  const [warn, setWarn] = useState<string | null>(null);
   const [recent, setRecent] = useState<CloudMeta[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    listPublicShares(6).then(setRecent).catch(() => {});
+    listPublicShares(6).then(setRecent).catch(() => setRecent([]));
   }, []);
 
-  const onDrop = useCallback((e: React.DragEvent) => {
-    e.preventDefault();
-    setDragging(false);
-    const dropped = Array.from(e.dataTransfer.files);
-    if (dropped.length) setFiles((prev) => [...prev, ...dropped].slice(0, 16));
+  const addFiles = useCallback((list: FileList | File[]) => {
+    const arr = Array.from(list);
+    const total = arr.reduce((s, f) => s + f.size, 0);
+    setWarn(total > 60_000_000 ? 'Large nest may feel slow while uploading. No hard limits — only a soft note.' : null);
+    const next: Item[] = arr.map((file) => ({
+      file,
+      id: Math.random().toString(36).slice(2, 10),
+      status: 'queued',
+      note: '',
+      preview: file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined,
+    }));
+    setItems((p) => [...p, ...next]);
   }, []);
-
-  const addFiles = (list: FileList | null) => {
-    if (!list) return;
-    const next = Array.from(list);
-    setFiles((prev) => [...prev, ...next].slice(0, 16));
-  };
 
   const publish = async () => {
-    if (!files.length) return;
+    if (!items.length || busy) return;
     setBusy(true);
-    setError('');
-    setResults([]);
-    const outs: typeof results = [];
-    for (const file of files) {
-      const res = await publishLocalFile(file, {
-        caption: caption.trim() || undefined,
-        color: accent,
-        cardTitle: file.name,
-        meta: { nest: true },
-      });
-      if (res.ok && res.id && res.embed) {
-        outs.push({ id: res.id, embed: res.embed, name: file.name, warn: res.warn });
-      } else {
-        setError(res.error || `could not publish ${file.name}`);
-        break;
+    for (const item of items) {
+      if (item.status === 'done') continue;
+      setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'uploading' } : i));
+      try {
+        const fullCaption = [title.trim(), caption.trim(), item.note.trim()].filter(Boolean).join(' · ') || item.file.name;
+        const res = await publishLocalFile(item.file, {
+          caption: fullCaption,
+          color,
+          cardTitle: title.trim() || 'Lumen Nest',
+          meta: { desk: 'lumennest', accent: color },
+        });
+        const link = res.ok && res.id ? shareUrls(res.id).app : undefined;
+        setItems((p) => p.map((i) =>
+          i.id === item.id
+            ? { ...i, status: res.ok ? 'done' : 'error', link, error: res.error }
+            : i
+        ));
+      } catch (e: any) {
+        setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'error', error: e.message } : i));
       }
     }
-    setResults(outs);
     setBusy(false);
-    if (outs.length) listPublicShares(6).then(setRecent).catch(() => {});
+    listPublicShares(6).then(setRecent).catch(() => {});
   };
 
-  const hasLarge = files.some((f) => f.size > 40 * 1024 * 1024);
-
   return (
-    <div className="min-h-screen pt-28 px-5 pb-20 max-w-2xl mx-auto">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ type: 'spring', stiffness: 110, damping: 22 }}
-        className="space-y-10"
-      >
-        <div className="text-center">
-          <p className="text-xs tracking-widest text-[#0A84FF] uppercase">lumen nest</p>
-          <h1 className="text-5xl font-semibold tracking-tight text-white mt-1 leading-none">Nest your files.</h1>
-          <p className="text-neutral-400 mt-3 text-sm max-w-md mx-auto">Drop local files into a living nest. They settle in soft concentric rings with Apple-style springs. Shared caption. Soft size warnings only. Every link ships with polished Discord embeds.</p>
-        </div>
-
-        <div
-          onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
-          onDragLeave={() => setDragging(false)}
-          onDrop={onDrop}
-          onClick={() => inputRef.current?.click()}
-          className={`relative glass rounded-full aspect-square max-w-md mx-auto border-2 border-dashed cursor-pointer transition-all duration-300 flex items-center justify-center ${dragging ? 'border-[#0A84FF] bg-white/10 scale-[1.02]' : 'border-white/15 hover:border-white/30'}`}
+    <div className="mesh min-h-screen">
+      <Navbar />
+      <div className="pt-28 pb-24 px-5 max-w-2xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 36 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: 'spring', stiffness: 70, damping: 18 }}
+          className="glass rounded-[40px] p-8 md:p-12 border border-white/5"
         >
-          <input
-            ref={inputRef}
-            type="file"
-            multiple
-            className="hidden"
-            onChange={(e) => addFiles(e.target.files)}
-          />
-          <div className="absolute inset-0 flex items-center justify-center">
-            {files.map((f, i) => {
-              const angle = (i / Math.max(files.length, 1)) * Math.PI * 2;
-              const radius = 80 + (i % 3) * 30;
-              const x = Math.cos(angle) * radius;
-              const y = Math.sin(angle) * radius;
-              return (
-                <motion.div
-                  key={i}
-                  initial={{ scale: 0, x: 0, y: 0 }}
-                  animate={{ scale: 1, x, y }}
-                  transition={{ type: 'spring', stiffness: 120, damping: 18, delay: i * 0.05 }}
-                  className="absolute w-10 h-10 rounded-full glass grid place-items-center text-[9px] text-neutral-300 truncate px-1"
-                  style={{ background: accent + '22' }}
-                >
-                  {f.name.slice(0, 4)}
-                </motion.div>
-              );
-            })}
-          </div>
-          <p className="text-neutral-200 text-sm relative z-10 pointer-events-none">
-            {files.length ? `${files.length} nested` : 'Drop files into the nest'}
+          <p className="text-[13px] font-medium tracking-wide text-[#64D2FF] mb-2">Lumen Nest</p>
+          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-3 text-white">Soft multi-file nest.</h1>
+          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
+            Gather local files into a living nest. Shared title, living accent, per-item notes. Soft size warnings only. Every link ships with polished Discord embeds.
           </p>
-        </div>
 
-        {hasLarge && (
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-amber-400/90 text-xs text-center">
-            Some files are large — uploading may feel slow. No hard limits.
-          </motion.p>
-        )}
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <input
-            value={caption}
-            onChange={(e) => setCaption(e.target.value)}
-            placeholder="Shared nest caption"
-            className="glass rounded-2xl px-4 py-3 text-sm text-white outline-none placeholder:text-neutral-600"
-          />
-          <div className="flex items-center gap-3 glass rounded-2xl px-4 py-3">
-            <span className="text-xs text-neutral-500">Accent</span>
+          <div className="space-y-4 mb-6">
             <input
-              type="color"
-              value={accent}
-              onChange={(e) => setAccent(e.target.value)}
-              className="w-8 h-8 rounded-full border-0 cursor-pointer"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="Nest title"
+              className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 focus:outline-none focus:border-white/30 transition"
             />
-          </div>
-        </div>
-
-        <motion.button
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          disabled={!files.length || busy}
-          onClick={publish}
-          className="w-full py-4 bg-[#0A84FF] text-white rounded-full text-sm font-medium disabled:opacity-40"
-        >
-          {busy ? 'Nesting quietly…' : 'Publish nested shares'}
-        </motion.button>
-
-        <AnimatePresence>
-          {error && (
-            <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="text-red-400 text-sm text-center">{error}</motion.p>
-          )}
-          {results.length > 0 && (
-            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="space-y-3">
-              <p className="text-xs text-neutral-500 text-center">Discord-ready nest links</p>
-              {results.map((r) => (
-                <div key={r.id} className="glass rounded-3xl p-4 space-y-2">
-                  <p className="text-xs text-neutral-400">{r.name}</p>
-                  <p className="text-sm text-white break-all">{r.embed}</p>
-                  {r.warn && <p className="text-xs text-amber-400">{r.warn}</p>}
-                  <div className="flex gap-2">
-                    <button onClick={() => navigator.clipboard.writeText(r.embed)} className="flex-1 py-2 glass rounded-full text-xs">Copy</button>
-                    <button onClick={() => navigate('share', r.id)} className="flex-1 py-2 bg-white/10 rounded-full text-xs">Open</button>
-                  </div>
-                </div>
-              ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {recent.length > 0 && (
-          <div className="pt-8">
-            <p className="text-xs tracking-widest text-neutral-500 uppercase mb-4">Recent nest arrivals</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {recent.map((s) => (
-                <motion.button
-                  key={s.id}
-                  whileHover={{ y: -2 }}
-                  onClick={() => navigate('share', s.id)}
-                  className="glass rounded-2xl p-4 text-left"
-                >
-                  <p className="text-sm text-white truncate">{s.name}</p>
-                  <p className="text-xs text-neutral-500 mt-1">{s.caption || 'nested quietly'}</p>
-                </motion.button>
-              ))}
+            <input
+              value={caption}
+              onChange={(e) => setCaption(e.target.value)}
+              placeholder="Shared caption (optional)"
+              className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 focus:outline-none focus:border-white/30 transition"
+            />
+            <div className="flex items-center gap-3 bg-black/30 border border-white/10 rounded-2xl px-4 py-3 w-fit">
+              <span className="text-xs text-neutral-500">Accent</span>
+              <input type="color" value={color} onChange={(e) => setColor(e.target.value)} className="w-8 h-6 rounded cursor-pointer bg-transparent border-0" />
             </div>
           </div>
+
+          <div
+            onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('ring-2', 'ring-[#64D2FF]/40'); }}
+            onDragLeave={(e) => e.currentTarget.classList.remove('ring-2', 'ring-[#64D2FF]/40')}
+            onDrop={(e) => {
+              e.preventDefault();
+              e.currentTarget.classList.remove('ring-2', 'ring-[#64D2FF]/40');
+              if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+            }}
+            onClick={() => inputRef.current?.click()}
+            className="border-2 border-dashed border-white/15 rounded-3xl p-14 text-center mb-7 cursor-pointer hover:border-white/30 transition bg-black/20"
+          >
+            <p className="text-neutral-300 text-[15px]">Drop files into the nest</p>
+            <p className="text-neutral-500 text-sm mt-1">or click to browse</p>
+            <input
+              ref={inputRef}
+              type="file"
+              multiple
+              className="hidden"
+              onChange={(e) => e.target.files && addFiles(e.target.files)}
+            />
+          </div>
+
+          {warn && <p className="text-[13px] text-amber-300/80 mb-5">{warn}</p>}
+
+          <AnimatePresence>
+            {items.map((item, index) => (
+              <motion.div
+                key={item.id}
+                layout
+                initial={{ opacity: 0, y: 20, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.94 }}
+                transition={{ type: 'spring', stiffness: 150, damping: 20, delay: index * 0.05 }}
+                className="glass rounded-2xl p-4 flex flex-col gap-3 mb-3 border border-white/5"
+              >
+                <div className="flex items-center gap-4">
+                  {item.preview ? (
+                    <img src={item.preview} alt="" className="w-12 h-12 rounded-xl object-cover" />
+                  ) : (
+                    <div className="w-12 h-12 rounded-xl bg-white/5 grid place-items-center text-[10px] text-neutral-500">file</div>
+                  )}
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-medium truncate text-white">{item.file.name}</p>
+                    <p className="text-xs text-neutral-500">{(item.file.size / 1024 / 1024).toFixed(1)} MB · {item.status}</p>
+                    {item.link && (
+                      <button onClick={() => navigate('share', item.link!.split('/').pop() || '')} className="text-xs text-[#64D2FF] truncate block mt-0.5 text-left">{item.link}</button>
+                    )}
+                    {item.error && <p className="text-xs text-red-400 mt-0.5">{item.error}</p>}
+                  </div>
+                  <button
+                    onClick={() => setItems((p) => p.filter((i) => i.id !== item.id))}
+                    className="text-xs text-neutral-500 hover:text-white px-2"
+                  >
+                    remove
+                  </button>
+                </div>
+                <input
+                  value={item.note}
+                  onChange={(e) => setItems((p) => p.map((i) => i.id === item.id ? { ...i, note: e.target.value } : i))}
+                  placeholder="Optional note for this file"
+                  className="w-full bg-black/20 border border-white/5 rounded-xl px-3 py-2 text-xs text-white placeholder:text-neutral-600 focus:outline-none focus:border-white/20"
+                />
+              </motion.div>
+            ))}
+          </AnimatePresence>
+
+          <motion.button
+            whileTap={{ scale: 0.98 }}
+            whileHover={{ scale: 1.01 }}
+            onClick={publish}
+            disabled={busy || !items.length}
+            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl mt-6"
+            style={{ background: color }}
+          >
+            {busy ? 'Nesting…' : items.length ? `Share ${items.length} to the nest` : 'Drop files first'}
+          </motion.button>
+        </motion.div>
+
+        {recent.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.25, type: 'spring', stiffness: 90, damping: 18 }}
+            className="mt-12"
+          >
+            <p className="text-[13px] text-neutral-500 mb-4 tracking-wide">Recent public arrivals</p>
+            <div className="space-y-2">
+              {recent.map((share) => (
+                <button
+                  key={share.id}
+                  onClick={() => navigate('share', share.id)}
+                  className="w-full text-left glass rounded-2xl px-4 py-3 flex items-center justify-between hover:bg-white/5 transition border border-white/5"
+                >
+                  <div className="min-w-0">
+                    <p className="text-sm text-white truncate">{share.cardTitle || share.name || 'Untitled'}</p>
+                    <p className="text-xs text-neutral-500">{share.caption || `${(share.size / 1024 / 1024).toFixed(1)} MB`}</p>
+                  </div>
+                  <span className="text-xs text-[#64D2FF]">view</span>
+                </button>
+              ))}
+            </div>
+          </motion.div>
         )}
-      </motion.div>
+      </div>
     </div>
   );
 }

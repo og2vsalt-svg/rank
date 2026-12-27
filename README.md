@@ -9,6 +9,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 ## Features
 - Local vault with IndexedDB
 - Public shares with Discord-friendly embeds
+- **Silk Nest**: soft multi-file nest with shared title, living accent, per-item notes, staggered Apple springs, live Discord-ready links, soft size warnings only
 - **Aether Velvet**: soft multi-file velvet drop with shared title, per-item notes, staggered Apple springs, live Discord-ready links, soft size warnings only
 - **Quiet Thread**: vertical multi-file thread with shared title, per-item notes, staggered Apple springs, live Discord-ready links, soft size warnings only
 - **Silk Collage**: arrange local images into a soft collage with shared title, per-cell notes, staggered Apple springs, live Discord-ready links, soft size warnings only

@@ -7,6 +7,8 @@ Every share link ships with polished Discord embeds.
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
 ## Features
+- **Silk Library**: local organization of published shares with notes, tags, and search. Soft presence, Discord-ready links preserved.
+- **Quiet Stream**: living public shares feed with search, type filters, drop-in publishing, staggered Apple springs, and soft size warnings only.
 - **Silk Canvas**: refined multi-file canvas with living accent, staggered Apple springs, per-item notes, image previews in a soft grid, live Discord-ready links, soft size warnings only, quiet recent board — distinct spatial arrangement
 - **Lumen Silk Vault**: refined silk-lumen multi-file vault with living accent, staggered Apple springs, soft size warnings only, Discord-ready links, and quiet recent board
 - **Quiet Prism Board**: refined live board of recent public shares with staggered Apple springs, living accent, soft presence only — distinct from Pulse, quiet recent arrivals with Discord-ready links
@@ -54,6 +56,6 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - Quiet Note: compose and publish text notes as polished shares
 - Apple-inspired animations and frosted glass UI
 - No file size caps, only performance notes for large drops
-- Continuous refinement while preserving all prior features. Added Quiet Lumen Share: soft multi-file drops with living accent, staggered Apple springs, live Discord-ready links, soft size warnings only.
+- Continuous refinement while preserving all prior features.
 
 Deployed on Vercel. Human-crafted.

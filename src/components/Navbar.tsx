@@ -26,6 +26,18 @@ export default function Navbar() {
             Vault
           </button>
           <button
+            onClick={() => navigate('silkthreadline')}
+            className="px-3 py-1.5 rounded-full bg-[#64D2FF]/15 text-[#64D2FF] hover:bg-[#64D2FF]/25 transition whitespace-nowrap font-medium"
+          >
+            Threadline
+          </button>
+          <button
+            onClick={() => navigate('quietbeacon')}
+            className="px-3 py-1.5 rounded-full bg-[#FF9500]/15 text-[#FF9500] hover:bg-[#FF9500]/25 transition whitespace-nowrap font-medium"
+          >
+            Beacon
+          </button>
+          <button
             onClick={() => navigate('silkwhisper')}
             className="px-3 py-1.5 rounded-full bg-[#64D2FF]/15 text-[#64D2FF] hover:bg-[#64D2FF]/25 transition whitespace-nowrap font-medium"
           >

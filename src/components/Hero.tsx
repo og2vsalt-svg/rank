@@ -31,8 +31,24 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('lumennest')}
+            onClick={() => navigate('silkthreadline')}
             className="px-8 py-3.5 bg-[#64D2FF] text-black rounded-full text-sm font-medium"
+          >
+            Silk Threadline
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietbeacon')}
+            className="px-8 py-3.5 bg-[#FF9500] text-black rounded-full text-sm font-medium"
+          >
+            Quiet Beacon
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('lumennest')}
+            className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
           >
             Lumen Nest
           </motion.button>

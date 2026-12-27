@@ -7,6 +7,7 @@ Every share link ships with polished Discord embeds.
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
 ## Features
+- **Lumen Constellation Desk**: refined multi-file desk with living constellation visualization, staggered Apple springs, shared title and accent, live Discord-ready links, and soft size warnings only — distinct orbital arrangement
 - **Silk Library**: local organization of published shares with notes, tags, and search. Soft presence, Discord-ready links preserved.
 - **Quiet Stream**: living public shares feed with search, type filters, drop-in publishing, staggered Apple springs, and soft size warnings only.
 - **Silk Canvas**: refined multi-file canvas with living accent, staggered Apple springs, per-item notes, image previews in a soft grid, live Discord-ready links, soft size warnings only, quiet recent board — distinct spatial arrangement

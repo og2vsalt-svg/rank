@@ -1,102 +1,102 @@
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import Navbar from './Navbar';
 import { publishLocalFile, shareUrls } from '../lib/cloudShare';
+import { useRouter } from './Router';
 
 export default function QuietEchoPage() {
-  const [files, setFiles] = useState<File[]>([]);
-  const [note, setNote] = useState('');
-  const [accent, setAccent] = useState('#30D158');
+  const { navigate } = useRouter();
+  const [title, setTitle] = useState('');
+  const [body, setBody] = useState('');
+  const [color, setColor] = useState('#64D2FF');
   const [busy, setBusy] = useState(false);
-  const [warn, setWarn] = useState('');
-  const [links, setLinks] = useState<string[]>([]);
-  const [err, setErr] = useState('');
+  const [result, setResult] = useState<{ link?: string; error?: string } | null>(null);
 
-  const handleFiles = (list: FileList | null) => {
-    const arr = Array.from(list || []);
-    setFiles(arr);
-    setWarn(arr.some(f => f.size > 40 * 1024 * 1024) ? 'large file. the browser may pause while it sends. never refused.' : '');
-  };
-
-  const publish = async () => {
-    if (!files.length) return setErr('choose files');
+  const publish = useCallback(async () => {
+    if (busy || !body.trim()) return;
     setBusy(true);
-    setErr('');
-    const created: string[] = [];
-    for (const file of files) {
+    setResult(null);
+    try {
+      const text = body.trim();
+      const blob = new Blob([text], { type: 'text/plain' });
+      const file = new File([blob], `${(title.trim() || 'echo').replace(/[^a-z0-9._-]+/gi, '_')}.txt`, { type: 'text/plain' });
       const res = await publishLocalFile(file, {
-        caption: note || 'quiet echo share',
-        cardTitle: file.name,
-        color: accent,
-        meta: { desk: 'quietecho' },
+        caption: text.slice(0, 280),
+        color,
+        cardTitle: title.trim() || 'Quiet Echo',
+        meta: { desk: 'quietecho', kind: 'note' },
       });
-      if (res.ok && res.id) created.push(shareUrls(res.id).app);
-      else setErr(res.error || 'one file paused');
+      if (res.ok && res.id) {
+        setResult({ link: shareUrls(res.id).app });
+      } else {
+        setResult({ error: res.error || 'Could not settle the echo.' });
+      }
+    } catch (e: any) {
+      setResult({ error: e.message });
     }
-    setLinks(created);
-    if (created[0]) try { await navigator.clipboard.writeText(created[0]); } catch {}
     setBusy(false);
-  };
+  }, [body, title, color, busy]);
 
   return (
-    <div className="mesh min-h-screen overflow-hidden">
+    <div className="mesh min-h-screen">
       <Navbar />
-      <div className="pt-28 pb-20 px-5 max-w-2xl mx-auto relative">
-        {[0, 1, 2, 3].map(i => (
-          <motion.div
-            key={i}
-            className="absolute rounded-full pointer-events-none border"
-            style={{
-              width: '80px',
-              height: '80px',
-              borderColor: accent,
-              borderWidth: '1px',
-              left: '50%',
-              top: '40%',
-              marginLeft: '-40px',
-              marginTop: '-40px',
-            }}
-            animate={{
-              scale: [1, 2.5 + i * 0.4, 1],
-              opacity: [0.6, 0, 0.6],
-            }}
-            transition={{
-              duration: 4 + i * 0.8,
-              repeat: Infinity,
-              ease: 'easeOut',
-              delay: i * 1.2,
-            }}
-          />
-        ))}
+      <div className="pt-28 pb-24 px-5 max-w-2xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 90, damping: 16 }}
-          className="glass rounded-[32px] p-8 relative z-10"
+          transition={{ type: 'spring', stiffness: 88, damping: 20 }}
+          className="glass rounded-[40px] p-8 md:p-12 border border-white/5"
         >
-          <p className="text-sm mb-2 tracking-wide" style={{ color: accent }}>quiet echo</p>
-          <h1 className="text-3xl font-semibold mb-3 tracking-tight">soft expanding echoes for what you carry.</h1>
-          <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-            Multi-file drop with a shared note. Quiet circular rings that expand and fade from a steady center in your accent color. Spring motion, glass surfaces, polished Discord embeds. Each file lands in storage and the public_shares table. Large files warned, never refused. Prior features preserved. No traces of boosting.
+          <p className="text-[13px] font-medium tracking-wide text-[#64D2FF] mb-2">Quiet Echo</p>
+          <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Write a note. Let it settle.</h1>
+          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
+            A pure text desk. Compose a short echo, choose a living accent, and publish it as a Discord-ready share. Soft notes only — never hard limits.
           </p>
-          <div className="flex gap-3 mb-4">
-            <input type="color" value={accent} onChange={e => setAccent(e.target.value)} className="w-12 h-10 rounded-xl border border-white/10 bg-transparent cursor-pointer" />
-            <input value={note} onChange={e => setNote(e.target.value)} placeholder="a quiet line under the echo" className="flex-1 px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-sm placeholder:text-neutral-500 focus:outline-none focus:border-white/30" />
+
+          <div className="space-y-4 mb-6">
+            <input
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="Echo title"
+              className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 focus:outline-none focus:border-white/30 transition"
+            />
+            <textarea
+              value={body}
+              onChange={(e) => setBody(e.target.value)}
+              placeholder="The quiet words…"
+              rows={6}
+              className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 focus:outline-none focus:border-white/30 transition resize-none"
+            />
+            <div className="flex items-center gap-3">
+              <label className="text-sm text-neutral-400">Accent</label>
+              <input
+                type="color"
+                value={color}
+                onChange={(e) => setColor(e.target.value)}
+                className="w-10 h-10 rounded-full border border-white/10 bg-transparent cursor-pointer"
+              />
+              <span className="text-xs text-neutral-500">{color}</span>
+            </div>
           </div>
-          <label className="block cursor-pointer rounded-2xl border border-dashed border-white/15 hover:border-white/40 p-10 text-center transition-all duration-300" onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); handleFiles(e.dataTransfer.files); }}>
-            <input type="file" multiple className="hidden" onChange={e => handleFiles(e.target.files)} />
-            <p className="text-sm text-neutral-300">{files.length ? `${files.length} file${files.length > 1 ? 's' : ''} ready` : 'drop files into the quiet echo'}</p>
-          </label>
-          {warn && <p className="text-xs text-amber-300/80 mt-3">{warn}</p>}
-          {err && <p className="text-xs text-red-400 mt-3">{err}</p>}
-          <motion.button whileTap={{ scale: 0.975 }} whileHover={{ scale: 1.015 }} onClick={publish} disabled={busy || !files.length} style={{ backgroundColor: accent }} className="w-full mt-4 py-3 rounded-full text-black text-sm font-medium disabled:opacity-50">
-            {busy ? 'sharing…' : 'share into the quiet echo'}
+
+          <motion.button
+            whileTap={{ scale: 0.985 }}
+            whileHover={{ scale: 1.005 }}
+            onClick={publish}
+            disabled={busy || !body.trim()}
+            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl bg-[#64D2FF] text-black"
+          >
+            {busy ? 'Settling…' : body.trim() ? 'Publish echo' : 'Write something first'}
           </motion.button>
-          {links.length > 0 && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-5 text-xs text-neutral-400 break-all space-y-1">
-              {links.map((l, i) => <div key={i}>shared: {l}</div>)}
+
+          {result?.link && (
+            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-6 glass rounded-2xl p-4">
+              <p className="text-sm text-neutral-400 mb-1">Echo ready</p>
+              <button onClick={() => navigate('share', result.link!.split('/').pop() || '')} className="text-[#64D2FF] text-sm break-all text-left">{result.link}</button>
+              <p className="text-xs text-neutral-500 mt-2">Discord embeds ready on this link</p>
             </motion.div>
           )}
+          {result?.error && <p className="text-sm text-red-400 mt-4">{result.error}</p>}
         </motion.div>
       </div>
     </div>

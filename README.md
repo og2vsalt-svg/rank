@@ -7,6 +7,7 @@ Every share link ships with polished Discord embeds.
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
 ## Features
+- **Link Garden**: curated multi-link shelves with shared title, living accent, per-link notes, staggered Apple springs, live Discord-ready HTML shares, soft notes only — distinct from file vaults
 - **Quiet Transfer**: refined file transfer with shared title, living accent, per-item notes, staggered Apple springs, live Discord-ready links, soft size warnings only, quiet recent board
 - **Quiet Collection**: gather multiple local files into one refined collection with shared title and accent, individual captions, staggered Apple springs, live Discord-ready links, soft size warnings only
 - **Silk Folio**: curated multi-file collections with shared title and caption, living accent, per-item notes, staggered Apple springs, live Discord-ready links, soft size warnings only, quiet recent board

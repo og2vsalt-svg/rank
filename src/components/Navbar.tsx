@@ -20,6 +20,12 @@ export default function Navbar() {
         </button>
         <nav className="flex items-center gap-1 text-[13px] overflow-x-auto">
           <button
+            onClick={() => navigate('lumenrelay')}
+            className="px-3 py-1.5 rounded-full bg-[#5AC8FA]/15 text-[#5AC8FA] hover:bg-[#5AC8FA]/25 transition whitespace-nowrap font-medium"
+          >
+            Relay
+          </button>
+          <button
             onClick={() => navigate('linkgarden')}
             className="px-3 py-1.5 rounded-full bg-[#30D158]/15 text-[#30D158] hover:bg-[#30D158]/25 transition whitespace-nowrap font-medium"
           >

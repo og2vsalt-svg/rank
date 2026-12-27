@@ -1,1 +1,53 @@
-PLACEHOLDER
+# rankvault
+
+Quiet, refined file hosting. Drop local files. Soft size warnings only — never hard limits.
+
+Every share link ships with polished Discord embeds.
+
+Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
+
+## Features
+- **Quiet Transfer**: refined file transfer with shared title, living accent, per-item notes, staggered Apple springs, live Discord-ready links, soft size warnings only, quiet recent board
+- **Quiet Collection**: gather multiple local files into one refined collection with shared title and accent, individual captions, staggered Apple springs, live Discord-ready links, soft size warnings only
+- **Silk Folio**: curated multi-file collections with shared title and caption, living accent, per-item notes, staggered Apple springs, live Discord-ready links, soft size warnings only, quiet recent board
+- **Quiet Echo**: pure text-note desk. Compose a short echo with living accent, publish as Discord-ready share, Apple springs, soft notes only
+- **Silk Atelier**: refined multi-file drop with shared title, living accent, per-item notes, image previews, staggered Apple springs, live Discord-ready links, soft size warnings only
+- **Aether Quiet Lumen**: refined multi-file lumen drift with shared title, living accent, per-item notes, staggered Apple springs, live Discord-ready links, soft size warnings only, quiet recent board
+- **Quiet Cascade**: staggered multi-file cascade with shared title, per-item notes, living accent, Apple springs, soft size warnings only, live Discord-ready links
+- Local vault with IndexedDB
+- Public shares with Discord-friendly embeds
+- **SilkJournal**: persistent local notebook. Write pages that stay in your browser until you publish them as Discord-ready shares. Soft notes only.
+- **Silk Threadline**: vertical mixed thread of local files and short notes under a shared title and accent, each piece publishes as its own Discord-ready link, staggered Apple springs, soft size warnings only
+- **Lumen Nest**: soft multi-file nest with shared title/caption, living accent, per-item notes, staggered Apple springs, live Discord-ready links, soft size warnings only, quiet recent board
+- **Quiet Vault**: central file hosting surface — drop local files, soft size warnings only, staggered Apple springs, living accent, live Discord-ready links, and a quiet board of recent public arrivals
+- **Silk Whisper**: quiet multi-file drops with per-item whispers, staggered Apple springs, living accent, soft size warnings only, live Discord-ready links
+- **Quiet Orbit**: soft multi-file orbit with shared title, living accent, per-item notes, staggered Apple springs, live Discord-ready links, soft size warnings only
+- **Silk Nest**: soft multi-file nest with shared title, living accent, per-item notes, staggered Apple springs, live Discord-ready links, soft size warnings only
+- **Aether Velvet**: soft multi-file velvet drop with shared title, per-item notes, staggered Apple springs, live Discord-ready links, soft size warnings only
+- **Quiet Thread**: vertical multi-file thread with shared title, per-item notes, staggered Apple springs, live Discord-ready links, soft size warnings only
+- **Silk Collage**: arrange local images into a soft collage with shared title, per-cell notes, staggered Apple springs, live Discord-ready links, soft size warnings only
+- **AetherPrism Desk**: living prism multi-file drop with animated accent, staggered Apple springs, shared caption, per-item notes, soft size warnings only, Discord-ready links
+- **Silk Horizon**: quiet multi-file horizon with shared title/caption, staggered Apple-style springs, live Discord preview, soft size warnings only
+- **Silk Harbor Prism**: refined multi-file drop with shared title, accent colors, staggered Apple springs, live Discord preview, soft size warnings only
+- **Planting**: refined multi-file drop with shared title/note, individual captions, staggered Apple-style springs, live Discord preview, soft size warnings only
+- **Horizon Canvas**: files rise on a shared horizon with staggered Apple-style springs, shared title/caption/accent, live Discord preview, soft size warnings only
+- **Haven Desk**: refined multi-file drop with live Discord preview, accent colors, captions, staggered Apple-style springs, and soft size notes only
+- Quiet Harbor: refined multi-file drops with accent colors, captions, live Discord-ready links, and soft size notes only
+- Silk Share: refined multi-file drops with shared title, caption, accent, and live Discord preview
+- LumenDesk: batch light drops of multiple local files with per-file captions, soft size warnings only, Discord-ready links
+- Desk: multi-file drop with reorder, notes, and live preview
+- HorizonDesk: files rise on a shared horizon with accent colors, live progress, and soft warnings
+- Studio: embed preview and crafting
+- Forge: focused single-file shares
+- Gallery: image-focused drops
+- Notes: quiet text composer
+- Timeline: activity view
+- Pulse: live animated board of recent public arrivals with Apple-style springs
+- Aether Whisper Board: public short notes stored quietly in Supabase with accent colors and Apple-style springs
+- Nexus: centered file hosting surface — drop, publish to the database, copy a Discord-ready link
+- Quiet Note: compose and publish text notes as polished shares
+- Apple-inspired animations and frosted glass UI
+- No file size caps, only performance notes for large drops
+- Continuous refinement while preserving all prior features
+
+Deployed on Vercel. Human-crafted.

@@ -9,6 +9,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 ## Features
 - Local vault with IndexedDB
 - Public shares with Discord-friendly embeds
+- **SilkJournal**: persistent local notebook. Write pages that stay in your browser until you publish them as Discord-ready shares. Soft notes only.
 - **Silk Threadline**: vertical mixed thread of local files and short notes under a shared title and accent, each piece publishes as its own Discord-ready link, staggered Apple springs, soft size warnings only
 - **Lumen Nest**: soft multi-file nest with shared title/caption, living accent, per-item notes, staggered Apple springs, live Discord-ready links, soft size warnings only, quiet recent board
 - **Quiet Vault**: central file hosting surface — drop local files, soft size warnings only, staggered Apple springs, living accent, live Discord-ready links, and a quiet board of recent public arrivals
@@ -42,4 +43,4 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features
 
-Deployed on Vercel. Human-crafted. No boosting.
+Deployed on Vercel. Human-crafted.

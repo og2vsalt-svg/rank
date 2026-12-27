@@ -18,8 +18,8 @@ const features = [
     desc: 'Spring animations, frosted glass, subtle drifts. Human-crafted, never generic.',
   },
   {
-    title: 'Desk, Gallery, Notes',
-    desc: 'Focused tools for multi-file drops, image arrangement, and quiet writing. All prior features remain fully intact.',
+    title: 'Silk Threadline',
+    desc: 'Stack local files and short notes into a vertical thread. Each piece publishes as its own Discord-ready link under a shared accent.',
   },
   {
     title: 'Public shares',

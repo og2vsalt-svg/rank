@@ -7,6 +7,7 @@ Every share link ships with polished Discord embeds.
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
 ## Features
+- **Aether Quiet Lumen**: refined multi-file lumen drift with shared title, living accent, per-item notes, staggered Apple springs, live Discord-ready links, soft size warnings only, quiet recent board
 - **Quiet Cascade**: staggered multi-file cascade with shared title, per-item notes, living accent, Apple springs, soft size warnings only, live Discord-ready links
 - Local vault with IndexedDB
 - Public shares with Discord-friendly embeds

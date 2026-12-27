@@ -14,10 +14,15 @@ export default async function handler(req, res) {
   let description = 'Drop local files into a refined vault. Soft size warnings only — never hard limits. Polished Discord embeds on every share.';
   let image = 'https://rank-rivall.vercel.app/og.png';
   let type = 'website';
+  let theme = '#0A84FF';
 
   if (path.includes('/s/')) {
     title = 'Shared drop — rankvault';
     description = 'A quiet file share from rankvault. Soft size warnings only. Polished Discord embed.';
+  } else if (path.includes('lumenrelay')) {
+    title = 'Lumen Relay — rankvault';
+    description = 'Sequential multi-file relay. Shared pulse note, living accent, staggered Apple springs, live Discord-ready links. Soft size warnings only — never hard limits. Human-crafted.';
+    theme = '#5AC8FA';
   } else if (path.includes('quiettransfer')) {
     title = 'Quiet Transfer — rankvault';
     description = 'Quiet file transfer. Drop local files with shared title, living accent, per-item notes, staggered Apple springs, live Discord-ready links. Soft size warnings only — never hard limits. Human-crafted.';
@@ -50,8 +55,8 @@ export default async function handler(req, res) {
   <meta name="twitter:title" content="${safeTitle}" />
   <meta name="twitter:description" content="${safeDesc}" />
   <meta name="twitter:image" content="${safeImage}" />
-  <meta name="theme-color" content="#0A84FF" />
-  <style>body{background:#0b0b0d;color:#e5e5e5;font-family:system-ui;display:grid;place-items:center;min-height:100vh;margin:0;padding:2rem}a{color:#0A84FF}</style>
+  <meta name="theme-color" content="${theme}" />
+  <style>body{background:#0b0b0d;color:#e5e5e5;font-family:system-ui;display:grid;place-items:center;min-height:100vh;margin:0;padding:2rem}a{color:${theme}}</style>
 </head>
 <body>
   <div style="text-align:center;max-width:40rem">

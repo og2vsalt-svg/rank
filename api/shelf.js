@@ -18,87 +18,12 @@ export default async function handler(req, res) {
   if (path.includes('/s/')) {
     title = 'Shared drop — rankvault';
     description = 'A quiet file share from rankvault. Soft size warnings only. Polished Discord embed.';
+  } else if (path.includes('quiettransfer')) {
+    title = 'Quiet Transfer — rankvault';
+    description = 'Quiet file transfer. Drop local files with shared title, living accent, per-item notes, staggered Apple springs, live Discord-ready links. Soft size warnings only — never hard limits. Human-crafted.';
   } else if (path.includes('silkhorizon')) {
     title = 'Silk Horizon — rankvault';
     description = 'Quiet horizon for multi-file drops. Shared title and caption, staggered Apple-style springs, live Discord embed preview. Soft size warnings only — never hard limits. Human-crafted.';
-  } else if (path.includes('lumendesk')) {
-    title = 'LumenDesk — rankvault';
-    description = 'Batch light drops of multiple local files with per-file captions. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Human-crafted Apple-style springs.';
-  } else if (path.includes('nexus')) {
-    title = 'Nexus — rankvault';
-    description = 'Centered file hosting. Drop local files, publish to the database, copy a Discord-ready link. Soft size warnings only — never hard limits. Human-crafted Apple-style springs.';
-  } else if (path.includes('quietnote')) {
-    title = 'Quiet Note — rankvault';
-    description = 'Compose a quiet note and publish it as a Discord-ready share. Soft guidance only. Apple-style springs. Human-crafted.';
-  } else if (path.includes('aetherwhisperboard')) {
-    title = 'Aether Whisper Board — rankvault';
-    description = 'Quiet public short notes stored in the database. Soft character guidance only — never hard limits. Sleek Apple-style animations. Human-crafted.';
-  } else if (path.includes('applevaultdesk')) {
-    title = 'Apple Vault Desk — rankvault';
-    description = 'Refined multi-file drop. Free reorder, shared title and caption, per-file notes, accent color, live Discord-style preview, staggered Apple springs. Soft size warnings only — never hard limits. Human-crafted.';
-  } else if (path.includes('nimbussilk')) {
-    title = 'Nimbus Silk — rankvault';
-    description = 'Soft silk nest for multi-file drops. Free reorder, shared title and caption, per-file silk threads, staggered Apple springs, polished Discord embeds. Soft size warnings only — never hard limits. Human-crafted.';
-  } else if (path.includes('lumenprismdesk')) {
-    title = 'Lumen Prism Desk — rankvault';
-    description = 'Living spectrum multi-file drop. Per-file colors, shared title and notes, staggered Apple-style springs, polished Discord embeds. Soft size warnings only — never hard limits. Human-crafted.';
-  } else if (path.includes('quiethorizonnest')) {
-    title = 'Quiet Horizon Nest — rankvault';
-    description = 'Calm nest for multi-file drops. Free reorder, shared title and caption, per-file notes, staggered Apple springs, polished Discord embeds. Soft size warnings only — never hard limits. Human-crafted.';
-  } else if (path.includes('lumendirect')) {
-    title = 'Lumen Direct — rankvault';
-    description = 'Direct luminous multi-file share. Upload local files to the vault with soft size warnings only — never hard limits. Polished Discord embeds, Apple-style springs. Human-crafted.';
-  } else if (path.includes('prismsilk')) {
-    title = 'Prism Silk — rankvault';
-    description = 'Silk-soft prism multi-file drop. Shared title and caption, per-file silk notes, staggered Apple-style springs, polished Discord embeds. Soft size warnings only — never hard limits. Human-crafted.';
-  } else if (path.includes('aetherhorizonloom')) {
-    title = 'Aether Horizon Loom — rankvault';
-    description = 'Refined multi-file horizon weaving. Shared title and thread, per-file strands, staggered Apple-style springs, polished Discord embeds. Soft size warnings only — never hard limits. Human-crafted.';
-  } else if (path.includes('aethersilknexus')) {
-    title = 'Aether Silk Nexus — rankvault';
-    description = 'Woven multi-file drop. Shared silk notes, per-file threads, staggered Apple-style springs, polished Discord embeds. Soft size warnings only — never hard limits. Human-crafted.';
-  } else if (path.includes('prismecho')) {
-    title = 'Prism Echo — rankvault';
-    description = 'Spectrum-echo multi-file drop. Shared title, caption, per-file notes, staggered Apple-style springs, live Discord embed preview. Soft size warnings only — never hard limits. Human-crafted.';
-  } else if (path.includes('velvetspectrum')) {
-    title = 'Velvet Spectrum — rankvault';
-    description = 'Soft spectrum for quiet drops. Auto-gradient accents, per-file notes, live Discord-style previews, staggered Apple-style springs. Soft size warnings only — never hard limits. Human-crafted.';
-  } else if (path.includes('lumenforge')) {
-    title = 'Lumen Forge — rankvault';
-    description = 'Compose a refined share. Shape title, caption, color, then drop a local file. Live Discord-style preview. Soft size warnings only — never hard limits. Apple-style springs.';
-  } else if (path.includes('auroranexus')) {
-    title = 'Aurora Nexus — rankvault';
-    description = 'Soft aurora multi-file drop. Live Discord embed preview, staggered Apple-style springs, soft size warnings only — never hard limits. Human-crafted.';
-  } else if (path.includes('prismloom')) {
-    title = 'Prism Loom — rankvault';
-    description = 'Spectrum-weaving multi-file drop with live Discord embeds and staggered Apple springs. Soft size warnings only.';
-  } else if (path.includes('silknexus')) {
-    title = 'Silk Nexus — rankvault';
-    description = 'Smooth central multi-file drop with live Discord preview and staggered springs. Soft size warnings only.';
-  } else if (path.includes('echotimeline')) {
-    title = 'Echo Timeline — rankvault';
-    description = 'Animated vertical timeline of recent public shares with Discord embeds and staggered springs.';
-  } else if (path.includes('lumenquiet')) {
-    title = 'Lumen Quiet — rankvault';
-    description = 'Quiet multi-file berth. Drop local files into a calm frosted surface. Soft size warnings only — never hard limits. Polished Discord embeds. Human-crafted Apple-style springs.';
-  } else if (path.includes('lumengallery')) {
-    title = 'Lumen Gallery — rankvault';
-    description = 'Arrange local images in a luminous gallery. Soft Apple-style springs on frosted glass. Publishes with polished Discord embeds. Soft size warnings only — never hard limits.';
-  } else if (path.includes('quietharbor')) {
-    title = 'Quiet Harbor — rankvault';
-    description = 'A calm multi-file berth. Shape the embed, then drop local files. Soft size warnings only. Polished Discord embeds.';
-  } else if (path.includes('lumendrop')) {
-    title = 'Lumen Drop — rankvault';
-    description = 'Luminous multi-file drops with living light. Soft size warnings only. Discord-ready shares.';
-  } else if (path.includes('spectrumdesk')) {
-    title = 'Spectrum Desk — rankvault';
-    description = 'Arrange local drops along a living spectrum of light. Soft Apple-style springs on frosted glass. Polished Discord embeds.';
-  } else if (path.includes('silksequence')) {
-    title = 'Silk Sequence — rankvault';
-    description = 'Smooth ordered multi-file drops. Drop local files in sequence with staggered Apple-style springs. Soft size warnings only — never hard limits. Every link ships with a polished Discord embed.';
-  } else if (path.includes('echohaven')) {
-    title = 'Echo Haven — rankvault';
-    description = 'Echoing multi-file haven. Shared caption, accent color, staggered Apple springs, polished Discord embeds on every thread. Soft size warnings only — never hard limits. Human-crafted.';
   }
 
   const safeTitle = esc(title);

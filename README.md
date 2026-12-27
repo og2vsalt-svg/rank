@@ -9,6 +9,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 ## Features
 - Local vault with IndexedDB
 - Public shares with Discord-friendly embeds
+- **Silk Whisper**: quiet multi-file drops with per-item whispers, staggered Apple springs, living accent, soft size warnings only, live Discord-ready links
 - **Quiet Orbit**: soft multi-file orbit with shared title, living accent, per-item notes, staggered Apple springs, live Discord-ready links, soft size warnings only
 - **Silk Nest**: soft multi-file nest with shared title, living accent, per-item notes, staggered Apple springs, live Discord-ready links, soft size warnings only
 - **Aether Velvet**: soft multi-file velvet drop with shared title, per-item notes, staggered Apple springs, live Discord-ready links, soft size warnings only

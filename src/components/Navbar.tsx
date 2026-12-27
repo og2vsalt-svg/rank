@@ -48,6 +48,12 @@ export default function Navbar() {
             className="px-3 py-1.5 rounded-full bg-[#30D158]/15 text-[#30D158] hover:bg-[#30D158]/25 transition whitespace-nowrap font-medium"
           >
             Link Garden
+          <button
+            onClick={() => navigate('quietlumenshare')}
+            className="px-3 py-1.5 rounded-full bg-[#0A84FF]/15 text-[#0A84FF] hover:bg-[#0A84FF]/25 transition whitespace-nowrap font-medium"
+          >
+            Lumen Share
+          </button>
           </button>
           <button
             onClick={() => navigate('quiettransfer')}

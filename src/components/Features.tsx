@@ -18,8 +18,8 @@ const features = [
     desc: 'Spring animations, frosted glass, subtle drifts. Human-crafted, never generic.',
   },
   {
-    title: 'Silk Threadline',
-    desc: 'Stack local files and short notes into a vertical thread. Each piece publishes as its own Discord-ready link under a shared accent.',
+    title: 'Aether Quiet Lumen',
+    desc: 'Drop local files into a refined lumen drift. Shared title, living accent, per-item notes, staggered Apple springs, live Discord-ready links.',
   },
   {
     title: 'Public shares',

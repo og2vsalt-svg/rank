@@ -20,6 +20,18 @@ export default function Navbar() {
         </button>
         <nav className="flex items-center gap-1 text-[13px] overflow-x-auto">
           <button
+            onClick={() => navigate('silklibrary')}
+            className="px-3 py-1.5 rounded-full bg-[#AF52DE]/20 text-[#AF52DE] hover:bg-[#AF52DE]/30 transition whitespace-nowrap font-medium"
+          >
+            Silk Library
+          </button>
+          <button
+            onClick={() => navigate('quietstream')}
+            className="px-3 py-1.5 rounded-full bg-[#5AC8FA]/20 text-[#5AC8FA] hover:bg-[#5AC8FA]/30 transition whitespace-nowrap font-medium"
+          >
+            Quiet Stream
+          </button>
+          <button
             onClick={() => navigate('lumensilkvault')}
             className="px-3 py-1.5 rounded-full bg-[#64D2FF]/20 text-[#64D2FF] hover:bg-[#64D2FF]/30 transition whitespace-nowrap font-medium"
           >
@@ -48,12 +60,12 @@ export default function Navbar() {
             className="px-3 py-1.5 rounded-full bg-[#30D158]/15 text-[#30D158] hover:bg-[#30D158]/25 transition whitespace-nowrap font-medium"
           >
             Link Garden
+          </button>
           <button
             onClick={() => navigate('quietlumenshare')}
             className="px-3 py-1.5 rounded-full bg-[#0A84FF]/15 text-[#0A84FF] hover:bg-[#0A84FF]/25 transition whitespace-nowrap font-medium"
           >
             Lumen Share
-          </button>
           </button>
           <button
             onClick={() => navigate('quiettransfer')}

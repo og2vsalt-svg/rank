@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&')
-    .replace(/</g, '<')
-    .replace(/>/g, '>')
-    .replace(/"/g, '"')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 }
 
@@ -52,6 +52,10 @@ export default async function handler(req, res) {
       title = 'Shared drop — rankvault';
       description = 'A quiet file share from rankvault. Soft size warnings only. Polished Discord embed.';
     }
+  } else if (path.includes('silkmeridian')) {
+    title = 'Silk Meridian — rankvault';
+    description = 'Files along a quiet vertical line. Alternating branches, shared title, living accent, staggered Apple springs, live Discord-ready links. Soft size warnings only — never hard limits. Human-crafted.';
+    theme = '#5AC8FA';
   } else if (path.includes('quietechoesdesk')) {
     title = 'Quiet Echoes Desk — rankvault';
     description = 'Compose multiple quiet echoes. Shared title, living accent, staggered Apple springs, each published as a Discord-ready share. Soft notes only. Human-crafted.';
@@ -60,24 +64,6 @@ export default async function handler(req, res) {
     title = 'Silk Canopy — rankvault';
     description = 'Cascading multi-file canopy with living accent glow. Shared title, per-item notes, staggered Apple springs, live Discord-ready links. Soft size warnings only — never hard limits. Human-crafted.';
     theme = '#5AC8FA';
-  } else if (path.includes('lumenquietmosaic')) {
-    title = 'Lumen Quiet Mosaic — rankvault';
-    description = 'Refined multi-image mosaic. Shared title, living accent, per-item notes, staggered Apple springs, live Discord-ready links. Soft size warnings only — never hard limits. Human-crafted.';
-    theme = '#5AC8FA';
-  } else if (path.includes('lumensilkvault')) {
-    title = 'Lumen Silk Vault — rankvault';
-    description = 'Refined silk-lumen multi-file vault. Living accent, staggered Apple springs, soft size warnings only, Discord-ready links. Human-crafted.';
-    theme = '#64D2FF';
-  } else if (path.includes('lumenrelay')) {
-    title = 'Lumen Relay — rankvault';
-    description = 'Sequential multi-file relay. Shared pulse note, living accent, staggered Apple springs, live Discord-ready links. Soft size warnings only — never hard limits. Human-crafted.';
-    theme = '#5AC8FA';
-  } else if (path.includes('quiettransfer')) {
-    title = 'Quiet Transfer — rankvault';
-    description = 'Quiet file transfer. Drop local files with shared title, living accent, per-item notes, staggered Apple springs, live Discord-ready links. Soft size warnings only — never hard limits. Human-crafted.';
-  } else if (path.includes('silkhorizon')) {
-    title = 'Silk Horizon — rankvault';
-    description = 'Quiet horizon for multi-file drops. Shared title and caption, staggered Apple-style springs, live Discord embed preview. Soft size warnings only — never hard limits. Human-crafted.';
   }
 
   const safeTitle = esc(title);

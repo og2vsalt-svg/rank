@@ -2,6 +2,10 @@ import { motion } from 'framer-motion';
 
 const features = [
   {
+    title: 'Silk Arc',
+    desc: 'Files settle along a quiet living arc with staggered Apple springs. Living accent, shared title, per-item notes, Discord-ready links that publish to the public database. Soft size warnings only — distinct gentle arc arrangement.',
+  },
+  {
     title: 'Silk Aurora Quill',
     desc: 'Hybrid quill desk for short notes and local files on one aurora surface. Shared title, living accent, staggered Apple springs, Discord-ready links that publish to the public database. Soft size warnings only — distinct from pure file vaults.',
   },

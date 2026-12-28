@@ -7,6 +7,7 @@ Every share link ships with polished Discord embeds.
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
 ## New this round
+- **Silk Aurora Quill**: hybrid quill desk for short notes and local files on one aurora surface. Shared title, living accent, staggered Apple springs. Soft size warnings only. Discord-ready links that upload to the public database. Distinct from pure file vaults and pure note desks.
 - **Lumen File Desk**: central refined desk for local file drops. Shared caption, living accent, per-item notes, staggered Apple spring animations, soft size warnings only, Discord-ready links that upload to the public database.
 - **Quiet Tide**: files drift horizontally like a gentle tide with staggered Apple spring animations. Shared caption, living accent, per-item notes, live Discord-ready links, and soft size warnings only — distinct horizontal tide arrangement.
 - **Cascade Harbor**: files fall in a quiet staggered cascade with Apple spring animations. Shared caption, living accent, per-item notes, live Discord-ready links, and soft size warnings only — distinct cascading arrangement.
@@ -16,6 +17,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - **Lumen Orbit**: living constellation of recent public shares orbiting a central drop zone. Drop local files into the core to publish. Soft size warnings only. Every link ships with polished Discord embeds. Distinct orbital arrangement with Apple springs.
 
 ## Features
+- **Silk Aurora Quill**: hybrid notes + files with aurora motif, Apple springs, Discord embeds, public DB shares
 - **Lumen File Desk**: central file hosting desk with Apple springs, living accent, Discord embeds, and public DB shares
 - **Quiet Tide**: horizontal tide desk with drifting items, living accent, staggered Apple springs, Discord-ready links
 - **Cascade Harbor**: staggered cascade desk with flowing items, living accent, Apple springs, Discord-ready links

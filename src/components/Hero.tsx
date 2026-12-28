@@ -23,58 +23,26 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('aetherconstellation')}
+            onClick={() => navigate('silklattice')}
             className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
           >
-            Aether Constellation
+            Silk Lattice
           </motion.button>
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('silklibrary')}
-            className="px-8 py-3.5 bg-[#AF52DE] text-white rounded-full text-sm font-medium"
-          >
-            Silk Library
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietstream')}
-            className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
-          >
-            Quiet Stream
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('silkcanvas')}
-            className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
-          >
-            Silk Canvas
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('lumenrelay')}
-            className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
-          >
-            Lumen Relay
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('linkgarden')}
-            className="px-8 py-3.5 bg-[#30D158] text-black rounded-full text-sm font-medium"
-          >
-            Link Garden
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietecho')}
+            onClick={() => navigate('echocomposer')}
             className="px-8 py-3.5 bg-[#64D2FF] text-black rounded-full text-sm font-medium"
           >
-            Quiet Echo
+            Echo Composer
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietmosaic')}
+            className="px-8 py-3.5 bg-[#AF52DE] text-white rounded-full text-sm font-medium"
+          >
+            Quiet Mosaic
           </motion.button>
           <motion.button
             whileHover={{ scale: 1.02 }}
@@ -87,90 +55,10 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('silkthreadline')}
-            className="px-8 py-3.5 bg-[#64D2FF] text-black rounded-full text-sm font-medium"
-          >
-            Silk Threadline
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('quietbeacon')}
-            className="px-8 py-3.5 bg-[#FF9500] text-black rounded-full text-sm font-medium"
-          >
-            Quiet Beacon
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('lumennest')}
+            onClick={() => navigate('share')}
             className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
           >
-            Lumen Nest
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('silkwhisper')}
-            className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
-          >
-            Silk Whisper
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('silknest')}
-            className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
-          >
-            Silk Nest
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('silkhorizon')}
-            className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
-          >
-            Silk Horizon
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('horizoncanvas')}
-            className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
-          >
-            Horizon Canvas
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('havendesk')}
-            className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
-          >
-            Haven Desk
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('lumendesk')}
-            className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
-          >
-            Lumen Desk
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('desk')}
-            className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
-          >
-            Open Desk
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('gallery')}
-            className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
-          >
-            Gallery
+            Recent shares
           </motion.button>
           <motion.button
             whileHover={{ scale: 1.02 }}
@@ -179,14 +67,6 @@ export default function Hero() {
             className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
           >
             Notes
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('share')}
-            className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
-          >
-            Recent shares
           </motion.button>
         </div>
       </motion.div>

@@ -18,8 +18,8 @@ const features = [
     desc: 'Spring animations, frosted glass, subtle drifts. Human-crafted, never generic.',
   },
   {
-    title: 'Aether Quiet Lumen',
-    desc: 'Drop local files into a refined lumen drift. Shared title, living accent, per-item notes, staggered Apple springs, live Discord-ready links.',
+    title: 'Lumen Quiet Mosaic',
+    desc: 'Arrange multiple local images into a soft mosaic. Shared title, living accent, per-item notes, staggered Apple springs, live Discord-ready links. Soft size warnings only.',
   },
   {
     title: 'Public shares',

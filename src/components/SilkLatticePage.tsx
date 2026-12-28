@@ -18,7 +18,7 @@ export default function SilkLatticePage() {
   const { navigate } = useRouter();
   const [items, setItems] = useState<Item[]>([]);
   const [title, setTitle] = useState('');
-  const [color, setColor] = useState('#AF52DE');
+  const [color, setColor] = useState('#5AC8FA');
   const [busy, setBusy] = useState(false);
   const [warn, setWarn] = useState<string | null>(null);
   const [recent, setRecent] = useState<CloudMeta[]>([]);
@@ -31,7 +31,7 @@ export default function SilkLatticePage() {
   const addFiles = useCallback((list: FileList | File[]) => {
     const arr = Array.from(list);
     const total = arr.reduce((s, f) => s + f.size, 0);
-    setWarn(total > 80_000_000 ? 'Large drops may feel slow while uploading. No hard limits — only a soft note.' : null);
+    setWarn(total > 60_000_000 ? 'Large lattice may feel slow while uploading. No hard limits — only a soft note.' : null);
     const next: Item[] = arr.map((file) => ({
       file,
       id: Math.random().toString(36).slice(2, 10),
@@ -77,13 +77,13 @@ export default function SilkLatticePage() {
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 70, damping: 18 }}
-          className="glass rounded-[36px] p-8 md:p-12 border border-white/5"
+          transition={{ type: 'spring', stiffness: 85, damping: 20 }}
+          className="glass rounded-[40px] p-8 md:p-12 border border-white/5"
         >
-          <p className="text-[13px] font-medium tracking-wide text-[#AF52DE] mb-2">Silk Lattice</p>
-          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-3 text-white">Lattice of shared files.</h1>
+          <p className="text-[13px] font-medium tracking-wide text-[#5AC8FA] mb-2">Silk Lattice</p>
+          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-3 text-white">Spatial file lattice.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Arrange local files into a refined lattice. Soft size warnings only. Every share ships with polished Discord embeds.
+            Arrange local files in a refined lattice. Soft size warnings only. Every share ships with polished Discord embeds.
           </p>
 
           <div className="flex items-center gap-4 mb-6">
@@ -99,11 +99,11 @@ export default function SilkLatticePage() {
           </div>
 
           <div
-            onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('ring-2', 'ring-[#AF52DE]/40'); }}
-            onDragLeave={(e) => e.currentTarget.classList.remove('ring-2', 'ring-[#AF52DE]/40')}
+            onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('ring-2', 'ring-[#5AC8FA]/40'); }}
+            onDragLeave={(e) => e.currentTarget.classList.remove('ring-2', 'ring-[#5AC8FA]/40')}
             onDrop={(e) => {
               e.preventDefault();
-              e.currentTarget.classList.remove('ring-2', 'ring-[#AF52DE]/40');
+              e.currentTarget.classList.remove('ring-2', 'ring-[#5AC8FA]/40');
               if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
             }}
             onClick={() => inputRef.current?.click()}
@@ -128,34 +128,34 @@ export default function SilkLatticePage() {
                 <motion.div
                   key={item.id}
                   layout
-                  initial={{ opacity: 0, scale: 0.92, y: 12 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ type: 'spring', stiffness: 140, damping: 20, delay: index * 0.03 }}
+                  initial={{ opacity: 0, y: 16, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.94 }}
+                  transition={{ type: 'spring', stiffness: 170, damping: 22, delay: index * 0.03 }}
                   className="glass rounded-2xl p-4 border border-white/5 flex flex-col gap-3"
                 >
                   {item.preview ? (
-                    <img src={item.preview} alt="" className="w-full aspect-square rounded-xl object-cover" />
+                    <img src={item.preview} alt="" className="w-full h-28 object-cover rounded-xl" />
                   ) : (
-                    <div className="w-full aspect-square rounded-xl bg-white/5 grid place-items-center text-[11px] text-neutral-500">file</div>
+                    <div className="w-full h-28 rounded-xl bg-white/5 grid place-items-center text-[11px] text-neutral-500">file</div>
                   )}
                   <div className="min-w-0">
                     <p className="text-xs font-medium truncate text-white">{item.file.name}</p>
-                    <p className="text-[10px] text-neutral-500">{(item.file.size / 1024 / 1024).toFixed(1)} MB · {item.status}</p>
+                    <p className="text-[11px] text-neutral-500">{(item.file.size / 1024 / 1024).toFixed(1)} MB · {item.status}</p>
                     {item.link && (
-                      <button onClick={() => navigate('share', item.link!.split('/').pop() || '')} className="text-[10px] text-[#AF52DE] truncate block mt-1 text-left">{item.link}</button>
+                      <button onClick={() => navigate('share', item.link!.split('/').pop() || '')} className="text-[11px] text-[#5AC8FA] truncate block mt-1 text-left">{item.link}</button>
                     )}
-                    {item.error && <p className="text-[10px] text-red-400 mt-1">{item.error}</p>}
+                    {item.error && <p className="text-[11px] text-red-400 mt-1">{item.error}</p>}
                   </div>
                   <input
                     value={item.note}
                     onChange={(e) => setItems((p) => p.map((i) => i.id === item.id ? { ...i, note: e.target.value } : i))}
                     placeholder="Note"
-                    className="w-full bg-black/20 border border-white/5 rounded-lg px-2 py-1.5 text-[11px] text-white placeholder:text-neutral-600 focus:outline-none"
+                    className="w-full bg-black/20 border border-white/5 rounded-xl px-3 py-1.5 text-[11px] text-white placeholder:text-neutral-600 focus:outline-none focus:border-white/20"
                   />
                   <button
                     onClick={() => setItems((p) => p.filter((i) => i.id !== item.id))}
-                    className="text-[10px] text-neutral-500 hover:text-white self-end"
+                    className="text-[11px] text-neutral-500 hover:text-white self-end"
                   >
                     remove
                   </button>
@@ -169,30 +169,33 @@ export default function SilkLatticePage() {
             whileHover={{ scale: 1.01 }}
             onClick={publish}
             disabled={busy || !items.length}
-            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl"
+            className="w-full rounded-2xl py-4 text-[15px] font-medium text-black disabled:opacity-40 transition shadow-xl"
             style={{ background: color }}
           >
-            {busy ? 'Weaving lattice…' : items.length ? `Share lattice of ${items.length}` : 'Drop files first'}
+            {busy ? 'Weaving lattice…' : items.length ? `Share lattice (${items.length})` : 'Drop files first'}
           </motion.button>
         </motion.div>
 
         {recent.length > 0 && (
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15, type: 'spring', stiffness: 90, damping: 18 }}
+            transition={{ delay: 0.15, type: 'spring', stiffness: 100, damping: 20 }}
             className="mt-12"
           >
             <p className="text-[13px] text-neutral-500 mb-4 tracking-wide">Recent lattice arrivals</p>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {recent.map((share) => (
                 <button
                   key={share.id}
                   onClick={() => navigate('share', share.id)}
-                  className="text-left glass rounded-2xl px-4 py-3 hover:bg-white/5 transition border border-white/5"
+                  className="text-left glass rounded-2xl px-4 py-3 flex items-center justify-between hover:bg-white/5 transition border border-white/5"
                 >
-                  <p className="text-sm text-white truncate">{share.cardTitle || share.name || 'Untitled'}</p>
-                  <p className="text-xs text-neutral-500 truncate">{share.caption || `${(share.size / 1024 / 1024).toFixed(1)} MB`}</p>
+                  <div className="min-w-0">
+                    <p className="text-sm text-white truncate">{share.cardTitle || share.name || 'Untitled'}</p>
+                    <p className="text-xs text-neutral-500">{share.caption || `${(share.size / 1024 / 1024).toFixed(1)} MB`}</p>
+                  </div>
+                  <span className="text-xs text-[#5AC8FA]">view</span>
                 </button>
               ))}
             </div>

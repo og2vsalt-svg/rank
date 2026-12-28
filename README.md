@@ -7,6 +7,7 @@ Every share link ships with polished Discord embeds.
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
 ## Features
+- **Quiet Silk Orbit**: orbital multi-file desk with living accent, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct circular arrangement
 - **Aether Constellation**: refined multi-file orbital desk with living accent, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct constellation arrangement
 - **Lumen Constellation Desk**: refined multi-file desk with living constellation visualization, staggered Apple springs, shared title and accent, live Discord-ready links, and soft size warnings only — distinct orbital arrangement
 - **Silk Library**: local organization of published shares with notes, tags, and search. Soft presence, Discord-ready links preserved.

@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
+    .replace(/&/g, '&')
+    .replace(/</g, '<')
+    .replace(/>/g, '>')
+    .replace(/"/g, '"')
     .replace(/'/g, '&#39;');
 }
 
@@ -52,6 +52,10 @@ export default async function handler(req, res) {
       title = 'Shared drop — rankvault';
       description = 'A quiet file share from rankvault. Soft size warnings only. Polished Discord embed.';
     }
+  } else if (path.includes('silkwhispercascade')) {
+    title = 'Silk Whisper Cascade — rankvault';
+    description = 'Files settle in a quiet staggered cascade of alternating whispers. Shared title, living accent, per-item notes, Apple spring animations, live Discord-ready links. Soft size warnings only — never hard limits. Human-crafted.';
+    theme = '#AF52DE';
   } else if (path.includes('silkmeridian')) {
     title = 'Silk Meridian — rankvault';
     description = 'Files along a quiet vertical line. Alternating branches, shared title, living accent, staggered Apple springs, live Discord-ready links. Soft size warnings only — never hard limits. Human-crafted.';

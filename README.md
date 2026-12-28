@@ -7,6 +7,7 @@ Every share link ships with polished Discord embeds.
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
 ## Features
+- **Silk Lattice**: refined multi-file lattice grid with shared title, living accent, per-item notes, staggered Apple springs, live Discord-ready links, and soft size warnings only — distinct spatial lattice arrangement
 - **Lumen Quiet Mosaic**: refined multi-image mosaic with shared title, living accent, per-item notes, staggered Apple springs, live Discord-ready links, and soft size warnings only — distinct spatial grid arrangement
 - **Quiet Silk Orbit**: orbital multi-file desk with living accent, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct circular arrangement
 - **Aether Constellation**: refined multi-file orbital desk with living accent, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct constellation arrangement

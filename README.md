@@ -7,6 +7,7 @@ Every share link ships with polished Discord embeds.
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
 ## New this round
+- **Lumen Orbit**: living constellation of recent public shares orbiting a central drop zone. Drop local files into the core to publish. Soft size warnings only. Every link ships with polished Discord embeds. Distinct orbital arrangement with Apple springs.
 - **Lumen Cascade Desk**: flowing vertical multi-file cascade with living accent glow, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct cascading list arrangement.
 - **Silk Album**: refined image collection desk. Drop local photos into a soft grid with shared title, living accent, per-image captions, staggered Apple springs, live Discord-ready links, and soft size notes only — distinct from general file vaults.
 - **Silk Canopy**: cascading multi-file canopy with living accent glow, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct vertical leaf arrangement.
@@ -20,6 +21,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - **Quiet Mosaic**: image-only mosaic desk with shared title, living accent, per-image captions, staggered Apple springs, live Discord-ready links, and soft size warnings only.
 
 ## Features
+- **Lumen Orbit**: orbital constellation desk for recent shares and new drops
 - **Lumen Cascade Desk**: flowing vertical multi-file cascade with living accent glow, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct cascading list arrangement
 - **Silk Album**: refined image collection with shared title, living accent, per-image captions, staggered Apple springs, live Discord-ready links, soft size notes only
 - **Silk Canopy**: cascading multi-file canopy with living accent glow, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct vertical leaf arrangement

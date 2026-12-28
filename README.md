@@ -7,6 +7,7 @@ Every share link ships with polished Discord embeds.
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
 ## New this round
+- **Quiet Echoes Desk**: multi-note text composer. Write several short echoes under a shared title and living accent. Each publishes as its own Discord-ready share with staggered Apple springs. Soft presence only — distinct from file vaults.
 - **Lumen Orbit**: living constellation of recent public shares orbiting a central drop zone. Drop local files into the core to publish. Soft size warnings only. Every link ships with polished Discord embeds. Distinct orbital arrangement with Apple springs.
 - **Lumen Cascade Desk**: flowing vertical multi-file cascade with living accent glow, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct cascading list arrangement.
 - **Silk Album**: refined image collection desk. Drop local photos into a soft grid with shared title, living accent, per-image captions, staggered Apple springs, live Discord-ready links, and soft size notes only — distinct from general file vaults.
@@ -21,6 +22,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - **Quiet Mosaic**: image-only mosaic desk with shared title, living accent, per-image captions, staggered Apple springs, live Discord-ready links, and soft size warnings only.
 
 ## Features
+- **Quiet Echoes Desk**: multi-note text composer with shared title, living accent, staggered Apple springs, and individual Discord-ready links
 - **Lumen Orbit**: orbital constellation desk for recent shares and new drops
 - **Lumen Cascade Desk**: flowing vertical multi-file cascade with living accent glow, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct cascading list arrangement
 - **Silk Album**: refined image collection with shared title, living accent, per-image captions, staggered Apple springs, live Discord-ready links, soft size notes only

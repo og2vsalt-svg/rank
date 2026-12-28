@@ -20,6 +20,12 @@ export default function Navbar() {
         </button>
         <nav className="flex items-center gap-1 text-[13px] overflow-x-auto">
           <button
+            onClick={() => navigate('silkwave')}
+            className="px-3 py-1.5 rounded-full bg-[#5AC8FA]/30 text-[#5AC8FA] hover:bg-[#5AC8FA]/40 transition whitespace-nowrap font-medium"
+          >
+            Silk Wave
+          </button>
+          <button
             onClick={() => navigate('silkribbon')}
             className="px-3 py-1.5 rounded-full bg-[#FF9500]/30 text-[#FF9500] hover:bg-[#FF9500]/40 transition whitespace-nowrap font-medium"
           >

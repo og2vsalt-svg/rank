@@ -7,6 +7,7 @@ Every share link ships with polished Discord embeds.
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
 ## New this round
+- **Silk Wave**: flowing horizontal multi-file wave with living accent, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct wave arrangement.
 - **Silk Ribbon**: flowing horizontal multi-file ribbon with living accent, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct ribbon arrangement.
 - **Silk Spiral**: orbital multi-file spiral with living accent, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct golden-angle spiral arrangement.
 - **Silk Lattice**: spatial multi-file lattice grid with shared title, living accent, per-item notes, staggered Apple springs, live Discord-ready links, and soft size warnings only.
@@ -14,6 +15,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - **Quiet Mosaic**: image-only mosaic desk with shared title, living accent, per-image captions, staggered Apple springs, live Discord-ready links, and soft size warnings only.
 
 ## Features
+- **Silk Wave**: refined multi-file wave with living accent, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct flowing horizontal wave arrangement
 - **Silk Ribbon**: refined multi-file ribbon with living accent, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct flowing horizontal arrangement
 - **Silk Spiral**: refined multi-file spiral with living accent, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct orbital spiral arrangement
 - **Silk Lattice**: refined multi-file lattice grid with shared title, living accent, per-item notes, staggered Apple springs, live Discord-ready links, and soft size warnings only — distinct spatial lattice arrangement

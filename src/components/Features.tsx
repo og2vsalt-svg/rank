@@ -2,6 +2,10 @@ import { motion } from 'framer-motion';
 
 const features = [
   {
+    title: 'Lumen File Desk',
+    desc: 'Central refined desk for local file drops. Living accent, shared caption, per-item notes, staggered Apple springs, Discord-ready links that publish to the public database. Soft size warnings only.',
+  },
+  {
     title: 'Quiet local vault',
     desc: 'Files stay in your browser until you choose to publish. Folders, notes, tags, and starring are preserved.',
   },

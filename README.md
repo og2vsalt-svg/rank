@@ -7,6 +7,7 @@ Every share link ships with polished Discord embeds.
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
 ## New this round
+- **Silk Mesh**: files settle into a soft lattice mesh grid with staggered Apple spring animations. Shared caption, living accent, per-item notes, live Discord-ready links that upload to the public database, and soft size warnings only — distinct mesh arrangement.
 - **Silk Nebula**: files drift into a soft nebula cloud with staggered Apple spring animations. Shared caption, living accent, per-item notes, live Discord-ready links that upload to the public database, and soft size warnings only — distinct cloud arrangement.
 - **Silk Arc**: files settle along a quiet living arc with staggered Apple spring animations. Shared title, living accent, per-item notes, live Discord-ready links that upload to the public database, and soft size warnings only — distinct gentle arc arrangement.
 - **Silk Whisper Cascade**: files settle in a quiet staggered cascade of alternating whispers with Apple spring animations. Shared title, living accent, per-item notes, live Discord-ready links that upload to the public database, and soft size warnings only — distinct cascading whisper arrangement.
@@ -20,6 +21,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - **Lumen Orbit**: living constellation of recent public shares orbiting a central drop zone. Drop local files into the core to publish. Soft size warnings only. Every link ships with polished Discord embeds. Distinct orbital arrangement with Apple springs.
 
 ## Features
+- **Silk Mesh**: soft lattice mesh arrangement with Apple springs, living accent, Discord embeds, and public DB shares
 - **Silk Nebula**: soft nebula cloud arrangement with Apple springs, living accent, Discord embeds, and public DB shares
 - **Silk Arc**: gentle arc arrangement with Apple springs, living accent, Discord embeds, and public DB shares
 - **Silk Whisper Cascade**: staggered cascade of whispers with Apple springs, living accent, Discord embeds, and public DB shares

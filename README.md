@@ -7,11 +7,13 @@ Every share link ships with polished Discord embeds.
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
 ## New this round
+- **Silk Spiral**: orbital multi-file spiral with living accent, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct golden-angle spiral arrangement.
 - **Silk Lattice**: spatial multi-file lattice grid with shared title, living accent, per-item notes, staggered Apple springs, live Discord-ready links, and soft size warnings only.
 - **Echo Composer**: pure text-note desk. Compose and publish an echo as a Discord-ready share with living accent and soft notes only.
 - **Quiet Mosaic**: image-only mosaic desk with shared title, living accent, per-image captions, staggered Apple springs, live Discord-ready links, and soft size warnings only.
 
 ## Features
+- **Silk Spiral**: refined multi-file spiral with living accent, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct orbital spiral arrangement
 - **Silk Lattice**: refined multi-file lattice grid with shared title, living accent, per-item notes, staggered Apple springs, live Discord-ready links, and soft size warnings only — distinct spatial lattice arrangement
 - **Echo Composer**: pure text desk for quiet notes published as Discord-ready shares
 - **Quiet Mosaic**: image mosaic with captions and living accent

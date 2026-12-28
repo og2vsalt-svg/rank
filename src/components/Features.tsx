@@ -18,6 +18,10 @@ const features = [
     desc: 'Spring animations, frosted glass, subtle drifts. Human-crafted, never generic.',
   },
   {
+    title: 'River Lane',
+    desc: 'Files flow horizontally like a quiet river with staggered Apple springs. Living accent, shared title, per-item notes, Discord-ready links. Soft size warnings only.',
+  },
+  {
     title: 'Lumen Silk Grove',
     desc: 'Gather multiple local files into a soft organic grove. Living lumen-silk accent, staggered Apple springs, shared title, per-item notes, live Discord-ready links. Soft size warnings only.',
   },

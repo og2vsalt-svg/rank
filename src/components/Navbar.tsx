@@ -20,6 +20,12 @@ export default function Navbar() {
         </button>
         <nav className="flex items-center gap-1 text-[13px] overflow-x-auto">
           <button
+            onClick={() => navigate('lumenfiledesk')}
+            className="px-3 py-1.5 rounded-full bg-[#0A84FF]/40 text-[#0A84FF] hover:bg-[#0A84FF]/50 transition whitespace-nowrap font-medium"
+          >
+            Lumen File Desk
+          </button>
+          <button
             onClick={() => navigate('quiettide')}
             className="px-3 py-1.5 rounded-full bg-[#64D2FF]/40 text-[#64D2FF] hover:bg-[#64D2FF]/50 transition whitespace-nowrap font-medium"
           >

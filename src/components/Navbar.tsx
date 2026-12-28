@@ -13,12 +13,18 @@ export default function Navbar() {
     >
       <div className="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between">
         <button
-          onClick={() => navigate('')}
+          onClick={() => navigate('home')}
           className="text-sm font-semibold tracking-tight text-white"
         >
           rank<span className="text-[#0A84FF]">vault</span>
         </button>
         <nav className="flex items-center gap-1 text-[13px] overflow-x-auto">
+          <button
+            onClick={() => navigate('groklumendesk')}
+            className="px-3 py-1.5 rounded-full bg-[#0A84FF]/30 text-[#0A84FF] hover:bg-[#0A84FF]/40 transition whitespace-nowrap font-medium"
+          >
+            Grok Lumen Desk
+          </button>
           <button
             onClick={() => navigate('silkwave')}
             className="px-3 py-1.5 rounded-full bg-[#5AC8FA]/30 text-[#5AC8FA] hover:bg-[#5AC8FA]/40 transition whitespace-nowrap font-medium"

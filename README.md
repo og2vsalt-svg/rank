@@ -7,6 +7,7 @@ Every share link ships with polished Discord embeds.
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
 ## New this round
+- **Silk Album**: refined image collection desk. Drop local photos into a soft grid with shared title, living accent, per-image captions, staggered Apple springs, live Discord-ready links, and soft size notes only — distinct from general file vaults.
 - **Silk Canopy**: cascading multi-file canopy with living accent glow, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct vertical leaf arrangement.
 - **Grok Lumen Desk**: refined multi-file desk with living accent, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct spatial arrangement.
 - **Lumen Silk Grove**: refined multi-file grove with living lumen-silk accent, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct organic grid arrangement.
@@ -18,6 +19,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - **Quiet Mosaic**: image-only mosaic desk with shared title, living accent, per-image captions, staggered Apple springs, live Discord-ready links, and soft size warnings only.
 
 ## Features
+- **Silk Album**: refined image collection with shared title, living accent, per-image captions, staggered Apple springs, live Discord-ready links, soft size notes only
 - **Silk Canopy**: cascading multi-file canopy with living accent glow, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct vertical leaf arrangement
 - **Grok Lumen Desk**: refined multi-file desk with living accent, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only
 - **Lumen Silk Grove**: refined multi-file grove with living lumen-silk accent, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct organic grid arrangement

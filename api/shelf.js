@@ -19,6 +19,10 @@ export default async function handler(req, res) {
   if (path.includes('/s/')) {
     title = 'Shared drop — rankvault';
     description = 'A quiet file share from rankvault. Soft size warnings only. Polished Discord embed.';
+  } else if (path.includes('silkcanopy')) {
+    title = 'Silk Canopy — rankvault';
+    description = 'Cascading multi-file canopy with living accent glow. Shared title, per-item notes, staggered Apple springs, live Discord-ready links. Soft size warnings only — never hard limits. Human-crafted.';
+    theme = '#5AC8FA';
   } else if (path.includes('lumenquietmosaic')) {
     title = 'Lumen Quiet Mosaic — rankvault';
     description = 'Refined multi-image mosaic. Shared title, living accent, per-item notes, staggered Apple springs, live Discord-ready links. Soft size warnings only — never hard limits. Human-crafted.';

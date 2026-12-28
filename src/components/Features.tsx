@@ -18,8 +18,8 @@ const features = [
     desc: 'Spring animations, frosted glass, subtle drifts. Human-crafted, never generic.',
   },
   {
-    title: 'Lumen Quiet Mosaic',
-    desc: 'Arrange multiple local images into a soft mosaic. Shared title, living accent, per-item notes, staggered Apple springs, live Discord-ready links. Soft size warnings only.',
+    title: 'Lumen Silk Grove',
+    desc: 'Gather multiple local files into a soft organic grove. Living lumen-silk accent, staggered Apple springs, shared title, per-item notes, live Discord-ready links. Soft size warnings only.',
   },
   {
     title: 'Public shares',

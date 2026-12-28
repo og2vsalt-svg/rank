@@ -2,6 +2,10 @@ import { motion } from 'framer-motion';
 
 const features = [
   {
+    title: 'Silk Aurora Quill',
+    desc: 'Hybrid quill desk for short notes and local files on one aurora surface. Shared title, living accent, staggered Apple springs, Discord-ready links that publish to the public database. Soft size warnings only — distinct from pure file vaults.',
+  },
+  {
     title: 'Lumen File Desk',
     desc: 'Central refined desk for local file drops. Living accent, shared caption, per-item notes, staggered Apple springs, Discord-ready links that publish to the public database. Soft size warnings only.',
   },

@@ -7,6 +7,7 @@ Every share link ships with polished Discord embeds.
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
 ## New this round
+- **Lumen Silk Grove**: refined multi-file grove with living lumen-silk accent, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct organic grid arrangement.
 - **Silk Wave**: flowing horizontal multi-file wave with living accent, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct wave arrangement.
 - **Silk Ribbon**: flowing horizontal multi-file ribbon with living accent, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct ribbon arrangement.
 - **Silk Spiral**: orbital multi-file spiral with living accent, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct golden-angle spiral arrangement.
@@ -15,6 +16,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - **Quiet Mosaic**: image-only mosaic desk with shared title, living accent, per-image captions, staggered Apple springs, live Discord-ready links, and soft size warnings only.
 
 ## Features
+- **Lumen Silk Grove**: refined multi-file grove with living lumen-silk accent, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct organic grid arrangement
 - **Silk Wave**: refined multi-file wave with living accent, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct flowing horizontal wave arrangement
 - **Silk Ribbon**: refined multi-file ribbon with living accent, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct flowing horizontal arrangement
 - **Silk Spiral**: refined multi-file spiral with living accent, staggered Apple springs, shared title, per-item notes, live Discord-ready links, and soft size warnings only — distinct orbital spiral arrangement

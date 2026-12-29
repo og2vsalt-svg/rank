@@ -7,6 +7,7 @@ Every share link ships with polished Discord embeds.
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
 ## New this round
+- **Lumen Prism**: files settle into a soft overlapping prism of layers with slight rotational drift and staggered Apple spring animations. Shared caption, living accent, per-item notes, live Discord-ready links that upload to the public database, and soft size warnings only — distinct prism arrangement.
 - **Silk Veil**: files settle into a soft flowing veil curtain with staggered Apple spring animations. Shared caption, living accent, per-item notes, live Discord-ready links that upload to the public database, and soft size warnings only — distinct cascading veil arrangement.
 - **Silk Mesh**: files settle into a soft lattice mesh grid with staggered Apple spring animations. Shared caption, living accent, per-item notes, live Discord-ready links that upload to the public database, and soft size warnings only — distinct mesh arrangement.
 - **Silk Nebula**: files drift into a soft nebula cloud with staggered Apple spring animations. Shared caption, living accent, per-item notes, live Discord-ready links that upload to the public database, and soft size warnings only — distinct cloud arrangement.
@@ -22,6 +23,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - **Lumen Orbit**: living constellation of recent public shares orbiting a central drop zone. Drop local files into the core to publish. Soft size warnings only. Every link ships with polished Discord embeds. Distinct orbital arrangement with Apple springs.
 
 ## Features
+- **Lumen Prism**: soft overlapping prism layers with rotational drift, Apple springs, living accent, Discord embeds, and public DB shares
 - **Silk Veil**: soft flowing veil curtain arrangement with Apple springs, living accent, Discord embeds, and public DB shares
 - **Silk Mesh**: soft lattice mesh arrangement with Apple springs, living accent, Discord embeds, and public DB shares
 - **Silk Nebula**: soft nebula cloud arrangement with Apple springs, living accent, Discord embeds, and public DB shares

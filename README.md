@@ -6,9 +6,12 @@ Every share link ships with polished Discord embeds.
 
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
+- **Apple Core Desk**: refined human-crafted central desk for local file drops. Shared caption, living accent, per-item notes, staggered Apple spring animations, soft size warnings only, Discord-ready links that upload to the public database — distinct quiet core arrangement.
+
 - **Core Vault**: refined central desk for local file drops. Shared title, living accent, staggered Apple spring animations, soft size warnings only, Discord-ready links that upload to the public database — distinct quiet core arrangement with recent shares.
 
 ## New this round
+- **Apple Core Desk**: drop local files into a refined Apple-style core desk with staggered spring animations. Shared caption, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct human-crafted arrangement.
 - **Lumen Mosaic Desk**: drop local files into a soft masonry mosaic grid with staggered Apple spring animations. Shared title, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct grid mosaic arrangement with recent shares.
 - **Cascade Prism**: drop local files into a quiet vertical cascade of prism layers with staggered Apple spring animations and slight depth. Shared title, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct cascading prism arrangement with recent shares.
 - **Lumen Gallery**: recent image shares cascade in a quiet masonry of light with staggered Apple spring animations. Drop local images into the living accent zone. Soft size warnings only. Discord-ready links that upload to the public database — distinct visual gallery arrangement, not a pure file vault.

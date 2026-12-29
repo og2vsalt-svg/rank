@@ -7,6 +7,8 @@ Every share link ships with polished Discord embeds.
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
 ## New this round
+- **Lumen Ribbon Desk**: drop local files into a soft undulating ribbon that gently waves with staggered Apple spring animations. Shared title, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct flowing ribbon arrangement.
+- **Lumen Veil Desk**: files settle into a soft flowing veil curtain with gentle drift and staggered Apple spring animations. Shared title, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct cascading veil arrangement.
 - **Quiet Aurora Cascade**: drop local files into a living aurora cascade with undulating gradient layers and staggered Apple spring animations. Shared caption, living accent, soft size warnings only, Discord-ready links that upload to the public database, recent public shares list — distinct flowing cascade arrangement.
 - **Lumen Harbor Desk**: refined central harbor for local file drops. Shared caption, living accent, staggered Apple spring animations, soft size warnings only, Discord-ready links that upload to the public database — distinct quiet harbor arrangement with recent shares list.
 - **Whisper Board**: compose short text whispers on a refined board. Each becomes its own Discord-ready share link uploaded to the public database. Staggered Apple spring animations. Distinct from pure file vaults — soft text focus with living accents. No size limits on notes.

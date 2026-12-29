@@ -2,6 +2,10 @@ import { motion } from 'framer-motion';
 
 const features = [
   {
+    title: 'Silk Timeline',
+    desc: 'Drop local files into a living vertical timeline of recent public shares. Living accent, shared caption, per-item notes, staggered Apple springs, Discord-ready links that publish to the public database. Soft size warnings only — distinct vertical timeline flow.',
+  },
+  {
     title: 'Silk Horizon Fold',
     desc: 'Files settle into a soft layered horizon with perspective depth and staggered Apple springs. Living accent, shared caption, per-item notes, Discord-ready links that publish to the public database. Soft size warnings only — distinct folding arrangement.',
   },

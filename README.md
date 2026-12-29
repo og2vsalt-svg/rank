@@ -7,6 +7,7 @@ Every share link ships with polished Discord embeds.
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
 ## New this round
+- **Silk Galaxy Prism**: drop local files into a living radial galaxy of overlapping prism layers with gentle rotational drift and staggered Apple spring animations. Shared caption, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct orbital prism cascade arrangement.
 - **Lumen Galaxy**: local files drift into a quiet living constellation orbiting a central core. Shared living accent, per-item notes, staggered Apple spring animations, soft size warnings only, Discord-ready links that upload to the public database — distinct orbital galaxy arrangement.
 - **Silk Timeline**: drop local files into a living vertical timeline of recent public shares. Shared caption, living accent, per-item notes, staggered Apple spring animations, soft size warnings only, Discord-ready links that upload to the public database — distinct vertical timeline flow.
 - **Silk Cascade Prism**: files settle into a soft cascading prism of overlapping layers with slight rotational drift and staggered Apple spring animations. Shared caption, living accent, per-item notes, live Discord-ready links that upload to the public database, and soft size warnings only — distinct prism cascade arrangement.

@@ -7,6 +7,7 @@ Every share link ships with polished Discord embeds.
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
 ## New this round
+- **Lumen Harbor Desk**: refined central harbor for local file drops. Shared caption, living accent, staggered Apple spring animations, soft size warnings only, Discord-ready links that upload to the public database — distinct quiet harbor arrangement with recent shares list.
 - **Whisper Board**: compose short text whispers on a refined board. Each becomes its own Discord-ready share link uploaded to the public database. Staggered Apple spring animations. Distinct from pure file vaults — soft text focus with living accents. No size limits on notes.
 - **Silk Galaxy Prism**: drop local files into a living radial galaxy of overlapping prism layers with gentle rotational drift and staggered Apple spring animations. Shared caption, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct orbital prism cascade arrangement.
 - **Lumen Galaxy**: local files drift into a quiet living constellation orbiting a central core. Shared living accent, per-item notes, staggered Apple spring animations, soft size warnings only, Discord-ready links that upload to the public database — distinct orbital galaxy arrangement.

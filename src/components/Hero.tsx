@@ -47,6 +47,14 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietprismcascade')}
+            className="px-8 py-3.5 bg-gradient-to-r from-[#5AC8FA] to-[#0A84FF] text-white rounded-full text-sm font-medium"
+          >
+            Prism Cascade
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate('share')}
             className="px-8 py-3.5 glass text-white rounded-full text-sm font-medium"
           >

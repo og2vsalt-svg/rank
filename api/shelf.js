@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
+    .replace(/&/g, '&')
+    .replace(/</g, '<')
+    .replace(/>/g, '>')
+    .replace(/"/g, '"')
     .replace(/'/g, '&#39;');
 }
 
@@ -56,6 +56,10 @@ export default async function handler(req, res) {
     title = 'Core Vault — rankvault';
     description = 'Central refined vault for local file drops. Shared title, living accent, staggered Apple spring animations, soft size warnings only, Discord-ready links that upload to the public database.';
     theme = '#0A84FF';
+  } else if (path.includes('lumengallery')) {
+    title = 'Lumen Gallery — rankvault';
+    description = 'Recent image shares cascade in a quiet masonry of light with staggered Apple spring animations. Drop local images. Soft size warnings only. Discord-ready links that upload to the public database.';
+    theme = '#5AC8FA';
   }
 
   const safeTitle = esc(title);

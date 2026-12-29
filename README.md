@@ -6,6 +6,8 @@ Every share link ships with polished Discord embeds.
 
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
+- **Lumen Shelf**: drop local files onto soft vertical shelves with gentle depth and staggered Apple spring lifts. Shared caption, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct shelf arrangement.
+
 - **Lumen Orbit**: recent public shares orbit a living center. Drop local files into the core to publish into the constellation. Shared caption, living accent, soft size warnings only, Discord-ready links that upload to the public database — distinct orbital arrangement with recent shares.
 
 - **Quiet Prism Cascade**: drop local files into a quiet vertical cascade of prism layers with staggered Apple springs and gentle rotational drift. Shared caption, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct cascading prism arrangement.
@@ -19,6 +21,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - **Core Vault**: refined central desk for local file drops. Shared title, living accent, staggered Apple spring animations, soft size warnings only, Discord-ready links that upload to the public database — distinct quiet core arrangement with recent shares.
 
 ## New this round
+- **Lumen Shelf**: soft vertical shelves with depth and spring lifts for local file drops. Soft size warnings only. Discord embeds on every link.
 - **Quiet Journal**: write long-form notes with optional local file attachments. Publishes the entry as a text share and attachments separately to the public database. Shared title, living accent, soft size warnings only, Discord-ready links — distinct note + attachment arrangement with sleek Apple spring animations.
 - **Lumen Orbit**: living constellation of recent shares with central drop zone. Soft size warnings only. Discord embeds on every link.
 - **Quiet Prism Cascade**: drop local files into a quiet vertical cascade of prism layers with staggered Apple spring animations and gentle rotational drift. Shared caption, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct cascading prism arrangement.
@@ -36,5 +39,6 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features.
 - Quiet Journal for notes with optional attachments.
+- Lumen Shelf for soft vertical file arrangements.
 
 Deployed on Vercel. Human-crafted.

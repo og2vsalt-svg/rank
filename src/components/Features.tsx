@@ -3,6 +3,11 @@ import { useRouter } from './Router';
 
 const features = [
   {
+    title: 'Lumen Harbor Desk',
+    desc: 'Refined central harbor for local file drops. Shared caption, living accent, staggered Apple springs, Discord-ready links that publish to the public database. Soft size warnings only — distinct quiet harbor arrangement with recent shares.',
+    route: 'lumenharbordesk',
+  },
+  {
     title: 'Lumen Galaxy',
     desc: 'Local files drift into a quiet living constellation orbiting a central core. Living accent, shared caption, per-item notes, staggered Apple springs, Discord-ready links that publish to the public database. Soft size warnings only — distinct orbital galaxy arrangement.',
     route: 'lumengalaxy',

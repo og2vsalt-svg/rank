@@ -47,11 +47,15 @@ export default async function handler(req, res) {
       if (share.mime && share.mime.startsWith('image/') && share.file_url) {
         image = share.file_url;
       }
-      theme = share.meta?.color || theme;
+      theme = share.meta?.color || share.meta?.accent || theme;
     } else {
       title = 'Shared drop — rankvault';
       description = 'A quiet file share from rankvault. Soft size warnings only. Polished Discord embed.';
     }
+  } else if (path.includes('lumenharbordesk')) {
+    title = 'Lumen Harbor Desk — rankvault';
+    description = 'Refined central harbor for local file drops. Shared caption, living accent, staggered Apple springs, Discord-ready links that publish to the public database. Soft size warnings only — never hard limits. Human-crafted.';
+    theme = '#0A84FF';
   } else if (path.includes('silkwhispercascade')) {
     title = 'Silk Whisper Cascade — rankvault';
     description = 'Files settle in a quiet staggered cascade of alternating whispers. Shared title, living accent, per-item notes, Apple spring animations, live Discord-ready links. Soft size warnings only — never hard limits. Human-crafted.';

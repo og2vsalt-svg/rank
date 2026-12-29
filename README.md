@@ -6,6 +6,8 @@ Every share link ships with polished Discord embeds.
 
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
+- **Quiet Prism Cascade**: drop local files into a quiet vertical cascade of prism layers with staggered Apple springs and gentle rotational drift. Shared caption, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct cascading prism arrangement.
+
 - **Quiet Horizon**: drop local files into a soft horizontal timeline with gentle spring animations. Shared caption, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct quiet horizon arrangement.
 
 - **Lumen Fold**: drop local files into a refined horizontal fold with gentle perspective depth and staggered Apple spring animations. Shared caption, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct living fold arrangement.
@@ -15,6 +17,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - **Core Vault**: refined central desk for local file drops. Shared title, living accent, staggered Apple spring animations, soft size warnings only, Discord-ready links that upload to the public database — distinct quiet core arrangement with recent shares.
 
 ## New this round
+- **Quiet Prism Cascade**: drop local files into a quiet vertical cascade of prism layers with staggered Apple spring animations and gentle rotational drift. Shared caption, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct cascading prism arrangement.
 - **Quiet Horizon**: drop local files into a soft horizontal timeline with staggered Apple spring animations. Shared caption, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct quiet horizon arrangement.
 - **Lumen Fold**: drop local files into a soft horizontal fold with perspective depth and staggered Apple spring animations. Shared caption, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct living fold arrangement.
 - **Apple Core Desk**: drop local files into a refined Apple-style core desk with staggered spring animations. Shared caption, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct human-crafted arrangement.

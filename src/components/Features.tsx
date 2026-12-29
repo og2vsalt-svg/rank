@@ -3,6 +3,11 @@ import { useRouter } from './Router';
 
 const features = [
   {
+    title: 'Quiet Prism Cascade',
+    desc: 'Drop local files into a quiet vertical cascade of prism layers with staggered Apple springs and gentle rotational drift. Living accent, shared caption, per-item notes, Discord-ready links that publish to the public database. Soft size warnings only — distinct cascading prism arrangement.',
+    route: 'quietprismcascade',
+  },
+  {
     title: 'Lumen Harbor Desk',
     desc: 'Refined central harbor for local file drops. Shared caption, living accent, staggered Apple springs, Discord-ready links that publish to the public database. Soft size warnings only — distinct quiet harbor arrangement with recent shares.',
     route: 'lumenharbordesk',

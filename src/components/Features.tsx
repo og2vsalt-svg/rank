@@ -2,6 +2,10 @@ import { motion } from 'framer-motion';
 
 const features = [
   {
+    title: 'Lumen Prism',
+    desc: 'Files settle into a soft overlapping prism of layers with slight rotational drift and staggered Apple springs. Living accent, shared caption, per-item notes, Discord-ready links that publish to the public database. Soft size warnings only — distinct prism arrangement.',
+  },
+  {
     title: 'Silk Arc',
     desc: 'Files settle along a quiet living arc with staggered Apple springs. Living accent, shared title, per-item notes, Discord-ready links that publish to the public database. Soft size warnings only — distinct gentle arc arrangement.',
   },

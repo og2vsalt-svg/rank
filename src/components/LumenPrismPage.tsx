@@ -1,122 +1,182 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { useState, useCallback, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from './Navbar';
+import { publishLocalFile, shareUrls } from '../lib/cloudShare';
 import { useRouter } from './Router';
 
-const accents = [
-  { name: 'Apple Blue', hex: '#0A84FF' },
-  { name: 'Soft Violet', hex: '#AF52DE' },
-  { name: 'Warm Amber', hex: '#FF9F0A' },
-  { name: 'Quiet Teal', hex: '#64D2FF' },
-  { name: 'Rose', hex: '#FF375F' },
-];
+type Item = {
+  file: File;
+  preview?: string;
+  id: string;
+  status: 'queued' | 'uploading' | 'done' | 'error';
+  link?: string;
+  error?: string;
+  note: string;
+};
 
 export default function LumenPrismPage() {
   const { navigate } = useRouter();
-  const [title, setTitle] = useState('Quiet prism');
-  const [caption, setCaption] = useState('A calm color study for sharing.');
-  const [accent, setAccent] = useState(accents[0].hex);
-  const [note, setNote] = useState('');
+  const [items, setItems] = useState<Item[]>([]);
+  const [sharedCaption, setSharedCaption] = useState('');
+  const [accent, setAccent] = useState('#5AC8FA');
+  const [busy, setBusy] = useState(false);
+  const [warn, setWarn] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const previewStyle = {
-    background: `linear-gradient(145deg, ${accent}22, #0b0b0d 60%)`,
+  const addFiles = useCallback((list: FileList | File[]) => {
+    const arr = Array.from(list);
+    const total = arr.reduce((s, f) => s + f.size, 0);
+    setWarn(total > 45_000_000 ? 'Large prism — may refract more slowly. Soft note only, no hard limits.' : null);
+    const next: Item[] = arr.map((file) => ({
+      file,
+      id: Math.random().toString(36).slice(2, 10),
+      status: 'queued',
+      note: '',
+      preview: file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined,
+    }));
+    setItems((p) => [...p, ...next]);
+  }, []);
+
+  const publish = async () => {
+    if (!items.length || busy) return;
+    setBusy(true);
+    for (const item of items) {
+      if (item.status === 'done') continue;
+      setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'uploading' } : i));
+      try {
+        const caption = [sharedCaption.trim(), item.note.trim()].filter(Boolean).join(' · ') || item.file.name;
+        const res = await publishLocalFile(item.file, {
+          caption,
+          color: accent,
+          cardTitle: item.file.name,
+          meta: { desk: 'lumenprism', sharedCaption: sharedCaption.trim() || null },
+        });
+        const link = res.ok && res.id ? shareUrls(res.id).app : undefined;
+        setItems((p) => p.map((i) =>
+          i.id === item.id
+            ? { ...i, status: res.ok ? 'done' : 'error', link, error: res.error }
+            : i
+        ));
+      } catch (e: any) {
+        setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'error', error: e.message } : i));
+      }
+    }
+    setBusy(false);
   };
 
   return (
     <div className="mesh min-h-screen">
       <Navbar />
-      <div className="pt-28 pb-24 px-5 max-w-2xl mx-auto">
+      <div className="pt-28 pb-24 px-5 max-w-5xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 90, damping: 22 }}
-          className="glass rounded-[32px] p-8 md:p-10"
+          transition={{ type: 'spring', stiffness: 85, damping: 17 }}
+          className="glass rounded-[40px] p-8 md:p-12 border border-white/5 relative overflow-hidden"
         >
-          <p className="text-[#0A84FF] text-sm tracking-wide mb-2">lumen prism</p>
-          <h1 className="text-4xl font-semibold tracking-tight text-white mb-3">Craft the color of a share.</h1>
-          <p className="text-neutral-400 text-sm leading-relaxed mb-8">
-            Pick an accent, write a short caption, and preview the Discord card before you drop a file. Soft springs, no hard limits.
+          <div className="absolute -top-40 -right-40 w-[28rem] h-[28rem] rounded-full blur-3xl pointer-events-none" style={{ background: `${accent}12` }} />
+          <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Lumen Prism</p>
+          <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Soft overlapping prism of files.</h1>
+          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8 max-w-2xl">
+            Drop local files into a quiet luminous prism. They settle in overlapping soft layers with staggered Apple spring animations, slight rotational drift, and living accent. Shared caption, per-item notes, live Discord-ready links that upload to the public database. Soft size warnings only — never hard limits.
           </p>
 
-          <div className="space-y-5">
-            <div>
-              <label className="text-xs text-neutral-500 uppercase tracking-wider">Title</label>
-              <input
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                className="w-full mt-1.5 px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-sm outline-none focus:border-[#0A84FF]/40"
-              />
-            </div>
-
-            <div>
-              <label className="text-xs text-neutral-500 uppercase tracking-wider">Caption</label>
-              <textarea
-                value={caption}
-                onChange={(e) => setCaption(e.target.value)}
-                rows={2}
-                className="w-full mt-1.5 px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-sm outline-none focus:border-[#0A84FF]/40 resize-none"
-              />
-            </div>
-
-            <div>
-              <label className="text-xs text-neutral-500 uppercase tracking-wider mb-2 block">Accent</label>
-              <div className="flex flex-wrap gap-2">
-                {accents.map((a) => (
-                  <motion.button
-                    key={a.hex}
-                    whileTap={{ scale: 0.96 }}
-                    onClick={() => setAccent(a.hex)}
-                    className={`px-3 py-1.5 rounded-full text-xs border ${accent === a.hex ? 'border-white/40 bg-white/10' : 'border-white/10'}`}
-                    style={{ color: a.hex }}
-                  >
-                    {a.name}
-                  </motion.button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <label className="text-xs text-neutral-500 uppercase tracking-wider">Optional note</label>
-              <input
-                value={note}
-                onChange={(e) => setNote(e.target.value)}
-                placeholder="quiet remark"
-                className="w-full mt-1.5 px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-sm outline-none"
-              />
-            </div>
-          </div>
-
-          <motion.div
-            layout
-            className="mt-8 rounded-3xl overflow-hidden border border-white/10"
-            style={previewStyle}
+          <div
+            onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('ring-2'); }}
+            onDragLeave={(e) => e.currentTarget.classList.remove('ring-2')}
+            onDrop={(e) => {
+              e.preventDefault();
+              e.currentTarget.classList.remove('ring-2');
+              if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+            }}
+            onClick={() => inputRef.current?.click()}
+            className="border-2 border-dashed border-white/10 rounded-3xl p-12 text-center mb-7 cursor-pointer hover:border-white/20 transition bg-black/20"
+            style={{ ['--tw-ring-color' as any]: `${accent}40` }}
           >
-            <div className="p-6">
-              <p className="text-xs text-neutral-500 mb-1">preview</p>
-              <h2 className="text-xl font-semibold text-white mb-1">{title}</h2>
-              <p className="text-sm text-neutral-300">{caption}</p>
-              {note && <p className="text-xs text-neutral-500 mt-3">{note}</p>}
-            </div>
-          </motion.div>
-
-          <div className="mt-8 flex gap-3">
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => navigate('direct')}
-              className="flex-1 px-6 py-3.5 bg-[#0A84FF] text-white rounded-full text-sm font-medium"
-            >
-              Drop a file with this look
-            </motion.button>
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => navigate('studio')}
-              className="px-6 py-3.5 glass text-white rounded-full text-sm"
-            >
-              Studio
-            </motion.button>
+            <p className="text-neutral-300 text-[15px]">Drop files into the prism</p>
+            <p className="text-neutral-500 text-sm mt-1">or click to choose · layers settle with springs</p>
+            <input
+              ref={inputRef}
+              type="file"
+              multiple
+              className="hidden"
+              onChange={(e) => e.target.files && addFiles(e.target.files)}
+            />
           </div>
+
+          <textarea
+            value={sharedCaption}
+            onChange={(e) => setSharedCaption(e.target.value)}
+            placeholder="Optional shared prism caption"
+            rows={2}
+            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-5 focus:outline-none transition resize-none"
+            style={{ borderColor: `${accent}33` }}
+          />
+
+          <div className="flex items-center gap-3 mb-6">
+            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-full cursor-pointer border-0" />
+            <span className="text-[13px] text-neutral-500">Prism accent</span>
+          </div>
+
+          {warn && <p className="text-[13px] text-amber-300/80 mb-5">{warn}</p>}
+
+          <div className="relative min-h-[180px] mb-10 flex flex-wrap justify-center items-end gap-2">
+            <AnimatePresence>
+              {items.map((item, idx) => (
+                <motion.div
+                  key={item.id}
+                  layout
+                  initial={{ opacity: 0, y: 40, rotate: -6, scale: 0.88 }}
+                  animate={{ opacity: 1, y: 0, rotate: (idx % 5 - 2) * 1.8, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.85, rotate: 0 }}
+                  transition={{ type: 'spring', stiffness: 140, damping: 16, delay: idx * 0.06 }}
+                  className="glass rounded-2xl p-4 border border-white/5 w-[260px] flex items-center gap-3 shadow-2xl"
+                  style={{ 
+                    borderColor: `${accent}28`, 
+                    zIndex: items.length - idx,
+                    marginBottom: `${(idx % 3) * 8}px`
+                  }}
+                >
+                  {item.preview ? (
+                    <img src={item.preview} alt="" className="w-11 h-11 rounded-xl object-cover" />
+                  ) : (
+                    <div className="w-11 h-11 rounded-xl bg-white/5 grid place-items-center text-[10px] text-neutral-500">file</div>
+                  )}
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-medium truncate text-white">{item.file.name}</p>
+                    <p className="text-[11px] text-neutral-500">{(item.file.size / 1024 / 1024).toFixed(1)} MB · {item.status}</p>
+                    {item.link && (
+                      <button onClick={() => navigate('share', item.link!.split('/').pop() || '')} className="text-[11px] truncate text-left w-full mt-1" style={{ color: accent }}>{item.link}</button>
+                    )}
+                    {item.error && <p className="text-[11px] text-red-400">{item.error}</p>}
+                    <input
+                      value={item.note}
+                      onChange={(e) => setItems((p) => p.map((i) => i.id === item.id ? { ...i, note: e.target.value } : i))}
+                      placeholder="note"
+                      className="w-full bg-black/20 border border-white/5 rounded-lg px-2 py-1 text-[11px] text-white placeholder:text-neutral-600 focus:outline-none mt-1"
+                    />
+                  </div>
+                  <button
+                    onClick={() => setItems((p) => p.filter((i) => i.id !== item.id))}
+                    className="text-xs text-neutral-500 hover:text-white"
+                  >
+                    ×
+                  </button>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </div>
+
+          <motion.button
+            whileTap={{ scale: 0.985 }}
+            whileHover={{ scale: 1.004 }}
+            onClick={publish}
+            disabled={busy || !items.length}
+            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl"
+            style={{ background: accent }}
+          >
+            {busy ? 'Refracting…' : items.length ? `Refract ${items.length} file${items.length === 1 ? '' : 's'}` : 'Drop a file first'}
+          </motion.button>
         </motion.div>
       </div>
     </div>

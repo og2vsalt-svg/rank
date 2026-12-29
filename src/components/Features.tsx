@@ -1,29 +1,41 @@
 import { motion } from 'framer-motion';
+import { useRouter } from './Router';
 
 const features = [
   {
+    title: 'Lumen Galaxy',
+    desc: 'Local files drift into a quiet living constellation orbiting a central core. Living accent, shared caption, per-item notes, staggered Apple springs, Discord-ready links that publish to the public database. Soft size warnings only — distinct orbital galaxy arrangement.',
+    route: 'lumengalaxy',
+  },
+  {
     title: 'Silk Timeline',
     desc: 'Drop local files into a living vertical timeline of recent public shares. Living accent, shared caption, per-item notes, staggered Apple springs, Discord-ready links that publish to the public database. Soft size warnings only — distinct vertical timeline flow.',
+    route: 'silktimeline',
   },
   {
     title: 'Silk Horizon Fold',
     desc: 'Files settle into a soft layered horizon with perspective depth and staggered Apple springs. Living accent, shared caption, per-item notes, Discord-ready links that publish to the public database. Soft size warnings only — distinct folding arrangement.',
+    route: 'silkhorizonfold',
   },
   {
     title: 'Lumen Prism',
     desc: 'Files settle into a soft overlapping prism of layers with slight rotational drift and staggered Apple springs. Living accent, shared caption, per-item notes, Discord-ready links that publish to the public database. Soft size warnings only — distinct prism arrangement.',
+    route: 'lumenprism',
   },
   {
     title: 'Silk Arc',
     desc: 'Files settle along a quiet living arc with staggered Apple springs. Living accent, shared title, per-item notes, Discord-ready links that publish to the public database. Soft size warnings only — distinct gentle arc arrangement.',
+    route: 'silkarc',
   },
   {
     title: 'Silk Aurora Quill',
     desc: 'Hybrid quill desk for short notes and local files on one aurora surface. Shared title, living accent, staggered Apple springs, Discord-ready links that publish to the public database. Soft size warnings only — distinct from pure file vaults.',
+    route: 'silkauroraquill',
   },
   {
     title: 'Lumen File Desk',
     desc: 'Central refined desk for local file drops. Living accent, shared caption, per-item notes, staggered Apple springs, Discord-ready links that publish to the public database. Soft size warnings only.',
+    route: 'lumenfiledesk',
   },
   {
     title: 'Quiet local vault',
@@ -44,6 +56,7 @@ const features = [
   {
     title: 'River Lane',
     desc: 'Files flow horizontally like a quiet river with staggered Apple springs. Living accent, shared title, per-item notes, Discord-ready links. Soft size warnings only.',
+    route: 'riverlane',
   },
   {
     title: 'Lumen Silk Grove',
@@ -56,6 +69,8 @@ const features = [
 ];
 
 export default function Features() {
+  const { navigate } = useRouter();
+
   return (
     <section className="py-20 px-6 max-w-5xl mx-auto">
       <motion.div
@@ -76,7 +91,9 @@ export default function Features() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ type: 'spring', stiffness: 100, damping: 22, delay: i * 0.05 }}
-            className="glass rounded-3xl p-6 border border-white/5 hover:border-white/10 transition"
+            className={`glass rounded-3xl p-6 border border-white/5 hover:border-white/10 transition ${f.route ? 'cursor-pointer' : ''}`}
+            onClick={() => f.route && navigate(f.route)}
+            whileHover={f.route ? { scale: 1.02 } : {}}
           >
             <h3 className="text-lg font-medium text-white mb-2">{f.title}</h3>
             <p className="text-sm text-neutral-400 leading-relaxed">{f.desc}</p>

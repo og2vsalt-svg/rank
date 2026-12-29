@@ -9,6 +9,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - **Core Vault**: refined central desk for local file drops. Shared title, living accent, staggered Apple spring animations, soft size warnings only, Discord-ready links that upload to the public database — distinct quiet core arrangement with recent shares.
 
 ## New this round
+- **Lumen Gallery**: recent image shares cascade in a quiet masonry of light with staggered Apple spring animations. Drop local images into the living accent zone. Soft size warnings only. Discord-ready links that upload to the public database — distinct visual gallery arrangement, not a pure file vault.
 - **Lumen Ribbon Desk**: drop local files into a soft undulating ribbon that gently waves with staggered Apple spring animations. Shared title, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct flowing ribbon arrangement.
 - **Lumen Veil Desk**: files settle into a soft flowing veil curtain with gentle drift and staggered Apple spring animations. Shared title, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct cascading veil arrangement.
 - **Quiet Aurora Cascade**: drop local files into a living aurora cascade with undulating gradient layers and staggered Apple spring animations. Shared caption, living accent, soft size warnings only, Discord-ready links that upload to the public database, recent public shares list — distinct flowing cascade arrangement.

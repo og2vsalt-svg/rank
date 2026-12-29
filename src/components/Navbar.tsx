@@ -26,6 +26,12 @@ export default function Navbar() {
             Core Vault
           </button>
           <button
+            onClick={() => navigate('lumengallery')}
+            className="px-3 py-1.5 rounded-full bg-[#5AC8FA]/70 text-white hover:bg-[#5AC8FA]/80 transition whitespace-nowrap font-medium"
+          >
+            Lumen Gallery
+          </button>
+          <button
             onClick={() => navigate('quietauroracascade')}
             className="px-3 py-1.5 rounded-full bg-[#5AC8FA]/60 text-white hover:bg-[#5AC8FA]/70 transition whitespace-nowrap font-medium"
           >
@@ -36,12 +42,6 @@ export default function Navbar() {
             className="px-3 py-1.5 rounded-full bg-[#0A84FF]/60 text-white hover:bg-[#0A84FF]/70 transition whitespace-nowrap font-medium"
           >
             Lumen Harbor
-          </button>
-          <button
-            onClick={() => navigate('quietvault')}
-            className="px-3 py-1.5 rounded-full bg-[#0A84FF]/40 text-[#0A84FF] hover:bg-[#0A84FF]/50 transition whitespace-nowrap font-medium"
-          >
-            Quiet Vault
           </button>
           <button
             onClick={() => navigate('share')}

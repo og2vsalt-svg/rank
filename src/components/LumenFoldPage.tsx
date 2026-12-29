@@ -18,7 +18,7 @@ export default function LumenFoldPage() {
   const { navigate } = useRouter();
   const [items, setItems] = useState<Item[]>([]);
   const [sharedNote, setSharedNote] = useState('');
-  const [accent, setAccent] = useState('#AF52DE');
+  const [accent, setAccent] = useState('#5AC8FA');
   const [busy, setBusy] = useState(false);
   const [warn, setWarn] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -26,7 +26,7 @@ export default function LumenFoldPage() {
   const addFiles = useCallback((list: FileList | File[]) => {
     const arr = Array.from(list);
     const total = arr.reduce((s, f) => s + f.size, 0);
-    setWarn(total > 48_000_000 ? 'Large batch — may fold more slowly. No hard limits.' : null);
+    setWarn(total > 48_000_000 ? 'Large batch — may feel slower while mapping. No hard limits.' : null);
     const next: Item[] = arr.map((file) => ({
       file,
       id: Math.random().toString(36).slice(2, 10),
@@ -67,105 +67,115 @@ export default function LumenFoldPage() {
   return (
     <div className="mesh min-h-screen">
       <Navbar />
-      <div className="pt-28 pb-24 px-5 max-w-2xl mx-auto">
+      <div className="pt-28 pb-24 px-5 max-w-4xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 24, rotateX: 8 }}
-          animate={{ opacity: 1, y: 0, rotateX: 0 }}
-          transition={{ type: 'spring', stiffness: 90, damping: 18 }}
-          className="relative mb-10 origin-top"
+          initial={{ opacity: 0, y: 36 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: 'spring', stiffness: 80, damping: 22 }}
+          className="glass rounded-[42px] p-8 md:p-12 border border-white/5 relative overflow-hidden"
         >
-          <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-48 h-px bg-gradient-to-r from-transparent via-[#AF52DE]/50 to-transparent" />
-          <h1 className="text-4xl font-semibold text-white tracking-tight mb-2">Lumen Fold</h1>
-          <p className="text-neutral-400 text-sm leading-relaxed">
-            Drop local files with a shared caption and accent. Items fold into layered glass with spring motion. Lands in storage and public_shares. Every share link unfurls a polished Discord card. Large drops gently warned about possible slowness, never refused. Human-crafted Apple-style pacing. All prior desks remain fully intact.
+          <div className="absolute -top-24 -left-24 w-72 h-72 bg-[#5AC8FA]/8 rounded-full blur-3xl pointer-events-none" />
+          <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Lumen Fold</p>
+          <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Soft horizontal fold.</h1>
+          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8 max-w-2xl">
+            Drop local files into a refined living fold. Files settle along a quiet horizon with gentle perspective and staggered Apple spring animations. Shared caption, living accent, per-item notes, soft size warnings only. Every link ships with polished Discord embeds.
           </p>
-        </motion.div>
 
-        <div
-          onDragOver={(e) => { e.preventDefault(); }}
-          onDrop={(e) => { e.preventDefault(); addFiles(e.dataTransfer.files); }}
-          onClick={() => inputRef.current?.click()}
-          className="glass rounded-3xl border-2 border-dashed border-white/10 hover:border-[#AF52DE]/40 transition-colors p-12 text-center cursor-pointer mb-6"
-        >
-          <p className="text-white/80 text-sm">Drop files or click to select</p>
-          <p className="text-neutral-500 text-xs mt-1">Soft size warnings only</p>
-          <input
-            ref={inputRef}
-            type="file"
-            multiple
-            className="hidden"
-            onChange={(e) => e.target.files && addFiles(e.target.files)}
-          />
-        </div>
-
-        <textarea
-          value={sharedNote}
-          onChange={(e) => setSharedNote(e.target.value)}
-          placeholder="Optional shared fold caption"
-          rows={2}
-          className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-5 focus:outline-none focus:border-[#AF52DE]/40 transition resize-none"
-        />
-
-        <div className="flex items-center gap-3 mb-6">
-          <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-full cursor-pointer border-0" />
-          <span className="text-[13px] text-neutral-500">Fold accent</span>
-        </div>
-
-        {warn && <p className="text-[13px] text-amber-300/80 mb-5">{warn}</p>}
-
-        <AnimatePresence>
-          {items.map((item, idx) => (
-            <motion.div
-              key={item.id}
-              layout
-              initial={{ opacity: 0, y: 16, rotateX: -12, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.94, rotateX: 8 }}
-              transition={{ type: 'spring', stiffness: 180, damping: 22, delay: idx * 0.03 }}
-              className="glass rounded-2xl p-4 flex flex-col gap-3 mb-3 border border-white/5 origin-top"
-              style={{ perspective: 800 }}
-            >
-              <div className="flex items-center gap-4">
-                {item.preview ? (
-                  <img src={item.preview} alt="" className="w-14 h-14 rounded-xl object-cover" />
-                ) : (
-                  <div className="w-14 h-14 rounded-xl bg-white/5 grid place-items-center text-[11px] text-neutral-500">file</div>
-                )}
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium truncate text-white">{item.file.name}</p>
-                  <p className="text-xs text-neutral-500">{(item.file.size / 1024 / 1024).toFixed(1)} MB · {item.status}</p>
-                  {item.link && (
-                    <button onClick={() => navigate('share', item.link!.split('/').pop() || '')} className="text-xs text-blue-400 truncate block mt-0.5 text-left">{item.link}</button>
-                  )}
-                  {item.error && <p className="text-xs text-red-400 mt-0.5">{item.error}</p>}
-                </div>
-                <button
-                  onClick={() => setItems((p) => p.filter((i) => i.id !== item.id))}
-                  className="text-xs text-neutral-500 hover:text-white px-2"
-                >
-                  remove
-                </button>
-              </div>
-              <input
-                value={item.note}
-                onChange={(e) => setItems((p) => p.map((i) => i.id === item.id ? { ...i, note: e.target.value } : i))}
-                placeholder="Optional note for this file"
-                className="w-full bg-black/20 border border-white/5 rounded-xl px-3 py-2 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-white/20"
-              />
-            </motion.div>
-          ))}
-        </AnimatePresence>
-
-        {items.length > 0 && (
-          <motion.button
-            whileTap={{ scale: 0.98 }}
-            onClick={publish}
-            disabled={busy}
-            className="w-full mt-6 py-3.5 rounded-full bg-[#AF52DE] text-white text-sm font-medium hover:bg-[#C07BFF] disabled:opacity-50 transition shadow-lg"
+          <div
+            onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('ring-2', 'ring-[#5AC8FA]/40'); }}
+            onDragLeave={(e) => e.currentTarget.classList.remove('ring-2', 'ring-[#5AC8FA]/40')}
+            onDrop={(e) => {
+              e.preventDefault();
+              e.currentTarget.classList.remove('ring-2', 'ring-[#5AC8FA]/40');
+              if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+            }}
+            onClick={() => inputRef.current?.click()}
+            className="border-2 border-dashed border-white/10 rounded-3xl p-12 text-center mb-7 cursor-pointer hover:border-[#5AC8FA]/30 transition bg-black/20"
           >
-            {busy ? 'folding…' : 'share to lumen fold'}
+            <p className="text-neutral-300 text-[15px]">Drop files along the fold</p>
+            <p className="text-neutral-500 text-sm mt-1">or click to choose</p>
+            <input
+              ref={inputRef}
+              type="file"
+              multiple
+              className="hidden"
+              onChange={(e) => e.target.files && addFiles(e.target.files)}
+            />
+          </div>
+
+          <textarea
+            value={sharedNote}
+            onChange={(e) => setSharedNote(e.target.value)}
+            placeholder="Optional shared caption for the fold"
+            rows={2}
+            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-5 focus:outline-none focus:border-[#5AC8FA]/40 transition resize-none"
+          />
+
+          <div className="flex items-center gap-3 mb-6">
+            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-full cursor-pointer border-0" />
+            <span className="text-[13px] text-neutral-500">Living accent</span>
+          </div>
+
+          {warn && <p className="text-[13px] text-amber-300/80 mb-5">{warn}</p>}
+
+          <div className="overflow-x-auto pb-4 -mx-2 px-2">
+            <div className="flex gap-4 min-w-max">
+              <AnimatePresence>
+                {items.map((item, idx) => (
+                  <motion.div
+                    key={item.id}
+                    layout
+                    initial={{ opacity: 0, x: 40, rotateY: -12, scale: 0.92 }}
+                    animate={{ opacity: 1, x: 0, rotateY: 0, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.9, x: -20 }}
+                    transition={{ type: 'spring', stiffness: 160, damping: 20, delay: idx * 0.04 }}
+                    style={{ perspective: 800 }}
+                    className="glass rounded-2xl p-4 w-64 flex-shrink-0 border border-white/5"
+                  >
+                    <div className="flex items-start gap-3 mb-3">
+                      {item.preview ? (
+                        <img src={item.preview} alt="" className="w-12 h-12 rounded-xl object-cover" />
+                      ) : (
+                        <div className="w-12 h-12 rounded-xl bg-white/5 grid place-items-center text-[10px] text-neutral-500">file</div>
+                      )}
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-medium truncate text-white">{item.file.name}</p>
+                        <p className="text-xs text-neutral-500">{(item.file.size / 1024 / 1024).toFixed(1)} MB · {item.status}</p>
+                      </div>
+                    </div>
+                    <input
+                      value={item.note}
+                      onChange={(e) => setItems((p) => p.map((i) => i.id === item.id ? { ...i, note: e.target.value } : i))}
+                      placeholder="Note"
+                      className="w-full bg-black/20 border border-white/5 rounded-xl px-3 py-2 text-xs text-white placeholder:text-neutral-600 focus:outline-none focus:border-white/20 mb-3"
+                    />
+                    {item.link && (
+                      <button onClick={() => navigate('share', item.link!.split('/').pop() || '')} className="text-xs text-[#5AC8FA] truncate block text-left">{item.link}</button>
+                    )}
+                    {item.error && <p className="text-xs text-red-400">{item.error}</p>}
+                    <button
+                      onClick={() => setItems((p) => p.filter((i) => i.id !== item.id))}
+                      className="text-xs text-neutral-500 hover:text-white mt-2"
+                    >
+                      remove
+                    </button>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </div>
+          </div>
+
+          <motion.button
+            whileTap={{ scale: 0.985 }}
+            whileHover={{ scale: 1.005 }}
+            onClick={publish}
+            disabled={busy || !items.length}
+            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl mt-6"
+            style={{ background: accent }}
+          >
+            {busy ? 'Folding…' : items.length ? `Fold ${items.length} file${items.length === 1 ? '' : 's'}` : 'Drop a file first'}
           </motion.button>
-        )}
+        </motion.div>
       </div>
     </div>
   );

@@ -26,6 +26,12 @@ export default function Navbar() {
             Core Vault
           </button>
           <button
+            onClick={() => navigate('applesilkribbon')}
+            className="px-3 py-1.5 rounded-full bg-[#AF52DE] text-white hover:bg-[#AF52DE]/90 transition whitespace-nowrap font-medium"
+          >
+            Silk Ribbon
+          </button>
+          <button
             onClick={() => navigate('lumenshelf')}
             className="px-3 py-1.5 rounded-full bg-[#5AC8FA] text-black hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
           >

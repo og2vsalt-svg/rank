@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&')
-    .replace(/</g, '<')
-    .replace(/>/g, '>')
-    .replace(/"/g, '"')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 }
 
@@ -52,26 +52,10 @@ export default async function handler(req, res) {
       title = 'Shared drop — rankvault';
       description = 'A quiet file share from rankvault. Soft size warnings only. Polished Discord embed.';
     }
-  } else if (path.includes('lumenharbordesk')) {
-    title = 'Lumen Harbor Desk — rankvault';
-    description = 'Refined central harbor for local file drops. Shared caption, living accent, staggered Apple springs, Discord-ready links that publish to the public database. Soft size warnings only — never hard limits. Human-crafted.';
+  } else if (path.includes('corevault')) {
+    title = 'Core Vault — rankvault';
+    description = 'Central refined vault for local file drops. Shared title, living accent, staggered Apple spring animations, soft size warnings only, Discord-ready links that upload to the public database.';
     theme = '#0A84FF';
-  } else if (path.includes('silkwhispercascade')) {
-    title = 'Silk Whisper Cascade — rankvault';
-    description = 'Files settle in a quiet staggered cascade of alternating whispers. Shared title, living accent, per-item notes, Apple spring animations, live Discord-ready links. Soft size warnings only — never hard limits. Human-crafted.';
-    theme = '#AF52DE';
-  } else if (path.includes('silkmeridian')) {
-    title = 'Silk Meridian — rankvault';
-    description = 'Files along a quiet vertical line. Alternating branches, shared title, living accent, staggered Apple springs, live Discord-ready links. Soft size warnings only — never hard limits. Human-crafted.';
-    theme = '#5AC8FA';
-  } else if (path.includes('quietechoesdesk')) {
-    title = 'Quiet Echoes Desk — rankvault';
-    description = 'Compose multiple quiet echoes. Shared title, living accent, staggered Apple springs, each published as a Discord-ready share. Soft notes only. Human-crafted.';
-    theme = '#AF52DE';
-  } else if (path.includes('silkcanopy')) {
-    title = 'Silk Canopy — rankvault';
-    description = 'Cascading multi-file canopy with living accent glow. Shared title, per-item notes, staggered Apple springs, live Discord-ready links. Soft size warnings only — never hard limits. Human-crafted.';
-    theme = '#5AC8FA';
   }
 
   const safeTitle = esc(title);

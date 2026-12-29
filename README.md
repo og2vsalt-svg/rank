@@ -6,6 +6,8 @@ Every share link ships with polished Discord embeds.
 
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
+- **Core Vault**: refined central desk for local file drops. Shared title, living accent, staggered Apple spring animations, soft size warnings only, Discord-ready links that upload to the public database — distinct quiet core arrangement with recent shares.
+
 ## New this round
 - **Lumen Ribbon Desk**: drop local files into a soft undulating ribbon that gently waves with staggered Apple spring animations. Shared title, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct flowing ribbon arrangement.
 - **Lumen Veil Desk**: files settle into a soft flowing veil curtain with gentle drift and staggered Apple spring animations. Shared title, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct cascading veil arrangement.

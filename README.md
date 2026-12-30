@@ -6,6 +6,8 @@ Every share link ships with polished Discord embeds.
 
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
+- **Apple Lumen Harbor**: drop local files onto refined docks with staggered Apple spring lifts and living accent. Shared caption, optional notes, soft size warnings only — never hard limits. Polished Discord embeds on every link. Distinct harbor arrangement, human-crafted.
+
 - **Quiet Solstice Loom**: drop local files onto a quiet radial solstice loom. Each file becomes a soft radial thread with gentle rotational Apple spring lifts. Shared caption, living accent, per-item notes, soft size warnings only — never hard limits. Polished Discord embeds on every link. Distinct radial loom arrangement, human-crafted.
 
 - **Apple Lumen Atelier**: compose a quiet collection of local files with a shared title and living accent. Each piece carries an optional note. Soft size warnings only, Discord-ready links that upload to the public database — distinct atelier arrangement with staggered Apple spring lifts.
@@ -39,6 +41,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - **Core Vault**: refined central desk for local file drops. Shared title, living accent, staggered Apple spring animations, soft size warnings only, Discord-ready links that upload to the public database — distinct quiet core arrangement with recent shares.
 
 ## New this round
+- **Apple Lumen Harbor**: refined dockside file drops with staggered Apple spring lifts, shared caption, living accent, soft size warnings only, Discord embeds on every link. Distinct harbor arrangement.
 - **Quiet Solstice Loom**: radial file drops with rotational Apple spring lifts, shared caption, living accent, per-item notes, soft size warnings only, Discord embeds on every link. Distinct loom arrangement.
 - **Apple Lumen Atelier**: compose collections of local files under a shared title and living accent. Optional per-piece notes. Soft size warnings only. Discord embeds on every link. Sleek Apple spring animations.
 - **Apple Lumen Desk**: quiet Apple-style lumen desk with staggered spring lifts for local file drops. Shared caption, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct human-crafted arrangement.
@@ -63,6 +66,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - Apple-inspired animations and frosted glass UI
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features.
+- Apple Lumen Harbor for refined dockside arrangements.
 - Quiet Solstice Loom for radial thread arrangements.
 - Apple Glow Fold for refined fold arrangements with perspective.
 - Quiet Note Weave for long-form notes with optional attachments.

@@ -6,6 +6,8 @@ Every share link ships with polished Discord embeds.
 
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
+- **Lumen Zenith**: drop local files onto a refined apex desk. Each file rises with staggered Apple spring lifts and living accent. Shared caption, soft size warnings only — never hard limits. Polished Discord embeds on every link. Distinct zenith arrangement, human-crafted.
+
 - **Lumen Stream**: flowing stream of recent public shares with staggered Apple spring lifts. Drop local files to join the current with optional caption and living accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Distinct stream arrangement, human-crafted.
 
 - **Lumen River**: recent public shares drift in a horizontal flowing river with staggered Apple spring lifts. Drop local files into a living central zone with optional caption and accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Distinct river arrangement, human-crafted.
@@ -47,6 +49,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - **Core Vault**: refined central desk for local file drops. Shared title, living accent, staggered Apple spring animations, soft size warnings only, Discord-ready links that upload to the public database — distinct quiet core arrangement with recent shares.
 
 ## New this round
+- **Lumen Zenith**: apex desk for local file drops with staggered Apple spring lifts, shared caption, living accent, soft size warnings only, Discord-ready links that upload to the public database — distinct zenith arrangement, human-crafted.
 - **Lumen Stream**: flowing stream of recent public shares. Drop local files to join with optional caption and living accent. Soft size warnings only. Discord embeds on every link. Distinct stream arrangement with staggered Apple springs.
 - **Lumen River**: horizontal flowing river of recent public shares with staggered Apple spring lifts. Living central drop zone for local files. Optional caption and living accent. Soft size warnings only. Discord embeds on every link. Distinct river arrangement.
 - **Lumen Canvas**: floating canvas for local file drops with staggered Apple spring lifts, shared caption, living accent, soft size warnings only, Discord embeds on every link. Distinct floating arrangement.
@@ -75,6 +78,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - Apple-inspired animations and frosted glass UI
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features.
+- Lumen Zenith for apex desk arrangements.
 - Lumen Stream for flowing recent share arrangements.
 - Lumen River for flowing horizontal river arrangements of recent shares.
 - Lumen Canvas for floating canvas arrangements.

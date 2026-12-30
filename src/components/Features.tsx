@@ -3,6 +3,16 @@ import { useRouter } from './Router';
 
 const features = [
   {
+    title: 'Aether Tide',
+    desc: 'Drop local files into a soft flowing aether tide with gentle wave drifts and staggered Apple springs. Living accent, shared caption, per-item notes, Discord-ready links that publish to the public database. Soft size warnings only — distinct flowing tide arrangement.',
+    route: 'aethertide',
+  },
+  {
+    title: 'Aether Journal',
+    desc: 'Write journal entries with optional local file attachments. Publishes the note and attachments separately to the public database. Shared title, living accent, soft size warnings only, Discord-ready links — distinct note + attachment arrangement.',
+    route: 'aetherjournal',
+  },
+  {
     title: 'Quiet Silk Weave',
     desc: 'Drop local files into a soft flowing weave of staggered threads with side-to-side Apple springs and gentle depth. Living accent, shared caption, per-item notes, Discord-ready links that publish to the public database. Soft size warnings only — distinct woven arrangement.',
     route: 'quietsilkweave',

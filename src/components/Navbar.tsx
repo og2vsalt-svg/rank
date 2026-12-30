@@ -26,8 +26,14 @@ export default function Navbar() {
             Lumen Orchard
           </button>
           <button
-            onClick={() => navigate('corevault')}
+            onClick={() => navigate('applelumendesk')}
             className="px-3 py-1.5 rounded-full bg-[#0A84FF] text-white hover:bg-[#0A84FF]/90 transition whitespace-nowrap font-medium"
+          >
+            Apple Lumen Desk
+          </button>
+          <button
+            onClick={() => navigate('corevault')}
+            className="px-3 py-1.5 rounded-full bg-[#0A84FF]/80 text-white hover:bg-[#0A84FF]/90 transition whitespace-nowrap font-medium"
           >
             Core Vault
           </button>

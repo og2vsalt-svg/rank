@@ -3,6 +3,11 @@ import { useRouter } from './Router';
 
 const features = [
   {
+    title: 'Lumen Atlas',
+    desc: 'Recent public shares float as soft pins across a quiet atlas. Drop local files into the living center to publish them into the map. Living accent, shared caption, per-item notes, staggered Apple springs, Discord-ready links that publish to the public database. Soft size warnings only — distinct floating atlas arrangement.',
+    route: 'lumenatlas',
+  },
+  {
     title: 'Aether Tide',
     desc: 'Drop local files into a soft flowing aether tide with gentle wave drifts and staggered Apple springs. Living accent, shared caption, per-item notes, Discord-ready links that publish to the public database. Soft size warnings only — distinct flowing tide arrangement.',
     route: 'aethertide',

@@ -80,6 +80,12 @@ export default function Navbar() {
             Prism
           </button>
           <button
+            onClick={() => navigate('lumenpostcard')}
+            className="px-3 py-1.5 rounded-full bg-[#FF9F0A] text-black hover:bg-[#FF9F0A]/90 transition whitespace-nowrap font-medium"
+          >
+            Postcard
+          </button>
+          <button
             onClick={() => navigate('share')}
             className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
           >

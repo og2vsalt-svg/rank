@@ -23,6 +23,14 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('lumenquietdrop')}
+            className="px-8 py-3.5 bg-[#0A84FF] text-white rounded-full text-sm font-medium"
+          >
+            Lumen Quiet Drop
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate('lumenatlas')}
             className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
           >
@@ -40,7 +48,7 @@ export default function Hero() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate('applelumenharbor')}
-            className="px-8 py-3.5 bg-[#0A84FF] text-white rounded-full text-sm font-medium"
+            className="px-8 py-3.5 bg-[#0A84FF]/90 text-white rounded-full text-sm font-medium"
           >
             Lumen Harbor
           </motion.button>
@@ -80,7 +88,7 @@ export default function Hero() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate('applelumendesk')}
-            className="px-8 py-3.5 bg-[#0A84FF] text-white rounded-full text-sm font-medium"
+            className="px-8 py-3.5 bg-[#0A84FF]/80 text-white rounded-full text-sm font-medium"
           >
             Apple Lumen Desk
           </motion.button>
@@ -104,7 +112,7 @@ export default function Hero() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate('corevault')}
-            className="px-8 py-3.5 bg-[#0A84FF]/80 text-white rounded-full text-sm font-medium"
+            className="px-8 py-3.5 bg-[#0A84FF]/70 text-white rounded-full text-sm font-medium"
           >
             Core Vault
           </motion.button>

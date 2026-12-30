@@ -6,6 +6,8 @@ Every share link ships with polished Discord embeds.
 
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
+- **Lumen Quiet Drop**: refined central vault for local file drops. Multiple files, shared caption, living accent, staggered Apple spring lifts. Soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct quiet drop arrangement, human-crafted.
+
 - **Lumen Cascade**: drop local files into a soft cascading waterfall. Cards fall with staggered Apple spring lifts and gentle sequential drift. Shared caption, living accent, per-item notes, soft size warnings only — never hard limits. Polished Discord embeds on every link that upload to the public database. Distinct cascade arrangement, human-crafted.
 
 - **Lumen Nebula**: drop local files into a quiet nebula cloud. Cards float with gentle random drifts and staggered Apple spring lifts. Shared caption, living accent, per-item notes, soft size warnings only — never hard limits. Polished Discord embeds on every link that upload to the public database. Distinct nebula arrangement, human-crafted.
@@ -23,8 +25,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - **Lumen Prism**: drop local files into a quiet vertical cascade of prism layers with staggered Apple spring lifts and gentle rotational drift. Shared caption, living accent, per-item notes, soft size warnings only — never hard limits. Polished Discord embeds on every link. Distinct cascading prism arrangement, human-crafted.
 
 ## New this round
-- **Lumen Cascade**: enhanced with soft cascading waterfall of staggered Apple spring lifts and sequential drift. Shared caption, living accent, per-item notes, soft size warnings only — never hard limits. Polished Discord embeds on every link that upload to the public database. Distinct cascade arrangement, human-crafted.
-- **Lumen Nebula**: drop local files into a quiet nebula cloud. Cards float with gentle random drifts and staggered Apple spring lifts. Shared caption, living accent, per-item notes, soft size warnings only — never hard limits. Polished Discord embeds on every link that upload to the public database. Distinct nebula arrangement, human-crafted.
+- **Lumen Quiet Drop**: refined central file host. Drop local files into a quiet zone with staggered Apple spring lifts. Shared caption, living accent, soft size warnings only — never hard limits. Polished Discord embeds on every link that upload to the public database. Distinct quiet drop arrangement, human-crafted.
 
 ## Features
 - Local vault with IndexedDB
@@ -32,6 +33,6 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - Apple-inspired animations and frosted glass UI
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features.
-- Lumen Cascade for cascading waterfall arrangements of local file drops.
+- Lumen Quiet Drop for central refined file hosting.
 
 Deployed on Vercel. Human-crafted. Continuous feature addition with sleek Apple-style animations.

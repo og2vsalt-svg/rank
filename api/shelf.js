@@ -60,6 +60,10 @@ export default async function handler(req, res) {
     title = 'Lumen Gallery — rankvault';
     description = 'Recent image shares cascade in a quiet masonry of light with staggered Apple spring animations. Drop local images. Soft size warnings only. Discord-ready links that upload to the public database.';
     theme = '#5AC8FA';
+  } else if (path.includes('lumenriver')) {
+    title = 'Lumen River — rankvault';
+    description = 'Recent shares drift in a horizontal flowing river with staggered Apple spring lifts. Drop local files into a living center. Soft size warnings only. Discord-ready links that upload to the public database.';
+    theme = '#0A84FF';
   }
 
   const safeTitle = esc(title);

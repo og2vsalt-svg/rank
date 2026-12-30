@@ -6,6 +6,8 @@ Every share link ships with polished Discord embeds.
 
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
+- **Quiet Silk Weave**: drop local files into a soft flowing weave of staggered threads with gentle side-to-side Apple springs. Shared caption, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct woven arrangement.
+
 - **Apple Silk Ribbon**: drop local files into a soft flowing ribbon of cards with staggered Apple springs and gentle depth. Shared caption, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct ribbon arrangement.
 
 - **Lumen Shelf**: drop local files onto soft vertical shelves with gentle depth and staggered Apple spring lifts. Shared caption, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct shelf arrangement.
@@ -23,6 +25,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - **Core Vault**: refined central desk for local file drops. Shared title, living accent, staggered Apple spring animations, soft size warnings only, Discord-ready links that upload to the public database — distinct quiet core arrangement with recent shares.
 
 ## New this round
+- **Quiet Silk Weave**: soft flowing weave of staggered threads with side-to-side Apple springs and gentle depth. Soft size warnings only. Discord embeds on every link.
 - **Apple Silk Ribbon**: soft flowing ribbon of drops with staggered Apple springs and gentle depth. Soft size warnings only. Discord embeds on every link.
 - **Quiet Journal**: write long-form notes with optional local file attachments. Publishes the entry as a text share and attachments separately to the public database. Shared title, living accent, soft size warnings only, Discord-ready links — distinct note + attachment arrangement with sleek Apple spring animations.
 - **Lumen Orbit**: living constellation of recent shares with central drop zone. Soft size warnings only. Discord embeds on every link.
@@ -40,6 +43,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - Apple-inspired animations and frosted glass UI
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features.
+- Quiet Silk Weave for flowing threaded arrangements.
 - Quiet Journal for notes with optional attachments.
 - Lumen Shelf for soft vertical file arrangements.
 - Apple Silk Ribbon for flowing card ribbons.

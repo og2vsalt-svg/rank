@@ -26,8 +26,10 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 
 - **Lumen Prism**: drop local files into a quiet vertical cascade of prism layers with staggered Apple spring lifts and gentle rotational drift. Shared caption, living accent, per-item notes, soft size warnings only — never hard limits. Polished Discord embeds on every link. Distinct cascading prism arrangement, human-crafted.
 
+- **Lumen Meadow**: drop local files into a soft meadow grid. Cards bloom with staggered Apple spring lifts and gentle rises. Shared caption, living accent, per-item notes, soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct meadow arrangement, human-crafted.
+
 ## New this round
-- **Lumen Quiet Harbor**: refined floating harbor dock. Drop local files with gentle drifts and staggered Apple spring lifts. Shared caption, living accent, soft size warnings only — never hard limits. Polished Discord embeds on every link that upload to the public database. Distinct harbor arrangement, human-crafted.
+- **Lumen Meadow**: soft meadow grid for local file drops. Cards bloom with staggered Apple spring lifts. Shared caption, living accent, per-item notes, soft size warnings only — never hard limits. Polished Discord embeds on every link that upload to the public database. Distinct meadow arrangement, human-crafted.
 
 ## Features
 - Local vault with IndexedDB

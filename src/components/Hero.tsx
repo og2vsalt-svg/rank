@@ -23,6 +23,14 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('quietnoteweave')}
+            className="px-8 py-3.5 bg-[#AF52DE] text-white rounded-full text-sm font-medium"
+          >
+            Note Weave
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate('lumenorchard')}
             className="px-8 py-3.5 bg-[#FF9500] text-black rounded-full text-sm font-medium"
           >
@@ -48,7 +56,7 @@ export default function Hero() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate('aetherjournal')}
-            className="px-8 py-3.5 bg-[#AF52DE] text-white rounded-full text-sm font-medium"
+            className="px-8 py-3.5 bg-[#AF52DE]/90 text-white rounded-full text-sm font-medium"
           >
             Aether Journal
           </motion.button>

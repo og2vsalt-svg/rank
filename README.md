@@ -6,6 +6,8 @@ Every share link ships with polished Discord embeds.
 
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
+- **Lumen Aurora**: drop local files into a quiet horizontal aurora. Cards flow side-by-side with staggered Apple spring lifts and soft vertical drift. Shared caption, living accent, per-item notes, soft size warnings only — never hard limits. Polished Discord embeds on every link that upload to the public database. Distinct aurora arrangement, human-crafted.
+
 - **Lumen Mosaic**: compose a living visual collage from local image drops. Each piece lifts with staggered Apple spring animations in a quiet grid. Shared collection title, living accent, soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct mosaic collage arrangement, human-crafted.
 
 - **Lumen Timeline**: recent public shares flow down a quiet chronological timeline. Drop local files into the living current to publish them with optional caption, living accent, and per-item notes. Soft size warnings only — never hard limits. Polished Discord embeds on every link that upload to the public database. Distinct timeline arrangement with staggered Apple spring lifts and living markers, human-crafted.
@@ -61,6 +63,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - **Core Vault**: refined central desk for local file drops. Shared title, living accent, staggered Apple spring animations, soft size warnings only, Discord-ready links that upload to the public database — distinct quiet core arrangement with recent shares.
 
 ## New this round
+- **Lumen Aurora**: drop local files into a quiet horizontal aurora. Cards flow side-by-side with staggered Apple spring lifts and soft vertical drift. Shared caption, living accent, per-item notes, soft size warnings only — never hard limits. Polished Discord embeds on every link that upload to the public database. Distinct aurora arrangement, human-crafted.
 - **Lumen Mosaic**: compose a living visual collage from local image drops. Each piece lifts with staggered Apple spring animations in a quiet grid. Shared collection title, living accent, soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct mosaic collage arrangement, human-crafted.
 - **Lumen Timeline**: enhanced with full chronological view of recent public shares plus refined drop zone for publishing local files. Soft size warnings only. Discord embeds on every link. Distinct timeline arrangement with staggered Apple spring lifts and living markers.
 - **Lumen Library**: enhanced with searchable filters and a refined drop zone for publishing local files. Soft size warnings only. Discord embeds on every link. Distinct library arrangement with staggered Apple spring lifts.
@@ -96,6 +99,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - Apple-inspired animations and frosted glass UI
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features.
+- Lumen Aurora for horizontal flowing aurora arrangements of local file drops.
 - Lumen Mosaic for living visual collage compositions from local images.
 - Lumen Timeline for chronological view of recent public shares with drop publishing.
 - Lumen Library for searchable catalogue with drop publishing.

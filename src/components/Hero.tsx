@@ -23,6 +23,22 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('aethertide')}
+            className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
+          >
+            Aether Tide
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('aetherjournal')}
+            className="px-8 py-3.5 bg-[#AF52DE] text-white rounded-full text-sm font-medium"
+          >
+            Aether Journal
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate('corevault')}
             className="px-8 py-3.5 bg-[#0A84FF] text-white rounded-full text-sm font-medium"
           >
@@ -32,7 +48,7 @@ export default function Hero() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate('applesilkribbon')}
-            className="px-8 py-3.5 bg-[#AF52DE] text-white rounded-full text-sm font-medium"
+            className="px-8 py-3.5 bg-[#AF52DE]/80 text-white rounded-full text-sm font-medium"
           >
             Silk Ribbon
           </motion.button>
@@ -48,7 +64,7 @@ export default function Hero() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate('quiethorizon')}
-            className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
+            className="px-8 py-3.5 bg-[#5AC8FA]/80 text-black rounded-full text-sm font-medium"
           >
             Quiet Horizon
           </motion.button>
@@ -56,7 +72,7 @@ export default function Hero() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate('lumenfold')}
-            className="px-8 py-3.5 bg-[#5AC8FA]/80 text-white rounded-full text-sm font-medium"
+            className="px-8 py-3.5 bg-[#5AC8FA]/60 text-white rounded-full text-sm font-medium"
           >
             Lumen Fold
           </motion.button>

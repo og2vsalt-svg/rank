@@ -1,177 +1,207 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from './Navbar';
-import { publishLocalFile } from '../lib/cloudShare';
+import { publishLocalFile, shareUrls, listPublicShares, type CloudMeta } from '../lib/cloudShare';
+import { useRouter } from './Router';
+
+type Item = {
+  file: File;
+  preview?: string;
+  id: string;
+  status: 'queued' | 'uploading' | 'done' | 'error';
+  link?: string;
+  error?: string;
+  note: string;
+};
 
 export default function LumenAtlasPage() {
-  const [files, setFiles] = useState<File[]>([]);
-  const [previews, setPreviews] = useState<(string | null)[]>([]);
-  const [notes, setNotes] = useState<string[]>([]);
+  const { navigate } = useRouter();
+  const [items, setItems] = useState<Item[]>([]);
   const [sharedNote, setSharedNote] = useState('');
-  const [accent, setAccent] = useState('#64D2FF');
+  const [accent, setAccent] = useState('#5AC8FA');
   const [busy, setBusy] = useState(false);
-  const [warns, setWarns] = useState<(string | null)[]>([]);
-  const [results, setResults] = useState<{ link?: string; error?: string; name: string }[]>([]);
+  const [warn, setWarn] = useState<string | null>(null);
+  const [recent, setRecent] = useState<CloudMeta[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const selectFiles = useCallback((list: FileList | File[]) => {
+  useEffect(() => {
+    listPublicShares(12).then(setRecent).catch(() => setRecent([]));
+  }, []);
+
+  const addFiles = useCallback((list: FileList | File[]) => {
     const arr = Array.from(list);
-    setFiles(arr);
-    setResults([]);
-    setNotes(arr.map(() => ''));
-    const newWarns = arr.map(f => f.size > 40_000_000 ? 'Large file — may feel slower. No hard limits.' : null);
-    setWarns(newWarns);
-    previews.forEach(p => p && URL.revokeObjectURL(p));
-    const newPreviews = arr.map(f => f.type.startsWith('image/') ? URL.createObjectURL(f) : null);
-    setPreviews(newPreviews);
-  }, [previews]);
+    const total = arr.reduce((s, f) => s + f.size, 0);
+    setWarn(total > 48_000_000 ? 'Large batch — may feel slower while mapping. No hard limits.' : null);
+    const next: Item[] = arr.map((file) => ({
+      file,
+      id: Math.random().toString(36).slice(2, 10),
+      status: 'queued',
+      note: '',
+      preview: file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined,
+    }));
+    setItems((p) => [...p, ...next]);
+  }, []);
 
-  const onDrop = useCallback((e: React.DragEvent) => {
-    e.preventDefault();
-    if (e.dataTransfer.files.length) selectFiles(e.dataTransfer.files);
-  }, [selectFiles]);
-
-  const updateNote = (i: number, v: string) => {
-    setNotes(prev => {
-      const next = [...prev];
-      next[i] = v;
-      return next;
-    });
-  };
-
-  const publishAll = async () => {
-    if (!files.length || busy) return;
+  const publish = async () => {
+    if (!items.length || busy) return;
     setBusy(true);
-    setResults([]);
-    const outs: { link?: string; error?: string; name: string }[] = [];
-    for (let i = 0; i < files.length; i++) {
-      const file = files[i];
+    for (const item of items) {
+      if (item.status === 'done') continue;
+      setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'uploading' } : i));
       try {
-        const caption = [sharedNote.trim(), notes[i]?.trim()].filter(Boolean).join(' · ') || file.name;
-        const res = await publishLocalFile(file, {
+        const caption = [sharedNote.trim(), item.note.trim()].filter(Boolean).join(' · ') || item.file.name;
+        const res = await publishLocalFile(item.file, {
           caption,
           color: accent,
-          cardTitle: file.name,
-          meta: { desk: 'lumenatlas', shared: sharedNote.trim() || null, itemNote: notes[i]?.trim() || null },
+          cardTitle: item.file.name,
+          meta: { desk: 'lumenatlas', sharedNote: sharedNote.trim() || null },
         });
-        outs.push({ link: res.embed, error: res.error, name: file.name });
+        const link = res.ok && res.id ? shareUrls(res.id).app : undefined;
+        setItems((p) => p.map((i) =>
+          i.id === item.id
+            ? { ...i, status: res.ok ? 'done' : 'error', link, error: res.error }
+            : i
+        ));
       } catch (e: any) {
-        outs.push({ error: e.message, name: file.name });
+        setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'error', error: e.message } : i));
       }
     }
-    setResults(outs);
     setBusy(false);
+    listPublicShares(12).then(setRecent).catch(() => {});
   };
 
   return (
     <div className="mesh min-h-screen">
       <Navbar />
-      <div className="pt-28 pb-24 px-5 max-w-2xl mx-auto">
+      <div className="pt-28 pb-24 px-5 max-w-5xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 36 }}
+          initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 80, damping: 18 }}
-          className="glass rounded-[40px] p-8 md:p-12 relative overflow-hidden"
+          transition={{ type: 'spring', stiffness: 85, damping: 20 }}
+          className="glass rounded-[42px] p-8 md:p-12 border border-white/5 relative overflow-hidden"
         >
-          <div className="absolute -top-24 -left-24 w-72 h-72 rounded-full blur-[110px] opacity-25 pointer-events-none" style={{ background: accent }} />
-          <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>LumenAtlas</p>
-          <h1 className="text-4xl font-semibold tracking-tight mb-3">Files settle into a quiet atlas.</h1>
+          <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#5AC8FA]/8 rounded-full blur-3xl pointer-events-none" />
+          <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Lumen Atlas</p>
+          <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Quiet map of shares.</h1>
           <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
-            Drop several files. They arrange as luminous points with shared caption and per-item notes. Soft glows, live previews, Apple-style springs on frosted glass. Soft size warnings only. Every share link carries a polished Discord embed.
+            Recent public shares float as soft pins across a quiet atlas. Drop local files into the living center to publish them into the map. Shared caption, living accent, per-item notes, soft size warnings only — never hard limits. Polished Discord embeds on every link that upload to the public database.
           </p>
 
-          <motion.div
-            onDragOver={(e) => { e.preventDefault(); }}
-            onDrop={onDrop}
+          <div
+            onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('ring-2', 'ring-[#5AC8FA]/30'); }}
+            onDragLeave={(e) => e.currentTarget.classList.remove('ring-2', 'ring-[#5AC8FA]/30')}
+            onDrop={(e) => {
+              e.preventDefault();
+              e.currentTarget.classList.remove('ring-2', 'ring-[#5AC8FA]/30');
+              if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+            }}
             onClick={() => inputRef.current?.click()}
-            whileHover={{ scale: 1.005 }}
-            whileTap={{ scale: 0.995 }}
-            className="border-2 border-dashed border-white/15 rounded-3xl p-10 text-center mb-7 cursor-pointer hover:border-white/25 transition bg-black/20 relative"
+            className="border-2 border-dashed border-white/10 rounded-3xl p-12 text-center mb-7 cursor-pointer hover:border-[#5AC8FA]/30 transition bg-black/20"
           >
-            {files.length === 0 ? (
-              <div className="text-neutral-400">
-                <p className="text-[15px]">Drop files into the atlas</p>
-                <p className="text-sm mt-1 text-neutral-500">or click to choose several</p>
-              </div>
-            ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                {files.map((f, i) => (
-                  <motion.div
-                    key={f.name + i}
-                    initial={{ opacity: 0, scale: 0.92, y: 12 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    transition={{ type: 'spring', stiffness: 140, damping: 15, delay: i * 0.05 }}
-                    className="relative rounded-2xl overflow-hidden bg-black/30 p-3 border border-white/5"
-                  >
-                    {previews[i] ? (
-                      <img src={previews[i]!} alt="" className="w-full h-24 object-cover rounded-xl mb-2" />
-                    ) : (
-                      <div className="h-24 flex items-center justify-center text-neutral-500 text-xs">file</div>
-                    )}
-                    <p className="text-xs truncate text-neutral-300">{f.name}</p>
-                    <p className="text-[10px] text-neutral-500">{(f.size / 1024 / 1024).toFixed(1)} MB</p>
-                    {warns[i] && <p className="text-[10px] text-amber-300/70 mt-1">{warns[i]}</p>}
-                    <input
-                      value={notes[i] || ''}
-                      onChange={(e) => updateNote(i, e.target.value)}
-                      placeholder="note"
-                      className="mt-2 w-full bg-black/40 border border-white/10 rounded-lg px-2 py-1 text-[11px] text-white placeholder:text-neutral-600 focus:outline-none"
-                      onClick={(e) => e.stopPropagation()}
-                    />
-                    <div className="absolute inset-0 pointer-events-none rounded-2xl" style={{ boxShadow: `inset 0 0 18px ${accent}18` }} />
-                  </motion.div>
-                ))}
-              </div>
-            )}
+            <p className="text-neutral-300 text-[15px]">Drop files into the atlas</p>
+            <p className="text-neutral-500 text-sm mt-1">or click to choose</p>
             <input
               ref={inputRef}
               type="file"
               multiple
               className="hidden"
-              onChange={(e) => e.target.files && selectFiles(e.target.files)}
+              onChange={(e) => e.target.files && addFiles(e.target.files)}
             />
-          </motion.div>
+          </div>
 
           <textarea
             value={sharedNote}
             onChange={(e) => setSharedNote(e.target.value)}
-            placeholder="Shared atlas note (optional)"
-            rows={3}
-            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-5 focus:outline-none focus:border-white/30 transition resize-none"
+            placeholder="Optional shared caption"
+            rows={2}
+            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-5 focus:outline-none focus:border-[#5AC8FA]/40 transition resize-none"
           />
 
           <div className="flex items-center gap-3 mb-6">
             <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-full cursor-pointer border-0" />
-            <span className="text-[13px] text-neutral-500">Accent glow for embeds and atlas</span>
+            <span className="text-[13px] text-neutral-500">Accent</span>
           </div>
 
-          <AnimatePresence>
-            {results.length > 0 && (
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="space-y-2 mb-4"
-              >
-                {results.map((r, i) => (
-                  <div key={i} className="glass rounded-2xl p-3 text-sm">
-                    <p className="text-neutral-300 truncate">{r.name}</p>
-                    {r.link && <a href={r.link} target="_blank" rel="noreferrer" className="text-blue-400 break-all text-xs">{r.link}</a>}
-                    {r.error && <p className="text-red-400 text-xs">{r.error}</p>}
+          {warn && <p className="text-[13px] text-amber-300/80 mb-5">{warn}</p>}
+
+          <div className="relative min-h-[280px] mb-8">
+            <AnimatePresence>
+              {items.map((item, idx) => (
+                <motion.div
+                  key={item.id}
+                  layout
+                  initial={{ opacity: 0, scale: 0.85, y: 20 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ type: 'spring', stiffness: 160, damping: 20, delay: idx * 0.06 }}
+                  className="glass rounded-2xl p-4 absolute border border-white/5"
+                  style={{
+                    left: `${15 + (idx % 4) * 22}%`,
+                    top: `${10 + Math.floor(idx / 4) * 28}%`,
+                  }}
+                >
+                  <div className="flex items-center gap-3 mb-2">
+                    {item.preview ? (
+                      <img src={item.preview} alt="" className="w-10 h-10 rounded-lg object-cover" />
+                    ) : (
+                      <div className="w-10 h-10 rounded-lg bg-white/5 grid place-items-center text-[10px] text-neutral-500">file</div>
+                    )}
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium truncate text-white">{item.file.name}</p>
+                      <p className="text-xs text-neutral-500">{(item.file.size / 1024 / 1024).toFixed(1)} MB · {item.status}</p>
+                    </div>
                   </div>
+                  <input
+                    value={item.note}
+                    onChange={(e) => setItems((p) => p.map((i) => i.id === item.id ? { ...i, note: e.target.value } : i))}
+                    placeholder="Note"
+                    className="w-full bg-black/20 border border-white/5 rounded-xl px-3 py-1.5 text-xs text-white placeholder:text-neutral-600 focus:outline-none focus:border-white/20"
+                  />
+                  {item.link && (
+                    <button onClick={() => navigate('share', item.link!.split('/').pop() || '')} className="text-xs text-blue-400 truncate block text-left mt-1">{item.link}</button>
+                  )}
+                  {item.error && <p className="text-xs text-red-400 mt-1">{item.error}</p>}
+                  <button
+                    onClick={() => setItems((p) => p.filter((i) => i.id !== item.id))}
+                    className="text-xs text-neutral-500 hover:text-white mt-1"
+                  >
+                    remove
+                  </button>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </div>
+
+          {recent.length > 0 && (
+            <div className="mt-4">
+              <p className="text-[13px] text-neutral-500 mb-3">Recent pins</p>
+              <div className="flex gap-3 overflow-x-auto pb-2">
+                {recent.map((r, i) => (
+                  <motion.button
+                    key={r.id}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.04, type: 'spring', stiffness: 140, damping: 18 }}
+                    onClick={() => navigate('share', r.id)}
+                    className="glass rounded-2xl p-3 min-w-[160px] text-left border border-white/5 hover:border-white/15 transition"
+                  >
+                    <p className="text-sm font-medium text-white truncate">{r.cardTitle || r.name}</p>
+                    <p className="text-xs text-neutral-500 truncate mt-0.5">{r.caption || 'shared'}</p>
+                  </motion.button>
                 ))}
-              </motion.div>
-            )}
-          </AnimatePresence>
+              </div>
+            </div>
+          )}
 
           <motion.button
-            whileTap={{ scale: 0.98 }}
-            whileHover={{ scale: 1.003 }}
-            onClick={publishAll}
-            disabled={busy || files.length === 0}
-            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl"
+            whileTap={{ scale: 0.985 }}
+            whileHover={{ scale: 1.005 }}
+            onClick={publish}
+            disabled={busy || !items.length}
+            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl mt-6"
             style={{ background: accent }}
           >
-            {busy ? 'Charting the atlas…' : files.length ? `Publish ${files.length} point${files.length > 1 ? 's' : ''}` : 'Choose files'}
+            {busy ? 'Mapping…' : items.length ? `Publish ${items.length} to atlas` : 'Drop a file first'}
           </motion.button>
         </motion.div>
       </div>

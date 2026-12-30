@@ -6,6 +6,8 @@ Every share link ships with polished Discord embeds.
 
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
+- **Lumen Orchard**: drop local files onto a quiet vertical orchard. Each file grows as a soft branch with staggered Apple spring lifts and gentle sway. Shared caption, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct growing branch arrangement.
+
 - **Aether Tide**: drop local files into a soft flowing aether tide with gentle wave drifts and staggered Apple springs. Shared caption, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct flowing tide arrangement.
 
 - **Aether Journal**: write journal entries with optional local file attachments. Publishes the note and attachments separately to the public database. Shared title, living accent, soft size warnings only, Discord-ready links — distinct note + attachment arrangement with sleek Apple spring animations.
@@ -29,6 +31,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - **Core Vault**: refined central desk for local file drops. Shared title, living accent, staggered Apple spring animations, soft size warnings only, Discord-ready links that upload to the public database — distinct quiet core arrangement with recent shares.
 
 ## New this round
+- **Lumen Orchard**: vertical growing branches with staggered Apple spring lifts and soft sway. Soft size warnings only. Discord embeds on every link.
 - **Aether Tide**: soft flowing tide of staggered cards with wave drifts and Apple springs. Soft size warnings only. Discord embeds on every link.
 - **Aether Journal**: write long-form notes with optional local file attachments. Publishes the entry as a text share and attachments separately to the public database. Shared title, living accent, soft size warnings only, Discord-ready links — distinct note + attachment arrangement with sleek Apple spring animations.
 - **Quiet Silk Weave**: soft flowing weave of staggered threads with side-to-side Apple springs and gentle depth. Soft size warnings only. Discord embeds on every link.
@@ -49,6 +52,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - Apple-inspired animations and frosted glass UI
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features.
+- Lumen Orchard for growing branch arrangements.
 - Aether Tide for flowing wave arrangements.
 - Aether Journal for notes with optional attachments.
 - Quiet Silk Weave for flowing threaded arrangements.

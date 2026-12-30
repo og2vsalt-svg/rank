@@ -48,7 +48,7 @@ export default function QuietSolsticeLoomPage() {
           caption: fullCaption,
           color: accent,
           cardTitle: item.file.name,
-          meta: { desk: 'quietsolsticelo om', type: 'loom' },
+          meta: { desk: 'quietsolsticeloom', type: 'loom' },
         });
         const link = res.ok && res.id ? shareUrls(res.id).app : undefined;
         setItems((p) =>

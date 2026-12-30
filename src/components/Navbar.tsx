@@ -32,6 +32,12 @@ export default function Navbar() {
             Silk Ribbon
           </button>
           <button
+            onClick={() => navigate('quietsilkweave')}
+            className="px-3 py-1.5 rounded-full bg-[#AF52DE]/70 text-white hover:bg-[#AF52DE]/90 transition whitespace-nowrap font-medium"
+          >
+            Silk Weave
+          </button>
+          <button
             onClick={() => navigate('lumenshelf')}
             className="px-3 py-1.5 rounded-full bg-[#5AC8FA] text-black hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
           >

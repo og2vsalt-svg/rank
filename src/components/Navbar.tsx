@@ -20,52 +20,58 @@ export default function Navbar() {
         </button>
         <nav className="flex items-center gap-1 text-[13px] overflow-x-auto">
           <button
+            onClick={() => navigate('lumenquietdrop')}
+            className="px-3 py-1.5 rounded-full bg-[#0A84FF] text-white hover:bg-[#0A84FF]/90 transition whitespace-nowrap font-medium"
+          >
+            Quiet Drop
+          </button>
+          <button
             onClick={() => navigate('lumencascade')}
             className="px-3 py-1.5 rounded-full bg-[#5AC8FA] text-black hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
           >
-            Lumen Cascade
+            Cascade
           </button>
           <button
             onClick={() => navigate('lumennnebula')}
             className="px-3 py-1.5 rounded-full bg-[#AF52DE] text-white hover:bg-[#AF52DE]/90 transition whitespace-nowrap font-medium"
           >
-            Lumen Nebula
+            Nebula
           </button>
           <button
             onClick={() => navigate('lumenaurora')}
             className="px-3 py-1.5 rounded-full bg-[#FF9F0A] text-black hover:bg-[#FF9F0A]/90 transition whitespace-nowrap font-medium"
           >
-            Lumen Aurora
+            Aurora
           </button>
           <button
             onClick={() => navigate('lumenmosaic')}
             className="px-3 py-1.5 rounded-full bg-[#5AC8FA] text-black hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
           >
-            Lumen Mosaic
+            Mosaic
           </button>
           <button
             onClick={() => navigate('lumentimeline')}
             className="px-3 py-1.5 rounded-full bg-[#5AC8FA] text-black hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
           >
-            Lumen Timeline
+            Timeline
           </button>
           <button
             onClick={() => navigate('lumenlibrary')}
             className="px-3 py-1.5 rounded-full bg-[#0A84FF] text-white hover:bg-[#0A84FF]/90 transition whitespace-nowrap font-medium"
           >
-            Lumen Library
+            Library
           </button>
           <button
             onClick={() => navigate('lumenatlas')}
             className="px-3 py-1.5 rounded-full bg-[#5AC8FA] text-black hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
           >
-            Lumen Atlas
+            Atlas
           </button>
           <button
             onClick={() => navigate('lumenprism')}
             className="px-3 py-1.5 rounded-full bg-[#AF52DE] text-white hover:bg-[#AF52DE]/90 transition whitespace-nowrap font-medium"
           >
-            Lumen Prism
+            Prism
           </button>
           <button
             onClick={() => navigate('share')}

@@ -52,6 +52,10 @@ export default async function handler(req, res) {
       title = 'Shared drop — rankvault';
       description = 'A quiet file share from rankvault. Soft size warnings only. Polished Discord embed.';
     }
+  } else if (path.includes('lumenaurora')) {
+    title = 'Lumen Aurora — rankvault';
+    description = 'Drop local files into a quiet horizontal aurora. Cards flow side-by-side with staggered Apple spring lifts and soft vertical drift. Shared caption, living accent, per-item notes, soft size warnings only — never hard limits. Polished Discord embeds on every link that upload to the public database.';
+    theme = '#FF9F0A';
   } else if (path.includes('corevault')) {
     title = 'Core Vault — rankvault';
     description = 'Central refined vault for local file drops. Shared title, living accent, staggered Apple spring animations, soft size warnings only, Discord-ready links that upload to the public database.';

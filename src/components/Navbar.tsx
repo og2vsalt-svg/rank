@@ -20,6 +20,12 @@ export default function Navbar() {
         </button>
         <nav className="flex items-center gap-1 text-[13px] overflow-x-auto">
           <button
+            onClick={() => navigate('appleglowfold')}
+            className="px-3 py-1.5 rounded-full bg-[#5AC8FA] text-black hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
+          >
+            Glow Fold
+          </button>
+          <button
             onClick={() => navigate('quietnoteweave')}
             className="px-3 py-1.5 rounded-full bg-[#AF52DE] text-white hover:bg-[#AF52DE]/90 transition whitespace-nowrap font-medium"
           >
@@ -57,19 +63,19 @@ export default function Navbar() {
           </button>
           <button
             onClick={() => navigate('lumenshelf')}
-            className="px-3 py-1.5 rounded-full bg-[#5AC8FA] text-black hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
+            className="px-3 py-1.5 rounded-full bg-[#5AC8FA]/80 text-black hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
           >
             Lumen Shelf
           </button>
           <button
             onClick={() => navigate('quiethorizon')}
-            className="px-3 py-1.5 rounded-full bg-[#5AC8FA]/80 text-white hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
+            className="px-3 py-1.5 rounded-full bg-[#5AC8FA]/60 text-white hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
           >
             Quiet Horizon
           </button>
           <button
             onClick={() => navigate('lumenfold')}
-            className="px-3 py-1.5 rounded-full bg-[#5AC8FA]/60 text-white hover:bg-[#5AC8FA]/80 transition whitespace-nowrap font-medium"
+            className="px-3 py-1.5 rounded-full bg-[#5AC8FA]/40 text-white hover:bg-[#5AC8FA]/60 transition whitespace-nowrap font-medium"
           >
             Lumen Fold
           </button>

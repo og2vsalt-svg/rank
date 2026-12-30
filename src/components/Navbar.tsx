@@ -20,6 +20,12 @@ export default function Navbar() {
         </button>
         <nav className="flex items-center gap-1 text-[13px] overflow-x-auto">
           <button
+            onClick={() => navigate('quietnoteweave')}
+            className="px-3 py-1.5 rounded-full bg-[#AF52DE] text-white hover:bg-[#AF52DE]/90 transition whitespace-nowrap font-medium"
+          >
+            Note Weave
+          </button>
+          <button
             onClick={() => navigate('lumenorchard')}
             className="px-3 py-1.5 rounded-full bg-[#FF9500] text-black hover:bg-[#FF9500]/90 transition whitespace-nowrap font-medium"
           >
@@ -39,7 +45,7 @@ export default function Navbar() {
           </button>
           <button
             onClick={() => navigate('applesilkribbon')}
-            className="px-3 py-1.5 rounded-full bg-[#AF52DE] text-white hover:bg-[#AF52DE]/90 transition whitespace-nowrap font-medium"
+            className="px-3 py-1.5 rounded-full bg-[#AF52DE]/90 text-white hover:bg-[#AF52DE] transition whitespace-nowrap font-medium"
           >
             Silk Ribbon
           </button>

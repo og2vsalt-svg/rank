@@ -6,6 +6,8 @@ Every share link ships with polished Discord embeds.
 
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
+- **Lumen Library**: searchable catalogue of recent public shares with type filters. Drop local files into a refined zone to publish with optional caption, living accent, and per-item notes. Soft size warnings only — never hard limits. Polished Discord embeds on every link that upload to the public database. Distinct library arrangement with staggered Apple spring lifts, human-crafted.
+
 - **Lumen Atlas**: recent public shares float as soft pins across a quiet atlas. Drop local files into the living center to publish them into the map. Shared caption, living accent, per-item notes, staggered Apple spring lifts, soft size warnings only — never hard limits. Polished Discord embeds on every link that upload to the public database. Distinct floating atlas arrangement, human-crafted.
 
 - **Lumen Prism**: drop local files into a quiet vertical cascade of prism layers with staggered Apple spring lifts and gentle rotational drift. Shared caption, living accent, per-item notes, soft size warnings only — never hard limits. Polished Discord embeds on every link. Distinct cascading prism arrangement, human-crafted.
@@ -55,6 +57,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - **Core Vault**: refined central desk for local file drops. Shared title, living accent, staggered Apple spring animations, soft size warnings only, Discord-ready links that upload to the public database — distinct quiet core arrangement with recent shares.
 
 ## New this round
+- **Lumen Library**: enhanced with searchable filters and a refined drop zone for publishing local files. Soft size warnings only. Discord embeds on every link. Distinct library arrangement with staggered Apple spring lifts.
 - **Lumen Atlas**: recent public shares float as soft pins across a quiet atlas. Drop local files into the living center. Living accent, shared caption, per-item notes, staggered Apple springs, soft size warnings only, Discord-ready links that upload to the public database — distinct floating atlas arrangement, human-crafted.
 - **Lumen Prism**: cascading prism layers with staggered Apple spring lifts, gentle rotational drift, shared caption, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct prism arrangement, human-crafted.
 - **Lumen Explorer**: searchable gallery of recent public shares with drop zone for new local files. Soft size warnings only. Discord embeds on every link. Distinct explorer arrangement with staggered Apple spring lifts.
@@ -87,6 +90,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - Apple-inspired animations and frosted glass UI
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features.
+- Lumen Library for searchable catalogue with drop publishing.
 - Lumen Atlas for quiet floating atlas arrangements of recent shares.
 - Lumen Prism for cascading prism layer arrangements.
 - Lumen Explorer for searchable gallery of public shares.

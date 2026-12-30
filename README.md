@@ -6,7 +6,7 @@ Every share link ships with polished Discord embeds.
 
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
-- **Apple Glow Fold**: drop local files into a refined horizontal fold with gentle perspective depth and staggered Apple spring lifts. Shared caption, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct living fold arrangement with human-crafted animations.
+- **Apple Lumen Atelier**: compose a quiet collection of local files with a shared title and living accent. Each piece carries an optional note. Soft size warnings only, Discord-ready links that upload to the public database — distinct atelier arrangement with staggered Apple spring lifts.
 
 - **Quiet Note Weave**: write a long-form note with optional local file attachments. Publishes the note and each attachment separately to the public database. Shared title, living accent, soft size warnings only, Discord-ready links — distinct woven note arrangement with sleek Apple spring animations.
 
@@ -37,8 +37,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - **Core Vault**: refined central desk for local file drops. Shared title, living accent, staggered Apple spring animations, soft size warnings only, Discord-ready links that upload to the public database — distinct quiet core arrangement with recent shares.
 
 ## New this round
-- **Apple Glow Fold**: refined horizontal fold with perspective depth and staggered Apple spring lifts for local file drops. Shared caption, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct human-crafted fold arrangement.
-- **Quiet Note Weave**: write a long-form note with optional local file attachments. The note and each file publish separately. Soft size warnings only. Discord embeds on every link. Sleek Apple spring animations.
+- **Apple Lumen Atelier**: compose collections of local files under a shared title and living accent. Optional per-piece notes. Soft size warnings only. Discord embeds on every link. Sleek Apple spring animations.
 - **Apple Lumen Desk**: quiet Apple-style lumen desk with staggered spring lifts for local file drops. Shared caption, living accent, per-item notes, soft size warnings only, Discord-ready links that upload to the public database — distinct human-crafted arrangement.
 - **Lumen Orchard**: vertical growing branches with staggered Apple spring lifts and soft sway. Soft size warnings only. Discord embeds on every link.
 - **Aether Tide**: soft flowing tide of staggered cards with wave drifts and Apple springs. Soft size warnings only. Discord embeds on every link.

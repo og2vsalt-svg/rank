@@ -28,8 +28,10 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 
 - **Lumen Meadow**: drop local files into a soft meadow grid. Cards bloom with staggered Apple spring lifts and gentle rises. Shared caption, living accent, per-item notes, soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct meadow arrangement, human-crafted.
 
+- **Lumen Postcard**: write a short message and optionally attach a local file. Message-first postcard shares with living accent and staggered Apple spring lifts. Soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct message-centric arrangement, human-crafted.
+
 ## New this round
-- **Lumen Meadow**: soft meadow grid for local file drops. Cards bloom with staggered Apple spring lifts. Shared caption, living accent, per-item notes, soft size warnings only — never hard limits. Polished Discord embeds on every link that upload to the public database. Distinct meadow arrangement, human-crafted.
+- **Lumen Postcard**: message-centric shares. Write a note, optionally attach a local file. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Distinct postcard arrangement with Apple-style animations, human-crafted.
 
 ## Features
 - Local vault with IndexedDB
@@ -38,5 +40,6 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features.
 - Lumen Quiet Drop and Quiet Harbor for central refined file hosting.
+- New pages with features beyond pure file vaults (e.g. postcards).
 
 Deployed on Vercel. Human-crafted. Continuous feature addition with sleek Apple-style animations.

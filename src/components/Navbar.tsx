@@ -26,6 +26,12 @@ export default function Navbar() {
             Quiet Drop
           </button>
           <button
+            onClick={() => navigate('lumenquietharbor')}
+            className="px-3 py-1.5 rounded-full bg-[#5AC8FA] text-black hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
+          >
+            Quiet Harbor
+          </button>
+          <button
             onClick={() => navigate('lumencascade')}
             className="px-3 py-1.5 rounded-full bg-[#5AC8FA] text-black hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
           >

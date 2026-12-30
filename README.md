@@ -6,6 +6,8 @@ Every share link ships with polished Discord embeds.
 
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
+- **Lumen Stream**: flowing stream of recent public shares with staggered Apple spring lifts. Drop local files to join the current with optional caption and living accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Distinct stream arrangement, human-crafted.
+
 - **Lumen River**: recent public shares drift in a horizontal flowing river with staggered Apple spring lifts. Drop local files into a living central zone with optional caption and accent. Soft size warnings only — never hard limits. Polished Discord embeds on every link. Distinct river arrangement, human-crafted.
 
 - **Lumen Canvas**: drop local files onto a quiet floating canvas. Soft cards drift with staggered Apple spring lifts and living accent. Shared caption, soft size warnings only — never hard limits. Polished Discord embeds on every link. Distinct floating arrangement, human-crafted.
@@ -45,6 +47,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - **Core Vault**: refined central desk for local file drops. Shared title, living accent, staggered Apple spring animations, soft size warnings only, Discord-ready links that upload to the public database — distinct quiet core arrangement with recent shares.
 
 ## New this round
+- **Lumen Stream**: flowing stream of recent public shares. Drop local files to join with optional caption and living accent. Soft size warnings only. Discord embeds on every link. Distinct stream arrangement with staggered Apple springs.
 - **Lumen River**: horizontal flowing river of recent public shares with staggered Apple spring lifts. Living central drop zone for local files. Optional caption and living accent. Soft size warnings only. Discord embeds on every link. Distinct river arrangement.
 - **Lumen Canvas**: floating canvas for local file drops with staggered Apple spring lifts, shared caption, living accent, soft size warnings only, Discord embeds on every link. Distinct floating arrangement.
 - **Apple Lumen Harbor**: refined dockside file drops with staggered Apple spring lifts, shared caption, living accent, soft size warnings only, Discord embeds on every link. Distinct harbor arrangement.
@@ -72,6 +75,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - Apple-inspired animations and frosted glass UI
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features.
+- Lumen Stream for flowing recent share arrangements.
 - Lumen River for flowing horizontal river arrangements of recent shares.
 - Lumen Canvas for floating canvas arrangements.
 - Apple Lumen Harbor for refined dockside arrangements.
@@ -87,4 +91,4 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - Lumen Shelf for soft vertical file arrangements.
 - Apple Silk Ribbon for flowing card ribbons.
 
-Deployed on Vercel. Human-crafted.
+Deployed on Vercel. Human-crafted. Continuous feature addition with sleek Apple-style animations.

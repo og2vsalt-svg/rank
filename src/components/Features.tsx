@@ -3,6 +3,11 @@ import { useRouter } from './Router';
 
 const features = [
   {
+    title: 'Quiet Silk Weave',
+    desc: 'Drop local files into a soft flowing weave of staggered threads with side-to-side Apple springs and gentle depth. Living accent, shared caption, per-item notes, Discord-ready links that publish to the public database. Soft size warnings only — distinct woven arrangement.',
+    route: 'quietsilkweave',
+  },
+  {
     title: 'Quiet Prism Cascade',
     desc: 'Drop local files into a quiet vertical cascade of prism layers with staggered Apple springs and gentle rotational drift. Living accent, shared caption, per-item notes, Discord-ready links that publish to the public database. Soft size warnings only — distinct cascading prism arrangement.',
     route: 'quietprismcascade',

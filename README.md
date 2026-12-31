@@ -46,8 +46,10 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 
 - **Lumen Hearth**: drop local files beside a quiet hearth. Cards gather and lift with gentle staggered Apple spring rises. Shared caption, living accent, per-item notes, soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct hearth arrangement, human-crafted.
 
+- **Lumen Lantern**: drop local files into a quiet lantern grove. Each file becomes a floating lantern that rises with staggered Apple spring lifts and soft warm glows. Shared caption, living accent, per-item notes, soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct lantern arrangement, human-crafted.
+
 ## New this round
-- **Lumen Hearth**: warm gathered multi-file hosting with gentle spring rises. Distinct hearth arrangement. Apple-style springs, polished Discord embeds.
+- **Lumen Lantern**: warm glowing multi-file hosting with floating lanterns and staggered spring lifts. Distinct lantern arrangement. Apple-style springs, polished Discord embeds.
 
 ## Features
 - Local vault with IndexedDB
@@ -56,6 +58,6 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features.
 - Lumen Central Vault, Quiet Drop and Quiet Harbor for central refined file hosting.
-- New pages with features beyond pure file vaults (e.g. postcards, ribbons, notes, notebooks, silk ribbons, orbits, zeniths, hearths).
+- New pages with features beyond pure file vaults (e.g. postcards, ribbons, notes, notebooks, silk ribbons, orbits, zeniths, hearths, lanterns).
 
 Deployed on Vercel. Human-crafted. Continuous feature addition with sleek Apple-style animations.

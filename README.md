@@ -48,8 +48,10 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 
 - **Lumen Lantern**: drop local files into a quiet lantern grove. Each file becomes a floating lantern that rises with staggered Apple spring lifts and soft warm glows. Shared caption, living accent, per-item notes, soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct lantern arrangement, human-crafted.
 
+- **Lumen Quill**: write a short inscription and optionally drop local files into a quiet desk of sealed scrolls. Cards lift with staggered Apple spring animations and a soft ink-wash glow. Shared inscription, living accent, per-item notes, soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct quill arrangement, human-crafted.
+
 ## New this round
-- **Lumen Lantern**: warm glowing multi-file hosting with floating lanterns and staggered spring lifts. Distinct lantern arrangement. Apple-style springs, polished Discord embeds.
+- **Lumen Quill**: refined note-first hosting with optional multi-file seals, staggered Apple spring lifts, soft size warnings only. Distinct quill arrangement. Polished Discord embeds.
 
 ## Features
 - Local vault with IndexedDB
@@ -58,6 +60,6 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features.
 - Lumen Central Vault, Quiet Drop and Quiet Harbor for central refined file hosting.
-- New pages with features beyond pure file vaults (e.g. postcards, ribbons, notes, notebooks, silk ribbons, orbits, zeniths, hearths, lanterns).
+- New pages with features beyond pure file vaults (e.g. postcards, ribbons, notes, notebooks, silk ribbons, orbits, zeniths, hearths, lanterns, quills).
 
 Deployed on Vercel. Human-crafted. Continuous feature addition with sleek Apple-style animations.

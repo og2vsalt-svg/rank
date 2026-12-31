@@ -72,6 +72,10 @@ export default async function handler(req, res) {
     title = 'Lumen River — rankvault';
     description = 'Recent shares drift in a horizontal flowing river with staggered Apple spring lifts. Drop local files into a living center. Soft size warnings only. Discord-ready links that upload to the public database.';
     theme = '#0A84FF';
+  } else if (path.includes('lumencurrent')) {
+    title = 'Lumen Current — rankvault';
+    description = 'Drop local files into a soft flowing current. Cards drift with sequential Apple spring lifts and gentle sequential motion. Shared caption, living accent, per-item notes. Soft size warnings only — never hard limits. Polished Discord embeds on every link that upload to the public database.';
+    theme = '#FF9F0A';
   }
 
   const safeTitle = esc(title);

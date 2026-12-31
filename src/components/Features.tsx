@@ -3,6 +3,11 @@ import { useRouter } from './Router';
 
 const features = [
   {
+    title: 'Lumen Ripple Desk',
+    desc: 'Drop local files into a quiet desk of gentle ripples. Cards float with staggered Apple spring lifts and soft concentric motion. Shared caption, living accent, Discord-ready links that publish to the public database. Soft size warnings only — distinct ripple desk arrangement.',
+    route: 'lumenrippledesk',
+  },
+  {
     title: 'Lumen Ember Flow',
     desc: 'Drop local files into a soft flowing ember current. Cards rise and drift with sequential Apple spring lifts and gentle warm glows. Shared caption, living accent, per-item notes, Discord-ready links that publish to the public database. Soft size warnings only — distinct ember flow arrangement.',
     route: 'lumenemberflow',

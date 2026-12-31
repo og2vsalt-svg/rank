@@ -6,6 +6,8 @@ Every share link ships with polished Discord embeds.
 
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
+- **Lumen Echo Desk**: drop local files onto a quiet desk. Each drop echoes with staggered Apple spring lifts and soft ripples. Shared caption, living accent, soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct echo desk arrangement, human-crafted.
+
 - **Lumen Ember Flow**: drop local files into a soft flowing ember current. Cards rise and drift with sequential Apple spring lifts and gentle warm glows. Shared caption, living accent, per-item notes, soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct ember flow arrangement, human-crafted.
 
 - **Lumen Central Vault**: the quiet center for file hosting. Multi-file drops with shared caption, living accent, recent public shares preview, staggered Apple spring lifts. Soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct centralized vault arrangement, human-crafted.
@@ -55,7 +57,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - **Lumen Current**: drop local files into a soft flowing current. Cards drift with sequential Apple spring lifts and gentle sequential motion. Shared caption, living accent, per-item notes. Soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct current arrangement, human-crafted.
 
 ## New this round
-- **Lumen Ember Flow**: refined flowing ember current of drops with sequential Apple spring lifts and warm glows, soft size warnings only. Distinct ember flow arrangement. Polished Discord embeds.
+- **Lumen Echo Desk**: quiet desk drops with staggered Apple spring lifts and soft echo ripples, soft size warnings only. Distinct echo arrangement. Polished Discord embeds.
 
 ## Features
 - Local vault with IndexedDB
@@ -64,6 +66,6 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features.
 - Lumen Central Vault, Quiet Drop and Quiet Harbor for central refined file hosting.
-- New pages with features beyond pure file vaults (e.g. postcards, ribbons, notes, notebooks, silk ribbons, orbits, zeniths, hearths, lanterns, quills, currents, ember flows).
+- New pages with features beyond pure file vaults (e.g. postcards, ribbons, notes, notebooks, silk ribbons, orbits, zeniths, hearths, lanterns, quills, currents, ember flows, echo desks).
 
 Deployed on Vercel. Human-crafted. Continuous feature addition with sleek Apple-style animations.

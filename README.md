@@ -50,8 +50,10 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 
 - **Lumen Quill**: write a short inscription and optionally drop local files into a quiet desk of sealed scrolls. Cards lift with staggered Apple spring animations and a soft ink-wash glow. Shared inscription, living accent, per-item notes, soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct quill arrangement, human-crafted.
 
+- **Lumen Current**: drop local files into a soft flowing current. Cards drift with sequential Apple spring lifts and gentle sequential motion. Shared caption, living accent, per-item notes. Soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct current arrangement, human-crafted.
+
 ## New this round
-- **Lumen Quill**: refined note-first hosting with optional multi-file seals, staggered Apple spring lifts, soft size warnings only. Distinct quill arrangement. Polished Discord embeds.
+- **Lumen Current**: refined flowing current of drops with sequential Apple spring lifts, soft size warnings only. Distinct current arrangement. Polished Discord embeds.
 
 ## Features
 - Local vault with IndexedDB
@@ -60,6 +62,6 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features.
 - Lumen Central Vault, Quiet Drop and Quiet Harbor for central refined file hosting.
-- New pages with features beyond pure file vaults (e.g. postcards, ribbons, notes, notebooks, silk ribbons, orbits, zeniths, hearths, lanterns, quills).
+- New pages with features beyond pure file vaults (e.g. postcards, ribbons, notes, notebooks, silk ribbons, orbits, zeniths, hearths, lanterns, quills, currents).
 
 Deployed on Vercel. Human-crafted. Continuous feature addition with sleek Apple-style animations.

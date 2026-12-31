@@ -3,6 +3,11 @@ import { useRouter } from './Router';
 
 const features = [
   {
+    title: 'Lumen Ember Flow',
+    desc: 'Drop local files into a soft flowing ember current. Cards rise and drift with sequential Apple spring lifts and gentle warm glows. Shared caption, living accent, per-item notes, Discord-ready links that publish to the public database. Soft size warnings only — distinct ember flow arrangement.',
+    route: 'lumenemberflow',
+  },
+  {
     title: 'Lumen Atlas',
     desc: 'Recent public shares float as soft pins across a quiet atlas. Drop local files into the living center to publish them into the map. Living accent, shared caption, per-item notes, staggered Apple springs, Discord-ready links that publish to the public database. Soft size warnings only — distinct floating atlas arrangement.',
     route: 'lumenatlas',

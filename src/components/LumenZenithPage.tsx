@@ -1,43 +1,67 @@
 import { useState, useCallback, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from './Navbar';
 import { publishLocalFile, shareUrls } from '../lib/cloudShare';
 import { useRouter } from './Router';
 
+type ZenithItem = {
+  file: File;
+  preview?: string;
+  id: string;
+  status: 'queued' | 'uploading' | 'done' | 'error';
+  link?: string;
+  error?: string;
+  note: string;
+  elevation: number;
+};
+
 export default function LumenZenithPage() {
   const { navigate } = useRouter();
-  const [files, setFiles] = useState<File[]>([]);
-  const [caption, setCaption] = useState('');
-  const [accent, setAccent] = useState('#FF2D55');
+  const [items, setItems] = useState<ZenithItem[]>([]);
+  const [sharedNote, setSharedNote] = useState('');
+  const [accent, setAccent] = useState('#BF5AF2');
   const [busy, setBusy] = useState(false);
-  const [links, setLinks] = useState<string[]>([]);
   const [warn, setWarn] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const addFiles = useCallback((list: FileList | File[]) => {
     const arr = Array.from(list);
     const total = arr.reduce((s, f) => s + f.size, 0);
-    setWarn(total > 48_000_000 ? 'Large zenith — may ascend more slowly. Soft note only, no hard limits.' : null);
-    setFiles((p) => [...p, ...arr]);
+    setWarn(total > 48_000_000 ? 'Elevated stack — may feel slower while rising. No hard limits.' : null);
+    const next: ZenithItem[] = arr.map((file, i) => ({
+      file,
+      id: Math.random().toString(36).slice(2, 10),
+      status: 'queued',
+      note: '',
+      preview: file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined,
+      elevation: i * 12,
+    }));
+    setItems((p) => [...p, ...next]);
   }, []);
 
   const publish = async () => {
-    if (!files.length || busy) return;
+    if (!items.length || busy) return;
     setBusy(true);
-    const newLinks: string[] = [];
-    try {
-      for (const file of files) {
-        const res = await publishLocalFile(file, {
-          caption: caption || file.name,
+    for (const item of items) {
+      if (item.status === 'done') continue;
+      setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'uploading' } : i));
+      try {
+        const caption = [sharedNote.trim(), item.note.trim()].filter(Boolean).join(' · ') || item.file.name;
+        const res = await publishLocalFile(item.file, {
+          caption,
           color: accent,
-          cardTitle: file.name,
-          meta: { desk: 'lumzenith', type: 'zenith' },
+          cardTitle: item.file.name,
+          meta: { desk: 'lumenzenith', sharedNote: sharedNote.trim() || null },
         });
-        if (res.ok && res.id) newLinks.push(shareUrls(res.id).app);
+        const link = res.ok && res.id ? shareUrls(res.id).app : undefined;
+        setItems((p) => p.map((i) =>
+          i.id === item.id
+            ? { ...i, status: res.ok ? 'done' : 'error', link, error: res.error }
+            : i
+        ));
+      } catch (e: any) {
+        setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'error', error: e.message } : i));
       }
-      setLinks(newLinks);
-    } catch (e) {
-      console.error(e);
     }
     setBusy(false);
   };
@@ -47,37 +71,31 @@ export default function LumenZenithPage() {
       <Navbar />
       <div className="pt-28 pb-24 px-5 max-w-2xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 48 }}
+          initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 75, damping: 18 }}
-          className="glass rounded-[50px] p-10 md:p-14 border border-white/5 relative overflow-hidden"
+          transition={{ type: 'spring', stiffness: 75, damping: 19 }}
+          className="glass rounded-[44px] p-8 md:p-12 border border-white/5 relative overflow-hidden"
         >
-          <div className="absolute -top-40 -right-40 w-[30rem] h-[30rem] bg-[#FF2D55]/8 rounded-full blur-3xl pointer-events-none" />
-          <p className="text-[13px] font-medium tracking-wide mb-3" style={{ color: accent }}>Lumen Zenith</p>
-          <h1 className="text-5xl font-semibold tracking-tight mb-4 text-white">Ascend the zenith.</h1>
-          <p className="text-neutral-400 text-[16px] leading-relaxed mb-10">
-            Drop local files onto a refined apex desk. Each file rises with staggered Apple spring lifts and living accent. Shared caption, soft size warnings only — never hard limits. Polished Discord embeds on every link. Distinct zenith arrangement, human-crafted.
+          <div className="absolute -top-28 -left-20 w-72 h-72 bg-[#BF5AF2]/10 rounded-full blur-3xl pointer-events-none" />
+          <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Lumen Zenith</p>
+          <h1 className="text-4xl font-semibold tracking-tight mb-3 text-white">Rising quiet.</h1>
+          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8">
+            Drop local files into a quiet elevated stack. Cards rise with staggered ascending Apple spring lifts toward the zenith. Shared caption, living accent, per-item notes, soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct elevated arrangement, human-crafted.
           </p>
 
-          <input
-            value={caption}
-            onChange={(e) => setCaption(e.target.value)}
-            placeholder="Zenith caption (optional)"
-            className="w-full bg-black/30 border border-white/10 rounded-3xl px-5 py-4 text-[15px] text-white placeholder:text-neutral-500 mb-6 focus:outline-none focus:border-[#FF2D55]/40 transition"
-          />
-
           <div
-            onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('ring-2', 'ring-[#FF2D55]/40'); }}
-            onDragLeave={(e) => e.currentTarget.classList.remove('ring-2', 'ring-[#FF2D55]/40')}
+            onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('ring-2', 'ring-[#BF5AF2]/30'); }}
+            onDragLeave={(e) => e.currentTarget.classList.remove('ring-2', 'ring-[#BF5AF2]/30')}
             onDrop={(e) => {
               e.preventDefault();
-              e.currentTarget.classList.remove('ring-2', 'ring-[#FF2D55]/40');
+              e.currentTarget.classList.remove('ring-2', 'ring-[#BF5AF2]/30');
               if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
             }}
             onClick={() => inputRef.current?.click()}
-            className="border-2 border-dashed border-white/10 rounded-[40px] p-12 text-center mb-6 cursor-pointer hover:border-[#FF2D55]/30 transition bg-black/20"
+            className="border-2 border-dashed border-white/10 rounded-3xl p-16 text-center mb-7 cursor-pointer hover:border-[#BF5AF2]/30 transition bg-black/20"
           >
-            <p className="text-neutral-300 text-[16px]">Drop files to ascend</p>
+            <p className="text-neutral-300 text-[15px]">Drop files to elevate</p>
+            <p className="text-neutral-500 text-sm mt-1">or click to choose</p>
             <input
               ref={inputRef}
               type="file"
@@ -87,43 +105,83 @@ export default function LumenZenithPage() {
             />
           </div>
 
-          {files.length > 0 && (
-            <div className="mb-6 space-y-2">
-              {files.map((f, i) => (
-                <div key={i} className="flex justify-between text-sm text-neutral-400">
-                  <span className="truncate">{f.name}</span>
-                  <button onClick={() => setFiles((p) => p.filter((_, j) => j !== i))} className="text-xs text-red-400">remove</button>
-                </div>
-              ))}
-            </div>
-          )}
+          <textarea
+            value={sharedNote}
+            onChange={(e) => setSharedNote(e.target.value)}
+            placeholder="Optional shared caption"
+            rows={2}
+            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-5 focus:outline-none focus:border-[#BF5AF2]/40 transition resize-none"
+          />
 
-          <div className="flex items-center gap-3 mb-8">
-            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-10 h-10 rounded-full cursor-pointer border-0" />
-            <span className="text-[13px] text-neutral-500">Zenith accent</span>
+          <div className="flex items-center gap-3 mb-6">
+            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-full cursor-pointer border-0" />
+            <span className="text-[13px] text-neutral-500">Accent</span>
           </div>
 
-          {warn && <p className="text-[13px] text-amber-300/80 mb-6">{warn}</p>}
+          {warn && <p className="text-[13px] text-amber-300/80 mb-5">{warn}</p>}
+
+          <div className="relative min-h-[280px] mb-8 flex flex-col items-center justify-end">
+            <AnimatePresence>
+              {items.map((item, idx) => (
+                <motion.div
+                  key={item.id}
+                  layout
+                  initial={{ opacity: 0, y: 60, scale: 0.92 }}
+                  animate={{ opacity: 1, y: -item.elevation, scale: 1 }}
+                  exit={{ opacity: 0, y: 20, scale: 0.9 }}
+                  transition={{ type: 'spring', stiffness: 140, damping: 18, delay: idx * 0.07 }}
+                  className="glass rounded-2xl p-4 w-full max-w-md border border-white/5 mb-2 absolute"
+                  style={{ bottom: 0, zIndex: items.length - idx }}
+                >
+                  <div className="flex items-center gap-3">
+                    {item.preview ? (
+                      <img src={item.preview} alt="" className="w-12 h-12 rounded-xl object-cover" />
+                    ) : (
+                      <div className="w-12 h-12 rounded-xl bg-white/5 grid place-items-center text-[10px] text-neutral-500">rise</div>
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-medium truncate text-white">{item.file.name}</p>
+                      <p className="text-xs text-neutral-500">{item.status}</p>
+                    </div>
+                  </div>
+                  {item.link && (
+                    <button onClick={() => navigate('share', item.link!.split('/').pop() || '')} className="text-xs text-purple-400 truncate block mt-1 text-left w-full">{item.link.split('/').pop()}</button>
+                  )}
+                  {item.error && <p className="text-xs text-red-400 mt-1">{item.error}</p>}
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </div>
+
+          <div className="space-y-2 mb-6 max-h-40 overflow-y-auto">
+            {items.map((item) => (
+              <div key={item.id} className="flex items-center gap-3 text-xs">
+                <input
+                  value={item.note}
+                  onChange={(e) => setItems((p) => p.map((i) => i.id === item.id ? { ...i, note: e.target.value } : i))}
+                  placeholder="Note"
+                  className="flex-1 bg-black/20 border border-white/5 rounded-xl px-3 py-1.5 text-white placeholder:text-neutral-600 focus:outline-none"
+                />
+                <button
+                  onClick={() => setItems((p) => p.filter((i) => i.id !== item.id))}
+                  className="text-neutral-500 hover:text-white"
+                >
+                  ×
+                </button>
+              </div>
+            ))}
+          </div>
 
           <motion.button
-            whileTap={{ scale: 0.98 }}
-            whileHover={{ scale: 1.01 }}
+            whileTap={{ scale: 0.985 }}
+            whileHover={{ scale: 1.005 }}
             onClick={publish}
-            disabled={busy || !files.length}
-            className="w-full rounded-3xl py-5 text-[16px] font-medium text-white disabled:opacity-40 transition shadow-2xl"
+            disabled={busy || !items.length}
+            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl"
             style={{ background: accent }}
           >
-            {busy ? 'Ascending…' : 'Publish zenith'}
+            {busy ? 'Rising…' : items.length ? `Elevate ${items.length} file${items.length === 1 ? '' : 's'}` : 'Drop a file first'}
           </motion.button>
-
-          {links.length > 0 && (
-            <div className="mt-8 space-y-3">
-              <p className="text-sm text-neutral-400">Ascended links (Discord-ready):</p>
-              {links.map((l, i) => (
-                <button key={i} onClick={() => navigate('share', l.split('/').pop() || '')} className="text-sm text-pink-400 block truncate text-left hover:underline">{l}</button>
-              ))}
-            </div>
-          )}
         </motion.div>
       </div>
     </div>

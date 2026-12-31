@@ -6,6 +6,8 @@ Every share link ships with polished Discord embeds.
 
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
+- **Lumen Canopy**: drop local files into a soft canopy. Each settles as a floating leaf with gentle sway and staggered Apple spring lifts. Shared caption, living accent, soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct canopy arrangement, human-crafted.
+
 - **Lumen Ripple Desk**: drop local files into a quiet desk of gentle ripples. Cards float with staggered Apple spring lifts and soft concentric motion. Shared caption, living accent, soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct ripple desk arrangement, human-crafted.
 
 - **Lumen Echo Desk**: drop local files onto a quiet desk. Each drop echoes with staggered Apple spring lifts and soft ripples. Shared caption, living accent, soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct echo desk arrangement, human-crafted.
@@ -59,7 +61,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - **Lumen Current**: drop local files into a soft flowing current. Cards drift with sequential Apple spring lifts and gentle sequential motion. Shared caption, living accent, per-item notes. Soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct current arrangement, human-crafted.
 
 ## New this round
-- **Lumen Ripple Desk**: quiet desk drops with staggered Apple spring lifts and soft concentric ripple motion, soft size warnings only. Distinct ripple arrangement. Polished Discord embeds.
+- **Lumen Canopy**: quiet canopy drops with floating leaf cards, gentle continuous sway, and staggered Apple spring lifts. Soft size warnings only. Distinct canopy arrangement. Polished Discord embeds.
 
 ## Features
 - Local vault with IndexedDB
@@ -68,6 +70,6 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features.
 - Lumen Central Vault, Quiet Drop and Quiet Harbor for central refined file hosting.
-- New pages with features beyond pure file vaults (e.g. postcards, ribbons, notes, notebooks, silk ribbons, orbits, zeniths, hearths, lanterns, quills, currents, ember flows, echo desks, ripple desks).
+- New pages with features beyond pure file vaults (e.g. postcards, ribbons, notes, notebooks, silk ribbons, orbits, zeniths, hearths, lanterns, quills, currents, ember flows, echo desks, ripple desks, canopies).
 
 Deployed on Vercel. Human-crafted. Continuous feature addition with sleek Apple-style animations.

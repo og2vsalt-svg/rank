@@ -50,6 +50,12 @@ export default function Navbar() {
             Notebook
           </button>
           <button
+            onClick={() => navigate('lumensilkribbon')}
+            className="px-3 py-1.5 rounded-full bg-[#FF375F] text-white hover:bg-[#FF375F]/90 transition whitespace-nowrap font-medium"
+          >
+            Silk Ribbon
+          </button>
+          <button
             onClick={() => navigate('share')}
             className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
           >

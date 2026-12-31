@@ -68,6 +68,12 @@ export default function Navbar() {
             Zenith
           </button>
           <button
+            onClick={() => navigate('lumenhearth')}
+            className="px-3 py-1.5 rounded-full bg-[#FF453A] text-white hover:bg-[#FF453A]/90 transition whitespace-nowrap font-medium"
+          >
+            Hearth
+          </button>
+          <button
             onClick={() => navigate('share')}
             className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
           >

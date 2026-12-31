@@ -38,6 +38,12 @@ export default function Navbar() {
             Quiet Harbor
           </button>
           <button
+            onClick={() => navigate('lumensolstice')}
+            className="px-3 py-1.5 rounded-full bg-[#FF9F0A] text-black hover:bg-[#FF9F0A]/90 transition whitespace-nowrap font-medium"
+          >
+            Solstice
+          </button>
+          <button
             onClick={() => navigate('notestream')}
             className="px-3 py-1.5 rounded-full bg-[#AF52DE] text-white hover:bg-[#AF52DE]/90 transition whitespace-nowrap font-medium"
           >

@@ -20,14 +20,20 @@ export default function Navbar() {
         </button>
         <nav className="flex items-center gap-1 text-[13px] overflow-x-auto">
           <button
-            onClick={() => navigate('lumenquietdrop')}
+            onClick={() => navigate('lumencentralvault')}
             className="px-3 py-1.5 rounded-full bg-[#0A84FF] text-white hover:bg-[#0A84FF]/90 transition whitespace-nowrap font-medium"
+          >
+            Central Vault
+          </button>
+          <button
+            onClick={() => navigate('lumenquietdrop')}
+            className="px-3 py-1.5 rounded-full bg-[#5AC8FA] text-black hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
           >
             Quiet Drop
           </button>
           <button
             onClick={() => navigate('lumenquietharbor')}
-            className="px-3 py-1.5 rounded-full bg-[#5AC8FA] text-black hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
+            className="px-3 py-1.5 rounded-full bg-[#5AC8FA]/80 text-black hover:bg-[#5AC8FA]/70 transition whitespace-nowrap font-medium"
           >
             Quiet Harbor
           </button>
@@ -42,24 +48,6 @@ export default function Navbar() {
             className="px-3 py-1.5 rounded-full bg-[#FF9F0A] text-black hover:bg-[#FF9F0A]/90 transition whitespace-nowrap font-medium"
           >
             Notebook
-          </button>
-          <button
-            onClick={() => navigate('lumencascade')}
-            className="px-3 py-1.5 rounded-full bg-[#5AC8FA] text-black hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
-          >
-            Cascade
-          </button>
-          <button
-            onClick={() => navigate('lumenatlas')}
-            className="px-3 py-1.5 rounded-full bg-[#5AC8FA] text-black hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
-          >
-            Atlas
-          </button>
-          <button
-            onClick={() => navigate('lumenpostcard')}
-            className="px-3 py-1.5 rounded-full bg-[#FF9F0A] text-black hover:bg-[#FF9F0A]/90 transition whitespace-nowrap font-medium"
-          >
-            Postcard
           </button>
           <button
             onClick={() => navigate('share')}

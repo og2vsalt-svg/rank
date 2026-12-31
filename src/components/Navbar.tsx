@@ -26,6 +26,12 @@ export default function Navbar() {
             Central Vault
           </button>
           <button
+            onClick={() => navigate('lumenechoccollection')}
+            className="px-3 py-1.5 rounded-full bg-[#BF5AF2] text-white hover:bg-[#BF5AF2]/90 transition whitespace-nowrap font-medium"
+          >
+            Echo Collection
+          </button>
+          <button
             onClick={() => navigate('lumenquietdrop')}
             className="px-3 py-1.5 rounded-full bg-[#5AC8FA] text-black hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
           >

@@ -6,6 +6,8 @@ Every share link ships with polished Discord embeds.
 
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
+- **Lumen Prism Desk**: drop local files onto a quiet desk of floating prism cards. Each lifts with staggered Apple spring animations and a gentle continuous rotation. Shared caption, living accent. Soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct prism desk arrangement, human-crafted.
+
 - **Lumen Atrium**: drop local files into a refined atrium. Each becomes a softly rising pane with staggered Apple spring lifts and gentle drift. Shared caption, living accent. Soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct atrium arrangement, human-crafted.
 
 - **Lumen Echo Collection**: drop local files into a quiet collection that echoes recent public shares in a living grid. Shared caption, living accent, staggered Apple spring lifts. Soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct echo collection arrangement, human-crafted.
@@ -71,7 +73,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - **Lumen Current**: drop local files into a soft flowing current. Cards drift with sequential Apple spring lifts and gentle sequential motion. Shared caption, living accent, per-item notes. Soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct current arrangement, human-crafted.
 
 ## New this round
-- **Lumen Atrium**: refined atrium of softly rising panes with multi-file drops, shared caption, living accent, and staggered Apple spring lifts. Soft size warnings only. Distinct atrium arrangement. Polished Discord embeds.
+- **Lumen Prism Desk**: quiet desk of floating prism cards with staggered Apple spring lifts and gentle continuous rotation. Multi-file drops, shared caption, living accent. Soft size warnings only. Distinct prism desk arrangement. Polished Discord embeds on every published link.
 
 ## Features
 - Local vault with IndexedDB
@@ -80,6 +82,6 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features.
 - Lumen Central Vault, Quiet Drop and Quiet Harbor for central refined file hosting.
-- New pages with features beyond pure file vaults (e.g. postcards, ribbons, notes, notebooks, silk ribbons, orbits, zeniths, hearths, lanterns, quills, currents, ember flows, echo desks, ripple desks, canopies, breezes, solstice, velvet currents, echo collections, atriums).
+- New pages with features beyond pure file vaults (e.g. postcards, ribbons, notes, notebooks, silk ribbons, orbits, zeniths, hearths, lanterns, quills, currents, ember flows, echo desks, ripple desks, canopies, breezes, solstice, velvet currents, echo collections, atriums, prism desks).
 
 Deployed on Vercel. Human-crafted. Continuous feature addition with sleek Apple-style animations.

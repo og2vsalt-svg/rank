@@ -6,6 +6,8 @@ Every share link ships with polished Discord embeds.
 
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
+- **Note Stream**: write a short note and optionally attach one local file. Message-first sharing with living accent and Apple spring motion. Soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct note-centric arrangement, human-crafted.
+
 - **Lumen Ribbon**: weave local files into a flowing ribbon strand. Cards lift with staggered Apple spring animations. Shared caption, living accent, per-item notes, soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct ribbon arrangement, human-crafted.
 
 - **Lumen Quiet Drop**: refined central vault for local file drops. Multiple files, shared caption, living accent, staggered Apple spring lifts. Soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct quiet drop arrangement, human-crafted.
@@ -33,7 +35,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - **Lumen Postcard**: write a short message and optionally attach a local file. Message-first postcard shares with living accent and staggered Apple spring lifts. Soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct message-centric arrangement, human-crafted.
 
 ## New this round
-- **Lumen Ribbon**: flowing multi-file shares. Drop local files into a ribbon, add notes, publish with Discord embeds. Soft size warnings only — never hard limits. Distinct ribbon arrangement with Apple-style animations, human-crafted.
+- **Note Stream**: short notes with optional file attachment. Distinct from pure file vaults. Apple-style springs, polished Discord embeds.
 
 ## Features
 - Local vault with IndexedDB
@@ -42,6 +44,6 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features.
 - Lumen Quiet Drop and Quiet Harbor for central refined file hosting.
-- New pages with features beyond pure file vaults (e.g. postcards, ribbons).
+- New pages with features beyond pure file vaults (e.g. postcards, ribbons, notes).
 
 Deployed on Vercel. Human-crafted. Continuous feature addition with sleek Apple-style animations.

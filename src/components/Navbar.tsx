@@ -32,6 +32,12 @@ export default function Navbar() {
             Atrium
           </button>
           <button
+            onClick={() => navigate('lumenprismdesk')}
+            className="px-3 py-1.5 rounded-full bg-[#5AC8FA] text-black hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
+          >
+            Prism Desk
+          </button>
+          <button
             onClick={() => navigate('lumenechoccollection')}
             className="px-3 py-1.5 rounded-full bg-[#BF5AF2]/80 text-white hover:bg-[#BF5AF2]/70 transition whitespace-nowrap font-medium"
           >

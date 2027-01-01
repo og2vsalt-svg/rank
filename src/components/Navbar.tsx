@@ -20,6 +20,12 @@ export default function Navbar() {
         </button>
         <nav className="flex items-center gap-1 text-[13px] overflow-x-auto">
           <button
+            onClick={() => navigate('lumencascade')}
+            className="px-3 py-1.5 rounded-full bg-[#5AC8FA] text-black hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
+          >
+            Cascade
+          </button>
+          <button
             onClick={() => navigate('lumenvvesper')}
             className="px-3 py-1.5 rounded-full bg-[#FF9F0A] text-black hover:bg-[#FF9F0A]/90 transition whitespace-nowrap font-medium"
           >
@@ -54,72 +60,6 @@ export default function Navbar() {
             className="px-3 py-1.5 rounded-full bg-[#5AC8FA] text-black hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
           >
             Quiet Drop
-          </button>
-          <button
-            onClick={() => navigate('lumenquietharbor')}
-            className="px-3 py-1.5 rounded-full bg-[#5AC8FA]/80 text-black hover:bg-[#5AC8FA]/70 transition whitespace-nowrap font-medium"
-          >
-            Quiet Harbor
-          </button>
-          <button
-            onClick={() => navigate('lumensolstice')}
-            className="px-3 py-1.5 rounded-full bg-[#FF9F0A] text-black hover:bg-[#FF9F0A]/90 transition whitespace-nowrap font-medium"
-          >
-            Solstice
-          </button>
-          <button
-            onClick={() => navigate('notestream')}
-            className="px-3 py-1.5 rounded-full bg-[#AF52DE] text-white hover:bg-[#AF52DE]/90 transition whitespace-nowrap font-medium"
-          >
-            Note Stream
-          </button>
-          <button
-            onClick={() => navigate('lumennnotebook')}
-            className="px-3 py-1.5 rounded-full bg-[#FF9F0A] text-black hover:bg-[#FF9F0A]/90 transition whitespace-nowrap font-medium"
-          >
-            Notebook
-          </button>
-          <button
-            onClick={() => navigate('lumensilkribbon')}
-            className="px-3 py-1.5 rounded-full bg-[#FF375F] text-white hover:bg-[#FF375F]/90 transition whitespace-nowrap font-medium"
-          >
-            Silk Ribbon
-          </button>
-          <button
-            onClick={() => navigate('lumenorbit')}
-            className="px-3 py-1.5 rounded-full bg-[#5AC8FA] text-black hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
-          >
-            Orbit
-          </button>
-          <button
-            onClick={() => navigate('lumenzenith')}
-            className="px-3 py-1.5 rounded-full bg-[#BF5AF2] text-white hover:bg-[#BF5AF2]/90 transition whitespace-nowrap font-medium"
-          >
-            Zenith
-          </button>
-          <button
-            onClick={() => navigate('lumenhearth')}
-            className="px-3 py-1.5 rounded-full bg-[#FF453A] text-white hover:bg-[#FF453A]/90 transition whitespace-nowrap font-medium"
-          >
-            Hearth
-          </button>
-          <button
-            onClick={() => navigate('lumenlantern')}
-            className="px-3 py-1.5 rounded-full bg-[#FF9F0A] text-black hover:bg-[#FF9F0A]/90 transition whitespace-nowrap font-medium"
-          >
-            Lantern
-          </button>
-          <button
-            onClick={() => navigate('lumenquill')}
-            className="px-3 py-1.5 rounded-full bg-[#5AC8FA] text-black hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
-          >
-            Quill
-          </button>
-          <button
-            onClick={() => navigate('lumencurrent')}
-            className="px-3 py-1.5 rounded-full bg-[#FF9F0A] text-black hover:bg-[#FF9F0A]/90 transition whitespace-nowrap font-medium"
-          >
-            Current
           </button>
           <button
             onClick={() => navigate('share')}

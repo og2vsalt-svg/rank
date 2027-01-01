@@ -6,198 +6,173 @@ import { useRouter } from './Router';
 
 type Item = {
   file: File;
-  preview: string | null;
-  status: 'idle' | 'uploading' | 'done' | 'error';
-  link: string | null;
-  error: string | null;
-  warn: string | null;
+  preview?: string;
+  id: string;
+  status: 'queued' | 'uploading' | 'done' | 'error';
+  link?: string;
+  error?: string;
+  note: string;
 };
 
 export default function LumenDriftPage() {
   const { navigate } = useRouter();
   const [items, setItems] = useState<Item[]>([]);
-  const [caption, setCaption] = useState('');
-  const [color, setColor] = useState('#64D2FF');
+  const [sharedNote, setSharedNote] = useState('');
+  const [accent, setAccent] = useState('#5AC8FA');
   const [busy, setBusy] = useState(false);
+  const [warn, setWarn] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const addFiles = useCallback((list: FileList | File[]) => {
-    const next: Item[] = Array.from(list).map((f) => {
-      const mb = f.size / 1024 / 1024;
-      return {
-        file: f,
-        preview: f.type.startsWith('image/') ? URL.createObjectURL(f) : null,
-        status: 'idle',
-        link: null,
-        error: null,
-        warn: mb > 40 ? `Large drop (${mb.toFixed(1)} MB) — may feel slow. No hard limits.` : null,
-      };
-    });
-    setItems((prev) => [...prev, ...next]);
+    const arr = Array.from(list);
+    const total = arr.reduce((s, f) => s + f.size, 0);
+    setWarn(total > 48_000_000 ? 'Large batch — may drift into place more slowly. No hard limits.' : null);
+    const next: Item[] = arr.map((file) => ({
+      file,
+      id: Math.random().toString(36).slice(2, 10),
+      status: 'queued',
+      note: '',
+      preview: file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined,
+    }));
+    setItems((p) => [...p, ...next]);
   }, []);
 
-  const publishAll = async () => {
+  const publish = async () => {
     if (!items.length || busy) return;
     setBusy(true);
-    for (let i = 0; i < items.length; i++) {
-      const it = items[i];
-      if (it.status === 'done') continue;
-      setItems((prev) => prev.map((p, idx) => (idx === i ? { ...p, status: 'uploading', error: null } : p)));
+    for (const item of items) {
+      if (item.status === 'done') continue;
+      setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'uploading' } : i));
       try {
-        const res = await publishLocalFile(it.file, {
-          caption: caption.trim() || it.file.name,
-          color,
-          cardTitle: it.file.name,
-          meta: { desk: 'lumendrift', index: i + 1, total: items.length },
+        const caption = [sharedNote.trim(), item.note.trim()].filter(Boolean).join(' · ') || item.file.name;
+        const res = await publishLocalFile(item.file, {
+          caption,
+          color: accent,
+          cardTitle: item.file.name,
+          meta: { desk: 'lumendrift', sharedNote: sharedNote.trim() || null },
         });
-        if (res.ok && res.id) {
-          setItems((prev) =>
-            prev.map((p, idx) =>
-              idx === i
-                ? { ...p, status: 'done', link: shareUrls(res.id!).app, warn: res.warn || p.warn }
-                : p,
-            ),
-          );
-        } else {
-          setItems((prev) =>
-            prev.map((p, idx) =>
-              idx === i ? { ...p, status: 'error', error: res.error || 'upload failed' } : p,
-            ),
-          );
-        }
+        const link = res.ok && res.id ? shareUrls(res.id).app : undefined;
+        setItems((p) => p.map((i) =>
+          i.id === item.id
+            ? { ...i, status: res.ok ? 'done' : 'error', link, error: res.error }
+            : i
+        ));
       } catch (e: any) {
-        setItems((prev) =>
-          prev.map((p, idx) =>
-            idx === i ? { ...p, status: 'error', error: e?.message || 'failed' } : p,
-          ),
-        );
+        setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'error', error: e.message } : i));
       }
     }
     setBusy(false);
   };
 
-  const doneCount = items.filter((i) => i.status === 'done').length;
-
   return (
     <div className="mesh min-h-screen">
       <Navbar />
-      <div className="pt-28 pb-24 px-5 max-w-xl mx-auto">
+      <div className="pt-28 pb-24 px-5 max-w-5xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 28, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ type: 'spring', stiffness: 78, damping: 22 }}
-          className="glass rounded-[40px] p-10 border border-white/5 backdrop-blur-2xl"
+          initial={{ opacity: 0, y: 32 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: 'spring', stiffness: 74, damping: 18 }}
+          className="glass rounded-[48px] p-8 md:p-12 border border-white/5 relative overflow-hidden"
         >
-          <p className="text-[13px] font-medium tracking-[0.2em] text-[#64D2FF] mb-3 uppercase">Lumen Drift</p>
-          <h1 className="text-4xl font-semibold tracking-tight mb-4 text-white leading-tight">Files drift in sequence.</h1>
-          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-10">
-            Drop several local files. They publish one after another with live progress. Soft size warnings only. Every link ships with polished Discord embeds. Apple-style springs on frosted glass.
+          <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-80 h-32 bg-gradient-to-r from-[#5AC8FA]/15 to-[#BF5AF2]/10 rounded-full blur-3xl pointer-events-none" />
+          <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Lumen Drift</p>
+          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-3 text-white">Quiet horizontal drift.</h1>
+          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8 max-w-2xl">
+            Drop local files into a refined drift. Cards settle in a gentle horizontal flow with staggered Apple spring lifts and soft sequential motion. Shared caption, living accent, per-item notes, soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct drift arrangement, human-crafted.
           </p>
 
-          <motion.div
-            whileHover={{ scale: 1.005 }}
-            onDragOver={(e) => e.preventDefault()}
+          <div
+            onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('ring-2', 'ring-[#5AC8FA]/30'); }}
+            onDragLeave={(e) => e.currentTarget.classList.remove('ring-2', 'ring-[#5AC8FA]/30')}
             onDrop={(e) => {
               e.preventDefault();
-              if (e.dataTransfer.files?.length) addFiles(e.dataTransfer.files);
+              e.currentTarget.classList.remove('ring-2', 'ring-[#5AC8FA]/30');
+              if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
             }}
             onClick={() => inputRef.current?.click()}
-            className="border border-dashed border-white/15 rounded-[28px] p-12 text-center mb-7 cursor-pointer hover:border-[#64D2FF]/50 transition-all bg-black/10"
+            className="border-2 border-dashed border-white/10 rounded-3xl p-14 text-center mb-7 cursor-pointer hover:border-[#5AC8FA]/30 transition bg-black/20"
           >
-            <p className="text-neutral-200 text-[16px] font-medium">Drop files here</p>
-            <p className="text-neutral-500 text-sm mt-2">or click to choose · multi select</p>
+            <p className="text-neutral-300 text-[15px]">Drop files into the drift</p>
+            <p className="text-neutral-500 text-sm mt-1">or click to choose</p>
             <input
               ref={inputRef}
               type="file"
               multiple
               className="hidden"
-              onChange={(e) => e.target.files?.length && addFiles(e.target.files)}
-            />
-          </motion.div>
-
-          <div className="flex items-center gap-3 mb-5">
-            <label className="text-xs text-neutral-500 shrink-0">Accent</label>
-            <input
-              type="color"
-              value={color}
-              onChange={(e) => setColor(e.target.value)}
-              className="w-10 h-10 rounded-xl border border-white/10 bg-transparent cursor-pointer"
+              onChange={(e) => e.target.files && addFiles(e.target.files)}
             />
           </div>
 
           <textarea
-            value={caption}
-            onChange={(e) => setCaption(e.target.value)}
-            placeholder="Optional shared caption for the drift"
+            value={sharedNote}
+            onChange={(e) => setSharedNote(e.target.value)}
+            placeholder="Optional shared caption"
             rows={2}
-            className="w-full bg-black/20 border border-white/10 rounded-2xl px-5 py-4 text-[15px] text-white placeholder:text-neutral-500 mb-6 focus:outline-none focus:border-[#64D2FF]/40 transition resize-none"
+            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-5 focus:outline-none focus:border-[#5AC8FA]/40 transition resize-none"
           />
 
-          <AnimatePresence>
-            {items.length > 0 && (
-              <motion.ul
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="space-y-3 mb-7"
-              >
-                {items.map((it, idx) => (
-                  <motion.li
-                    key={`${it.file.name}-${idx}`}
-                    layout
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="flex items-center gap-3 rounded-2xl bg-black/25 border border-white/5 px-4 py-3"
-                  >
-                    {it.preview ? (
-                      <img src={it.preview} alt="" className="w-11 h-11 rounded-xl object-cover" />
-                    ) : (
-                      <div className="w-11 h-11 rounded-xl bg-white/5 grid place-items-center text-[11px] text-neutral-500">file</div>
-                    )}
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm text-white truncate">{it.file.name}</p>
-                      <p className="text-xs text-neutral-500">
-                        {(it.file.size / 1024 / 1024).toFixed(1)} MB
-                        {it.warn ? ' · large' : ''}
-                        {it.status === 'uploading' ? ' · drifting…' : ''}
-                        {it.status === 'done' ? ' · still' : ''}
-                        {it.status === 'error' ? ` · ${it.error}` : ''}
-                      </p>
-                      {it.link && (
-                        <button
-                          onClick={() => navigate('share', it.link!.split('/').pop() || '')}
-                          className="text-xs text-[#64D2FF] mt-1 hover:underline"
-                        >
-                          {it.link}
-                        </button>
-                      )}
-                    </div>
-                  </motion.li>
-                ))}
-              </motion.ul>
-            )}
-          </AnimatePresence>
+          <div className="flex items-center gap-3 mb-6">
+            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-full cursor-pointer border-0" />
+            <span className="text-[13px] text-neutral-500">Accent</span>
+          </div>
 
-          {items.some((i) => i.warn) && (
-            <p className="text-[13px] text-amber-300/90 mb-5 text-center">
-              One or more large drops may feel slow while uploading. No hard limits.
-            </p>
-          )}
+          {warn && <p className="text-[13px] text-amber-300/80 mb-5">{warn}</p>}
+
+          <div className="relative mb-10 min-h-[280px] flex flex-wrap gap-4 justify-center items-end">
+            <AnimatePresence>
+              {items.map((item, idx) => (
+                <motion.div
+                  key={item.id}
+                  layout
+                  initial={{ opacity: 0, y: 40, x: -20 }}
+                  animate={{ opacity: 1, y: 0, x: 0 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ type: 'spring', stiffness: 110, damping: 18, delay: idx * 0.07 }}
+                  whileHover={{ y: -6, scale: 1.02 }}
+                  className="glass rounded-2xl p-4 w-52 border border-white/5"
+                >
+                  <div className="flex items-center gap-3 mb-3">
+                    {item.preview ? (
+                      <img src={item.preview} alt="" className="w-10 h-10 rounded-xl object-cover" />
+                    ) : (
+                      <div className="w-10 h-10 rounded-xl bg-white/5 grid place-items-center text-[10px] text-neutral-500">file</div>
+                    )}
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium truncate text-white">{item.file.name}</p>
+                      <p className="text-xs text-neutral-500">{(item.file.size / 1024 / 1024).toFixed(1)} MB · {item.status}</p>
+                    </div>
+                    <button
+                      onClick={() => setItems((p) => p.filter((i) => i.id !== item.id))}
+                      className="text-xs text-neutral-500 hover:text-white"
+                    >
+                      ×
+                    </button>
+                  </div>
+                  {item.link && (
+                    <button onClick={() => navigate('share', item.link!.split('/').pop() || '')} className="text-xs text-[#5AC8FA] truncate block mb-2 text-left">{item.link}</button>
+                  )}
+                  {item.error && <p className="text-xs text-red-400 mb-2">{item.error}</p>}
+                  <input
+                    value={item.note}
+                    onChange={(e) => setItems((p) => p.map((i) => i.id === item.id ? { ...i, note: e.target.value } : i))}
+                    placeholder="Optional note"
+                    className="w-full bg-black/20 border border-white/5 rounded-xl px-3 py-2 text-xs text-white placeholder:text-neutral-600 focus:outline-none focus:border-white/20"
+                  />
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </div>
 
           <motion.button
-            whileTap={{ scale: 0.97 }}
-            whileHover={{ scale: 1.01 }}
-            onClick={publishAll}
-            disabled={!items.length || busy}
-            className="w-full rounded-2xl py-4.5 text-[15.5px] font-medium text-white disabled:opacity-40 transition shadow-2xl bg-gradient-to-b from-[#64D2FF] to-[#0A84FF]"
+            whileTap={{ scale: 0.985 }}
+            whileHover={{ scale: 1.005 }}
+            onClick={publish}
+            disabled={busy || !items.length}
+            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl"
+            style={{ background: accent }}
           >
-            {busy
-              ? `Drifting… ${doneCount}/${items.length}`
-              : doneCount === items.length && items.length
-                ? 'Drift complete'
-                : 'Start drift'}
+            {busy ? 'Drifting…' : items.length ? `Drift with ${items.length} file${items.length === 1 ? '' : 's'}` : 'Drop a file first'}
           </motion.button>
-
-          <p className="text-xs text-neutral-500 text-center mt-5">Discord embeds on every resulting link</p>
         </motion.div>
       </div>
     </div>

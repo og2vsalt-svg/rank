@@ -3,6 +3,11 @@ import { useRouter } from './Router';
 
 const features = [
   {
+    title: 'Lumen Horizon Desk',
+    desc: 'Drop local files into a layered horizon. Cards settle with staggered Apple springs and gentle depth perspective. Shared caption, living accent, Discord-ready links that publish to the public database. Soft size warnings only — distinct horizon arrangement.',
+    route: 'lumenhorizondesk',
+  },
+  {
     title: 'Lumen Breeze',
     desc: 'Drop local files into a soft horizontal breeze. Cards float with gentle sway and staggered Apple spring lifts. Shared caption, living accent, Discord-ready links that publish to the public database. Soft size warnings only — distinct breeze arrangement.',
     route: 'lumenbreeze',

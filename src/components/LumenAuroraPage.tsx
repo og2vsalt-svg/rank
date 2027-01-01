@@ -1,178 +1,168 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useVault } from './VaultContext';
 import Navbar from './Navbar';
-import { publishLocalFile, shareUrls } from '../lib/cloudShare';
-import { useRouter } from './Router';
+import { publishLocalFile, listPublicShares, shareUrls, type CloudMeta } from '../lib/cloudShare';
 
-type Item = {
-  file: File;
-  preview?: string;
-  id: string;
-  status: 'queued' | 'uploading' | 'done' | 'error';
-  link?: string;
-  error?: string;
-  note: string;
-};
+const AURORA_COLORS = ['#0A84FF', '#5AC8FA', '#BF5AF2', '#FF9F0A', '#30D158', '#FF375F'];
 
 export default function LumenAuroraPage() {
-  const { navigate } = useRouter();
-  const [items, setItems] = useState<Item[]>([]);
-  const [sharedNote, setSharedNote] = useState('');
-  const [accent, setAccent] = useState('#FF9F0A');
+  const { addFiles } = useVault();
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [shares, setShares] = useState<CloudMeta[]>([]);
+  const [files, setFiles] = useState<File[]>([]);
+  const [caption, setCaption] = useState('');
+  const [accent, setAccent] = useState(AURORA_COLORS[0]);
   const [busy, setBusy] = useState(false);
-  const [warn, setWarn] = useState<string | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const [warning, setWarning] = useState('');
+  const [justPublished, setJustPublished] = useState<string[]>([]);
 
-  const addFiles = useCallback((list: FileList | File[]) => {
-    const arr = Array.from(list);
-    const total = arr.reduce((s, f) => s + f.size, 0);
-    setWarn(total > 48_000_000 ? 'Large batch — may feel slower while mapping. No hard limits.' : null);
-    const next: Item[] = arr.map((file) => ({
-      file,
-      id: Math.random().toString(36).slice(2, 10),
-      status: 'queued',
-      note: '',
-      preview: file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined,
-    }));
-    setItems((p) => [...p, ...next]);
+  const load = async () => {
+    const list = await listPublicShares(36);
+    setShares(list);
+  };
+
+  useEffect(() => {
+    load();
+    const t = setInterval(load, 20000);
+    return () => clearInterval(t);
   }, []);
 
+  useEffect(() => {
+    const id = setInterval(() => {
+      setAccent(AURORA_COLORS[Math.floor(Math.random() * AURORA_COLORS.length)]);
+    }, 4200);
+    return () => clearInterval(id);
+  }, []);
+
+  const handleFiles = (list: FileList | File[] | null) => {
+    const arr = list ? Array.from(list) : [];
+    setFiles(arr);
+    const big = arr.find((f) => f.size > 40 * 1024 * 1024);
+    setWarning(big ? `Large file (${big.name}). Upload may feel slow — never refused.` : '');
+  };
+
   const publish = async () => {
-    if (!items.length || busy) return;
+    if (!files.length && !caption.trim()) return;
     setBusy(true);
-    for (const item of items) {
-      if (item.status === 'done') continue;
-      setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'uploading' } : i));
-      try {
-        const caption = [sharedNote.trim(), item.note.trim()].filter(Boolean).join(' · ') || item.file.name;
-        const res = await publishLocalFile(item.file, {
-          caption,
+    setJustPublished([]);
+    try {
+      if (files.length) await addFiles(files, 'aurora');
+      const ids: string[] = [];
+      const toSend = files.length ? files : [new File([caption], 'aurora.txt', { type: 'text/plain' })];
+      for (const f of toSend) {
+        const res = await publishLocalFile(f, {
+          caption: caption || f.name,
+          author: 'aurora',
           color: accent,
-          cardTitle: item.file.name,
-          meta: { desk: 'lumenaurora', sharedNote: sharedNote.trim() || null },
+          cardTitle: (caption || f.name).slice(0, 60),
         });
-        const link = res.ok && res.id ? shareUrls(res.id).app : undefined;
-        setItems((p) => p.map((i) =>
-          i.id === item.id
-            ? { ...i, status: res.ok ? 'done' : 'error', link, error: res.error }
-            : i
-        ));
-      } catch (e: any) {
-        setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'error', error: e.message } : i));
+        if (res.ok && res.id) ids.push(res.id);
+        else setWarning(res.error || 'one file failed');
       }
+      if (ids.length) {
+        setJustPublished(ids);
+        setCaption('');
+        setFiles([]);
+        await load();
+        setTimeout(() => setJustPublished([]), 4000);
+      }
+    } catch (e: any) {
+      setWarning(e?.message || 'issue');
     }
     setBusy(false);
   };
 
   return (
-    <div className="mesh min-h-screen">
-      <Navbar />
-      <div className="pt-28 pb-24 px-5 max-w-5xl mx-auto">
+    <div className="mesh min-h-screen relative overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none opacity-40">
         <motion.div
-          initial={{ opacity: 0, y: 36 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 75, damping: 19 }}
-          className="glass rounded-[48px] p-8 md:p-12 border border-white/5 relative overflow-hidden"
-        >
-          <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-32 bg-[#FF9F0A]/10 rounded-full blur-3xl pointer-events-none" />
-          <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Lumen Aurora</p>
-          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-3 text-white">Horizontal aurora of light.</h1>
-          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8 max-w-2xl">
-            Drop local files into a quiet horizontal aurora. Cards flow side-by-side with staggered Apple spring lifts and soft vertical drift. Shared caption, living accent, per-item notes, soft size warnings only — never hard limits. Polished Discord embeds on every link that upload to the public database. Distinct aurora arrangement, human-crafted.
-          </p>
+          className="absolute -top-40 -left-40 w-96 h-96 rounded-full blur-3xl"
+          style={{ background: accent }}
+          animate={{ x: [0, 40, -20, 0], y: [0, -30, 20, 0], scale: [1, 1.1, 0.95, 1] }}
+          transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+        />
+        <motion.div
+          className="absolute top-1/3 -right-32 w-80 h-80 rounded-full blur-3xl"
+          style={{ background: AURORA_COLORS[(AURORA_COLORS.indexOf(accent) + 2) % AURORA_COLORS.length] }}
+          animate={{ x: [0, -30, 15, 0], y: [0, 25, -15, 0] }}
+          transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
+        />
+      </div>
 
+      <Navbar />
+      <div className="pt-28 pb-20 px-5 max-w-4xl mx-auto relative">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 80, damping: 16 }}>
+          <p className="text-sm font-medium mb-3 tracking-wide" style={{ color: accent }}>lumen aurora</p>
+          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-white mb-4">shift the light across your drops.</h1>
+          <p className="text-neutral-400 text-lg mb-8">Drop one or many local files. Shared caption, living aurora accent. Soft size warnings only. Every link ships with polished Discord embeds and lands in the public database.</p>
+        </motion.div>
+
+        <div className="glass rounded-3xl p-6 mb-10 apple-card">
           <div
-            onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('ring-2', 'ring-[#FF9F0A]/30'); }}
-            onDragLeave={(e) => e.currentTarget.classList.remove('ring-2', 'ring-[#FF9F0A]/30')}
-            onDrop={(e) => {
-              e.preventDefault();
-              e.currentTarget.classList.remove('ring-2', 'ring-[#FF9F0A]/30');
-              if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
-            }}
-            onClick={() => inputRef.current?.click()}
-            className="border-2 border-dashed border-white/10 rounded-3xl p-14 text-center mb-7 cursor-pointer hover:border-[#FF9F0A]/30 transition bg-black/20"
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => { e.preventDefault(); handleFiles(e.dataTransfer.files); }}
+            className="border border-dashed border-white/20 rounded-2xl p-8 text-center cursor-pointer mb-4"
+            onClick={() => fileRef.current?.click()}
           >
-            <p className="text-neutral-300 text-[15px]">Drop files into the aurora</p>
-            <p className="text-neutral-500 text-sm mt-1">or click to choose</p>
-            <input
-              ref={inputRef}
-              type="file"
-              multiple
-              className="hidden"
-              onChange={(e) => e.target.files && addFiles(e.target.files)}
-            />
+            <input ref={fileRef} type="file" multiple className="hidden" onChange={(e) => handleFiles(e.target.files)} />
+            <p className="text-white text-lg">{files.length ? `${files.length} file${files.length > 1 ? 's' : ''} ready` : 'drop files for the aurora'}</p>
+            {files.length > 0 && <p className="text-neutral-500 text-sm mt-2 truncate">{files.map(f => f.name).join(', ')}</p>}
           </div>
-
-          <textarea
-            value={sharedNote}
-            onChange={(e) => setSharedNote(e.target.value)}
-            placeholder="Optional shared caption"
-            rows={2}
-            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-5 focus:outline-none focus:border-[#FF9F0A]/40 transition resize-none"
+          <input
+            value={caption}
+            onChange={(e) => setCaption(e.target.value)}
+            placeholder="shared aurora caption"
+            className="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-sm outline-none mb-4"
           />
-
-          <div className="flex items-center gap-3 mb-6">
-            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-full cursor-pointer border-0" />
-            <span className="text-[13px] text-neutral-500">Accent</span>
-          </div>
-
-          {warn && <p className="text-[13px] text-amber-300/80 mb-5">{warn}</p>}
-
-          <div className="flex gap-4 overflow-x-auto pb-4 mb-6 snap-x">
-            <AnimatePresence>
-              {items.map((item, idx) => (
-                <motion.div
-                  key={item.id}
-                  layout
-                  initial={{ opacity: 0, x: 40, scale: 0.96 }}
-                  animate={{ opacity: 1, x: 0, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.94 }}
-                  transition={{ type: 'spring', stiffness: 180, damping: 22, delay: idx * 0.03 }}
-                  className="glass rounded-2xl p-4 flex-shrink-0 w-56 border border-white/5 snap-start"
-                >
-                  <div className="flex items-center gap-3 mb-3">
-                    {item.preview ? (
-                      <img src={item.preview} alt="" className="w-12 h-12 rounded-xl object-cover" />
-                    ) : (
-                      <div className="w-12 h-12 rounded-xl bg-white/5 grid place-items-center text-[10px] text-neutral-500">file</div>
-                    )}
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium truncate text-white">{item.file.name}</p>
-                      <p className="text-xs text-neutral-500">{(item.file.size / 1024 / 1024).toFixed(1)} MB · {item.status}</p>
-                    </div>
-                    <button
-                      onClick={() => setItems((p) => p.filter((i) => i.id !== item.id))}
-                      className="text-xs text-neutral-500 hover:text-white"
-                    >
-                      ×
-                    </button>
-                  </div>
-                  {item.link && (
-                    <button onClick={() => navigate('share', item.link!.split('/').pop() || '')} className="text-xs text-blue-400 truncate block mb-2 text-left">{item.link}</button>
-                  )}
-                  {item.error && <p className="text-xs text-red-400 mb-2">{item.error}</p>}
-                  <input
-                    value={item.note}
-                    onChange={(e) => setItems((p) => p.map((i) => i.id === item.id ? { ...i, note: e.target.value } : i))}
-                    placeholder="Optional note"
-                    className="w-full bg-black/20 border border-white/5 rounded-xl px-3 py-2 text-xs text-white placeholder:text-neutral-600 focus:outline-none focus:border-white/20"
-                  />
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </div>
-
+          {warning && <p className="text-amber-300 text-sm mb-4 text-center">{warning}</p>}
           <motion.button
-            whileTap={{ scale: 0.985 }}
-            whileHover={{ scale: 1.005 }}
+            whileTap={{ scale: 0.96 }}
             onClick={publish}
-            disabled={busy || !items.length}
-            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl"
+            disabled={busy || (!files.length && !caption.trim())}
+            className="w-full py-3 rounded-full text-white font-medium disabled:opacity-40 transition-colors"
             style={{ background: accent }}
           >
-            {busy ? 'Flowing…' : items.length ? `Flow ${items.length} file${items.length === 1 ? '' : 's'}` : 'Drop a file first'}
+            {busy ? 'sending through the lights…' : 'publish aurora'}
           </motion.button>
-        </motion.div>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <AnimatePresence>
+            {shares.map((s) => (
+              <motion.div
+                key={s.id}
+                layout
+                initial={{ opacity: 0, y: 16, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ type: 'spring', stiffness: 120, damping: 18 }}
+                className={`glass rounded-2xl p-4 apple-card relative overflow-hidden ${justPublished.includes(s.id) ? 'ring-2' : ''}`}
+                style={{ ringColor: accent }}
+              >
+                {justPublished.includes(s.id) && (
+                  <motion.div
+                    className="absolute inset-0"
+                    style={{ background: `${accent}22` }}
+                    initial={{ opacity: 0.9, scale: 0.8 }}
+                    animate={{ opacity: 0, scale: 1.4 }}
+                    transition={{ duration: 1.4 }}
+                  />
+                )}
+                <p className="text-sm font-medium text-white truncate">{s.caption || s.name}</p>
+                <p className="text-xs text-neutral-500 mt-1">{s.author || 'aurora'} · {new Date(s.createdAt || '').toLocaleTimeString()}</p>
+                <button
+                  onClick={() => navigator.clipboard.writeText(shareUrls(s.id).embed)}
+                  className="mt-3 text-xs font-medium"
+                  style={{ color: accent }}
+                >
+                  copy embed link
+                </button>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </div>
+        {!shares.length && <p className="text-neutral-500 text-sm text-center mt-10">the aurora is waiting for the first drop.</p>}
       </div>
     </div>
   );

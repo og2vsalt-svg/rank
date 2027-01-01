@@ -6,6 +6,8 @@ Every share link ships with polished Discord embeds.
 
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
+- **Lumen Aurora**: refined multi-file aurora arrangement with shifting living accents, staggered Apple spring lifts, and soft sequential light motion. Shared caption. Soft size warnings only. Polished Discord embeds on every published link that upload to the public database. Distinct aurora arrangement, human-crafted.
+
 - **Lumen Flux**: refined flowing flux arrangement for local files with staggered Apple spring lifts and soft sequential motion. Shared caption, living accent, per-item notes. Soft size warnings only. Polished Discord embeds on every published link that upload to the public database. Distinct flux arrangement, human-crafted.
 
 - **Lumen Nexus**: refined interconnected nexus arrangement for local files with staggered Apple spring lifts and soft connecting motion. Shared caption, living accent, per-item notes. Soft size warnings only. Polished Discord embeds on every published link that upload to the public database. Distinct nexus arrangement, human-crafted.
@@ -37,7 +39,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - **Lumen Atelier**: a refined studio for arranging local files with per-piece notes, shared caption, and living accent. Cards lift with staggered Apple spring animations. Soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct atelier arrangement, human-crafted.
 
 ## New this round
-- **Lumen Pulse**: living pulse of recent public shares and local drops with rhythmic Apple springs. Soft size warnings only. Polished Discord embeds.
+- **Lumen Aurora**: multi-file drops with shifting aurora accents, soft sequential light motion, and Apple spring lifts. Soft size warnings only. Polished Discord embeds on every link that lands in the public database.
 - Continuous refinement of Apple-style animations and embed consistency across all links.
 - All prior Lumen arrangements preserved and accessible.
 
@@ -47,7 +49,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - Apple-inspired animations and frosted glass UI (staggered springs, soft lifts)
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features.
-- Lumen Flux, Nexus, Drift, Horizon Silk, Spiral, Orbit, Quill, Pulse, Central Vault, Quiet Drop, Quiet Harbor, Horizon Desk, Horizon Glow, Sanctuary, Cascade, Fold, Atelier, and Quiet Zenith for central refined file hosting.
-- New pages with features beyond pure file vaults (e.g. flux flows, nexus arrangements, drift flows, silk horizon flows, spiral arrangements, orbit arrangements, quill notebook, pulse of shares, postcards, ribbons, notes, notebooks, silk ribbons, orbits, zeniths, hearths, lanterns, quills, currents, ember flows, echo desks, ripple desks, canopies, breezes, solstice, velvet currents, echo collections, atriums, prism desks, focus desks, vesper desks, atelier, sanctuary, horizon desk, cascade, fold).
+- Lumen Aurora, Flux, Nexus, Drift, Horizon Silk, Spiral, Orbit, Quill, Pulse, Central Vault, Quiet Drop, Quiet Harbor, Horizon Desk, Horizon Glow, Sanctuary, Cascade, Fold, Atelier, and Quiet Zenith for central refined file hosting.
+- New pages with features beyond pure file vaults (e.g. aurora flows, flux flows, nexus arrangements, drift flows, silk horizon flows, spiral arrangements, orbit arrangements, quill notebook, pulse of shares, postcards, ribbons, notes, notebooks, silk ribbons, orbits, zeniths, hearths, lanterns, quills, currents, ember flows, echo desks, ripple desks, canopies, breezes, solstice, velvet currents, echo collections, atriums, prism desks, focus desks, vesper desks, atelier, sanctuary, horizon desk, cascade, fold).
 
 Deployed on Vercel. Human-crafted. Continuous feature addition with sleek Apple-style animations. File sharing uploads local files to the Supabase public database with polished Discord embeds on all links.

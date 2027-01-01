@@ -6,6 +6,8 @@ Every share link ships with polished Discord embeds.
 
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
+- **Lumen Horizon Silk**: refined horizontal silk flow for local files with staggered Apple spring lifts and soft sequential silk motion. Shared caption, living accent, per-item notes. Soft size warnings only. Polished Discord embeds on every published link that upload to the public database. Distinct silk horizon arrangement, human-crafted.
+
 - **Lumen Spiral**: refined spiral arrangement for local files with staggered Apple spring lifts and soft rotation. Shared caption, living accent, per-item notes. Soft size warnings only. Polished Discord embeds on every published link. Distinct spiral, human-crafted.
 
 - **Lumen Orbit**: refined circular orbit arrangement for local files with staggered Apple spring lifts and soft rotation. Shared caption, living accent, per-item notes. Soft size warnings only. Polished Discord embeds on every published link. Distinct orbit, human-crafted.
@@ -27,7 +29,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - **Lumen Atelier**: a refined studio for arranging local files with per-piece notes, shared caption, and living accent. Cards lift with staggered Apple spring animations. Soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct atelier arrangement, human-crafted.
 
 ## New this round
-- **Lumen Spiral**: gentle logarithmic spiral arrangement for local files (beyond pure file vault) with staggered Apple springs, living accent, soft size warnings only. Polished Discord embeds on every published link.
+- **Lumen Horizon Silk**: soft horizontal silk flow arrangement for local files (beyond pure file vault) with staggered Apple springs, living accent, soft size warnings only. Polished Discord embeds on every published link.
 - Continuous refinement of Apple-style animations and embed consistency.
 
 ## Features
@@ -36,7 +38,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - Apple-inspired animations and frosted glass UI
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features.
-- Lumen Spiral, Orbit, Quill, Central Vault, Quiet Drop, Quiet Harbor, Horizon Desk, Horizon Glow, Sanctuary, Cascade, Fold, Atelier, and Quiet Zenith for central refined file hosting.
-- New pages with features beyond pure file vaults (e.g. spiral arrangements, orbit arrangements, quill notebook, postcards, ribbons, notes, notebooks, silk ribbons, orbits, zeniths, hearths, lanterns, quills, currents, ember flows, echo desks, ripple desks, canopies, breezes, solstice, velvet currents, echo collections, atriums, prism desks, focus desks, vesper desks, atelier, sanctuary, horizon desk, cascade, fold).
+- Lumen Horizon Silk, Spiral, Orbit, Quill, Central Vault, Quiet Drop, Quiet Harbor, Horizon Desk, Horizon Glow, Sanctuary, Cascade, Fold, Atelier, and Quiet Zenith for central refined file hosting.
+- New pages with features beyond pure file vaults (e.g. silk horizon flows, spiral arrangements, orbit arrangements, quill notebook, postcards, ribbons, notes, notebooks, silk ribbons, orbits, zeniths, hearths, lanterns, quills, currents, ember flows, echo desks, ripple desks, canopies, breezes, solstice, velvet currents, echo collections, atriums, prism desks, focus desks, vesper desks, atelier, sanctuary, horizon desk, cascade, fold).
 
 Deployed on Vercel. Human-crafted. Continuous feature addition with sleek Apple-style animations.

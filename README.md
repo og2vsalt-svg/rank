@@ -24,6 +24,7 @@ Multiple refined desks for arranging and sharing local files, each with distinct
 - **Lumen Quiet Share** — single-file quiet desk with optional note, living accent, soft Apple spring, and Discord-ready embeds
 - **Lumen Quiet Horizon** — quiet horizon desk with staggered Apple spring settles, shared title, living accent, per-item notes, and polished Discord embeds
 - **Apple Quiet Harbor** — dedicated drop desk that uploads a local file straight to the public database, with optional note, living accent, soft spring motion, and Discord-ready embeds on the share link
+- **Rank Quiet Drop** — refined single-file desk. Soft size notes only. Uploads to the public database. Polished Discord embeds on every link.
 
 All preserve prior features. Soft size warnings only. Polished Discord embeds on every published link that lands in the public database.
 

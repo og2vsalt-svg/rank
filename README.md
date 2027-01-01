@@ -6,12 +6,14 @@ Every share link ships with polished Discord embeds.
 
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
+- **Lumen Horizon Desk**: layered horizontal file arrangement with staggered Apple springs and gentle depth perspective. Shared caption, living accent. Soft size warnings only. Polished Discord embeds on every published link that upload to the public database. Distinct horizon arrangement, human-crafted.
+
 - **Lumen Sanctuary**: a quiet multi-file sanctuary. Drop local files with a shared caption and living accent. Cards lift with staggered Apple spring animations. Soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct sanctuary arrangement, human-crafted.
 
 - **Lumen Atelier**: a refined studio for arranging local files with per-piece notes, shared caption, and living accent. Cards lift with staggered Apple spring animations. Soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct atelier arrangement, human-crafted.
 
 ## New this round
-- **Lumen Sanctuary**: quiet multi-file drop with shared note, living accent, staggered Apple springs, soft size warnings only. Polished Discord embeds on every published link.
+- **Lumen Horizon Desk**: layered horizon for local files with depth-staggered Apple springs, shared note, living accent, soft size warnings only. Polished Discord embeds on every published link.
 
 ## Features
 - Local vault with IndexedDB
@@ -19,7 +21,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - Apple-inspired animations and frosted glass UI
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features.
-- Lumen Central Vault, Quiet Drop, Quiet Harbor, and Sanctuary for central refined file hosting.
-- New pages with features beyond pure file vaults (e.g. postcards, ribbons, notes, notebooks, silk ribbons, orbits, zeniths, hearths, lanterns, quills, currents, ember flows, echo desks, ripple desks, canopies, breezes, solstice, velvet currents, echo collections, atriums, prism desks, focus desks, vesper desks, atelier, sanctuary).
+- Lumen Central Vault, Quiet Drop, Quiet Harbor, Horizon Desk, and Sanctuary for central refined file hosting.
+- New pages with features beyond pure file vaults (e.g. postcards, ribbons, notes, notebooks, silk ribbons, orbits, zeniths, hearths, lanterns, quills, currents, ember flows, echo desks, ripple desks, canopies, breezes, solstice, velvet currents, echo collections, atriums, prism desks, focus desks, vesper desks, atelier, sanctuary, horizon desk).
 
 Deployed on Vercel. Human-crafted. Continuous feature addition with sleek Apple-style animations.

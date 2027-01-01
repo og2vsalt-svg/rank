@@ -3,6 +3,11 @@ import { useRouter } from './Router';
 
 const features = [
   {
+    title: 'Lumen Horizon Silk',
+    desc: 'Drop local files into a quiet horizontal silk flow. Cards drift side-by-side with staggered Apple spring lifts and soft sequential silk motion. Shared caption, living accent, per-item notes, Discord-ready links that publish to the public database. Soft size warnings only — distinct silk horizon arrangement.',
+    route: 'lumenhorizonsilk',
+  },
+  {
     title: 'Lumen Cascade',
     desc: 'Drop local files into a soft cascading waterfall. Cards fall with staggered Apple spring lifts and gentle sequential drift. Shared caption, living accent, per-item notes, Discord-ready links that publish to the public database. Soft size warnings only — distinct cascade arrangement.',
     route: 'lumencascade',

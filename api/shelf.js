@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
+    .replace(/&/g, '&')
+    .replace(/</g, '<')
+    .replace(/>/g, '>')
+    .replace(/"/g, '"')
     .replace(/'/g, '&#39;');
 }
 
@@ -52,6 +52,10 @@ export default async function handler(req, res) {
       title = 'Shared drop — rankvault';
       description = 'A quiet file share from rankvault. Soft size warnings only. Polished Discord embed.';
     }
+  } else if (path.includes('lumennexus')) {
+    title = 'Lumen Nexus — rankvault';
+    description = 'Drop local files into a quiet interconnected nexus. Cards radiate and settle with staggered Apple spring lifts and soft connecting motion. Shared caption, living accent, per-item notes. Soft size warnings only — never hard limits. Polished Discord embeds on every published link.';
+    theme = '#0A84FF';
   } else if (path.includes('lumenorbit')) {
     title = 'Lumen Orbit — rankvault';
     description = 'Drop local files into a quiet circular orbit. Cards settle with staggered Apple spring lifts and soft rotation. Shared caption, living accent, per-item notes. Soft size warnings only — never hard limits. Polished Discord embeds on every published link.';

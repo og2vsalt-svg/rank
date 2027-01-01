@@ -52,6 +52,14 @@ export default async function handler(req, res) {
       title = 'Shared drop — rankvault';
       description = 'A quiet file share from rankvault. Soft size warnings only. Polished Discord embed.';
     }
+  } else if (path.includes('lumenmosaic')) {
+    title = 'Lumen Mosaic — rankvault';
+    description = 'Compose a living collage of local images. Staggered Apple spring animations. Soft size warnings only. Polished Discord embeds on every published link.';
+    theme = '#5AC8FA';
+  } else if (path.includes('lumentimeline')) {
+    title = 'Lumen Timeline — rankvault';
+    description = 'A chronological flow of public shares with staggered Apple springs. Soft size warnings only. Polished Discord embeds on every link.';
+    theme = '#BF5AF2';
   } else if (path.includes('lumennexus')) {
     title = 'Lumen Nexus — rankvault';
     description = 'Drop local files into a quiet interconnected nexus. Cards radiate and settle with staggered Apple spring lifts and soft connecting motion. Shared caption, living accent, per-item notes. Soft size warnings only — never hard limits. Polished Discord embeds on every published link.';

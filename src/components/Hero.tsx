@@ -23,8 +23,16 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('lumenatelier')}
+            onClick={() => navigate('lumensanctuary')}
             className="px-8 py-3.5 bg-[#5AC8FA] text-black rounded-full text-sm font-medium"
+          >
+            Lumen Sanctuary
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('lumenatelier')}
+            className="px-8 py-3.5 bg-[#5AC8FA]/90 text-black rounded-full text-sm font-medium"
           >
             Lumen Atelier
           </motion.button>
@@ -35,22 +43,6 @@ export default function Hero() {
             className="px-8 py-3.5 bg-[#5AC8FA]/90 text-black rounded-full text-sm font-medium"
           >
             Lumen Breeze
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('lumenrippledesk')}
-            className="px-8 py-3.5 bg-[#5AC8FA]/90 text-black rounded-full text-sm font-medium"
-          >
-            Lumen Ripple Desk
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('lumenechodesk')}
-            className="px-8 py-3.5 bg-[#5AC8FA]/90 text-black rounded-full text-sm font-medium"
-          >
-            Lumen Echo Desk
           </motion.button>
           <motion.button
             whileHover={{ scale: 1.02 }}
@@ -67,14 +59,6 @@ export default function Hero() {
             className="px-8 py-3.5 bg-[#5AC8FA]/80 text-black rounded-full text-sm font-medium"
           >
             Lumen Quiet Drop
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('lumenatlas')}
-            className="px-8 py-3.5 bg-[#5AC8FA]/70 text-black rounded-full text-sm font-medium"
-          >
-            Lumen Atlas
           </motion.button>
           <motion.button
             whileHover={{ scale: 1.02 }}

@@ -26,6 +26,12 @@ export default function Navbar() {
             Zephyr
           </button>
           <button
+            onClick={() => navigate('lumenglimmer')}
+            className="px-3 py-1.5 rounded-full bg-[#FF9F0A] text-black hover:bg-[#FF9F0A]/90 transition whitespace-nowrap font-medium"
+          >
+            Glimmer
+          </button>
+          <button
             onClick={() => navigate('lumenmosaic')}
             className="px-3 py-1.5 rounded-full bg-[#5AC8FA] text-black hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
           >

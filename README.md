@@ -21,6 +21,7 @@ Multiple refined desks for arranging and sharing local files, each with distinct
 - Lumen Mosaic — image collage
 - Lumen Timeline — chronological flow of arrivals
 - Lumen Aether Weave — ethereal multi-file weaves with soft spring drifts and individual notes
+- **Lumen Quiet Share** — single-file quiet desk with optional note, living accent, soft Apple spring, and Discord-ready embeds
 
 All preserve prior features. Soft size warnings only. Polished Discord embeds on every published link that lands in the public database.
 
@@ -30,6 +31,6 @@ All preserve prior features. Soft size warnings only. Polished Discord embeds on
 - Apple-inspired animations and frosted glass UI (staggered springs, soft lifts)
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features
-- New pages with features beyond pure file vaults (notes, timelines, mosaics, etc.)
+- New pages with features beyond pure file vaults (notes, timelines, mosaics, quiet shares, etc.)
 
 Deployed on Vercel. Human-crafted. Continuous feature addition with sleek Apple-style animations. File sharing uploads local files to the Supabase public database with polished Discord embeds on all links.

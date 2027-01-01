@@ -20,6 +20,12 @@ export default function Navbar() {
         </button>
         <nav className="flex items-center gap-1 text-[13px] overflow-x-auto">
           <button
+            onClick={() => navigate('lumenquill')}
+            className="px-3 py-1.5 rounded-full bg-[#BF5AF2] text-white hover:bg-[#BF5AF2]/90 transition whitespace-nowrap font-medium"
+          >
+            Quill
+          </button>
+          <button
             onClick={() => navigate('lumencascade')}
             className="px-3 py-1.5 rounded-full bg-[#5AC8FA] text-black hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
           >
@@ -38,7 +44,7 @@ export default function Navbar() {
             Zenith
           </button>
           <button
-            onClick={() => navigate('lumenvvesper')}
+            onClick={() => navigate('lumenvesper')}
             className="px-3 py-1.5 rounded-full bg-[#FF9F0A] text-black hover:bg-[#FF9F0A]/90 transition whitespace-nowrap font-medium"
           >
             Vesper

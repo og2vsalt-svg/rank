@@ -52,6 +52,10 @@ export default async function handler(req, res) {
       title = 'Shared drop — rankvault';
       description = 'A quiet file share from rankvault. Soft size warnings only. Polished Discord embed.';
     }
+  } else if (path.includes('lumenhorizondesk')) {
+    title = 'Lumen Horizon Desk — rankvault';
+    description = 'Drop local files into a layered horizon. Cards settle with staggered Apple springs and gentle depth. Shared caption, living accent. Soft size warnings only — never hard limits. Polished Discord embeds on every published link.';
+    theme = '#5AC8FA';
   } else if (path.includes('lumenfocus')) {
     title = 'Lumen Focus — rankvault';
     description = 'A quiet single-file focus desk. Large live preview, strong Apple spring motion, optional caption, living accent. Soft size warnings only — never hard limits. Polished Discord embeds on every published link.';

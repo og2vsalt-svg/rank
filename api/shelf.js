@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&')
-    .replace(/</g, '<')
-    .replace(/>/g, '>')
-    .replace(/"/g, '"')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 }
 
@@ -52,6 +52,10 @@ export default async function handler(req, res) {
       title = 'Shared drop — rankvault';
       description = 'A quiet file share from rankvault. Soft size warnings only. Polished Discord embed.';
     }
+  } else if (path.includes('lumenorbit')) {
+    title = 'Lumen Orbit — rankvault';
+    description = 'Drop local files into a quiet circular orbit. Cards settle with staggered Apple spring lifts and soft rotation. Shared caption, living accent, per-item notes. Soft size warnings only — never hard limits. Polished Discord embeds on every published link.';
+    theme = '#BF5AF2';
   } else if (path.includes('lumenhorizondesk')) {
     title = 'Lumen Horizon Desk — rankvault';
     description = 'Drop local files into a layered horizon. Cards settle with staggered Apple springs and gentle depth. Shared caption, living accent. Soft size warnings only — never hard limits. Polished Discord embeds on every published link.';

@@ -20,8 +20,14 @@ export default function Navbar() {
         </button>
         <nav className="flex items-center gap-1 text-[13px] overflow-x-auto">
           <button
-            onClick={() => navigate('lumenquill')}
+            onClick={() => navigate('lumenorbit')}
             className="px-3 py-1.5 rounded-full bg-[#BF5AF2] text-white hover:bg-[#BF5AF2]/90 transition whitespace-nowrap font-medium"
+          >
+            Orbit
+          </button>
+          <button
+            onClick={() => navigate('lumenquill')}
+            className="px-3 py-1.5 rounded-full bg-[#BF5AF2]/80 text-white hover:bg-[#BF5AF2]/70 transition whitespace-nowrap font-medium"
           >
             Quill
           </button>
@@ -54,30 +60,6 @@ export default function Navbar() {
             className="px-3 py-1.5 rounded-full bg-[#0A84FF] text-white hover:bg-[#0A84FF]/90 transition whitespace-nowrap font-medium"
           >
             Central Vault
-          </button>
-          <button
-            onClick={() => navigate('lumenatrium')}
-            className="px-3 py-1.5 rounded-full bg-[#BF5AF2] text-white hover:bg-[#BF5AF2]/90 transition whitespace-nowrap font-medium"
-          >
-            Atrium
-          </button>
-          <button
-            onClick={() => navigate('lumenprismdesk')}
-            className="px-3 py-1.5 rounded-full bg-[#5AC8FA] text-black hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
-          >
-            Prism Desk
-          </button>
-          <button
-            onClick={() => navigate('lumenechoccollection')}
-            className="px-3 py-1.5 rounded-full bg-[#BF5AF2]/80 text-white hover:bg-[#BF5AF2]/70 transition whitespace-nowrap font-medium"
-          >
-            Echo Collection
-          </button>
-          <button
-            onClick={() => navigate('lumenquietdrop')}
-            className="px-3 py-1.5 rounded-full bg-[#5AC8FA] text-black hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
-          >
-            Quiet Drop
           </button>
           <button
             onClick={() => navigate('share')}

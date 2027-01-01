@@ -20,6 +20,18 @@ export default function Navbar() {
         </button>
         <nav className="flex items-center gap-1 text-[13px] overflow-x-auto">
           <button
+            onClick={() => navigate('lumenmosaic')}
+            className="px-3 py-1.5 rounded-full bg-[#5AC8FA] text-black hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
+          >
+            Mosaic
+          </button>
+          <button
+            onClick={() => navigate('lumentimeline')}
+            className="px-3 py-1.5 rounded-full bg-[#BF5AF2] text-white hover:bg-[#BF5AF2]/90 transition whitespace-nowrap font-medium"
+          >
+            Timeline
+          </button>
+          <button
             onClick={() => navigate('lumenaurora')}
             className="px-3 py-1.5 rounded-full bg-gradient-to-r from-[#0A84FF] to-[#BF5AF2] text-white hover:opacity-90 transition whitespace-nowrap font-medium"
           >

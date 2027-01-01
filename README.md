@@ -20,6 +20,7 @@ Multiple refined desks for arranging and sharing local files, each with distinct
 - Lumen Sanctuary, Atelier, Central Vault
 - Lumen Mosaic — image collage
 - Lumen Timeline — chronological flow of arrivals
+- Lumen Aether Weave — ethereal multi-file weaves with soft spring drifts and individual notes
 
 All preserve prior features. Soft size warnings only. Polished Discord embeds on every published link that lands in the public database.
 

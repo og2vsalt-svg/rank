@@ -6,6 +6,8 @@ Every share link ships with polished Discord embeds.
 
 Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local IndexedDB.
 
+- **Lumen Horizon Glow**: refined horizontal glow arrangement for local files with staggered Apple spring lifts and gentle sequential drift. Shared caption, living accent, per-item notes. Soft size warnings only. Polished Discord embeds on every published link that upload to the public database. Distinct horizon glow, human-crafted.
+
 - **Lumen Quiet Zenith**: peak arrangement for local files with staggered Apple spring lifts and gentle peak perspective. Shared caption, living accent, per-item notes. Soft size warnings only. Polished Discord embeds on every published link that upload to the public database. Distinct zenith arrangement, human-crafted.
 
 - **Lumen Fold**: refined folding arrangement for local files with staggered Apple spring lifts and gentle paper-fold perspective. Shared caption, living accent, per-item notes. Soft size warnings only. Polished Discord embeds on every published link that upload to the public database. Distinct fold arrangement, human-crafted.
@@ -19,7 +21,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - **Lumen Atelier**: a refined studio for arranging local files with per-piece notes, shared caption, and living accent. Cards lift with staggered Apple spring animations. Soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct atelier arrangement, human-crafted.
 
 ## New this round
-- **Lumen Quiet Zenith**: peak arrangement for local files with sequential Apple springs, shared note, living accent, per-item notes, soft size warnings only. Polished Discord embeds on every published link.
+- **Lumen Horizon Glow**: refined horizontal glow for local files with sequential Apple springs, shared note, living accent, per-item notes, soft size warnings only. Polished Discord embeds on every published link.
 
 ## Features
 - Local vault with IndexedDB
@@ -27,7 +29,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 - Apple-inspired animations and frosted glass UI
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features.
-- Lumen Central Vault, Quiet Drop, Quiet Harbor, Horizon Desk, Sanctuary, Cascade, Fold, Atelier, and Quiet Zenith for central refined file hosting.
+- Lumen Central Vault, Quiet Drop, Quiet Harbor, Horizon Desk, Horizon Glow, Sanctuary, Cascade, Fold, Atelier, and Quiet Zenith for central refined file hosting.
 - New pages with features beyond pure file vaults (e.g. postcards, ribbons, notes, notebooks, silk ribbons, orbits, zeniths, hearths, lanterns, quills, currents, ember flows, echo desks, ripple desks, canopies, breezes, solstice, velvet currents, echo collections, atriums, prism desks, focus desks, vesper desks, atelier, sanctuary, horizon desk, cascade, fold).
 
 Deployed on Vercel. Human-crafted. Continuous feature addition with sleek Apple-style animations.

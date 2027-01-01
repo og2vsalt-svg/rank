@@ -1,239 +1,187 @@
 import { useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Navbar from './Navbar';
+import { publishLocalFile, shareUrls } from '../lib/cloudShare';
 import { useRouter } from './Router';
-import { publishLocalFile } from '../lib/cloudShare';
+
+type Item = {
+  file: File;
+  preview?: string;
+  id: string;
+  status: 'queued' | 'uploading' | 'done' | 'error';
+  link?: string;
+  error?: string;
+  note: string;
+};
 
 export default function LumenSpiralPage() {
   const { navigate } = useRouter();
-  const [files, setFiles] = useState<{ file: File; note: string; id: string; t: number }[]>([]);
-  const [title, setTitle] = useState('Quiet Spiral');
-  const [caption, setCaption] = useState('');
-  const [accent, setAccent] = useState('#5E5CE6');
+  const [items, setItems] = useState<Item[]>([]);
+  const [sharedNote, setSharedNote] = useState('');
+  const [accent, setAccent] = useState('#5AC8FA');
   const [busy, setBusy] = useState(false);
-  const [results, setResults] = useState<{ id: string; embed: string; name: string; note: string }[]>([]);
-  const [error, setError] = useState('');
+  const [warn, setWarn] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const onDrop = useCallback((e: React.DragEvent) => {
-    e.preventDefault();
-    const dropped = Array.from(e.dataTransfer.files);
-    if (dropped.length) {
-      setFiles((prev) => {
-        const next = [
-          ...prev,
-          ...dropped.map((f, i) => ({
-            file: f,
-            note: '',
-            id: Math.random().toString(36).slice(2),
-            t: prev.length + i,
-          })),
-        ].slice(0, 12);
-        return next;
-      });
-    }
+  const addFiles = useCallback((list: FileList | File[]) => {
+    const arr = Array.from(list);
+    const total = arr.reduce((s, f) => s + f.size, 0);
+    setWarn(total > 48_000_000 ? 'Large batch — may spiral into place more slowly. No hard limits.' : null);
+    const next: Item[] = arr.map((file) => ({
+      file,
+      id: Math.random().toString(36).slice(2, 10),
+      status: 'queued',
+      note: '',
+      preview: file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined,
+    }));
+    setItems((p) => [...p, ...next]);
   }, []);
 
   const publish = async () => {
-    if (!files.length) return;
+    if (!items.length || busy) return;
     setBusy(true);
-    setError('');
-    setResults([]);
-    const outs: typeof results = [];
-    for (const item of files) {
-      const res = await publishLocalFile(item.file, {
-        caption: item.note.trim() || caption || title,
-        color: accent,
-        cardTitle: title,
-        meta: { spiral: true, sharedTitle: title, step: item.t },
-      });
-      if (res.ok && res.id && res.embed) {
-        outs.push({ id: res.id, embed: res.embed, name: item.file.name, note: item.note });
-      } else {
-        setError(res.error || `failed on ${item.file.name}`);
-        break;
+    for (const item of items) {
+      if (item.status === 'done') continue;
+      setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'uploading' } : i));
+      try {
+        const caption = [sharedNote.trim(), item.note.trim()].filter(Boolean).join(' · ') || item.file.name;
+        const res = await publishLocalFile(item.file, {
+          caption,
+          color: accent,
+          cardTitle: item.file.name,
+          meta: { desk: 'lumenspiral', sharedNote: sharedNote.trim() || null },
+        });
+        const link = res.ok && res.id ? shareUrls(res.id).app : undefined;
+        setItems((p) => p.map((i) =>
+          i.id === item.id
+            ? { ...i, status: res.ok ? 'done' : 'error', link, error: res.error }
+            : i
+        ));
+      } catch (e: any) {
+        setItems((p) => p.map((i) => i.id === item.id ? { ...i, status: 'error', error: e.message } : i));
       }
     }
-    setResults(outs);
     setBusy(false);
   };
 
-  const hasLarge = files.some((f) => f.file.size > 40 * 1024 * 1024);
-
-  // Archimedean-ish spiral positions for the living preview
-  const spiralPos = (t: number, total: number) => {
-    const a = 18;
-    const b = 11;
-    const angle = t * 0.85 + 0.4;
-    const r = a + b * angle;
-    return { x: Math.cos(angle) * r, y: Math.sin(angle) * r };
-  };
-
   return (
-    <div className="min-h-screen pt-28 px-5 pb-20 max-w-3xl mx-auto">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ type: 'spring', stiffness: 90, damping: 22 }}
-        className="space-y-10"
-      >
-        <div className="text-center">
-          <p className="text-xs tracking-widest text-[#5E5CE6] uppercase">lumen spiral</p>
-          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-white mt-1 leading-none">
-            Quiet spiral arrivals.
-          </h1>
-          <p className="text-neutral-400 mt-3 text-sm max-w-lg mx-auto leading-relaxed">
-            Drop local files into a living spiral path. They settle with staggered Apple-style springs along the curve.
-            Attach a quiet note to each. Soft size warnings only — large files may feel slow, never refused.
-            Every resulting link ships with a polished Discord embed. Different from the pure file vault. All prior desks remain fully intact.
+    <div className="mesh min-h-screen">
+      <Navbar />
+      <div className="pt-28 pb-24 px-5 max-w-4xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 32 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: 'spring', stiffness: 74, damping: 18 }}
+          className="glass rounded-[48px] p-8 md:p-12 border border-white/5 relative overflow-hidden"
+        >
+          <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-80 h-32 bg-gradient-to-r from-[#5AC8FA]/15 to-[#BF5AF2]/10 rounded-full blur-3xl pointer-events-none" />
+          <p className="text-[13px] font-medium tracking-wide mb-2" style={{ color: accent }}>Lumen Spiral</p>
+          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-3 text-white">Quiet spiral drift.</h1>
+          <p className="text-neutral-400 text-[15.5px] leading-relaxed mb-8 max-w-2xl">
+            Drop local files into a refined spiral. Cards settle along a gentle logarithmic spiral with staggered Apple spring lifts and soft rotation. Shared caption, living accent, per-item notes, soft size warnings only — never hard limits. Polished Discord embeds on every published link that upload to the public database. Distinct spiral arrangement, human-crafted.
           </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-6">
-          <div className="space-y-4">
-            <input
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="Shared title"
-              className="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-sm outline-none focus:border-[#5E5CE6]/40"
-            />
-            <input
-              value={caption}
-              onChange={(e) => setCaption(e.target.value)}
-              placeholder="Shared caption (optional)"
-              className="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-sm outline-none focus:border-[#5E5CE6]/40"
-            />
-            <div className="flex items-center gap-3">
-              <input
-                type="color"
-                value={accent}
-                onChange={(e) => setAccent(e.target.value)}
-                className="w-12 h-12 rounded-xl border border-white/10 bg-transparent cursor-pointer"
-              />
-              <span className="text-sm text-neutral-400">Accent color</span>
-            </div>
-          </div>
 
           <div
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={onDrop}
+            onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('ring-2', 'ring-[#5AC8FA]/30'); }}
+            onDragLeave={(e) => e.currentTarget.classList.remove('ring-2', 'ring-[#5AC8FA]/30')}
+            onDrop={(e) => {
+              e.preventDefault();
+              e.currentTarget.classList.remove('ring-2', 'ring-[#5AC8FA]/30');
+              if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+            }}
             onClick={() => inputRef.current?.click()}
-            className="glass rounded-[2rem] p-10 text-center border-2 border-dashed border-white/15 hover:border-white/25 cursor-pointer relative overflow-hidden"
+            className="border-2 border-dashed border-white/10 rounded-3xl p-14 text-center mb-7 cursor-pointer hover:border-[#5AC8FA]/30 transition bg-black/20"
           >
+            <p className="text-neutral-300 text-[15px]">Drop files into the spiral</p>
+            <p className="text-neutral-500 text-sm mt-1">or click to choose</p>
             <input
               ref={inputRef}
               type="file"
               multiple
               className="hidden"
-              onChange={(e) => {
-                const next = Array.from(e.target.files || []);
-                setFiles((prev) =>
-                  [
-                    ...prev,
-                    ...next.map((f, i) => ({
-                      file: f,
-                      note: '',
-                      id: Math.random().toString(36).slice(2),
-                      t: prev.length + i,
-                    })),
-                  ].slice(0, 12),
-                );
-              }}
+              onChange={(e) => e.target.files && addFiles(e.target.files)}
             />
-            <div className="absolute inset-0 opacity-25 pointer-events-none flex items-center justify-center">
-              <svg width="160" height="160" viewBox="-80 -80 160 160" className="text-white/20">
-                <path
-                  d="M0 0 Q 20 -30 40 0 T 80 0 T 40 40 T 0 0"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                />
-              </svg>
-            </div>
-            <p className="text-neutral-200 relative z-10">
-              {files.length ? `${files.length} on the spiral` : 'Drop files or click to begin the spiral'}
-            </p>
           </div>
-        </div>
 
-        {files.length > 0 && (
-          <div className="relative h-72 glass rounded-3xl overflow-hidden flex items-center justify-center">
-            <div className="absolute text-xs text-neutral-500 top-4 left-0 right-0 text-center">{title}</div>
+          <textarea
+            value={sharedNote}
+            onChange={(e) => setSharedNote(e.target.value)}
+            placeholder="Optional shared caption"
+            rows={2}
+            className="w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3.5 text-[15px] text-white placeholder:text-neutral-500 mb-5 focus:outline-none focus:border-[#5AC8FA]/40 transition resize-none"
+          />
+
+          <div className="flex items-center gap-3 mb-6">
+            <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-9 h-9 rounded-full cursor-pointer border-0" />
+            <span className="text-[13px] text-neutral-500">Accent</span>
+          </div>
+
+          {warn && <p className="text-[13px] text-amber-300/80 mb-5">{warn}</p>}
+
+          <div className="relative mx-auto mb-10 min-h-[480px]">
             <AnimatePresence>
-              {files.map((item, i) => {
-                const { x, y } = spiralPos(item.t, files.length);
+              {items.map((item, idx) => {
+                const angle = idx * 0.55;
+                const r = 40 + idx * 28;
+                const x = Math.cos(angle) * r;
+                const y = Math.sin(angle) * r;
                 return (
                   <motion.div
                     key={item.id}
-                    initial={{ opacity: 0, scale: 0.5, x: 0, y: 0 }}
-                    animate={{ opacity: 1, scale: 1, x, y }}
-                    exit={{ opacity: 0, scale: 0.4 }}
-                    transition={{ type: 'spring', stiffness: 110, damping: 16, delay: i * 0.07 }}
-                    className="absolute w-14 h-14 rounded-2xl glass flex items-center justify-center text-[10px] text-center p-1 border border-white/20"
-                    style={{ borderColor: accent + '66' }}
+                    layout
+                    initial={{ opacity: 0, scale: 0.75, rotate: -30 }}
+                    animate={{ opacity: 1, scale: 1, rotate: 0, x, y }}
+                    exit={{ opacity: 0, scale: 0.9 }}
+                    transition={{ type: 'spring', stiffness: 130, damping: 17, delay: idx * 0.06 }}
+                    whileHover={{ scale: 1.07, zIndex: 10 }}
+                    className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 glass rounded-2xl p-4 w-48 border border-white/5 origin-center"
+                    style={{ x, y }}
                   >
-                    <span className="truncate px-1">{item.file.name.slice(0, 8)}</span>
+                    <div className="flex items-center gap-3 mb-3">
+                      {item.preview ? (
+                        <img src={item.preview} alt="" className="w-10 h-10 rounded-xl object-cover" />
+                      ) : (
+                        <div className="w-10 h-10 rounded-xl bg-white/5 grid place-items-center text-[10px] text-neutral-500">file</div>
+                      )}
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-medium truncate text-white">{item.file.name}</p>
+                        <p className="text-xs text-neutral-500">{(item.file.size / 1024 / 1024).toFixed(1)} MB · {item.status}</p>
+                      </div>
+                      <button
+                        onClick={() => setItems((p) => p.filter((i) => i.id !== item.id))}
+                        className="text-xs text-neutral-500 hover:text-white"
+                      >
+                        ×
+                      </button>
+                    </div>
+                    {item.link && (
+                      <button onClick={() => navigate('share', item.link!.split('/').pop() || '')} className="text-xs text-[#5AC8FA] truncate block mb-2 text-left">{item.link}</button>
+                    )}
+                    {item.error && <p className="text-xs text-red-400 mb-2">{item.error}</p>}
+                    <input
+                      value={item.note}
+                      onChange={(e) => setItems((p) => p.map((i) => i.id === item.id ? { ...i, note: e.target.value } : i))}
+                      placeholder="Optional note"
+                      className="w-full bg-black/20 border border-white/5 rounded-xl px-3 py-2 text-xs text-white placeholder:text-neutral-600 focus:outline-none focus:border-white/20"
+                    />
                   </motion.div>
                 );
               })}
             </AnimatePresence>
           </div>
-        )}
 
-        {files.map((item) => (
-          <div key={item.id} className="flex gap-3 items-center">
-            <span className="text-xs text-neutral-500 w-24 truncate">{item.file.name}</span>
-            <input
-              value={item.note}
-              onChange={(e) =>
-                setFiles((prev) =>
-                  prev.map((f) => (f.id === item.id ? { ...f, note: e.target.value } : f)),
-                )
-              }
-              placeholder="quiet note"
-              className="flex-1 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-sm outline-none"
-            />
-          </div>
-        ))}
-
-        {hasLarge && (
-          <p className="text-amber-400/90 text-xs text-center">
-            Large files may feel slow to settle along the spiral. No hard limits.
-          </p>
-        )}
-        {error && <p className="text-red-400 text-sm text-center">{error}</p>}
-
-        <div className="flex justify-center gap-4">
-          <button
+          <motion.button
+            whileTap={{ scale: 0.985 }}
+            whileHover={{ scale: 1.005 }}
             onClick={publish}
-            disabled={!files.length || busy}
-            className="px-7 py-3 rounded-full bg-white text-black font-medium disabled:opacity-40 active:scale-95 transition"
+            disabled={busy || !items.length}
+            className="w-full rounded-2xl py-4 text-[15px] font-medium text-white disabled:opacity-40 transition shadow-xl"
+            style={{ background: accent }}
           >
-            {busy ? 'settling…' : 'publish spiral'}
-          </button>
-          <button onClick={() => navigate('home')} className="px-6 py-3 rounded-full glass text-sm">
-            home
-          </button>
-        </div>
-
-        <AnimatePresence>
-          {results.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="space-y-3"
-            >
-              <p className="text-sm text-neutral-400 text-center">Polished Discord embeds ready</p>
-              {results.map((r) => (
-                <div key={r.id} className="glass rounded-2xl p-4">
-                  <p className="text-sm text-white truncate">{r.name}</p>
-                  <code className="text-xs text-[#5E5CE6] break-all block mt-1">{r.embed}</code>
-                  {r.note && <p className="text-xs text-neutral-500 mt-1">{r.note}</p>}
-                </div>
-              ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.div>
+            {busy ? 'Spiraling…' : items.length ? `Spiral with ${items.length} file${items.length === 1 ? '' : 's'}` : 'Drop a file first'}
+          </motion.button>
+        </motion.div>
+      </div>
     </div>
   );
 }

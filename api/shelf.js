@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
+    .replace(/&/g, '&')
+    .replace(/</g, '<')
+    .replace(/>/g, '>')
+    .replace(/"/g, '"')
     .replace(/'/g, '&#39;');
 }
 
@@ -52,6 +52,10 @@ export default async function handler(req, res) {
       title = 'Shared drop — rankvault';
       description = 'A quiet file share from rankvault. Soft size warnings only. Polished Discord embed.';
     }
+  } else if (path.includes('applequietharbor')) {
+    title = 'Apple Quiet Harbor — rankvault';
+    description = 'Drop a local file into the quiet harbor. Uploads straight to the public database with optional note and living accent. Soft size warnings only — never hard limits. Polished Discord embeds on every share link.';
+    theme = '#0A84FF';
   } else if (path.includes('lumenbreeze')) {
     title = 'Lumen Breeze — rankvault';
     description = 'A gentle breeze of local files. Cards settle with staggered Apple spring lifts and soft drift. Shared caption, living accent. Soft size warnings only — never hard limits. Polished Discord embeds on every published link.';

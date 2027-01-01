@@ -10,6 +10,7 @@ Built with React, Vite, Tailwind, Framer Motion. Storage via Supabase and local 
 Multiple refined desks for arranging and sharing local files, each with distinct motion and layout:
 
 - Lumen Zephyr — light wind of files with gentle spring motion
+- Lumen Glimmer — tiny sparks of light catching each piece
 - Lumen Aurora — shifting living light accents
 - Lumen Flux, Nexus, Drift, Horizon Silk, Spiral, Orbit
 - Lumen Quill — notebook for notes

@@ -31,6 +31,14 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('lumenfold')}
+            className="px-8 py-3.5 bg-[#BF5AF2] text-white rounded-full text-sm font-medium"
+          >
+            Lumen Fold
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate('lumenhorizondesk')}
             className="px-8 py-3.5 bg-[#5AC8FA]/90 text-black rounded-full text-sm font-medium"
           >

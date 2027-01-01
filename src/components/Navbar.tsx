@@ -26,6 +26,12 @@ export default function Navbar() {
             Cascade
           </button>
           <button
+            onClick={() => navigate('lumenfold')}
+            className="px-3 py-1.5 rounded-full bg-[#BF5AF2] text-white hover:bg-[#BF5AF2]/90 transition whitespace-nowrap font-medium"
+          >
+            Fold
+          </button>
+          <button
             onClick={() => navigate('lumenvvesper')}
             className="px-3 py-1.5 rounded-full bg-[#FF9F0A] text-black hover:bg-[#FF9F0A]/90 transition whitespace-nowrap font-medium"
           >

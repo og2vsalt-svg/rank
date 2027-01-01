@@ -22,6 +22,7 @@ Multiple refined desks for arranging and sharing local files, each with distinct
 - Lumen Timeline — chronological flow of arrivals
 - Lumen Aether Weave — ethereal multi-file weaves with soft spring drifts and individual notes
 - **Lumen Quiet Share** — single-file quiet desk with optional note, living accent, soft Apple spring, and Discord-ready embeds
+- **Lumen Quiet Horizon** — quiet horizon desk with staggered Apple spring settles, shared title, living accent, per-item notes, and polished Discord embeds
 
 All preserve prior features. Soft size warnings only. Polished Discord embeds on every published link that lands in the public database.
 

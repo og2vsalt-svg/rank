@@ -1,9 +1,9 @@
 function esc(s) {
   return String(s || '')
-    .replace(/&/g, '&')
-    .replace(/</g, '<')
-    .replace(/>/g, '>')
-    .replace(/"/g, '"')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 }
 
@@ -52,6 +52,10 @@ export default async function handler(req, res) {
       title = 'Shared drop — rankvault';
       description = 'A quiet file share from rankvault. Soft size warnings only. Polished Discord embed.';
     }
+  } else if (path.includes('lumenbreeze')) {
+    title = 'Lumen Breeze — rankvault';
+    description = 'A gentle breeze of local files. Cards settle with staggered Apple spring lifts and soft drift. Shared caption, living accent. Soft size warnings only — never hard limits. Polished Discord embeds on every published link.';
+    theme = '#5AC8FA';
   } else if (path.includes('lumenmosaic')) {
     title = 'Lumen Mosaic — rankvault';
     description = 'Compose a living collage of local images. Staggered Apple spring animations. Soft size warnings only. Polished Discord embeds on every published link.';

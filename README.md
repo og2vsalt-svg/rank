@@ -35,6 +35,7 @@ Multiple refined desks for arranging and sharing local files, each with distinct
 - **Apple Quiet Drift** — multi-file quiet landings. Drop several local files; they settle with staggered Apple spring motion under a shared note and living accent. Soft size warnings only. Uploads each file to the public database with polished Discord embeds on every link.
 - **Apple Silk Horizon** — horizontal silk flow of local files with staggered Apple spring settles, shared note, living accent, soft size warnings only. Uploads each to the public database with polished Discord embeds on every link.
 - **Apple Quiet Mosaic** — multi-file living grid. Drop several local files; they settle with staggered Apple spring motion into a quiet mosaic under a shared title and optional note. Living accent, soft size warnings only. Each file uploads to the public database with polished Discord embeds on every link.
+- **Apple Quiet Atelier** — refined multi-file atelier desk with shared title, per-item notes, living accent, staggered Apple spring settles, soft size warnings only, uploads to the public database, and polished Discord embeds on every link.
 
 All preserve prior features. Soft size warnings only. Polished Discord embeds on every published link that lands in the public database.
 
@@ -44,6 +45,6 @@ All preserve prior features. Soft size warnings only. Polished Discord embeds on
 - Apple-inspired animations and frosted glass UI (staggered springs, soft lifts)
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features
-- New pages with features beyond pure file vaults (notes, timelines, mosaics, quiet shares, locks, atlases, cascades, prisms, looms, echoes, drifts, silk horizons, quiet mosaics, etc.)
+- New pages with features beyond pure file vaults (notes, timelines, mosaics, quiet shares, locks, atlases, cascades, prisms, looms, echoes, drifts, silk horizons, quiet mosaics, ateliers, etc.)
 
 Deployed on Vercel. Human-crafted. Continuous feature addition with sleek Apple-style animations. File sharing uploads local files to the Supabase public database with polished Discord embeds on all links.

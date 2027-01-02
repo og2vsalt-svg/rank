@@ -20,6 +20,12 @@ export default function Navbar() {
         </button>
         <nav className="flex items-center gap-1 text-[13px] overflow-x-auto">
           <button
+            onClick={() => navigate('lumenquietloom')}
+            className="px-3 py-1.5 rounded-full bg-[#0A84FF] text-white hover:bg-[#0A84FF]/90 transition whitespace-nowrap font-medium"
+          >
+            Loom
+          </button>
+          <button
             onClick={() => navigate('lumenprism')}
             className="px-3 py-1.5 rounded-full bg-[#64D2FF] text-white hover:bg-[#64D2FF]/90 transition whitespace-nowrap font-medium"
           >
@@ -45,7 +51,7 @@ export default function Navbar() {
           </button>
           <button
             onClick={() => navigate('rankquietdrop')}
-            className="px-3 py-1.5 rounded-full bg-[#0A84FF] text-white hover:bg-[#0A84FF]/90 transition whitespace-nowrap"
+            className="px-3 py-1.5 rounded-full bg-white/10 text-white hover:bg-white/15 transition whitespace-nowrap"
           >
             Quiet Drop
           </button>

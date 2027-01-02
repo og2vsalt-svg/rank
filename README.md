@@ -30,6 +30,7 @@ Multiple refined desks for arranging and sharing local files, each with distinct
 - **Apple Horizon Atlas** — refined multi-file horizon desk with staggered Apple spring settles, shared title, per-item notes, living accent, soft size warnings only, uploads to the public database, and polished Discord embeds on every link.
 - **Lumen Cascade** — cascading multi-file landings with staggered Apple springs, shared quiet note, living accent, soft size warnings only, uploads to the public database, and polished Discord embeds on every link.
 - **Lumen Prism** — multi-file prism landings with living prism color shifts, staggered Apple springs, shared quiet note, soft size warnings only, uploads to the public database, and polished Discord embeds on every link.
+- **Lumen Quiet Loom** — multi-file silk loom desk with staggered Apple spring settles, per-item notes, shared living accent, soft size warnings only, uploads each local file to the public database, and polished Discord embeds on every link.
 
 All preserve prior features. Soft size warnings only. Polished Discord embeds on every published link that lands in the public database.
 
@@ -39,6 +40,6 @@ All preserve prior features. Soft size warnings only. Polished Discord embeds on
 - Apple-inspired animations and frosted glass UI (staggered springs, soft lifts)
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features
-- New pages with features beyond pure file vaults (notes, timelines, mosaics, quiet shares, locks, atlases, cascades, prisms, etc.)
+- New pages with features beyond pure file vaults (notes, timelines, mosaics, quiet shares, locks, atlases, cascades, prisms, looms, etc.)
 
 Deployed on Vercel. Human-crafted. Continuous feature addition with sleek Apple-style animations. File sharing uploads local files to the Supabase public database with polished Discord embeds on all links.

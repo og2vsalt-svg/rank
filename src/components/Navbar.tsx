@@ -20,32 +20,38 @@ export default function Navbar() {
         </button>
         <nav className="flex items-center gap-1 text-[13px] overflow-x-auto">
           <button
-            onClick={() => navigate('lumenquietloom')}
+            onClick={() => navigate('appleecho')}
             className="px-3 py-1.5 rounded-full bg-[#0A84FF] text-white hover:bg-[#0A84FF]/90 transition whitespace-nowrap font-medium"
+          >
+            Echo
+          </button>
+          <button
+            onClick={() => navigate('lumenquietloom')}
+            className="px-3 py-1.5 rounded-full bg-[#64D2FF] text-white hover:bg-[#64D2FF]/90 transition whitespace-nowrap font-medium"
           >
             Loom
           </button>
           <button
             onClick={() => navigate('lumenprism')}
-            className="px-3 py-1.5 rounded-full bg-[#64D2FF] text-white hover:bg-[#64D2FF]/90 transition whitespace-nowrap font-medium"
+            className="px-3 py-1.5 rounded-full bg-[#5AC8FA] text-white hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
           >
             Prism
           </button>
           <button
             onClick={() => navigate('lumencascade')}
-            className="px-3 py-1.5 rounded-full bg-[#5AC8FA] text-white hover:bg-[#5AC8FA]/90 transition whitespace-nowrap font-medium"
+            className="px-3 py-1.5 rounded-full bg-[#30D158] text-white hover:bg-[#30D158]/90 transition whitespace-nowrap font-medium"
           >
             Cascade
           </button>
           <button
             onClick={() => navigate('applehorizonatlas')}
-            className="px-3 py-1.5 rounded-full bg-[#30D158] text-white hover:bg-[#30D158]/90 transition whitespace-nowrap font-medium"
+            className="px-3 py-1.5 rounded-full bg-[#BF5AF2] text-white hover:bg-[#BF5AF2]/90 transition whitespace-nowrap font-medium"
           >
             Atlas
           </button>
           <button
             onClick={() => navigate('lumenvelvet')}
-            className="px-3 py-1.5 rounded-full bg-[#BF5AF2] text-white hover:bg-[#BF5AF2]/90 transition whitespace-nowrap font-medium"
+            className="px-3 py-1.5 rounded-full bg-white/10 text-white hover:bg-white/15 transition whitespace-nowrap"
           >
             Velvet
           </button>
@@ -57,7 +63,7 @@ export default function Navbar() {
           </button>
           <button
             onClick={() => navigate('applequietharbor')}
-            className="px-3 py-1.5 rounded-full bg-white/10 text-white hover:bg-white/15 transition whitespace-nowrap"
+            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
           >
             Harbor
           </button>

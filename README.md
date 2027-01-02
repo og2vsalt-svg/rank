@@ -25,15 +25,17 @@ Multiple refined desks for arranging and sharing local files, each with distinct
 - **Lumen Quiet Horizon** — quiet horizon desk with staggered Apple spring settles, shared title, living accent, per-item notes, and polished Discord embeds
 - **Apple Quiet Harbor** — dedicated drop desk that uploads a local file straight to the public database, with optional note, living accent, soft spring motion, and Discord-ready embeds on the share link
 - **Rank Quiet Drop** — refined single-file desk. Soft size notes only. Uploads to the public database. Polished Discord embeds on every link.
+- **Lumen Silk** — luminous silk landings with live embed preview, multi-file drops, staggered springs
+- **Lumen Velvet** — cascading quiet desk for a single local file with optional note and lock. Living accent, staggered Apple spring settles. Soft size warnings only. Polished Discord embeds on every share link.
 
 All preserve prior features. Soft size warnings only. Polished Discord embeds on every published link that lands in the public database.
 
 ## Features
 - Local vault with IndexedDB
-- Public shares with Discord-friendly embeds (OG meta on every share link)
+- Public shares with Discord-friendly embeds (OG meta on every share link via bot-aware rewrites)
 - Apple-inspired animations and frosted glass UI (staggered springs, soft lifts)
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features
-- New pages with features beyond pure file vaults (notes, timelines, mosaics, quiet shares, etc.)
+- New pages with features beyond pure file vaults (notes, timelines, mosaics, quiet shares, locks, etc.)
 
 Deployed on Vercel. Human-crafted. Continuous feature addition with sleek Apple-style animations. File sharing uploads local files to the Supabase public database with polished Discord embeds on all links.

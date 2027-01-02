@@ -52,6 +52,10 @@ export default async function handler(req, res) {
       title = 'Shared drop — rankvault';
       description = 'A quiet file share from rankvault. Soft size warnings only. Polished Discord embed.';
     }
+  } else if (path.includes('lumenvelvet')) {
+    title = 'Lumen Velvet — rankvault';
+    description = 'A cascading quiet desk. Single local file with optional note and lock. Living accent, staggered Apple spring settles. Soft size warnings only — never hard limits. Polished Discord embeds on every share link.';
+    theme = '#BF5AF2';
   } else if (path.includes('applequietharbor')) {
     title = 'Apple Quiet Harbor — rankvault';
     description = 'Drop a local file into the quiet harbor. Uploads straight to the public database with optional note and living accent. Soft size warnings only — never hard limits. Polished Discord embeds on every share link.';

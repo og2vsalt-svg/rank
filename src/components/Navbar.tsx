@@ -20,8 +20,14 @@ export default function Navbar() {
         </button>
         <nav className="flex items-center gap-1 text-[13px] overflow-x-auto">
           <button
+            onClick={() => navigate('lumenvelvet')}
+            className="px-3 py-1.5 rounded-full bg-[#BF5AF2] text-white hover:bg-[#BF5AF2]/90 transition whitespace-nowrap font-medium"
+          >
+            Velvet
+          </button>
+          <button
             onClick={() => navigate('rankquietdrop')}
-            className="px-3 py-1.5 rounded-full bg-[#0A84FF] text-white hover:bg-[#0A84FF]/90 transition whitespace-nowrap font-medium"
+            className="px-3 py-1.5 rounded-full bg-[#0A84FF] text-white hover:bg-[#0A84FF]/90 transition whitespace-nowrap"
           >
             Quiet Drop
           </button>
@@ -32,16 +38,10 @@ export default function Navbar() {
             Harbor
           </button>
           <button
-            onClick={() => navigate('lumenaetherweave')}
+            onClick={() => navigate('lumensilk')}
             className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
           >
-            Weave
-          </button>
-          <button
-            onClick={() => navigate('lumenzephyr')}
-            className="px-3 py-1.5 rounded-full text-neutral-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap"
-          >
-            Zephyr
+            Silk
           </button>
           <button
             onClick={() => navigate('share')}

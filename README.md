@@ -39,6 +39,8 @@ Multiple refined desks for arranging and sharing local files, each with distinct
 - **Apple Quiet Nexus** — interconnected multi-file nexus with shared title, per-item connecting notes, living accent, staggered Apple spring settles, soft size warnings only, uploads each local file to the public database, and polished Discord embeds on every link.
 - **Lumen Quiet Ripple** — multi-file ripple landings with staggered Apple spring settles that expand outward, shared title, per-item notes, living accent, soft size warnings only, uploads each local file to the public database, and polished Discord embeds on every link.
 - **Apple Quiet Constellation** — multi-file living field. Drop several local files; they settle with staggered Apple spring motion into a quiet constellation under a shared title and optional note. Living accent, soft size warnings only. Each file uploads to the public database with polished Discord embeds on every link.
+- **Apple Quiet Gallery** — multi-file living gallery. Drop several local files; they settle with staggered Apple spring motion into a quiet grid with live image previews under a shared title and optional note. Living accent, soft size warnings only. Each file uploads to the public database with polished Discord embeds on every link.
+- **Lumen Thread** — sequential quiet thread. Add files or notes one by one; each settles with soft Apple spring motion into a permanent Discord-ready link. Living accent, soft size warnings only. Uploads to the public database. Builds a living conversation of shares.
 
 All preserve prior features. Soft size warnings only. Polished Discord embeds on every published link that lands in the public database.
 
@@ -48,6 +50,6 @@ All preserve prior features. Soft size warnings only. Polished Discord embeds on
 - Apple-inspired animations and frosted glass UI (staggered springs, soft lifts)
 - No file size caps, only performance notes for large drops
 - Continuous refinement while preserving all prior features
-- New pages with features beyond pure file vaults (notes, timelines, mosaics, quiet shares, locks, atlases, cascades, prisms, looms, echoes, drifts, silk horizons, quiet mosaics, ateliers, nexuses, ripples, constellations, etc.)
+- New pages with features beyond pure file vaults (notes, timelines, mosaics, quiet shares, locks, atlases, cascades, prisms, looms, echoes, drifts, silk horizons, quiet mosaics, ateliers, nexuses, ripples, constellations, galleries, threads, etc.)
 
 Deployed on Vercel. Human-crafted. Continuous feature addition with sleek Apple-style animations. File sharing uploads local files to the Supabase public database with polished Discord embeds on all links.
